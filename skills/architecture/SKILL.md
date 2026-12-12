@@ -5,7 +5,7 @@ license: CC-BY-4.0 AND Apache-2.0
 compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage flow. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
-  version: "0.17.0"
+  version: "0.18.0"
   last_modified: "2026-12-12"
 ---
 
@@ -74,4 +74,4 @@ A repository that still has the old tables, `[suite.aaa-create-abb]` and the res
 
 The skill's copies, written from the continuum's `standards/` and checked against it in CI, are in [references/standards/](references/standards/). Each create flow's own list, with the order a workspace copy is preferred in, is in `references/discovery/<flow>.md`. The continuum itself is described in [references/continuum.md](references/continuum.md), and the framework-level traceability checks in [references/traceability.md](references/traceability.md).
 
-An ABB and an SBB are written in one form, the [Building Block Document Standard](references/standards/building-blocks/standard-building-block-document.md): unnumbered sections, the same port identifiers, and a `## Summary` that a decision pack prints in place of the document. The template both flows start from is [assets/templates/building-block.md](assets/templates/building-block.md). An optional Composition after Ports uses the model skill to keep simple-box parts and boundary ports in sync with draw.io, and the markdown-deck skill builds slides from the tagged document. A catalogue-level box in a pattern is a building block; a part is internal to one building block.
+An ABB and an SBB are written in one form, the [Building Block Document Standard](references/standards/building-blocks/standard-building-block-document.md): unnumbered sections, the same port identifiers, and a `## Summary` that a decision pack prints in place of the document. The template both flows start from is [assets/templates/building-block.md](assets/templates/building-block.md). An optional Composition after Ports uses the model skill to keep simple-box parts and boundary ports in sync with draw.io, and the markdown-deck skill builds slides from the tagged document. A catalogue-level box in a pattern is a building block; a part is internal to one building block. A built SBB may name each part's code, kind and tests (section 7), with references resolved by the [Code Profiles Standard](references/standards/building-blocks/standard-code-profiles.md) for Python or Java.
