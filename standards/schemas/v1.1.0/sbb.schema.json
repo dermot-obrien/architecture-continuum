@@ -20,9 +20,36 @@
         "kind": { "const": "sbb" },
         "id":   { "type": "string", "pattern": "^SBB-\\d{3}$" },
 
-        "realises":              { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "minItems": 1, "uniqueItems": true },
+        "realises": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "The ABBs this SBB realises. A bare id is full coverage; an object states coverage, and for partial coverage the ABB ports it covers. See the Building Block Document Standard, section 3.1.",
+          "items": {
+            "anyOf": [
+              { "$ref": "envelope.schema.json#/$defs/abbId" },
+              {
+                "type": "object",
+                "required": ["abb"],
+                "additionalProperties": false,
+                "properties": {
+                  "abb":      { "$ref": "envelope.schema.json#/$defs/abbId" },
+                  "coverage": { "type": "string", "enum": ["full", "partial"], "default": "full" },
+                  "ports":    { "type": "array", "items": { "type": "string", "pattern": "^I\\d+$" }, "uniqueItems": true }
+                }
+              }
+            ]
+          }
+        },
+        "building_block": {
+          "type": "object",
+          "properties": {
+            "type":        { "const": "SBB" },
+            "abstraction": { "const": "physical" }
+          }
+        },
         "realised_by_services":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
-        "composed_by":           { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, "uniqueItems": true, "description": "The reference architectures that name this SBB among their boxes. The inverse of composes on the pattern." },
+        "composed_by":           { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" } ] }, "uniqueItems": true, "description": "The composites (reference architectures, solution architectures, legacy architecture patterns) that name this SBB among their boxes. The inverse of composes on the composite. An SBB is atomic and composes nothing; a composite SBB's internal structure is its parts, not composes." },
 
         "technologies": {
           "type": "array",
@@ -65,14 +92,17 @@
 
         "ports": {
           "type": "array",
-          "description": "Interaction points on the composite boundary (UML ports). A provided port offers a contract to the environment; a required port consumes one. The technology-agnostic contract lives on the parent ABB Interface; the port names the concrete protocol/contract.",
+          "description": "The SBB's ports (UML ports): on every SBB, the realised ABB's port ids kept unchanged (id), with the concrete protocol; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one.",
           "uniqueItems": true,
           "items": {
             "type": "object",
-            "required": ["name", "direction"],
+            "required": ["direction"],
+            "anyOf": [{ "required": ["id"] }, { "required": ["name"] }],
             "additionalProperties": false,
             "properties": {
-              "name":      { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Kebab-case port name, unique within the SBB." },
+              "id":        { "type": "string", "pattern": "^I\\d+$", "description": "The realised ABB's port id, unchanged; an added port is numbered after the ABB's highest." },
+              "name":      { "type": "string", "description": "Port name, unique within the SBB. Kebab-case on a composite, where connectors reference it." },
+              "type":      { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
               "direction": { "type": "string", "enum": ["provided", "required"], "description": "'provided' = ball (lollipop) interface offered; 'required' = socket interface consumed." },
               "protocol":  { "type": "string", "description": "Concrete wire protocol, e.g. 'REST/HTTP', 'pub-sub', 'gRPC'." },
               "contract":  { "type": "string", "description": "Contract identifier or media type, e.g. 'openapi/v3', 'cloudevents/v1', or an API-NNN api id." },
@@ -84,7 +114,7 @@
 
         "parts": {
           "type": "array",
-          "description": "Typed roles inside the composite (UML parts). Each part is normally played by a sub-SBB, making this SBB a composite-of-composites.",
+          "description": "The building blocks inside the composite (UML parts, called building blocks in the standards). Each is normally played by a sub-SBB, making this SBB a composite-of-composites.",
           "uniqueItems": true,
           "items": {
             "type": "object",

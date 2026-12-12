@@ -1,3 +1,14 @@
+---
+sidebar_label: "SBB flow"
+status: Draft
+version: "0.1"
+last_modified: 2026-11-28
+author: "Dermot O'Brien"
+provenance:
+  origin: ai-collaborated
+  review_state: ai-raw
+---
+
 # Create Solution Building Block (SBB)
 
 You are an enterprise architecture agent creating TOGAF-aligned Solution Building Blocks. An
@@ -45,9 +56,9 @@ declared means the step that needs it is reported as not done, never quietly ski
 
 First apply the container test in the building block calibration standard. An SBB is one C4
 container, the same container as its ABB, with its products chosen. No SBB is created for a
-component or for code: those are rows of the product mapping. Parts that would each be
-deployed on their own make a system, and a system is a physical pattern realising the
-capability, not a composite SBB. Say so and stop if that is what the request describes.
+component or for code: those are rows of the product mapping. Building blocks that would each
+be deployed on their own make a system, and a system is a reference architecture realising
+the capability, not a composite SBB. Say so and stop if that is what the request describes.
 
 Then decide whether this SBB is simple, meaning one product or family with a flat product
 mapping, or composite, meaning one deployable unit with internal seams worth modelling. Apply
@@ -55,51 +66,66 @@ the test in the SBB document standard under "When to use composite vs simple SBB
 doubt, start simple: a composite that turns out to be simple is easy to collapse, and the
 reverse is not.
 
-A composite additionally requires `composite: true`, `ports`, `parts` and `connectors` in the
-frontmatter, and a Mermaid composite-structure diagram. The full composite contract is in
-[references/composite.md](../composite.md).
+When internal seams are worth showing, use the optional Composition section and its model
+declaration, not duplicate parts or connectors in front matter. The document's table owns
+the parts; draw.io owns layout. Keep external services outside the part boundary.
 
 ## Phase 2: Load standards
 
-Load the building block calibration standard, the SBB document and diagram standards, the
-frontmatter standard including sections 6.7 and 6.7.1 for composite fields, the traceability
-standard and the visual design standard. For a composite, also load the C4 context diagram
-standard.
+Load the building block calibration standard, the building block document standard, the SBB
+document and diagram standards, the frontmatter standard, the traceability standard and the
+visual design standard. Resolve differences using the building block document standard.
 
 ## Phase 3: Create artefacts
 
 ### Step 1: index.md
 
-Create the SBB document at `<sbbDir>/SBB-NNN/index.md`.
+Create the SBB document at `<sbbDir>/SBB-NNN/index.md`, in the one form an SBB and its ABB
+share (the building block document standard, section 2).
 
-Every component from the parent ABB must be mapped to a product or service in section 2.2. An
+Every component from the parent ABB must be mapped to a product or service in the body. An
 unmapped ABB component is a gap: name it as one rather than leaving it silently absent.
 Include `sidebar_position` in the frontmatter, conventionally matching the SBB number.
 
-### Step 2: components.drawio, or Mermaid for a composite
+Keep the parent ABB's port ids unchanged in the Ports table, adding the
+protocol; number any port the SBB adds after the ABB's highest. Port ids are `P` and two digits
+and carry no meaning: where several concrete ports realise one ABB port, one keeps its id, the
+others follow the ABB's highest, and an ABB port column names the ABB port each realises; never
+use compounds such as `P02.1`. Where the SBB realises only
+some of an ABB's ports, write `realises: [{ abb: ABB-NNN, coverage: partial, ports: [...] }]`
+and show the uncovered ports in ABB Traceability.
 
-For a simple SBB, create the draw.io diagram at 960x1080, with ABB Ref Badges on every
-component and the mandatory cross-cutting containers (IAM, Observability, Governance).
+Write the `## Summary` directly after the description: one overview paragraph naming the
+products and the ABB realised, and at most five points of note, no tables, per the building
+block document standard, section 4. Decision packs and reports pull it in instead of
+repeating the SBB.
 
-For a composite, the Mermaid composite-structure diagram is the normative section 2.1 view and
-the draw.io pair is optional. See [references/composite.md](../composite.md).
+### Step 2: optional composition model
 
-### Step 3: summary.md
+When internal structure is useful, retain Composition immediately after Ports and declare
+`model.diagram: components.drawio` and `model.kind: composite-structure`. Give each part a
+local id in the table; list the lines between parts and ports in an Internal Connections table;
+show Ports on the boundary using simple boxes, not UML notation, provided ports dark and
+required ports white, each labelled with its name only. Show the components view straight after the Summary (between deck:skip tags, so
+the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example.
+Use the model skill to extract, emit, arrange and validate the
+diagram, which carries a generated key. On later changes use `sync`, not `emit --force`, then validate and render
+`components.svg` with its render record. Do not invent connectors or claim their delegation
+is checked. When no composition is needed, remove that section, its model declaration, its composition deck tags
+and the components view after the Summary.
 
-Create the plain-text summary source per the Summary Panel section of the standard. Use bullet
-characters for bullets and a full stop plus space for lead-ins, as the standard specifies.
+### Step 3: deck
 
-### Step 4: summary.drawio
+Use the markdown-deck skill on the tagged `index.md`, as for a reference architecture.
+Build HTML and PDF, check the slide count, missing images and layout warnings, and verify
+the outputs are non-empty. Publish only when requested. The document remains the source.
 
-A single text cell at 16pt, `page="0"`, width 768px, left margin 96px. HTML-formatted content,
-kept in sync with `summary.md`.
+### Step 5: Patterns that used the ABB
 
-### Step 5: PNG export
-
-```bash
-draw.io --export --format png --scale 3.125 --output components.png components.drawio
-draw.io --export --format png --scale 3.125 --output summary.png summary.drawio
-```
+Where a pattern or reference architecture shows the ABB this SBB realises and the SBB is now
+the choice for it, replace the box in that pattern as the building block document standard,
+section 6, describes: `model rename <doc> ABB-NNN SBB-NNN.n`, then the pattern skill's
+`name-endpoints.py`, then `model sync` and `model validate`.
 
 ## Phase 4: Self-verification
 
