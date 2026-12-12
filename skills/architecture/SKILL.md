@@ -2,11 +2,11 @@
 name: architecture
 description: "Author, check and assess an architecture on the architecture continuum, one flow per level: platforms, outcomes and use cases, capabilities, bounded contexts, architecture and solution building blocks, services and runtime agents, each to its standard with traceability kept; a capability's definition stage; a check of pages and registers; and the assessment of a design: specify it as data, triage it, assess it, report on it. Use when asked to create one of those artefacts (/architecture platform, strategy, capability, context, abb, sbb, service, runtime-agent), a capability's stage (/architecture stage, formerly rung), whether an architecture is compliant (/architecture check), or to specify, triage, assess or report on a design (/architecture specify, triage, assess, report). Also answers to its former names: aaa-create-platform, aaa-create-strategy, aaa-create-capability, aaa-create-context, aaa-create-abb, aaa-create-sbb, aaa-create-service, aaa-create-runtime-agent, aaa-rung, aaa-continuum."
 license: CC-BY-4.0 AND Apache-2.0
-last_modified: 2026-12-12
 compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage flow. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
   version: "0.17.0"
+  last_modified: "2026-12-12"
 ---
 
 # Architecture
