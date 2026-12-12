@@ -31,6 +31,7 @@ Do not proceed on an assumed contract.
 | Standard | File name to search for | Copy in `references/standards/` | When |
 |----------|-------------------------|-------------------------------|------|
 | Building block calibration | `standard-building-block-calibration.md` | `building-blocks/standard-building-block-calibration.md` | Always, before an identifier is assigned |
+| Building block document | `standard-building-block-document.md` | `building-blocks/standard-building-block-document.md` | Always: the form, ports and Summary an ABB shares with its SBBs |
 | ABB document | `standard-abb-document.md` | `building-blocks/architecture-building-blocks/standard-abb-document.md` | Always |
 | ABB diagram | `standard-abb-diagram.md` | `building-blocks/architecture-building-blocks/standard-abb-diagram.md` | Always |
 | Traceability | `standard-traceability.md` | `standard-traceability.md` | Always |
