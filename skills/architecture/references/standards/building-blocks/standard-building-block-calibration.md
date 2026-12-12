@@ -22,6 +22,7 @@ This standard fixes the grain of an Architecture Building Block (ABB) and a Solu
 The rule in one line: no ABB or SBB exists below the container level. There is never an ABB or an SBB for a component or for code.
 
 > **Cross-references:**
+> - [Building Block Document Standard](./standard-building-block-document.md): the one document form an ABB and an SBB share, their ports, their Summary, and how a pattern is a building block of another.
 > - [ABB Document Standard](./architecture-building-blocks/standard-abb-document.md): what an ABB document holds, once the grain is right.
 > - [SBB Document Standard](./solution-building-blocks/standard-sbb-document.md): what an SBB document holds, including the composite form.
 > - [C4 System Context Diagram Standard](./standard-c4-context-diagram.md): the context view, which belongs to a capability.
@@ -50,12 +51,12 @@ C4 also has three supplementary views: the system landscape (many systems), the 
 |---|---|---|
 | Person | None | Persons appear on the context diagram only. No artefact is created for a person ([C4 Context Standard](./standard-c4-context-diagram.md)). |
 | Software System | A Capability (L3), with its Bounded Context as the boundary | A system is a capability realised by a set of ABBs, never one ABB. The context diagram belongs to the capability. There is no top-level ABB. |
-| Container | ABB, then SBB, then Service | One chain at one grain. The ABB is the container as a technology-agnostic role. The SBB is the same container with its products chosen. The Service is the same container as it runs. |
+| Container | ABB, then SBB, then Service | One chain at one grain. The ABB is the container as a technology-agnostic role. The SBB is the same container with its products chosen. The Service is the same container as it runs. The ABB and the SBB share one document form and one set of port identifiers ([Building Block Document Standard](./standard-building-block-document.md)). |
 | Component | The components listed in the ABB document (section 2.2) and mapped in the SBB document (section 2.2) | Components are rows and bullets inside a building block's document. They carry no identifier of their own, no folder and no front matter. |
 | Code | Nothing in the architecture | Code lives in the implementation repository and is reached from an SBB or Service by link. |
 | Deployment node | Infrastructure, recorded on a deployment view or as a Deployment Node (`DN-NNN`) where the workspace keeps them | Infrastructure that containers run on is not a container and is not drawn as a box in a container-grain pattern. |
-| Relationship at context level | A capability-to-capability or actor-to-capability interaction | A verb label, no protocol. Not an `I<N>` interface. |
-| Relationship at container level | An ABB interface (`I<N>`), realised by an SBB port or connector with its protocol | The ABB owns the contract; the SBB owns the protocol and product wiring. |
+| Relationship at context level | A capability-to-capability or actor-to-capability interaction | A verb label, no protocol. Not an `P<NN>` interface. |
+| Relationship at container level | An ABB interface (`P<NN>`), realised by an SBB port or connector with its protocol | The ABB owns the contract; the SBB owns the protocol and product wiring. |
 | Container diagram | An architecture pattern or a reference architecture | The container diagram of a capability at one of three abstractions: an architecture pattern at conceptual (local roles) or logical (ABBs), a reference architecture at physical (SBBs). The abstraction is derived from the boxes ([Definition Ladder Standard, section 2.1](../capabilities/standard-definition-ladder.md#21-a-patterns-abstraction)). |
 | Component diagram | The ABB's component diagram (section 2.1 of its document) | One container opened up. The boxes inside are components, never ABBs. |
 | System landscape | A Platform (`PL-NNN`) and the capabilities it provides | The platform diagram standard covers it. |
@@ -111,7 +112,13 @@ A system is not an ABB. The ABB document standard and the C4 context standard on
 
 The three abstractions are the same container diagram three times: an architecture pattern with local roles before the catalogue knows the containers, an architecture pattern with ABBs once it does, and a reference architecture with SBBs once products are chosen. A box in either kind must therefore pass the container test whatever the abstraction. A local role that would not pass it is a component of another box and is folded into that box's row, so that promoting the roles later produces ABBs at the right grain.
 
-A composite SBB is read with this rule. An SBB whose parts are themselves SBBs with their own deployment is a system at container grain, and that is a reference architecture realising the capability, not an SBB. The composite form in the [SBB Document Standard](./solution-building-blocks/standard-sbb-document.md#composite-sbbs) is kept for one deployable unit with internal seams worth naming, such as a product family that ships as one deployment. Where the parts would each pass the container test, write a reference architecture.
+A composite SBB is read with this rule. An SBB whose building blocks are themselves SBBs with their own deployment is a system at container grain, and that is a reference architecture realising the capability, not an SBB. The composite form in the [SBB Document Standard](./solution-building-blocks/standard-sbb-document.md#composite-sbbs) is kept for one deployable unit with internal seams worth naming, such as a product family that ships as one deployment. Where the building blocks would each pass the container test, write a reference architecture.
+
+### 5.1 A pattern as a building block of another
+
+A system can be one box of a larger system. An architecture pattern or a reference architecture is therefore a building block of another pattern at system grain, beside the container-grain ABBs and SBBs, as the [Building Block Document Standard, section 5](./standard-building-block-document.md#5-composition-building-blocks-of-every-grain) sets out. It is never drawn as a container box. Its own boxes are drawn in the composing pattern with a region round them, and its flows are run by participation steps, so every drawn box still passes the container test. It is `shared` when its building blocks are owned and approved elsewhere, such as a governed ingress every agent route uses, and `composite` when the composing pattern deploys them. The composing pattern reaches it only through its boundary.
+
+An architecture pattern used as a box is abstract and a reference architecture that implements it concrete, exactly as an ABB is to an SBB: replacing one with the other keeps every connection, provided the boundary is kept.
 
 ## 6. Infrastructure and cross-cutting blocks
 
@@ -142,8 +149,9 @@ A fold or a replacement changes nothing on the definition ladder by itself. R2 a
 |---|---|---|
 | ABB Document Standard, section 2.1.1 | A top-level ABB carries the context diagram | The capability carries it; an ABB is never a system |
 | C4 Context Standard, mapping table | The boundary is a Capability or a top-level ABB | The boundary is a Capability |
-| SBB Document Standard, composite SBBs | Parts independently deployed make an SBB composite | Parts independently deployed make a system, written as a reference architecture |
+| SBB Document Standard, composite SBBs | Parts independently deployed make an SBB composite | Building blocks independently deployed make a system, written as a reference architecture |
 | Definition Ladder Standard, section 2.1 | The abstraction of an architecture pattern or a reference architecture is derived from its boxes | Unchanged, with the added requirement that every box is a container |
+| Pattern schema | A reference architecture is applied by no other document | A pattern may be a building block of another pattern, at system grain (section 5.1) |
 
 ## AI Agent Self-Verification Checklist
 
@@ -153,6 +161,6 @@ Before assigning or keeping an ABB or SBB identifier, verify:
 2. [ ] **Nothing below.** Is there no ABB or SBB for anything that is a component or code? Do components appear only as rows and bullets inside their container's document?
 3. [ ] **Nothing above.** Is there no ABB that stands for a whole system? Does the system have a Capability, and does the context diagram sit on the capability?
 4. [ ] **Boxes.** Does every box in an architecture pattern or a reference architecture pass the container test, whatever its abstraction?
-5. [ ] **Composite.** Where an SBB is composite, do its parts fail the container test on their own? If they would pass, is it written as a reference architecture instead?
+5. [ ] **Composite.** Where an SBB is composite, do its building blocks fail the container test on their own? If they would pass, is it written as a reference architecture instead?
 6. [ ] **Infrastructure.** Are deployment nodes kept off architecture patterns and reference architectures?
 7. [ ] **Folds recorded.** Where a block was folded or replaced, does its revision history say so and link to its container or capability, and is its identifier retired?
