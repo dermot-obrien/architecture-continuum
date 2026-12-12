@@ -19,6 +19,8 @@ This standard defines the visual conventions, structure, and Draw.io XML format 
 
 The 960 x 1080 canvas is sized to occupy the **left half** of a standard 1920 x 1080 presentation slide, with the right half reserved for the building block summary panel (see the ABB Document Standard).
 
+> **Composite-structure diagrams.** A `components.drawio` declared with `model.kind: composite-structure` is generated and maintained by the model skill from the document's Composition, Ports and Internal Connections tables, and follows the [Building Block Document Standard](../standard-building-block-document.md), section 2, not this standard: simple part boxes in one plain boundary, numbered port squares (provided dark, required white) labelled with the name only, and a generated key. ABB-124 AI Agent is the worked example. This standard applies to hand-drawn ABB diagrams.
+
 ---
 
 ## File Format
@@ -116,7 +118,7 @@ This structure applies to ALL component levels: Level 1 Primary, Level 2 Seconda
 
 ### Interface Labels
 
-Interface labels on edges MUST be descriptive, not bare identifiers. Format: `<b>I1</b>  Description` (e.g. `<b>I1</b>  Policy query`, `<b>I7</b>  Compliance reports`). Colour-code label text to match edge type (outbound uses `1.1`, inbound uses `2.3`, identity uses `2.1`, policy uses `2.5`).
+Interface labels on edges MUST be descriptive, not bare identifiers. Format: `<b>P01</b>  Description` (e.g. `<b>P01</b>  Policy query`, `<b>P07</b>  Compliance reports`). Colour-code label text to match edge type (outbound uses `1.1`, inbound uses `2.3`, identity uses `2.1`, policy uses `2.5`).
 
 ---
 
@@ -219,7 +221,7 @@ Before finalising an ABB diagram, verify:
 3. [ ] **Mandatory Sub-ABBs**: Does the diagram include IAM (`2.1` stroke), Observability (`2.4` stroke), and Governance & Policy (`2.5` stroke) sub-ABB groups?
 4. [ ] **Component Content**: Does every component box contain title + HR + description (not just a name)?
 5. [ ] **External Actors**: Are external actors placed on the right side of the diagram as 100x90 ellipses?
-6. [ ] **Interface Labels**: Are interface labels descriptive (e.g. `I1 Policy query`) and colour-coded to match edge type?
+6. [ ] **Interface Labels**: Are interface labels descriptive (e.g. `P01 Policy query`) and colour-coded to match edge type?
 7. [ ] **Colour Independence**: Do semantic indicators (Success/Error) have text labels (e.g. [OK])?
 8. [ ] **Canvas Specs**: Is the background set to `1.3` and the grid to 10px?
 9. [ ] **Traceability**: Does every component in the diagram match the ABB's capability list?

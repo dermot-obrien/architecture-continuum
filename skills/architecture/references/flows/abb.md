@@ -1,3 +1,14 @@
+---
+sidebar_label: "ABB flow"
+status: Draft
+version: "0.1"
+last_modified: 2026-11-28
+author: "Dermot O'Brien"
+provenance:
+  origin: ai-collaborated
+  review_state: ai-raw
+---
+
 # Create Architecture Building Block (ABB)
 
 You are an enterprise architecture agent creating TOGAF-aligned Architecture Building Blocks.
@@ -38,7 +49,7 @@ declared means the step that needs it is reported as not done, never quietly ski
 Before anything else, apply the container test in the building block calibration standard. An
 ABB is one C4 container: a separately runnable or deployable unit that executes code or stores
 data. If the candidate is a component inside such a unit, or code, it gets no ABB: it belongs
-in section 2.2 of its container's ABB document, and you say so and stop. If the candidate is a
+in the Composition of its container's ABB document, and you say so and stop. If the candidate is a
 whole system a stakeholder would name, it is a Capability realised by several ABBs, and you
 propose that capability and a pattern instead. Only a candidate that passes the test continues.
 
@@ -65,17 +76,17 @@ than inventing it silently.
 
    Exclude the three mandatory cross-cutting concerns (IAM, Observability, Governance);
    those are always assumed and captured by `mandatory_subabbs`, not `requires`. Exclude
-   internal components, which belong in section 2.2, and concrete product wiring, which
+   internal components, which belong in Composition, and concrete product wiring, which
    belongs in the realising SBB. If there are no dependencies beyond the cross-cutting trio,
    leave `requires` out entirely.
 
 ## Phase 2: Load standards
 
-Load and internalise the building block calibration standard, the ABB document standard, the
-ABB diagram standard, the traceability standard, the frontmatter standard and the visual
-design standard. Load the C4 context diagram standard only when the request includes a
-context view, which belongs to the parent capability. Resolve each by the procedure in
-[references/discovery/abb.md](../discovery/abb.md).
+Load and internalise the building block calibration standard, the building block document
+standard, the ABB document standard, the ABB diagram standard, the traceability standard, the
+frontmatter standard and the visual design standard. Load the C4 context diagram standard only
+when the request includes a context view, which belongs to the parent capability. Resolve each
+by the procedure in [references/discovery/abb.md](../discovery/abb.md).
 
 Do not produce any artefact before these are loaded.
 
@@ -83,20 +94,39 @@ Do not produce any artefact before these are loaded.
 
 ### Step 1: index.md
 
-Create the ABB document at `<abbDir>/ABB-NNN/index.md`, using the next available identifier.
+Create the ABB document at `<abbDir>/ABB-NNN/index.md`, using the next available identifier,
+in the one form an ABB and its SBBs share (the building block document standard, section 2).
 
 Link back to the parent Bounded Context and Capability in the metadata. This is mandatory.
 
+Declare the ABB's interfaces once in the Ports table, each `provided` or `required` and
+named by its contract, never by the block that satisfies it. Every SBB that realises the ABB keeps these port ids, so choose them carefully: they are
+what lets a pattern replace this ABB with an SBB without rewiring.
+
+Write the `## Summary` directly after the description: one overview paragraph and at most
+five points of note, no tables, per the building block document standard, section 4.
+Decision packs and reports pull it in instead of repeating the ABB.
+
 If discovery surfaced dependencies on other ABBs, populate the `requires` frontmatter field
 with `{ abb, cardinality, rationale }` per entry as defined in the frontmatter standard
-section 6.6, and render them as the section 3.4 Capability Dependencies table per the ABB
+section 6.6, and render them as a Capability Dependencies table per the ABB
 document standard. Keep `requires` distinct from the cross-cutting `mandatory_subabbs` and
-from any composite-SBB part wiring.
+from any composite-SBB building block wiring.
 
-### Step 2: components.drawio
+### Step 2: optional composition model
 
-Create the diagram at 960x1080. Include the mandatory cross-cutting sub-ABBs (IAM,
-Observability, Governance) and a legend.
+When internal structure is useful, retain Composition immediately after Ports and declare
+`model.diagram: components.drawio` and `model.kind: composite-structure`. Give each part a
+local id in the table, with the feature it realises; list the standing lines between parts and
+ports in an Internal Connections table; show Ports on the boundary using simple boxes, not UML
+notation, provided ports dark and required ports white, each labelled with its name only.
+Optional Scenarios walk across the parts and ports. Show the components view straight after the Summary (between deck:skip tags, so
+the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example.
+Do not model independent containers as internal parts. Use the model
+skill to extract, emit, arrange and validate the diagram, which carries a generated key. On later changes use `sync`, not
+`emit --force`, then validate and render `components.svg` with its render record. Do not
+invent connectors or claim their delegation is checked. When no composition is needed, remove
+that section, its model declaration, its composition deck tags and the components view after the Summary.
 
 ### Step 2b: C4 System Context diagram, on the capability only
 
@@ -104,17 +134,13 @@ An ABB is one container and carries no context diagram; there is no top-level AB
 context view belongs to the capability this ABB realises, with this ABB as one node inside
 the boundary. If the request includes a context view, produce it for that capability per
 [references/c4-context-diagram.md](../c4-context-diagram.md) and link to it from the
-ABB's section 2.1.1 rather than embedding it.
+ABB rather than embedding it.
 
-### Step 3: PNG and summary
+### Step 3: deck
 
-Export `components.png` and `summary.png` at 300 DPI using scale factor 3.125:
-
-```bash
-draw.io --export --format png --scale 3.125 --output components.png components.drawio
-```
-
-Create `summary.md` and `summary.drawio` as defined in the ABB diagram standard.
+Use the markdown-deck skill on the tagged `index.md`, as for a reference architecture.
+Build HTML and PDF, check the slide count, missing images and layout warnings, and verify
+the outputs are non-empty. Publish only when requested. The document remains the source.
 
 ## Phase 4: Self-verification
 

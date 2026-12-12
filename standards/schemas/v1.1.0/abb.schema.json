@@ -17,7 +17,7 @@
         "part_of":              { "$ref": "envelope.schema.json#/$defs/bcId" },
         "realises_capabilities":{ "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "minItems": 1, "uniqueItems": true },
         "realised_by":          { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/sbbId" }, "uniqueItems": true },
-        "composed_by":          { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, "uniqueItems": true, "description": "The architecture patterns that name this ABB among their boxes. The inverse of composes on the pattern." },
+        "composed_by":          { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" } ] }, "uniqueItems": true, "description": "The composites (reference architectures, solution architectures, legacy architecture patterns) that name this ABB among their boxes. The inverse of composes on the composite. An ABB is atomic and composes nothing." },
 
         "requires": {
           "type": "array",
@@ -46,15 +46,42 @@
         "interfaces": {
           "type": "array",
           "minItems": 1,
+          "description": "The earlier form of ports, still read: 'in' is provided, 'out' is required, and a bidirectional interface is two ports.",
           "items": {
             "type": "object",
             "required": ["id", "direction", "type", "description"],
             "properties": {
               "id":          { "type": "string", "pattern": "^I\\d+$" },
-              "direction":   { "type": "string", "enum": ["in", "out", "bidirectional"] },
+              "direction":   { "type": "string", "enum": ["in", "out", "bidirectional", "provided", "required"] },
               "type":        { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
               "description": { "type": "string", "minLength": 1 }
             }
+          }
+        },
+
+        "ports": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The ABB's ports (UML composite structure): each a contract it provides or requires, named by contract and never by counterpart. Every SBB that realises the ABB keeps these ids. See the Building Block Document Standard, section 3.",
+          "items": {
+            "type": "object",
+            "required": ["id", "direction"],
+            "properties": {
+              "id":          { "type": "string", "pattern": "^I\\d+$" },
+              "name":        { "type": "string" },
+              "direction":   { "type": "string", "enum": ["provided", "required"] },
+              "type":        { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
+              "contract":    { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+
+        "building_block": {
+          "type": "object",
+          "properties": {
+            "type":        { "const": "ABB" },
+            "abstraction": { "const": "logical" }
           }
         },
 
@@ -68,7 +95,8 @@
         },
         "cross_cutting": { "type": "boolean", "default": false }
       },
-      "required": ["category", "part_of", "realises_capabilities", "domains", "interfaces", "mandatory_subabbs"]
+      "required": ["category", "part_of", "realises_capabilities", "domains", "mandatory_subabbs"],
+      "anyOf": [{ "required": ["ports"] }, { "required": ["interfaces"] }]
     }
   ]
 }
