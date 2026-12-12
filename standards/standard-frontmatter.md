@@ -22,9 +22,9 @@ This standard is the prose form. The machine-validatable form lives at [`schemas
 
 > **Cross-references:**
 > - [Traceability & Hierarchy Standard](./standard-traceability.md) — the relationship semantics this standard implements.
-> - [Architectural Framework](../docs/architectural-framework.md) — the conceptual hierarchy this standard formalises.
+> - [Architectural Framework](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/architectural-framework.md) — the conceptual hierarchy this standard formalises.
 > - [`schemas/v1.1.0/`](./schemas/v1.1.0/) — JSON Schemas (machine validators).
-> - [`standards/standards-index.md`](standards-index.md) — discovery and precedence.
+> - [`standards/standards-index.md`](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/standards-index.md) — discovery and precedence.
 
 ---
 
@@ -723,9 +723,9 @@ A `withdrawn` consideration affects nothing. The decision record that resolves a
 
 ---
 
-### 6.17 Architecture pattern (`AP-NNN`), reference architecture (`RA-NNN`) and collaboration (`CL-NNN`)
+### 6.17 Architecture pattern (`AP-NNN`), reference architecture (`RA-NNN`), collaboration (`CL-NNN`) and solution architecture (`SA-NNN`)
 
-The three kinds of pattern document the continuum names, authored by the `pattern` skill in architecture-pattern. An architecture pattern is technology-agnostic (conceptual or logical, its boxes local roles or ABBs) and takes `AP-NNN`; a reference architecture is technology-specific (physical, its boxes SBBs and technologies), takes `RA-NNN`, and names the architecture patterns it applies in `implements`. The type is declared as `pattern_type` (`architecture-pattern` or `reference-architecture`) and must agree with the series; a repository binds both in `[suite.pattern.types.*]` of its binding file with those series. The kind is `pattern` for both, and the schema requires `pattern_type` and `pattern_scope`, an `AP-NNN` identifier on an architecture pattern, and an `RA-NNN` identifier and at least one entry in `implements` on a reference architecture. The skill's `model validate` checks a document's boxes against its type. The earlier series `PAT-NNN` and `REF-NNN` are retired: no document carries them, and the skill mints none.
+The four kinds of pattern document the continuum names, authored by the `pattern` skill in architecture-pattern. An architecture pattern is technology-agnostic (conceptual or logical, its boxes local roles or ABBs) and takes `AP-NNN`; it is a legacy series. A reference architecture is technology-specific (physical, its boxes SBBs and technologies) and takes `RA-NNN`. Collaboration (`CL`) is the third kind and solution architecture (`SA`) the fourth. The type is declared as `pattern_type` (`architecture-pattern`, `reference-architecture`, `collaboration` or `solution-architecture`) and must agree with the series; a repository binds each in `[suite.pattern.types.*]` of its binding file with those series. The kind is `pattern` for all four, and the schema requires `pattern_type` and `pattern_scope`, with an identifier in the matching series (`AP-NNN`, `RA-NNN`, `CL-NNN` or `SA-NNN`). `implements` is legacy and not required, and an RA reuses others by `composes`. The skill's `model validate` checks a document's boxes against its type. The earlier series `PAT-NNN` and `REF-NNN` are retired: no document carries them, and the skill mints none.
 
 ```yaml
 kind: pattern
@@ -733,7 +733,7 @@ id: RA-001
 title: "RA-001 Knowledge Store on AWS"
 pattern_type: reference-architecture      # required; agrees with the series
 pattern_scope: platform                   # required
-implements: [AP-001]                      # required on a reference architecture, at least one
+implements: [AP-001]                      # legacy; no longer required (an RA reuses others by composes)
 composes: [SBB-004, SBB-007]              # the catalogued blocks among its boxes: SBBs here, ABBs in an architecture pattern
 realises: [CAP-002, CAP-003]              # optional; read by /architecture stage
 serves: [UC-001, UC-002]                  # optional; the use cases its scenarios walk
@@ -741,11 +741,23 @@ model:
   diagram: components.drawio              # the diagram the model skill keeps in step
 ```
 
-A collaboration is participants working together, where building-block rigour matters less: its boxes are participants, and need not be catalogued building blocks. It takes `CL-NNN` and `pattern_type: collaboration`, carries no `implements` and no `implemented_by`, and its `composes`, when it has one, may name ABBs or SBBs. A repository binds it as `[suite.pattern.types.collaboration]` with series `CL`. Like the other two, it has a diagram, its boxes (Participants), the links between them (Interactions) and its scenarios.
+A collaboration is participants working together, where building-block rigour matters less: its boxes are participants, and need not be catalogued building blocks. It takes `CL-NNN` and `pattern_type: collaboration`, carries no `implements` and no `implemented_by`, and its `composes`, when it has one, may name ABBs or SBBs. A repository binds it as `[suite.pattern.types.collaboration]` with series `CL`. Like the other kinds, it has a diagram, its boxes (Participants), the links between them (Interactions) and its scenarios.
 
-`pattern_type`, with `kind: pattern`, is the signature by which a document is found to be a pattern: a tool decides from the front matter, never from a file or folder name. A placeholder (`portfolio.state: placeholder`, §2.9) need not yet carry `pattern_scope`, nor a reference architecture's `implements`; every other pattern must.
+`pattern_type`, with `kind: pattern`, is the signature by which a document is found to be a pattern: a tool decides from the front matter, never from a file or folder name. A placeholder (`portfolio.state: placeholder`, §2.9) need not yet carry `pattern_scope`; every other pattern must. `implements` is legacy and not required.
 
-`composes` mirrors the document's Building Blocks table for the boxes that are catalogued: ABBs in an architecture pattern, SBBs in a reference architecture, which the schema enforces. Local roles and technologies are not catalogued and are not listed. The inverse is `composed_by` on the ABB or SBB. An architecture pattern carries no `implements`, and a reference architecture no `implemented_by`.
+`composes` mirrors the document's Building Blocks table for the boxes that are catalogued: ABBs and other architecture patterns in a legacy architecture pattern; SBBs, ABBs awaiting an SBB, and composed reference or solution architectures in a reference architecture. Local roles and technologies are not catalogued and are not listed. The inverse is `composed_by` on the block. An architecture pattern carries no `implements`, and a reference architecture no `implemented_by`.
+
+**Solution architecture (`SA-NNN`).** A solution architecture models one solution for one consumer; it is to a reference architecture what an SBB is to an ABB. It is kind `pattern` with `pattern_type: solution-architecture` and an `SA-NNN` identifier (three digits exactly, so NIST's unpadded SA-11 never matches). It names the reference architectures it realises in `primary_ra` and `realises_ras` (the primary first, and listed), mirroring an SBB's `primary_abb` and `realises_abbs`; `realises_ras` is required with at least one entry, every entry is an `RA-NNN`, and it carries no `implements`. Composition: a composite (RA, SA, and a legacy AP) may `compose` any building block (RA, SA, ABB, SBB), except that a legacy AP composes only AP and ABB; an ABB or SBB is atomic and composes nothing, carrying only `composed_by`. An RA composing an SA is allowed but warned. The pattern skill's `conformance.py` checks an SA's Conformance table against the controls it inherits.
+
+```yaml
+kind: pattern
+id: SA-001
+pattern_type: solution-architecture
+pattern_scope: application
+primary_ra: RA-028
+realises_ras: [RA-028]
+composes: []                              # optional: any RA, SA, ABB or SBB
+```
 
 **Schema:** [`schemas/v1.1.0/pattern.schema.json`](./schemas/v1.1.0/pattern.schema.json).
 
@@ -866,7 +878,7 @@ portfolio: { priority: medium, target_quarter: "2027-Q2" }
 
 **Schema:** [`schemas/v1.1.0/candidate.schema.json`](./schemas/v1.1.0/candidate.schema.json).
 
-The kinds and their relationships are drawn, generated from these schemas, in [the schema picture](../docs/schema.md).
+The kinds and their relationships are drawn, generated from these schemas, in [the schema picture](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md).
 
 ## 7. Backward Compatibility with v1.0.0
 
@@ -881,7 +893,7 @@ For v1.1.0:
 
 ### 7.2 Migration script behaviour
 
-The migration is performed by [`scripts/migrate-frontmatter.mjs`](../scripts/migrate-frontmatter.mjs) (Node, zero runtime dependencies beyond `js-yaml`). For each artefact `index.md` under the target root it:
+The migration is performed by [`scripts/migrate-frontmatter.mjs`](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/scripts/migrate-frontmatter.mjs) (Node, zero runtime dependencies beyond `js-yaml`). For each artefact `index.md` under the target root it:
 
 1. Infers `kind` from the directory path and `id` from the folder name.
 2. Parses the existing frontmatter (preserved verbatim — no existing key is ever overwritten, so the migration is idempotent).
@@ -890,7 +902,7 @@ The migration is performed by [`scripts/migrate-frontmatter.mjs`](../scripts/mig
 5. Leaves the body in place (humans still read it).
 6. Reports, per file, exactly which fields were added and any heuristic/defaulted values for review.
 
-After migrating, validate the result with [`scripts/validate-frontmatter.mjs`](../scripts/validate-frontmatter.mjs), which checks every artefact's frontmatter against its per-kind schema (the universal envelope composed in via `$ref`). The foundation seed shipped with the framework validates clean.
+After migrating, validate the result with [`scripts/validate-frontmatter.mjs`](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/scripts/validate-frontmatter.mjs), which checks every artefact's frontmatter against its per-kind schema (the universal envelope composed in via `$ref`). The foundation seed shipped with the framework validates clean.
 
 ### 7.3 Standards documents are unchanged
 
@@ -967,9 +979,9 @@ classDiagram
 
 ### 8.2 Relations and Golden Thread
 
-![The kinds of the schemas and the identifier fields between them, laid out where the continuum puts them: demand space, solution space and runtime](../docs/schema.svg)
+![The kinds of the schemas and the identifier fields between them, laid out where the continuum puts them: demand space, solution space and runtime](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.svg)
 
-The picture is generated from the schemas by `scripts/generate-schema-diagram.mjs`, which fails in CI when a schema field has no line or the picture and the continuum's own diagram differ in a way it does not explain. [The schema page](../docs/schema.md) lists every line with its fields and every difference from the continuum picture.
+The picture is generated from the schemas by `scripts/generate-schema-diagram.mjs`, which fails in CI when a schema field has no line or the picture and the continuum's own diagram differ in a way it does not explain. [The schema page](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md) lists every line with its fields and every difference from the continuum picture.
 
 ### 8.3 Lifecycle
 
