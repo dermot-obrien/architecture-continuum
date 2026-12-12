@@ -111,7 +111,7 @@ the pulled Summary stays prose), and the risks and controls views before their t
 Use the model skill to extract, emit, arrange and validate the
 diagram, which carries a generated key. On later changes use `sync`, not `emit --force`, then validate and render
 `components.svg` with its render record. Do not invent connectors or claim their delegation
-is checked. When no composition is needed, remove that section, its model declaration, its composition deck tags
+is checked. When the SBB is built rather than bought and its parts are code, add the Kind, Realises, Code and Tests columns to the Parts table and the `code` block to front matter, as the building block document standard, section 7, sets out: one `composition` part, every port delegated to an adapter, every adapter joined to its interface by an `implements` connection, and code references in the scheme of the code profile named by `code.language` (the code profiles standard). Claim in `code.level` only the conformance level that holds. Read the code to fill the references; never invent a symbol. When no composition is needed, remove that section, its model declaration, its composition deck tags
 and the components view after the Summary.
 
 ### Step 3: deck

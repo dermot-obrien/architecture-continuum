@@ -2,10 +2,10 @@
 document_type: standards
 title: "Building Block Calibration Standard"
 classification: internal
-version: 1.0.0
+version: 1.1.0
 status: draft
 created: 2026-10-16
-last_modified: 2026-10-16
+last_modified: 2026-12-12
 owner: "Architecture Team"
 triggers:
   - "Deciding whether something is an ABB, an SBB, a component inside one, or a whole system"
@@ -101,6 +101,8 @@ Apply the test before assigning an identifier. Ask of the candidate:
 ## 4. Below the container: components and code
 
 No ABB or SBB is ever created for a component or for code. This is the rule most often broken, and it is broken by zooming in: a diagram opens a container, the pieces inside look like blocks, and each gets an identifier. They are components. They go in the ABB document as a bullet under section 2.2 and in the SBB document as a row of the product mapping, and nowhere else.
+
+A component may name the code that is it. An SBB whose parts are code gives each part a kind, a code reference and its tests, as the [Building Block Document Standard, section 7](./standard-building-block-document.md#7-parts-in-code) sets out. That links the catalogue to the code without changing the grain: the part keeps its local id and is still a component, not a block, however much code it names.
 
 A component is promoted to an ABB only when it comes to pass the container test: it gains its own deployment, its own data store or its own lifecycle. Promotion is a new ABB with a new identifier, and the component's row is removed from its former container's document.
 
