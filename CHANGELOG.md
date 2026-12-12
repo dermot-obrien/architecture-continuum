@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.14.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.13.2...v0.14.0) (2026-12-12)
+
+
+### Added
+
+* **architecture:** 0.17.0 building-block standard and solution architecture ([1616fd9](https://github.com/dermot-obrien/architecture-continuum/commit/1616fd91d1b39af2bc2b6e8afac35560f9af4acb))
+* **architecture:** bump the skill to 0.17.0 ([b723cbd](https://github.com/dermot-obrien/architecture-continuum/commit/b723cbd1e8cd3e3ecdd26ada3cbe720395842e69))
+* **architecture:** carry BNZ working-copy changes ([a301352](https://github.com/dermot-obrien/architecture-continuum/commit/a301352f372cf390d2f9ae27acbcb9e53b647573))
+
+
+### Fixed
+
+* **architecture:** move last_modified under metadata ([8d1fd88](https://github.com/dermot-obrien/architecture-continuum/commit/8d1fd885fc1bb349487458a2819f4cbc968672fd))
+
 ## [0.13.2](https://github.com/dermot-obrien/architecture-continuum/compare/v0.13.1...v0.13.2) (2026-11-15)
 
 
