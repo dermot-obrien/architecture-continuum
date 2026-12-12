@@ -162,6 +162,9 @@ const IN_A_BOX = {
   'capability.parent': 'capability', 'bounded-context.relationships.with': 'bounded-context', 'abb.requires.abb': 'abb',
   'sbb.parts.sbb': 'sbb', 'deployment-node.parent': 'deployment-node',
   'decision-record.affects_artefacts': 'any kind', 'technical-debt.affects': 'any kind',
+  // A solution architecture names the reference architectures it realises, and composed_by names
+  // the patterns that use this one. Both stay inside the pattern group rather than as new lines.
+  'pattern.primary_ra': 'reference architecture', 'pattern.realises_ras': 'reference architecture', 'pattern.composed_by': 'pattern',
 };
 
 // Lines of the continuum's picture that the schemas draw differently, and why.

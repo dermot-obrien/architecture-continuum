@@ -9,7 +9,7 @@ last_modified: 2026-03-07
 owner: "Architecture Team"
 triggers:
   - "Creating or modifying ABB narrative documents (index.md)"
-  - "Creating or updating ABB summary documents (summary.md)"
+  - "Writing or updating an ABB's ## Summary section"
   - "Defining logical capabilities and interfaces"
   - "Writing technology-agnostic architecture descriptions"
 ---
@@ -20,6 +20,10 @@ This standard defines the structure, sections, and conventions for an Architectu
 
 Before this standard applies, the [Building Block Calibration Standard](../standard-building-block-calibration.md) decides whether the candidate is an ABB at all: an ABB is one C4 container, never a component inside one and never a whole system.
 
+An ABB and the SBBs that realise it share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, the same port identifiers, and a one-page `## Summary` directly after the description. This standard says what an ABB puts in that form; where the two differ, the Building Block Document Standard wins.
+
+> **Current form.** New and revised ABBs use the unnumbered skeleton, Ports table, optional Composition with Internal Connections, optional Scenarios and Risks, and body-held definition of the Building Block Document Standard and the template `assets/templates/building-block.md`; ABB-124 AI Agent is the worked example. The numbered sections, Document Control table, front-matter `ports` and `summary.drawio` panel below describe the earlier form, still read for ABBs not yet conformed.
+
 
 ## File Structure
 
@@ -29,10 +33,9 @@ Each ABB is a folder named by its identifier, placed under `building-blocks/arch
 building-blocks/
   architecture-building-blocks/
     ABB-001/
-      index.md            # The ABB document (this standard)
-      summary.md          # Plain-text summary content
-      summary.drawio      # Summary panel diagram (see Summary Panel section)
-      summary.png         # Exported PNG of the summary panel
+      index.md            # The ABB document (this standard), including its ## Summary
+      summary.drawio      # Optional summary panel, derived from ## Summary
+      summary.png         # Exported PNG of the summary panel, where kept
       components.drawio   # Component diagram (see standard-abb-diagram.md)
       components.png      # Exported PNG of the component diagram
 ```
@@ -55,8 +58,23 @@ YAML front matter with Docusaurus-compatible metadata:
 title: "<ABB-ID> <ABB Name>"
 sidebar_label: "<ABB-ID> <ABB Name>"
 sidebar_position: <integer>
+building_block:
+  type: ABB
+  abstraction: logical
+ports:                                   # the ABB's interfaces; see section 3.1
+  - { id: P01, name: "<name>", direction: provided, type: request, contract: "<contract>" }
 ---
 ```
+
+### Description
+
+A single paragraph immediately after Document Control that defines the building block in technology-agnostic terms. State what the ABB captures and its scope boundary.
+
+### Summary
+
+**Heading:** `## Summary`
+
+Directly after the description: one overview paragraph and at most five points of note, no tables or lists of components and ports, written to be pulled into decision packs and other generated outputs, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) sets out. On an ABB, the overview says which SBBs realise it, or that none is selected, and a point of note names any port no SBB covers yet.
 
 ### Heading
 
@@ -194,15 +212,23 @@ Describe how the ABB is governed and how policies are enforced:
 
 **Heading:** `### 3.1  Overview`
 
-A table listing all interfaces:
+A table listing the ABB's ports, the same entries as `ports` in front matter:
+
+| Port | Direction | Type | Contract | Delegates to |
+|------|-----------|------|----------|--------------|
+| **P01** | provided | request | What the contract is (e.g. OIDC authorization code, RFC 8693 token exchange, event stream) | C1 Component |
+
+Port IDs use the format `P<NN>`, `P01` onward with two digits (the [Building Block Document Standard](../standard-building-block-document.md#3-ports) sets the rule). Every SBB that realises this ABB keeps them.
+
+**Direction** is `provided` (a contract this ABB offers) or `required` (one it consumes). A port names a contract, never a counterpart: who satisfies a required port is decided by the pattern that composes the ABB ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-ports)). The earlier form, `<Source> → <Target>`, is still read; `in` maps to `provided` and `out` to `required`.
+
+<!-- The earlier table, retained for documents not yet migrated: -->
 
 | ID | Direction | Type | Description |
 |----|-----------|------|-------------|
-| **I1** | Source → Target | Type (e.g. Message payload, Token exchange, Event stream) | What flows across this interface |
+| **P01** | Source → Target | Type (e.g. Message payload, Token exchange, Event stream) | What flows across this interface |
 
-Interface IDs use the format `I<N>` with sequential numbering.
-
-**Direction** uses the pattern `<Source Component/ABB> → <Target Component/ABB>`.
+Interface IDs use the format `P<NN>`, `P01` onward with two digits (the [Building Block Document Standard](../standard-building-block-document.md#3-ports) sets the rule).
 
 #### 3.2 Interoperability
 
@@ -218,7 +244,7 @@ A table mapping ABB-to-ABB dependencies:
 
 | ABB | Required functionality | Named interface |
 |-----|----------------------|--------------------|
-| Source ABB → Target ABB | What the dependency provides | I-refs (e.g. I1, I2) |
+| Source ABB → Target ABB | What the dependency provides | P-refs (e.g. P01, P02) |
 
 #### 3.4 Capability Dependencies (`requires`)
 
@@ -331,7 +357,7 @@ Entries are listed in reverse chronological order (newest first).
 
 ## Summary Panel (`summary.drawio` / `summary.png`)
 
-Every ABB folder MUST include a `summary.drawio` file and its exported `summary.png`. The summary panel is a Draw.io diagram containing styled text blocks that renders at **960 x 1080** — sized to be pasted into the **right half** of a 1920 x 1080 presentation slide alongside the component diagram on the left.
+The summary panel is optional. The `## Summary` section of `index.md` is the summary; a decision pack prints it, and a repository that also wants a slide-sized panel derives the panel from it. Where an ABB folder keeps a `summary.drawio` and its exported `summary.png`, the panel is a Draw.io diagram containing styled text blocks that renders at **960 x 1080**, sized to be pasted into the **right half** of a 1920 x 1080 presentation slide alongside the component diagram on the left.
 
 ### File Structure
 
@@ -362,7 +388,7 @@ The entire panel is a **single Draw.io text cell** containing all sections as on
 1. **Purpose** — 2-3 sentences.
 2. **Key Components** — Bulleted list, maximum 6-8 items. `• **Name.** Description.`
 3. **Cross-Cutting Posture** — Three bullets (one per concern): `• **Identity & Access.** Approach.` / `• **Observability.** Approach.` / `• **Governance & Policy.** Approach.`
-4. **Key Interfaces** — Bulleted list, maximum 6 items. `• **I1** Source → Target. Description.`
+4. **Key Interfaces** — Bulleted list, maximum 6 items. `• **P01** Source → Target. Description.`
 5. **Policy Alignment** — Bulleted list. `• **Policy Name.** How the ABB supports it.`
 
 ### Style Tokens
@@ -381,8 +407,7 @@ The entire panel is a **single Draw.io text cell** containing all sections as on
 - Maximum **6-8 components** and **6 interfaces** listed; group or summarise if there are more.
 - Font size SHOULD be **16pt**; reduce only if content height exceeds 1080px.
 - All text must be technology-agnostic (same as the main document).
-- The summary panel is a derivative of `index.md` — keep it in sync when the main document changes.
-- The `summary.md` file is retained as a plain-text source for the panel content.
+- The summary panel is a derivative of the `## Summary` section of `index.md`; keep it in sync when that section changes.
 
 
 ## Conventions
@@ -405,21 +430,23 @@ Before finalising an ABB document, verify:
 1. [ ] **Folder-Relative Links**: Did you use folder-relative paths (e.g. `../ABB-003/`) for all links? (No `index.md` in links).
 2. [ ] **Technology-Agnostic**: Is the language free of specific product or vendor names?
 3. [ ] **Correct Identifier**: Does the `ABB-NNN` identifier follow the sequential order and match the folder name?
-4. [ ] **Interface Consistency**: Do the Interface IDs (`I1`, `I2`, etc.) match those used in the diagram and Section 3.1 table?
+4. [ ] **Interface Consistency**: Do the Interface IDs (`P01`, `P02`, etc.) match those used in the diagram and Section 3.1 table?
 5. [ ] **British English**: Did you use British English spelling (e.g., "organisation", "localisation")?
 6. [ ] **Traceability**: Does Section 2.2 list every component shown in the diagram?
 7. [ ] **Cross-Cutting Sections**: Does the document include all three mandatory sections — 2.5 (IAM), 2.6 (Observability), 2.7 (Governance & Policy)?
 8. [ ] **Cross-Cutting Diagram**: Does the component diagram show IAM, Observability, and Governance & Policy as sub-ABB groups?
-9. [ ] **Summary Panel**: Do `summary.drawio` and `summary.png` exist and are they in sync with `index.md`?
+9. [ ] **Summary**: Is there a `## Summary` after the description, an overview and at most five points of note, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) requires? Where a `summary.drawio` panel is kept, is it in sync with that section?
 10. [ ] **Capability Dependencies**: If the ABB depends on other logical ABBs, are they declared in the `requires` frontmatter (with cardinality and rationale) and reflected in §3.4? Are the referenced ABB IDs valid (`ABB-NNN`)?
 11. [ ] **Grain**: Does the ABB pass the container test in the [Building Block Calibration Standard](../standard-building-block-calibration.md)? Is nothing in §2.2 an ABB in its own right, and is the ABB not a whole system that should be a Capability?
+12. [ ] **Ports**: Does front matter declare `ports`, each `provided` or `required` and naming a contract rather than a counterpart, matching the §3.1 table?
 
 
 ## Quick Reference Sections
 
-1. **Purpose**: Why it exists (agnostic).
-2. **Building block**: Component Diagram + Functionality + Attributes + Semantic + **IAM** + **Observability** + **Governance & Policy**.
-3. **Interfaces**: ID + Direction + Type + Description + **Capability dependencies (`requires`)**.
-4. **Mapping**: To business entities, policies, and capabilities.
-5. **SBB Guidance**: Structural patterns and shared capabilities.
-6. **Revision History**: Semantic versioning log.
+1. **Summary**: Overview and points of note, after the description, pulled into decision packs and reports.
+2. **Purpose**: Why it exists (agnostic).
+3. **Building block**: Component Diagram + Functionality + Attributes + Semantic + **IAM** + **Observability** + **Governance & Policy**.
+4. **Interfaces**: Ports (ID + Direction provided/required + Type + Contract) + **Capability dependencies (`requires`)**.
+5. **Mapping**: To business entities, policies, and capabilities.
+6. **SBB Guidance**: Structural patterns and shared capabilities.
+7. **Revision History**: Semantic versioning log.
