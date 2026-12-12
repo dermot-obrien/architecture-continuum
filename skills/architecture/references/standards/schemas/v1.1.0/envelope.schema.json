@@ -84,9 +84,9 @@
       ]
     },
     "anyId": {
-      "description": "Any valid artefact ID. Per-kind ID patterns: OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|CL|API|SV|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
+      "description": "Any valid artefact ID. Per-kind ID patterns: OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
       "type": "string",
-      "pattern": "^(OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|CL|API|SV|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      "pattern": "^(OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "platformId": {
       "type": "string",
@@ -155,6 +155,11 @@
       "type": "string",
       "pattern": "^CL-\\d{3}$",
       "description": "A collaboration: participants working together, with lighter rules than an architecture pattern; its boxes need not be catalogued building blocks."
+    },
+    "solutionArchitectureId": {
+      "type": "string",
+      "pattern": "^SA-\\d{3}$",
+      "description": "A solution architecture: one solution for one consumer, realising one or more reference architectures (primary_ra, realises_ras) as an SBB realises ABBs. Three digits exactly, so NIST's unpadded SA-11 never matches."
     },
     "viewId": {
       "type": "string",

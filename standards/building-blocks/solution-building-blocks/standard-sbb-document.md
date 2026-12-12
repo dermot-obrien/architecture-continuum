@@ -9,7 +9,7 @@ last_modified: 2026-03-07
 owner: "Architecture Team"
 triggers:
   - "Creating or modifying SBB implementation documents (index.md)"
-  - "Creating or updating SBB summary documents (summary.md)"
+  - "Writing or updating an SBB's ## Summary section"
   - "Defining product-specific implementation details"
   - "Mapping technology-specific components to parent ABBs"
 ---
@@ -18,7 +18,9 @@ triggers:
 
 This standard defines the structure, sections, and conventions for a Solution Building Block document. An SBB realises an Architecture Building Block (ABB) using specific products, services, and deployment patterns.
 
-An SBB has the grain of its ABB: one C4 container, with its products chosen. The [Building Block Calibration Standard](../standard-building-block-calibration.md) applies before this one. No SBB is created for a component or for code, and an assembly of separately deployed parts is a system, written as a physical pattern.
+An SBB has the grain of its ABB: one C4 container, with its products chosen. The [Building Block Calibration Standard](../standard-building-block-calibration.md) applies before this one. No SBB is created for a component or for code, and an assembly of separately deployed building blocks is a system, written as a reference architecture.
+
+An SBB and the ABB it realises share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, **the ABB's port identifiers kept unchanged**, and a one-page `## Summary` directly after the description. That is what lets a pattern replace the ABB with this SBB without rewiring. This standard says what an SBB puts in that form; where the two differ, the Building Block Document Standard wins.
 
 
 ## File Structure
@@ -29,10 +31,9 @@ Each SBB is a folder named by its identifier, placed under `building-blocks/solu
 building-blocks/
   solution-building-blocks/
     SBB-001/
-      index.md            # The SBB document (this standard)
-      summary.md          # Plain-text summary content
-      summary.drawio      # Summary panel diagram (see Summary Panel section)
-      summary.png         # Exported PNG of the summary panel
+      index.md            # The SBB document (this standard), including its ## Summary
+      summary.drawio      # Optional summary panel, derived from ## Summary
+      summary.png         # Exported PNG of the summary panel, where kept
       components.drawio   # Component diagram (see standard-sbb-diagram.md)
       components.png      # Exported PNG of the component diagram
 ```
@@ -71,7 +72,15 @@ owner: "<Owning team or person>"
 short_name: "<Acronym or abbreviation for diagrams and cross-references>"
 
 # SBB-specific (required by sbb.schema.json)
-realises: [<ABB-NNN>, ...]             # one or more parent ABBs this SBB realises (≥1)
+realises: [<ABB-NNN>, ...]             # one or more parent ABBs this SBB realises (≥1); a bare id is full coverage
+# realises:                            # or, where coverage is partial, the ports covered
+#   - { abb: <ABB-NNN>, coverage: full }
+#   - { abb: <ABB-NNN>, coverage: partial, ports: [P01, P02] }
+building_block:
+  type: SBB
+  abstraction: physical
+ports:                                 # the realised ABB's port ids, unchanged; added ports follow its highest
+  - { id: P01, name: "<name>", direction: provided, type: request, protocol: "<protocol>", contract: "<contract>" }
 technologies:                          # ≥1 technology: a product bought, a service subscribed to or a component built
   - { name: "<Technology name>", vendor: "<Vendor>", licensing: "<Licensing model>" }
 product_mapping:                       # ≥1 ABB-component → technology row
@@ -90,6 +99,12 @@ The front matter captures all identity and classification metadata for the SBB. 
 ```markdown
 # <SBB-ID> <SBB Name>
 ```
+
+### Summary
+
+**Heading:** `## Summary`
+
+Directly after the description: one overview paragraph and at most five points of note, no tables or lists of components and ports, written to be pulled into decision packs and other generated outputs, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) sets out. On an SBB, the overview names the products and the ABB it realises, and a point of note names any port of that ABB it leaves open.
 
 ### Section 1 — Purpose
 
@@ -225,13 +240,13 @@ Include this section when the SBB involves human interaction with time-sensitive
 
 **Heading:** `### 3.1  Overview`
 
-A table listing all interfaces at the SBB (product/service) level:
+A table listing the SBB's ports, the same entries as `ports` in front matter:
 
-| ID | Direction | Type | Description (SBB-specific) |
-|----|-----------|------|---------------------------|
-| **I1** | Source Product → Target Product | Type | What flows across this interface |
+| Port | Direction | Type | Protocol | Contract | Delegates to |
+|------|-----------|------|----------|----------|--------------|
+| **P01** | provided | request | e.g. HTTPS, MCP Streamable HTTP | What the contract is | C1 Component (product) |
 
-Interface IDs SHOULD align with the parent ABB's interface IDs where the mapping is one-to-one.
+Port IDs MUST be the parent ABB's port IDs, unchanged. A port the SBB adds is numbered after the ABB's highest. A port ID is `P` and two digits and carries no meaning beyond identity; compound IDs such as `P02.1` are not used. Where several concrete ports realise one ABB port, one keeps its ID and the others are numbered after the ABB's highest, and the Ports table's ABB port column names the ABB port each realises. A port of the ABB that this SBB does not realise is not dropped: it is shown with coverage `none` in section 5. A port names a contract, never a counterpart; who satisfies a required port is the pattern's decision ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-ports)).
 
 #### 3.2 Dependent Building Blocks
 
@@ -241,7 +256,7 @@ A table mapping SBB-to-SBB dependencies at the product level:
 
 | SBB Dependency | Product / Service | Interface |
 |----------------|------------------|-----------|
-| Source → Target | Specific product | I-refs (e.g. I1, I2) |
+| Source → Target | Specific product | P-refs (e.g. P01, P02) |
 
 
 ### Section 4 — Mapping
@@ -293,7 +308,7 @@ Entries are listed in reverse chronological order (newest first).
 
 ## Summary Panel (`summary.drawio` / `summary.png`)
 
-Every SBB folder MUST include a `summary.drawio` file and its exported `summary.png`. The summary panel is a Draw.io diagram containing styled text blocks that renders at **960 x 1080** — sized to be pasted into the **right half** of a 1920 x 1080 presentation slide alongside the component diagram on the left.
+The summary panel is optional. The `## Summary` section of `index.md` is the summary; a decision pack prints it, and a repository that also wants a slide-sized panel derives the panel from it. Where an SBB folder keeps a `summary.drawio` and its exported `summary.png`, the panel is a Draw.io diagram containing styled text blocks that renders at **960 x 1080**, sized to be pasted into the **right half** of a 1920 x 1080 presentation slide alongside the component diagram on the left.
 
 ### File Structure
 
@@ -325,7 +340,7 @@ The entire panel is a **single Draw.io text cell** containing all sections as on
 2. **Product Mapping** — Bulleted list, maximum 8-10 items. `• **ABB Component.** Product / Service.`
 3. **Cross-Cutting Posture** — Three bullets (one per concern): `• **Identity & Access.** Products.` / `• **Observability.** Products.` / `• **Governance & Policy.** Products.`
 4. **Key Design Decisions** — Bulleted list, maximum 3-4 items. `• **Decision.** Rationale.`
-5. **Key Interfaces** — Bulleted list, maximum 6 items. `• **I1** Source → Target. Description.`
+5. **Key Interfaces** — Bulleted list, maximum 6 items. `• **P01** Source → Target. Description.`
 
 ### Conventions
 
@@ -342,18 +357,18 @@ The entire panel is a **single Draw.io text cell** containing all sections as on
 
 ## Composite SBBs
 
-Most SBBs are **simple**: one boundary, a flat product mapping from ABB components to products. A **composite** SBB is instead an *assembly of sub-SBBs* — it has internal structure worth modelling explicitly. The framework models that structure with the UML 2 composite-structure grammar: **parts**, **ports**, and **connectors**.
+Most SBBs are **simple**: one boundary, a flat product mapping from ABB components to products. A **composite** SBB is instead an *assembly of sub-SBBs*: it has internal structure worth modelling explicitly. The framework models that structure with the UML 2 composite-structure grammar, calling a UML *part* a **building block**: **building blocks**, **ports**, and **connectors** ([Building Block Document Standard, section 1](../standard-building-block-document.md#1-terms)). The front matter field keeps its earlier name, `parts`.
 
-The [Building Block Calibration Standard, section 5](../standard-building-block-calibration.md#5-above-the-container-systems-and-patterns) bounds this form. An SBB is one C4 container, so a composite SBB models the seams inside one deployable unit. Where the parts would each pass the container test, with their own deployment and lifecycle, the assembly is a system, and a system is a physical pattern realising the capability, not an SBB. The worked example at [`example-composite/`](./example-composite/) predates that rule and shows the notation; its parts, each with its own runtime service, would today be the boxes of a physical pattern.
+The [Building Block Calibration Standard, section 5](../standard-building-block-calibration.md#5-above-the-container-systems-and-patterns) bounds this form. An SBB is one C4 container, so a composite SBB models the seams inside one deployable unit. Where the building blocks would each pass the container test, with their own deployment and lifecycle, the assembly is a system, and a system is a reference architecture realising the capability, not an SBB; a reference architecture may in turn be a building block of another ([Building Block Document Standard, section 5](../standard-building-block-document.md#5-composition-building-blocks-of-every-grain)). The worked example at [`example-composite/`](./example-composite/) predates that rule and shows the notation; its parts, each with its own runtime service, would today be the boxes of a physical pattern.
 
 | UML concept | Meaning in an SBB | Frontmatter field |
 |---|---|---|
-| **Part** | A typed role inside the composite, normally played by a sub-SBB (composite-of-composites). | `parts[]` |
+| **Building block** (UML part) | A typed role inside the composite, normally played by a sub-SBB (composite-of-composites). | `parts[]` |
 | **Port** | An interaction point on the SBB boundary. `provided` = a contract offered (ball/lollipop); `required` = a contract consumed (socket). | `ports[]` |
 | **Connector — delegation** | Forwards a boundary port inward to the part that implements (or needs) it. | `connectors[].type: delegation` |
 | **Connector — assembly** | Wires one part's *required* interface to another part's *provided* interface (ball-and-socket). | `connectors[].type: assembly` |
 
-The composite structure is declared in frontmatter (see [Frontmatter Standard §6.7.1](../../standard-frontmatter.md#671-composite-sbbs-uml-composite-structure)) and drawn with the Mermaid composite-structure convention in the [SBB Diagram Standard](./standard-sbb-diagram.md#composite-structure-diagrams-mermaid). Ports map to TOGAF service contracts: a `provided` port is the SBB-level realisation of one of the parent ABB's `interfaces` (link them with `ports[].abb_interface`), so the technology-agnostic contract on the ABB stays stable while the products beneath the SBB change ([Executable Contracts Standard](../../agent-native/executable-contracts.md)).
+The composite structure is declared in frontmatter (see [Frontmatter Standard §6.7.1](../../standard-frontmatter.md#671-composite-sbbs-uml-composite-structure)) and drawn with the Mermaid composite-structure convention in the [SBB Diagram Standard](./standard-sbb-diagram.md#composite-structure-diagrams-mermaid). Ports map to TOGAF service contracts: a `provided` port is the SBB-level realisation of one of the parent ABB's `interfaces` (link them with `ports[].abb_interface`), so the technology-agnostic contract on the ABB stays stable while the products beneath the SBB change ([Executable Contracts Standard](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/agent-native/executable-contracts.md)).
 
 ### <a id="composite-vs-simple-sbbs"></a>When to use composite vs simple SBBs
 
@@ -406,7 +421,7 @@ This SBB is composite. It assembles the sub-SBBs below behind a <N>-port boundar
 
 Every `parts[].sbb` MUST also appear in the SBB's `contains` relation (and the sub-SBB carries the inverse `part_of`), so the composition is bidirectionally traceable per the [Traceability Standard](../../standard-traceability.md).
 
-A complete worked example lives at [`example-composite/`](./example-composite/) (`SBB-301 Strategy Engine`): a composite SBB assembling three sub-SBBs behind a two-port boundary, with the matching Mermaid composite diagram and §2.10 tables. For a simple SBB, see [`example/`](./example/).
+A complete worked example lives at [`example-composite/`](./example-composite/) (`SBB-301 Strategy Engine`): a composite SBB assembling three sub-SBBs behind a two-port boundary, with the matching Mermaid composite diagram and §2.10 tables. For a simple SBB, see [`example/`](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/example/).
 
 
 ## Conventions
@@ -430,11 +445,11 @@ Before finalising an SBB document, verify:
 2. [ ] **Product Mapping**: Does Section 2.2 map every component from the parent ABB to a specific product/service?
 3. [ ] **Cross-Cutting Sections**: Does the document include all three mandatory sections — 2.5 (IAM), 2.6 (Observability), 2.7 (Governance & Policy)?
 4. [ ] **Technology-Specific**: Does the document correctly name products, vendors, and cloud providers?
-5. [ ] **Interface Alignment**: Do Interface IDs align with the parent ABB where the mapping is one-to-one?
+5. [ ] **Ports**: Are the parent ABB's port IDs kept unchanged, any added port numbered after the ABB's highest, and does `realises` state partial coverage with the ports covered?
 6. [ ] **Folder-Relative Links**: Did you avoid using `index.md` in any cross-references?
 7. [ ] **Cross-Cutting Diagram**: Does the component diagram show IAM, Observability, and Governance & Policy as containers with products?
 8. [ ] **Revision History**: Is the versioning and history updated for this change?
-9. [ ] **Summary Panel**: Do `summary.drawio` and `summary.png` exist and are they in sync with `index.md`?
+9. [ ] **Summary**: Is there a `## Summary` after the description, an overview and at most five points of note, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) requires? Where a `summary.drawio` panel is kept, is it in sync with that section?
 10. [ ] **Composite (if applicable)**: If `composite: true`, are `parts` (≥1) and `connectors` (≥1) declared, is there a §2.10 Composite Structure section, and does §2.1 use the Mermaid composite-structure diagram?
 11. [ ] **Composite traceability (if applicable)**: Does every `parts[].sbb` appear in `contains`, with the inverse `part_of` on the sub-SBB, and does every boundary `provided` port link to a parent ABB interface via `abb_interface`?
 12. [ ] **Grain**: Is the SBB one C4 container, the same container as its ABB, per the [Building Block Calibration Standard](../standard-building-block-calibration.md)? Is nothing in the product mapping an SBB in its own right, and would the parts of a composite not each be deployed on their own?
@@ -442,9 +457,10 @@ Before finalising an SBB document, verify:
 
 ## Quick Reference Sections
 
-1. **Purpose**: Realises `<ABB-ID>` + Specific Products + Deployment Topology.
-2. **Building block**: Diagram + Product Mapping + Design Decisions + Message Flow + **IAM** + **Observability** + **Governance & Policy** + Constraints.
-3. **Interfaces**: ID + Source/Target Products + Type + Description.
-4. **Mapping**: Entity and Policy mapping at product level.
-5. **ABB Traceability**: Capability-to-Realisation mapping table.
-6. **Revision History**: Semantic versioning log.
+1. **Summary**: Overview and points of note, after the description, pulled into decision packs and reports.
+2. **Purpose**: Realises `<ABB-ID>` + Specific Products + Deployment Topology.
+3. **Building block**: Diagram + Product Mapping + Design Decisions + Message Flow + **IAM** + **Observability** + **Governance & Policy** + Constraints.
+4. **Interfaces**: Ports, with the ABB's IDs + Direction provided/required + Protocol + Contract.
+5. **Mapping**: Entity and Policy mapping at product level.
+6. **ABB Traceability**: Capability-to-Realisation mapping table, with port coverage.
+7. **Revision History**: Semantic versioning log.
