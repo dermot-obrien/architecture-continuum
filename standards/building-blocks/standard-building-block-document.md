@@ -2,10 +2,10 @@
 document_type: standards
 title: "Building Block Document Standard"
 classification: internal
-version: 1.0.0
+version: 1.1.0
 status: draft
 created: 2026-11-27
-last_modified: 2026-11-28
+last_modified: 2026-12-12
 owner: "Architecture Team"
 triggers:
   - "Creating or reviewing an ABB or an SBB"
@@ -51,7 +51,7 @@ Both kinds have the same sections in the same order, so each section of an SBB a
 | `## Summary` | Overview and points of note, section 4 | Overview and points of note, section 4 |
 | Features | Technology-neutral features and measures | The same identifiers, made concrete |
 | Ports | Contracts and interoperability | The same port ids, with protocol and the component each delegates to |
-| Composition (optional) | Internal parts and their diagram, using simple boxes and showing boundary ports, optionally with an Internal Connections subsection (allowed only under Composition) | The same, identifying technologies where known |
+| Composition (optional) | Internal parts and their diagram, using simple boxes and showing boundary ports, optionally with an Internal Connections subsection (allowed only under Composition) | The same, identifying technologies where known, and for a built SBB the Kind, Realises, Code and Tests of each part (section 7) |
 | Scenarios (optional) | Walkthroughs across the parts and ports, drawn as diagram layers | The same, on the concrete parts |
 | Risks (optional) | Inherent risks, where each arises and its catalogued source | The same risks, with likelihood, consequence, materiality and evidence |
 | Controls and Guardrails | Required controls, their enforcement points and the risks each mitigates | How the same controls are met |
@@ -70,7 +70,7 @@ Controls say what is done and how it is evidenced, but not why. Risks say why: a
 - **Materiality is the stopping rule.** A realisation may scope out the controls of a risk it assesses as not material, giving the reason. That keeps control overhead proportionate.
 - **Controls and risks trace both ways.** The Controls and Guardrails table has a Mitigates column naming the risks each control mitigates. Every control mitigates at least one listed risk, and every listed risk has at least one mitigating control or is named as an accepted gap. The model skill draws risks as a Risks layer of badges and warns on an unmitigated risk, a control that mitigates no listed risk and a Mitigates id that is not listed.
 
-Front matter is kept to what tooling reads: identity, lifecycle, provenance, the building block's type and abstraction, the `realises` relation and, when a composition is modelled, the diagram declaration. Everything a reader needs is in the body, written once: the definition under the H1, the ports in Ports, the technologies in Additional Information or Composition and the realisation coverage in ABB Traceability.
+Front matter is kept to what tooling reads: identity, lifecycle, provenance, the building block's type and abstraction, the `realises` relation, when a composition is modelled, the diagram declaration and, when its parts are code, the `code` block of section 7. Everything a reader needs is in the body, written once: the definition under the H1, the ports in Ports, the technologies in Additional Information or Composition and the realisation coverage in ABB Traceability.
 
 The Composition and Ports tables are the source for internal parts and boundary ports, and the Internal Connections table under Composition (`Connection`, `From`, `To`, `Label`, `Kind`) for the lines between them; draw.io owns layout. Declare `model.diagram: components.drawio` and `model.kind: composite-structure`, emit the diagram with the model skill, and thereafter sync and validate it against the document. Render `components.svg` with its render record, and build the tagged document with markdown-deck. Use simple boxes rather than UML notation. The diagram does not validate port delegation or invent connectors. Components inside the boundary are not separately deployable building blocks.
 
@@ -171,6 +171,72 @@ When an SBB is chosen for an ABB that a pattern uses:
 4. Update the building block's row: its kind and the "No SBB selected" wording, which becomes the SBB's role.
 5. `model sync` and `model validate`, then republish. On a reference architecture, the derived abstraction moves towards `physical`; when every box is an SBB it is `physical`, which is evidence for the capability's definition stage.
 
+## 7. Parts in code
+
+An SBB that is built, rather than bought, is code, and its parts are where that code is divided. Where those parts are written as modules, the SBB says so in its Parts table and every part names the code that is it. The catalogue can then be checked against the code: every port is implemented, every adapter keeps its contract, and the code's dependencies follow the shape the document draws. This section is optional, applies to SBBs only, and needs nothing new from the ABB beyond the part ids it already has.
+
+A part in code is still a part. It is a component inside one container, with a local id and no catalogue entry or folder, as the [Building Block Calibration Standard, section 4](./standard-building-block-calibration.md#4-below-the-container-components-and-code) requires. Naming its code does not promote it.
+
+### 7.1 The Parts table, in code
+
+An SBB whose parts are code adds four columns to its Parts table, after Description:
+
+| Part | Description | Kind | Realises | Technology | Code | Tests |
+|---|---|---|---|---|---|---|
+| 01 Lease interface | Claim, renew and release an activity lease | interface | ABB-002 02 | Python | `py:dispatch.worker.ports.lease:LeaseProvider` | `py:tests.contract.test_lease:LeaseContract` |
+| 02 Git lease adapter | Leases as branches on the remote | adapter | ABB-002 02 | git | `py:dispatch.worker.adapters.git_lease:GitLeaseProvider` | `py:tests.adapters.test_git_lease` |
+| 03 Dispatcher | Picks the next ready activity and runs it | domain | ABB-002 01 | Python | `py:dispatch.worker.domain.dispatcher` | `py:tests.domain.test_dispatcher` |
+| 04 Worker main | Reads configuration and wires the adapters | composition | | Python | `py:dispatch.worker.main:main` | |
+
+- **Kind** is one of four, the roles of ports and adapters (hexagonal) code. `interface`: the contract in code that a port is built on, a Python abstract class or protocol, a Java interface. `adapter`: an implementation of an interface for one technology, either driving (it receives a provided port's calls and calls the domain) or driven (the domain calls it through an interface and it calls out through a required port). `domain`: the logic, which knows interfaces and other domain parts and nothing else. `composition`: the one place that constructs adapters and hands them to the domain, the program's entry point. The kind is called `interface` and not `port` so that it is never confused with the block's boundary ports, `P01` onward, which it serves.
+- **Realises** names the ABB part this part makes concrete, as the ABB id and the part's local id (`ABB-002 02`), the "ABB component identifiers when mapped" of section 3 rule 4. It is empty for a part with no counterpart in the ABB, such as the composition.
+- **Code** is a code reference, section 7.2: the symbol, module or package that is this part. One part, one reference. A part that would need two is two parts, or a package named by its root.
+- **Tests** is a code reference to the tests that hold the part to its contract: for an interface, its contract suite (section 7.3); for an adapter, the test that runs that suite against it; for a domain part, its own tests. It may be empty for a composition part.
+
+The front matter says what the references are read against, and nothing else:
+
+```yaml
+code:
+  language: python      # the code profile, which sets the reference scheme
+  repository: "."       # or the URL of the repository that holds the code
+  root: src             # optional; the profile's default otherwise
+  level: 2              # optional; the conformance level claimed, 7.4
+```
+
+An ABB's Parts table is unchanged. Its parts are logical, carry no code, and are what an SBB part's Realises points at.
+
+### 7.2 Code references
+
+A code reference is `<scheme>:<symbol>`, written in backticks in the table. The scheme names a code profile and the symbol is written in that language's own form, so a reader sees the name they would search the code for:
+
+| Scheme | Symbol | Example |
+|---|---|---|
+| `py` | A module, or a module and an object in it after a colon | `py:dispatch.worker.ports.lease:LeaseProvider`, `py:dispatch.worker.domain` |
+| `java` | A fully qualified type or package | `java:dispatch.worker.ports.LeaseProvider`, `java:dispatch.worker.domain` |
+
+The [Code Profiles Standard](./standard-code-profiles.md) defines each scheme: how a reference resolves without running the code, how an interface and its implementations are written, where the entry point is, how contract tests and boundary rules are expressed. A language is added as a profile, never by changing this section. A reference resolves against `code.repository` and `code.root`; a reference that does not resolve is an error at conformance level 1 and above.
+
+### 7.3 Rules
+
+1. **Every port is delegated to an adapter.** The Ports table's Delegates to names an `adapter` part for each port the SBB realises in code: a driving adapter for a provided port, a driven adapter for a required one.
+2. **Every adapter implements one interface.** The Internal Connections table records it as a `secondary` connection labelled `implements` from the adapter to the interface part, and the adapter's code symbol implements the interface's symbol, as the profile defines implementing.
+3. **Dependencies point inward.** A `domain` part depends on `interface` and other `domain` parts only. An `adapter` depends on its `interface` and its technology, never on another adapter. Only the `composition` part depends on adapters. A connection drawn against this direction is an error in the document before it is one in the code.
+4. **One composition per deployable.** An SBB has exactly one `composition` part, and the Service that runs the SBB names its code as its entry point (the [Standard Service](../runtime/standard-service.md) `entry_points`).
+5. **Every interface has one contract suite, and every adapter runs it.** The interface part's Tests names the suite, written once against the interface; each adapter's Tests runs that suite against the adapter, so a new adapter is held to the same contract as the first.
+6. **The document is the source.** The Parts table and Internal Connections table are where kinds, references and dependencies are declared. Boundary rules for the code (an import-linter contract, an ArchUnit test) are generated from them, as the profile describes, and are not written by hand.
+
+### 7.4 Conformance levels
+
+A repository adopts this section a level at a time, and an SBB may state the level it claims in `code.level`. A workspace may require a minimum in its bindings.
+
+| Level | What holds |
+|---|---|
+| 1 Linked | Every part has a Kind and a Code reference, and every reference resolves |
+| 2 Contracted | Level 1, and rules 1, 2, 4 and 5: every port delegates to an adapter, every adapter implements one interface and runs its contract suite, and the composition is the Service's entry point |
+| 3 Enforced | Level 2, and rule 3 enforced on every build by boundary rules generated from the document |
+
+Existing code that is not yet modular starts at level 1 with references to what exists, and rises as it is divided.
+
 ## AI Agent Self-Verification Checklist
 
 1. [ ] **One skeleton.** Are the sections unnumbered and ordered as in section 2, with optional Composition immediately after Ports?
@@ -179,3 +245,4 @@ When an SBB is chosen for an ABB that a pattern uses:
 4. [ ] **Summary.** Is there a `## Summary` after the H1: an overview and at most five points of note, with no tables, lists of components or ports, headings or images (other than the components view between `deck:skip` tags after the points), standing alone and citing identifiers only, and is it in no other building block's document?
 5. [ ] **Terms.** Are catalogue-level pattern boxes called building blocks, and internal composition boxes called parts?
 6. [ ] **Composition.** If present, do the parts, ports and Internal Connections tables agree with the validated draw.io and current render, with provided ports dark, required ports white, port labels carrying the name only, and the generated key present? Is every pattern used as a building block listed in Patterns Applied with its aggregation, run by participation steps, and reached only through its boundary?
+7. [ ] **Parts in code.** Where an SBB names its parts' code, does every part have a Kind (`interface`, `adapter`, `domain` or `composition`), a resolving Code reference in its profile's scheme and, for interfaces and adapters, Tests; does every port delegate to an adapter, every adapter implement one interface by an `implements` connection, every dependency point inward, and is there exactly one composition, named by the Service as its entry point? Does `code.level` claim no more than holds?

@@ -35,7 +35,7 @@
                 "properties": {
                   "abb":      { "$ref": "envelope.schema.json#/$defs/abbId" },
                   "coverage": { "type": "string", "enum": ["full", "partial"], "default": "full" },
-                  "ports":    { "type": "array", "items": { "type": "string", "pattern": "^I\\d+$" }, "uniqueItems": true }
+                  "ports":    { "type": "array", "items": { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$" }, "uniqueItems": true }
                 }
               }
             ]
@@ -46,6 +46,18 @@
           "properties": {
             "type":        { "const": "SBB" },
             "abstraction": { "const": "physical" }
+          }
+        },
+        "code": {
+          "type": "object",
+          "description": "Where this SBB's parts live in code, read with the Parts table's Kind, Realises, Code and Tests columns. See the Building Block Document Standard, section 7, and the Code Profiles Standard.",
+          "required": ["language"],
+          "additionalProperties": false,
+          "properties": {
+            "language":   { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "The code profile its Code references follow, e.g. 'python' or 'java'." },
+            "repository": { "type": "string", "description": "The repository holding the code, as a URL or '.' for the one holding this document. Default '.'." },
+            "root":       { "type": "string", "description": "The source root inside the repository, e.g. 'src' or 'src/main/java'. Default from the profile." },
+            "level":      { "type": "integer", "minimum": 1, "maximum": 3, "description": "The conformance level this SBB claims (section 7.4). A workspace may require a minimum." }
           }
         },
         "realised_by_services":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
@@ -100,7 +112,7 @@
             "anyOf": [{ "required": ["id"] }, { "required": ["name"] }],
             "additionalProperties": false,
             "properties": {
-              "id":        { "type": "string", "pattern": "^I\\d+$", "description": "The realised ABB's port id, unchanged; an added port is numbered after the ABB's highest." },
+              "id":        { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$", "description": "The realised ABB's port id, unchanged; an added port is numbered after the ABB's highest." },
               "name":      { "type": "string", "description": "Port name, unique within the SBB. Kebab-case on a composite, where connectors reference it." },
               "type":      { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
               "direction": { "type": "string", "enum": ["provided", "required"], "description": "'provided' = ball (lollipop) interface offered; 'required' = socket interface consumed." },
