@@ -107,7 +107,7 @@ When internal structure is useful, retain Composition immediately after Ports an
 local id in the table; list the lines between parts and ports in an Internal Connections table;
 show Ports on the boundary using simple boxes, not UML notation, provided ports dark and
 required ports white, each labelled with its name only. Show the components view straight after the Summary (between deck:skip tags, so
-the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example. Compare the page and its folder against the shipped exemplar [SBB-001](../standards/exemplars/sbb/SBB-001/index.md), which realises [ABB-002](../standards/exemplars/abb/ABB-002/index.md) and names its parts' code ([exemplars](../standards/exemplars/README.md)).
+the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example. Compare the page and its folder against the shipped exemplar [SBB-951](../standards/exemplars/sbb/SBB-951/index.md), which realises [ABB-952](../standards/exemplars/abb/ABB-952/index.md) and names its parts' code ([exemplars](../standards/exemplars/README.md)).
 Use the model skill to extract, emit, arrange and validate the
 diagram, which carries a generated key. On later changes use `sync`, not `emit --force`, then validate and render
 `components.svg` with its render record. Do not invent connectors or claim their delegation

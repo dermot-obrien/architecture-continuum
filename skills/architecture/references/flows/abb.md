@@ -121,7 +121,7 @@ local id in the table, with the feature it realises; list the standing lines bet
 ports in an Internal Connections table; show Ports on the boundary using simple boxes, not UML
 notation, provided ports dark and required ports white, each labelled with its name only.
 Optional Scenarios walk across the parts and ports. Show the components view straight after the Summary (between deck:skip tags, so
-the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example. Compare the page and its folder against the shipped exemplar [ABB-002](../standards/exemplars/abb/ABB-002/index.md), and a pattern that uses the block against [AP-001](../standards/exemplars/patterns/AP-001-dispatch/index.md) ([exemplars](../standards/exemplars/README.md)).
+the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example. Compare the page and its folder against the shipped exemplar [ABB-952](../standards/exemplars/abb/ABB-952/index.md), and a pattern that uses the block against [AP-951](../standards/exemplars/patterns/AP-951-dispatch/index.md) ([exemplars](../standards/exemplars/README.md)).
 Do not model independent containers as internal parts. Use the model
 skill to extract, emit, arrange and validate the diagram, which carries a generated key. On later changes use `sync`, not
 `emit --force`, then validate and render `components.svg` with its render record. Do not
