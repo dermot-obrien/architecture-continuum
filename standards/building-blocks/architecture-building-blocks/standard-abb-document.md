@@ -22,7 +22,7 @@ Before this standard applies, the [Building Block Calibration Standard](../stand
 
 An ABB and the SBBs that realise it share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, the same port identifiers, and a one-page `## Summary` directly after the description. This standard says what an ABB puts in that form; where the two differ, the Building Block Document Standard wins.
 
-> **Current form.** New and revised ABBs use the unnumbered skeleton, Ports table, optional Composition with Internal Connections, optional Scenarios and Risks, and body-held definition of the Building Block Document Standard and the template `assets/templates/building-block.md`; ABB-124 AI Agent is the worked example. The numbered sections, Document Control table, front-matter `ports` and `summary.drawio` panel below describe the earlier form, still read for ABBs not yet conformed.
+> **Current form.** New and revised ABBs use the unnumbered skeleton, Ports table, optional Composition with Internal Connections, optional Scenarios and Risks, and body-held definition of the Building Block Document Standard and the template `assets/templates/building-block.md`; ABB-124 AI Agent is the worked example, and the shipped exemplars in [`exemplars/`](../../exemplars/README.md) (ABB-002 and SBB-001 for blocks, AP-001 and RA-001 for patterns) show the form in full, with their diagrams and views. The numbered sections, Document Control table, front-matter `ports` and `summary.drawio` panel below describe the earlier form, still read for ABBs not yet conformed.
 
 
 ## File Structure

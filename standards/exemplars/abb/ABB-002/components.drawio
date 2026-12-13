@@ -1,0 +1,127 @@
+<mxfile host="model-skill" type="device" compressed="false">
+  <diagram id="p-abb-002-activity-lease" name="ABB-002 Activity lease">
+    <mxGraphModel dx="1422" dy="798" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" background="#F8FAFC" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" value="Structure" parent="0" />
+        <mxCell id="controls-layer" value="Controls" parent="0" visible="0" />
+        <mxCell id="risks-layer" value="Risks" parent="0" visible="0" />
+        <object id="composite-boundary" label="ABB-002 Activity lease" composite_boundary="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;fillColor=#FFFFFF;strokeColor=#002F6B;fontColor=#002F6B;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="240" y="50" width="1080" height="620" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P01" label="01" boundary_port="P01" direction="provided" side="top">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#002F6B;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="844" y="-16" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P01" label="Claim an activity" boundary_port_label="P01">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P01">
+            <mxGeometry x="-99" y="-46" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P02" label="02" boundary_port="P02" direction="provided" side="left">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#002F6B;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="-16" y="164" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P02" label="Renew a lease" boundary_port_label="P02">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P02">
+            <mxGeometry x="-238" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P03" label="03" boundary_port="P03" direction="provided" side="right">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#002F6B;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="1064" y="164" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P03" label="Release a lease" boundary_port_label="P03">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P03">
+            <mxGeometry x="40" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P04" label="04" boundary_port="P04" direction="provided" side="bottom">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#002F6B;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="544" y="604" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P04" label="List expired leases" boundary_port_label="P04">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P04">
+            <mxGeometry x="-99" y="36" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P05" label="05" boundary_port="P05" direction="required" side="top">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#002F6B;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="544" y="-16" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P05" label="Lease store" boundary_port_label="P05">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P05">
+            <mxGeometry x="-99" y="-46" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-01" label="&lt;b&gt;Claim&lt;/b&gt;&lt;br&gt;Grants or refuses a claim, and ends it on release." local_id="01" feature="F1, F4, F6">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0EFF2;strokeColor=#0B909F;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="780" y="110" width="180" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-02" label="&lt;b&gt;Renewal&lt;/b&gt;&lt;br&gt;Extends a live lease and lets an unrenewed one expire." local_id="02" feature="F2, F3">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0EFF2;strokeColor=#0B909F;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="120" y="110" width="180" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-03" label="&lt;b&gt;Reaper&lt;/b&gt;&lt;br&gt;Finds leases past their time to live." local_id="03" feature="F5">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0EFF2;strokeColor=#0B909F;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="450" y="390" width="180" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-04" label="&lt;b&gt;Lease Record&lt;/b&gt;&lt;br&gt;The holder, worker, run and expiry of each activity&amp;#x27;s lease." local_id="04" feature="F1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0EFF2;strokeColor=#0B909F;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="450" y="110" width="180" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-01" label="claim" iface_id="IC-01">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;entryX=0.444;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="boundary-port-P01" target="local-01">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-02" label="renew" iface_id="IC-02">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;entryX=0;entryY=0.538;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="boundary-port-P02" target="local-02">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-03" label="release" iface_id="IC-03">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;entryX=1;entryY=0.538;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="boundary-port-P03" target="local-01">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-04" label="list expired" iface_id="IC-04">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;entryX=0.611;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="boundary-port-P04" target="local-03">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-05" label="write holder" iface_id="IC-05">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="local-01" target="local-04">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-06" label="extend expiry" iface_id="IC-06">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="local-02" target="local-04">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-07" label="find expired" iface_id="IC-07">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="local-03" target="local-04">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-08" label="persist" iface_id="IC-08">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.5;fontSize=14;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.611;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="local-04" target="boundary-port-P05">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="lyr-S1" value="S1 Claim, renew and release an activity" parent="0" visible="0" /><object id="S1-badge-1" label="1" scenario="S1" step="1" at="P01" at_box="1084,34,32,32"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="1103" y="72" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-1" label="1" scenario="S1" step="1" from="P01" to="01" at_box="1084,34,32,32|1020,160,180,130"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;entryX=0.444;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="lyr-S1" source="boundary-port-P01" target="local-01"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-2" label="2" scenario="S1" step="2" at="01" at_box="1020,160,180,130"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="984" y="228" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-2" label="2" scenario="S1" step="2" from="01" to="04" at_box="1020,160,180,130|690,160,180,130"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lyr-S1" source="local-01" target="local-04"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-3" label="3" scenario="S1" step="3" at="04" at_box="690,160,180,130"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="766" y="124" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-3" label="3" scenario="S1" step="3" from="04" to="P05" at_box="690,160,180,130|784,34,32,32"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;exitX=0.611;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lyr-S1" source="local-04" target="boundary-port-P05"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-4" label="4" scenario="S1" step="4" at="P02" at_box="224,214,32,32"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="262" y="197" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-4" label="4" scenario="S1" step="4" from="P02" to="02" at_box="224,214,32,32|360,160,180,130"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;entryX=0;entryY=0.538;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="lyr-S1" source="boundary-port-P02" target="local-02"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-5" label="5" scenario="S1" step="5" at="02" at_box="360,160,180,130"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="546" y="192" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-5" label="5" scenario="S1" step="5" from="02" to="04" at_box="360,160,180,130|690,160,180,130"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lyr-S1" source="local-02" target="local-04"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-6" label="6" scenario="S1" step="6" at="P03" at_box="1304,214,32,32"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="1268" y="233" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-6" label="6" scenario="S1" step="6" from="P03" to="01" at_box="1304,214,32,32|1020,160,180,130"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;entryX=1;entryY=0.538;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="lyr-S1" source="boundary-port-P03" target="local-01"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-7" label="7" scenario="S1" step="7" at="01" at_box="1020,160,180,130"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="950" y="228" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-7" label="7" scenario="S1" step="7" from="01" to="04" at_box="1020,160,180,130|690,160,180,130"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lyr-S1" source="local-01" target="local-04"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="ctl-c-08-01" label="C-08" control_id="C-08" applies_to="01" tooltip="C-08 One activity locker, separate from landing. One mechanism excludes a second claimant of an activity. That mechanism is not described or used as a lock on the target repository."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="1148" y="279" width="48" height="22" as="geometry" /></mxCell></object><object id="ctl-c-11-03" label="C-11" control_id="C-11" applies_to="03" tooltip="C-11 Expired lease is released. On the configured lease backend, reap_expired releases a lease whose heartbeat has passed its TTL, so another worker can claim the activity."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="818" y="559" width="48" height="22" as="geometry" /></mxCell></object><object id="ctl-c-11-p04" label="C-11" control_id="C-11" applies_to="P04" tooltip="C-11 Expired lease is released. On the configured lease backend, reap_expired releases a lease whose heartbeat has passed its TTL, so another worker can claim the activity."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="820" y="659" width="48" height="22" as="geometry" /></mxCell></object><object id="risk-lr-01-01" label="LR-01" local_risk_id="LR-01" applies_to="01" tooltip="LR-01 An activity lock is treated as exclusive access to the target repository. Two workers change the same repository while each believes the other is excluded. Their pull requests race, and the activity lock is mistaken for a lock on the repository."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="1203" y="149" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-02-03" label="LR-02" local_risk_id="LR-02" applies_to="03" tooltip="LR-02 A dead worker holds an activity until a person edits the lease by hand. The activity stays locked after the worker is gone. No other worker can claim it, and the work item waits until a person edits the lease."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="873" y="429" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-02-p04" label="LR-02" local_risk_id="LR-02" applies_to="P04" tooltip="LR-02 A dead worker holds an activity until a person edits the lease by hand. The activity stays locked after the worker is gone. No other worker can claim it, and the work item waits until a person edits the lease."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="727" y="659" width="53" height="22" as="geometry" /></mxCell></object><object id="key-panel" label="" model_key="1"><mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DEDEDE;" vertex="1" parent="1"><mxGeometry x="240" y="752" width="884" height="44" as="geometry" /></mxCell></object><object id="key-title" label="KEY" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;fontStyle=1;fontColor=#202A36;" vertex="1" parent="1"><mxGeometry x="256" y="762" width="40" height="24" as="geometry" /></mxCell></object><object id="key-swatch-part" label="" model_key="1"><mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0EFF2;strokeColor=#0B909F;fontColor=#1F2A3D;spacing=6;fontSize=1;" vertex="1" parent="1"><mxGeometry x="312" y="764" width="34" height="20" as="geometry" /></mxCell></object><object id="key-label-part" label="Part" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="354" y="762" width="40" height="24" as="geometry" /></mxCell></object><object id="key-swatch-port-provided" label="01" model_key="1"><mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#002F6B;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="418" y="764" width="20" height="20" as="geometry" /></mxCell></object><object id="key-label-port-provided" label="Offered integration point" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="446" y="762" width="187" height="24" as="geometry" /></mxCell></object><object id="key-swatch-port-required" label="02" model_key="1"><mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#002F6B;fontColor=#1F2A3D;fontSize=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="657" y="764" width="20" height="20" as="geometry" /></mxCell></object><object id="key-label-port-required" label="Needed integration point" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="685" y="762" width="180" height="24" as="geometry" /></mxCell></object><object id="key-swatch-connection-request" label="" model_key="1"><mxCell style="shape=line;html=1;strokeWidth=1.5;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="889" y="764" width="34" height="20" as="geometry" /></mxCell></object><object id="key-arrow-connection-request" label="" model_key="1"><mxCell style="triangle;html=1;fillColor=#0F766E;strokeColor=none;direction=east;" vertex="1" parent="1"><mxGeometry x="923" y="768" width="10" height="12" as="geometry" /></mxCell></object><object id="key-arrow-start-connection-request" label="" model_key="1"><mxCell style="triangle;html=1;fillColor=#0F766E;strokeColor=none;direction=west;" vertex="1" parent="1"><mxGeometry x="879" y="768" width="10" height="12" as="geometry" /></mxCell></object><object id="key-label-connection-request" label="Call and its response" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="941" y="762" width="159" height="24" as="geometry" /></mxCell></object></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
