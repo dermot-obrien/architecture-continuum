@@ -7,6 +7,8 @@
 
 One vocabulary for describing a platform from the landscape it sits in down to the deployable units that run it, and the [Agent Skills](https://agentskills.io) that write each level to its standard. The continuum is the method; the skills are how an agent applies it. It works with any agent that reads Agent Skills.
 
+Start with the [playbook](docs/playbook.md) when you are deciding which agent does the work. It is the workflow: a high-reasoning model specifies the architecture, and a lower-cost model generates the code from that specification, leaving a trail from the code back to the building blocks. The pages below define the vocabulary that workflow uses.
+
 ## The continuum
 
 ![The continuum: the platform landscape, platform, capability, bounded context, architecture building block, solution building block, service and deployment node down the middle; outcome, use case, domain, product and module on the left; consideration, contracts, architecture pattern, reference architecture and store on the right](docs/continuum.svg)
@@ -17,6 +19,7 @@ Each level takes its definition from the practice that owns it, and the handover
 
 | Read | For |
 |---|---|
+| [The playbook](docs/playbook.md) | The workflow entry point: which agent does the work, in what order, and the architect and builder procedures |
 | [The continuum](docs/continuum.md) | Every level defined, the relationships in one table, what is standard, practice or this bundle's choice, each contemporary framework placed on the continuum, the open decisions, and the references |
 | [The schema on the continuum](docs/schema.md) | The front matter schemas drawn in the continuum's layout, generated from the schemas and checked against the continuum picture, with every relationship field listed |
 | [Views of the continuum](docs/continuum-views.md) | The same continuum in seven traditions' words: C4, TOGAF, domain-driven design, ArchiMate, platform engineering, Team Topologies and the Well-Architected frameworks, each with what it defines, what it nearly defines and what it lacks, with references |
@@ -28,6 +31,7 @@ Each level takes its definition from the practice that owns it, and the handover
 | [Preparing a design for assessment](docs/design-author-guide.md) | For the author of a design being assessed: what the assessment reads, how to write the design specification, the blockers to clear first, and what to do with the findings |
 | [An organisation's own assessment criteria](docs/organisation-criteria.md) | For an organisation that assesses against criteria of its own: keeping its lenses, exclusions and severities in its own repository, checks a tool applies without code, and publishing its criteria register |
 | [Architecture and cybersecurity assessment](docs/architecture-and-cybersecurity.md) | For architects and security colleagues: where an architecture assessment ends and a cybersecurity assessment begins, a test for placing any control, examples, how the two meet, and what to agree |
+| [Architect and Builder](docs/architect-and-builder.md) | The two roles in an AI-assisted workflow, the handover a Builder receives for one solution building block, and when that work returns to the Architect |
 
 ## What the bundle holds
 
@@ -42,7 +46,7 @@ Each level takes its definition from the practice that owns it, and the handover
 
 ## Skills
 
-Two skills. `architecture` has a flow per level: eight write one kind of artefact each, keeping the thread from outcome to service intact, one reads the model and reports how far each capability has been defined, and one checks a whole repository against the continuum. `workspace` sets a repository up for them.
+Two skills. `architecture` has a flow per level: eight write one kind of artefact each, keeping the thread from outcome to service intact, one reads the model and reports how far each capability has been defined, one compiles a scoped brief for implementing a solution building block, and one checks a whole repository against the continuum. `workspace` sets a repository up for them.
 
 | Skill and flow | Does |
 |---|---|
@@ -55,6 +59,7 @@ Two skills. `architecture` has a flow per level: eight write one kind of artefac
 | [`/architecture service`](docs/skills/architecture/service.md) | Services, the deployable units, each realising an SBB inside one context |
 | [`/architecture runtime-agent`](docs/skills/architecture/runtime-agent.md) | Autonomous runtime agents with guardrails, capability scope and provenance |
 | [`/architecture stage`](docs/skills/architecture/stage.md) | Read-only. Each capability's stage on the definition ladder, per flow, and what blocks the next |
+| [`/architecture brief`](docs/skills/architecture/brief.md) | Read-only. A scoped packet for implementing one solution building block: the block, its parent architecture building blocks and the patterns that govern it |
 | [`/architecture check`](docs/skills/architecture/check.md) | Read-only. Every page and register of an architecture against the continuum's standards, with each disagreement named; scaffolds the layout for a new repository |
 | [`workspace`](docs/skills/workspace.md) | Initialises or reinitialises a repository for the skills: clears out what retired tooling left, installs the declared skills, and wires the build so it runs without them |
 

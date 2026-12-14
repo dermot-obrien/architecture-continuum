@@ -41,7 +41,7 @@ capabilityDir = "../capabilities"
 Paths resolve against the folder holding the bindings file, never the working directory. That
 is why they start with `../` when the file is in `.agents/`.
 
-Before doing anything, every create flow runs the skill's resolver from the workspace root, `node <skills>/architecture/bin/check.mjs --json --flow <flow>`, and uses only the paths it prints. A binding the flow needs that is missing stops it with a message naming the key. An optional binding that is missing means the step that needs it is reported as not done, never quietly skipped. The stage has its own resolver, `stage.py --doctor`, which follows the same rules.
+Before doing anything, every create flow runs the skill's resolver from the workspace root, `node <skills>/architecture/bin/check.mjs --json --flow <flow>`, and uses only the paths it prints. A binding the flow needs that is missing stops it with a message naming the key. An optional binding that is missing means the step that needs it is reported as not done, never quietly skipped. The stage has its own resolver, `stage.py --doctor`, and the brief has `brief.py --doctor`. Both follow the same rules.
 
 Every key is listed in [Configuration](configuration.md#skill-bindings).
 

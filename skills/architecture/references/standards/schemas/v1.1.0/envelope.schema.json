@@ -455,6 +455,48 @@
         "text"
       ],
       "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "description": "Optional handoff from the Architect role to the Builder role. See docs/architect-and-builder.md. Absent, /architecture brief derives the boundary from realises, ports and composed_by.",
+      "additionalProperties": false,
+      "properties": {
+        "authoring_role": {
+          "type": "string",
+          "enum": ["architect", "builder"],
+          "description": "The role authorised to author this artefact. An architecture page stays with the architect. The builder writes code inside the boundary the page names."
+        },
+        "recommended_tier": {
+          "type": "string",
+          "enum": ["frontier", "standard", "budget"],
+          "description": "Suggested model tier for the role that authors or implements this artefact."
+        },
+        "context_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "What a Builder may load and write when realising this block. ports and patterns narrow the derived boundary. They do not add artefacts the page does not name.",
+          "properties": {
+            "ports": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$" },
+              "uniqueItems": true,
+              "description": "Port identifiers on this block the Builder may treat as its contract. Empty means every port on the page."
+            },
+            "patterns": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "uniqueItems": true,
+              "description": "Pattern identifiers the Builder may load, such as AP-NNN or RA-NNN. Empty means composed_by."
+            },
+            "allowed_paths": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "uniqueItems": true,
+              "description": "Repository path globs the Builder may write."
+            }
+          }
+        }
+      }
     }
   },
   "properties": {
@@ -551,6 +593,9 @@
     },
     "provenance": {
       "$ref": "#/$defs/provenance"
+    },
+    "execution": {
+      "$ref": "#/$defs/execution"
     },
     "portfolio": {
       "$ref": "#/$defs/portfolio"
