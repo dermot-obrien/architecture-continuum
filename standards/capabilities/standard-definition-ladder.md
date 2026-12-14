@@ -56,16 +56,16 @@ A stage is checked from the artefacts' front matter. The checks below are the on
 |---|---|---|
 | R1 | A capability document exists with `level`; `parent` for L2 and L3; a purpose, as `description` or a Purpose section; and `required_by_outcomes` non-empty or `demand_assumption` set | That the purpose is stated in business terms, and that an assumed demand is plausible |
 | R2 | `realised_by_abbs` is non-empty; each named ABB document exists and declares `requires`, which may be an empty list; and at least one consideration `affects` the capability or one of its ABBs, or the capability declares `open_questions: none` | That the non-goals are written down, and that no credible open question has been left out |
-| R3 | Every consideration affecting the capability or its ABBs is `resolved`, and its `resolved_by` decision record has status `accepted` or `active`. A pattern whose `realises` names the capability has every box a catalogued ABB, SBB or nested pattern (no unresolved local roles) | That each decision record cites the evidence that settled it |
-| R4 | Every ABB is realised by an SBB whose status is `accepted` or `active`. A realising pattern covers the concrete SBBs (or is physical), and has a reference of type `cost-model` | That interfaces carry contracts, and that a team could build from the pattern without asking |
-| R5 | A realising pattern has a reference of type `evidence` | That the evidence exercises it end to end against the capability's criteria |
-| R6 | The capability's `status` is `active`, and the capability or its realising pattern has a reference of type `runbook` | That an owner is named and a measure is reported against the outcome |
+| R3 | Every consideration affecting the capability or its ABBs is `resolved`, and its `resolved_by` decision record has status `accepted` or `active`. An architecture pattern whose `realises` names the capability is logical, with every box an ABB, or is already physical | That each decision record cites the evidence that settled it |
+| R4 | Every ABB is realised by an SBB whose status is `accepted` or `active`. A realising reference architecture is physical, with every box an SBB, and has a reference of type `cost-model` | That interfaces carry contracts, and that a team could build from the pattern without asking |
+| R5 | A realising reference architecture has a reference of type `evidence` | That the evidence exercises it end to end against the capability's criteria |
+| R6 | The capability's `status` is `active`, and the capability or its realising reference architecture has a reference of type `runbook` | That an owner is named and a measure is reported against the outcome |
 
 A consideration with status `withdrawn` affects nothing and is ignored. A decision record that is `superseded`, `deprecated` or `retired` no longer resolves anything, which is how a stage is lost when a decision is overturned without a replacement.
 
-### 2.1 The abstraction of a pattern
+### 2.1 The abstraction of an architecture pattern or a reference architecture
 
-The abstraction of a pattern is derived from the identifiers in its Building Blocks or Required Building Blocks table, never declared. Patterns are not subtyped by abstraction: a pattern may use ABBs only (`logical`), SBBs only (`physical`), or a mix of ABBs, SBBs and nested patterns (`mixed`). The rule is the one the `model` skill applies:
+The abstraction of an architecture pattern or a reference architecture is derived from the identifiers in its Building Blocks or Required Building Blocks table, never declared; the type says which abstractions the document may have (an architecture pattern conceptual or logical, a reference architecture physical). The rule is the one the `model` skill applies:
 
 | Boxes | Abstraction |
 |---|---|

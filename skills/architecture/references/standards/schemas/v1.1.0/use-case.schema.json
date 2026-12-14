@@ -22,7 +22,7 @@
 
         "supports_outcome":      { "$ref": "envelope.schema.json#/$defs/outcomeId" },
         "requires_capabilities": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "uniqueItems": true, "description": "The capabilities that make the use case possible: the demand that justifies them." },
-        "realised_by":           { "type": "array", "items": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/patternId" }, { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }] }, "uniqueItems": true, "description": "The patterns whose scenarios walk this use case's scenarios across building blocks. The inverse of serves on the pattern." },
+        "realised_by":           { "type": "array", "items": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }] }, "uniqueItems": true, "description": "The architecture patterns whose scenarios walk this use case's scenarios across building blocks, and the reference architectures that make them concrete. The inverse of serves on the pattern." },
         "fulfilled_by_features": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/featureId" }, "uniqueItems": true, "description": "The product features that fulfil the use case. The inverse of fulfils on the feature." }
       },
       "required": []
