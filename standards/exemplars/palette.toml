@@ -1,0 +1,16 @@
+# The neutral palette the exemplars are drawn in, by colour role (the model skill's
+# [palette]). A catalogue keeps its own palette, in this form, beside its binding and
+# names it in [palette] file; this copy keeps the bundle standalone.
+# References: the model skill's references/house-style.md.
+
+[palette]
+accent = "#2F3B4C"          # connections, port squares, a composite's boundary
+primary_fill = "#E4E9EF"    # a runtime or local box, a composite's part
+primary_stroke = "#55606E"
+secondary_fill = "#FCFCFD"  # a chosen product (physical), or a role awaiting one (logical, dashed)
+secondary_stroke = "#8A939F"
+flow = "#3E4C5E"            # a composite's internal connections
+region = "#A7AEB8"          # a participating pattern's outline
+risk = "#C25B54"            # risk badges and scenario flows
+alert = "#DC2626"           # a badge that needs attention
+highlight = "#D6453D"       # the walkthrough's arrows and step badges

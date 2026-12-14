@@ -104,7 +104,7 @@ name and description in a simple box inside a plain boundary. Each integration p
 the boundary side it faces, with its name beside it and no direction in the label: a provided
 integration point is filled dark with white digits, a needed integration point white. The model skill draws a key
 along the bottom. Parts are not independently deployable building blocks. The diagram owns
-layout. Do not invent relationships between parts. ABB-124 AI Agent is the worked example. -->
+layout. Do not invent relationships between parts. ABB-124 AI Agent is the worked example; references/standards/exemplars/ holds ABB-952 and SBB-951 in this form, with their diagrams and views. -->
 
 <One paragraph: what the parts are, that components.drawio, shown after the Summary, is the validated view of the ports, parts and internal connections, and which overlays (scenarios, risks, controls) are drawn on it.>
 
