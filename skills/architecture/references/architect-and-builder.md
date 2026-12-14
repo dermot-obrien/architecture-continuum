@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Architect and Builder
 
-The continuum separates what must be structured and agreed (demand and solution architecture) from how a concrete unit is implemented and verified (a solution building block's code and tests). In an AI-assisted workflow that boundary is two roles: the Architect and the Builder.
+The continuum separates what must be structured and agreed (demand and solution architecture) from how a concrete unit is implemented and verified (a solution building block's code and tests). In an AI-assisted workflow that boundary is two roles: the Architect and the Builder. The order of work, and why the split exists, is the [playbook](playbook.md). The [architect playbook](playbook-architect.md) and the [builder playbook](playbook-builder.md) are the two procedures.
 
 The guardrail tiers and the author, verify, reconcile loop are the [agent operating model](standards/agent-native/operating-model.md). This page is the handover between the two roles. The code rules a Builder follows once it has a brief are the [engineering principles](engineering-principles.md).
 
