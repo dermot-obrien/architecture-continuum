@@ -43,6 +43,10 @@
         "to": "references/continuum.md"
       },
       {
+        "from": "docs/engineering-principles.md",
+        "to": "references/engineering-principles.md"
+      },
+      {
         "from": "docs/organisation-criteria.md",
         "to": "references/organisation-criteria.md"
       }
