@@ -137,12 +137,12 @@ test("each kind of disagreement is named", () => {
     writeFileSync(path.join(root, "solution/abbs.csv"), readFileSync(path.join(root, "solution/abbs.csv"), "utf8").replace("ABB-002,Ghost,GH,active", "ABB-002,Ghost,GH,retired"));
     r = run(ws);
     assert.equal(r.summary.errors, 0, codes(r).join());
-    // A solution architecture whose primary_ra is not in realises_ras, and a stale view.
-    mkdirSync(path.join(root, "solution/patterns/SA-001-example"), { recursive: true });
-    writeFileSync(path.join(root, "solution/patterns/SA-001-example/index.md"), `---\nkind: pattern\nid: SA-001\ntitle: "SA-001 Example"\n${common()}pattern_type: solution-architecture\npattern_scope: domain\nprimary_ra: RA-001\nrealises_ras: [AP-001]\n---\n\n# SA-001 Example\n`);
+    // A reference architecture that implements a reference architecture, and a stale view.
+    const ra = path.join(root, "solution/patterns/RA-001-example/index.md");
+    writeFileSync(ra, readFileSync(ra, "utf8").replace("implements: [AP-001]", "implements: [RA-001]"));
     writeFileSync(path.join(root, "solution/patterns/AP-001-example/components.drawio"), "<mxfile>changed</mxfile>");
     r = run(ws);
-    assert.ok(codes(r).includes("PAT-002"), codes(r).join());
+    assert.ok(codes(r).includes("PAT-001"), codes(r).join());
     assert.ok(r.findings.some((f) => f.code === "MOD-002" && f.message.startsWith("stale")), codes(r).join());
     // A relation to nothing, an unknown namespace, and a page in the wrong folder.
     const abb = path.join(root, "solution/abbs/ABB-001-agent/index.md");
@@ -282,29 +282,4 @@ test("the portfolio signature: collaborations, candidates, placeholders, archive
     assert.ok(files.some((f) => f.includes("event-sourced-ledger")), codes(r).join());
     assert.ok(files.some((f) => f.includes("UC-002")), codes(r).join());
   } finally { rmSync(ws, { recursive: true, force: true }); }
-});
-
-test("unified PAT patterns mix ABBs, SBBs, and nested patterns without subtyping", () => {
-  const { ws, root } = workspace();
-  try {
-    const patDir = path.join(root, "solution/patterns/PAT-001-mixed");
-    mkdirSync(patDir, { recursive: true });
-    writeFileSync(
-      path.join(patDir, "index.md"),
-      `---\nkind: pattern\nid: PAT-001\ntitle: "PAT-001 Mixed"\n${common()}pattern_scope: domain\ncomposes: [ABB-001, SBB-001, AP-001]\nrealises: [CAP-001]\n---\n\n# PAT-001 Mixed\n`,
-    );
-    for (const [relPath, id] of [
-      ["solution/abbs/ABB-001-agent/index.md", "composed_by: [PAT-001]\n"],
-      ["solution/sbbs/SBB-001-agent-on-lambda/index.md", "composed_by: [PAT-001]\n"],
-      ["solution/patterns/AP-001-example/index.md", "composed_by: [PAT-001]\n"],
-    ]) {
-      const f = path.join(root, relPath);
-      writeFileSync(f, readFileSync(f, "utf8").replace("status: active\n", `status: active\n${id}`));
-    }
-    const r = run(ws);
-    assert.equal(r.summary.errors, 0, JSON.stringify(r.findings, null, 1));
-    assert.equal(r.summary.warnings, 0, JSON.stringify(r.findings, null, 1));
-  } finally {
-    rmSync(ws, { recursive: true, force: true });
-  }
 });

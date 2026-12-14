@@ -84,9 +84,9 @@
       ]
     },
     "anyId": {
-      "description": "Any valid artefact ID. Per-kind ID patterns: OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|PAT|AP|RA|SA|CL|API|SV|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
+      "description": "Any valid artefact ID. Per-kind ID patterns: OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
       "type": "string",
-      "pattern": "^(OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|PAT|AP|RA|SA|CL|API|SV|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      "pattern": "^(OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "platformId": {
       "type": "string",
@@ -141,20 +141,15 @@
       "pattern": "^API-\\d{3}$",
       "description": "An API: API-NNN. The series was AP-NNN until the two kinds of pattern document took AP and RA."
     },
-    "patternId": {
-      "type": "string",
-      "pattern": "^(PAT|AP|RA|SA|CL)-\\d{3}$",
-      "description": "A pattern: PAT-NNN (or legacy AP-NNN, RA-NNN, SA-NNN, CL-NNN)."
-    },
     "architecturePatternId": {
       "type": "string",
       "pattern": "^AP-\\d{3}$",
-      "description": "Legacy architecture pattern identifier."
+      "description": "An architecture pattern: technology-agnostic, conceptual or logical."
     },
     "referenceArchitectureId": {
       "type": "string",
       "pattern": "^RA-\\d{3}$",
-      "description": "Legacy reference architecture identifier."
+      "description": "A reference architecture: technology-specific, physical; applies architecture patterns."
     },
     "collaborationId": {
       "type": "string",
