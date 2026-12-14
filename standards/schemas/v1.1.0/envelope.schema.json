@@ -139,27 +139,27 @@
     "apiId": {
       "type": "string",
       "pattern": "^API-\\d{3}$",
-      "description": "An API: API-NNN. The series was AP-NNN until the two kinds of pattern document took AP and RA."
+      "description": "An API: API-NNN. The series was AP-NNN until architecture patterns took the AP series."
     },
     "architecturePatternId": {
       "type": "string",
       "pattern": "^AP-\\d{3}$",
-      "description": "An architecture pattern: technology-agnostic, conceptual or logical."
+      "description": "An architecture pattern: a technology-agnostic arrangement of local roles, architecture building blocks, or architecture patterns."
     },
     "referenceArchitectureId": {
       "type": "string",
       "pattern": "^RA-\\d{3}$",
-      "description": "A reference architecture: technology-specific, physical; applies architecture patterns."
+      "description": "A reference architecture: a technology-specific arrangement of local roles, solution building blocks, or reference architectures. implements, where present, is legacy and not required."
     },
     "collaborationId": {
       "type": "string",
       "pattern": "^CL-\\d{3}$",
-      "description": "A collaboration: participants working together, with lighter rules than an architecture pattern; its boxes need not be catalogued building blocks."
+      "description": "A collaboration: an arrangement of architecture building blocks, solution building blocks, named technologies, or any pattern type."
     },
     "solutionArchitectureId": {
       "type": "string",
       "pattern": "^SA-\\d{3}$",
-      "description": "A solution architecture: one solution for one consumer, realising one or more reference architectures (primary_ra, realises_ras) as an SBB realises ABBs. Three digits exactly, so NIST's unpadded SA-11 never matches."
+      "description": "A solution architecture: one consumer's instance of reference architectures, named in realises_ras and in primary_ra when that is set. Three digits exactly, so NIST's unpadded SA-11 never matches."
     },
     "viewId": {
       "type": "string",
