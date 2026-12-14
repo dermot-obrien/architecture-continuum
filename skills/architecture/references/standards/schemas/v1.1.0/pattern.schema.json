@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pattern.schema.json",
-  "title": "Pattern document (v1.1.0): unified pattern (ABBs, SBBs, and nested patterns)",
-  "description": "A Pattern on the continuum (PAT-NNN, or legacy AP-NNN, RA-NNN, CL-NNN, SA-NNN). Patterns are one kind without AP/RA subtyping: any pattern may compose ABBs, SBBs, and other patterns in any combination via composes. Solution architectures (SA-NNN) may still realise specific patterns through primary_ra and realises_ras, and collaborations (CL-NNN) model participant interactions.",
+  "title": "Pattern document (v1.1.0): reference architecture, solution architecture, collaboration, or legacy architecture pattern",
+  "description": "One of four kinds of pattern document the continuum names, authored by the pattern skill: a reference architecture (RA-NNN, reusable, its boxes SBBs where a technology has been chosen, ABBs where it has not, and local roles; it reuses other composites by composes), a solution architecture (SA-NNN, one solution for one consumer, realising one or more RAs through primary_ra and realises_ras as an SBB realises ABBs), a collaboration (CL-NNN, participants working together, with lighter rules: its boxes need not be catalogued building blocks), or a legacy architecture pattern (AP-NNN, technology-agnostic, a retired series kept readable). The type is declared as pattern_type and must agree with the identifier's series. A placeholder (portfolio.state placeholder) need not yet carry pattern_scope.",
   "type": "object",
   "allOf": [
     {
@@ -15,18 +15,17 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(PAT|AP|RA|SA|CL)-\\d{3}$"
+          "pattern": "^(AP|RA|SA|CL)-\\d{3}$"
         },
         "pattern_type": {
           "type": "string",
           "enum": [
-            "pattern",
             "architecture-pattern",
             "reference-architecture",
             "collaboration",
             "solution-architecture"
           ],
-          "description": "Optional pattern classification: 'pattern' for unified patterns (PAT-NNN), or legacy 'architecture-pattern' (AP), 'reference-architecture' (RA), 'collaboration' (CL), 'solution-architecture' (SA)."
+          "description": "architecture-pattern: technology-agnostic, series AP (legacy; composes ABBs and other APs). reference-architecture: series RA, reusable; reuses others by composes. collaboration: participants working together, series CL. solution-architecture: series SA, one solution for one consumer, realising RAs."
         },
         "pattern_scope": {
           "type": "string",
@@ -41,39 +40,45 @@
           "description": "The scope the document answers, from one recurring problem or one agent or AI application (application) to a whole platform or epic."
         },
         "primary_ra": {
-          "$ref": "envelope.schema.json#/$defs/patternId",
-          "description": "On a solution architecture: the primary pattern it instantiates. Also listed, first, in realises_ras."
+          "$ref": "envelope.schema.json#/$defs/referenceArchitectureId",
+          "description": "On a solution architecture: the reference architecture it is mainly an instance of, as an SBB's primary_abb. Also listed, first, in realises_ras."
         },
         "realises_ras": {
           "type": "array",
           "items": {
-            "$ref": "envelope.schema.json#/$defs/patternId"
+            "$ref": "envelope.schema.json#/$defs/referenceArchitectureId"
           },
           "uniqueItems": true,
-          "description": "On a solution architecture: the patterns it instantiates, primary first."
+          "description": "On a solution architecture: every reference architecture it realises, primary first, as an SBB's realises_abbs. Never an architecture pattern."
         },
         "implements": {
           "type": "array",
           "items": {
-            "$ref": "envelope.schema.json#/$defs/patternId"
+            "$ref": "envelope.schema.json#/$defs/architecturePatternId"
           },
           "uniqueItems": true,
-          "description": "Legacy relation for patterns this pattern builds on or makes concrete; prefer composes for composition."
+          "description": "The architecture patterns this reference architecture applies. Legacy, and not required: an RA reuses others by composes."
         },
         "implemented_by": {
           "type": "array",
           "items": {
-            "$ref": "envelope.schema.json#/$defs/patternId"
+            "$ref": "envelope.schema.json#/$defs/referenceArchitectureId"
           },
           "uniqueItems": true,
-          "description": "Legacy inverse of implements."
+          "description": "The reference architectures that apply this architecture pattern."
         },
         "composes": {
           "type": "array",
           "items": {
             "anyOf": [
               {
-                "$ref": "envelope.schema.json#/$defs/patternId"
+                "$ref": "envelope.schema.json#/$defs/architecturePatternId"
+              },
+              {
+                "$ref": "envelope.schema.json#/$defs/referenceArchitectureId"
+              },
+              {
+                "$ref": "envelope.schema.json#/$defs/solutionArchitectureId"
               },
               {
                 "$ref": "envelope.schema.json#/$defs/abbId"
@@ -84,15 +89,19 @@
             ]
           },
           "uniqueItems": true,
-          "description": "The building blocks and nested patterns this pattern composes (ABBs, SBBs, and Patterns in any combination). The inverse of composed_by on the block."
+          "description": "The building blocks this composite composes: a composite (RA, SA, legacy AP) composes any building block (RA, SA, ABB, SBB), except that a legacy AP composes only AP and ABB. ABBs and SBBs are atomic and compose nothing. A composed RA or SA is drawn as one collapsed box with drill-in, and its controls are inherited. Local roles and technologies are not catalogued and are not listed. The inverse of composed_by on the block."
         },
         "composed_by": {
           "type": "array",
           "items": {
-            "$ref": "envelope.schema.json#/$defs/patternId"
+            "anyOf": [
+              { "$ref": "envelope.schema.json#/$defs/architecturePatternId" },
+              { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" },
+              { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" }
+            ]
           },
           "uniqueItems": true,
-          "description": "The patterns that use this one as a nested part. The inverse of composes on the composing pattern."
+          "description": "The patterns that use this one as a building block. The inverse of composes on the composing pattern."
         },
         "realises": {
           "type": "array",
@@ -134,7 +143,10 @@
           ],
           "additionalProperties": true
         }
-      }
+      },
+      "required": [
+        "pattern_type"
+      ]
     },
     {
       "$comment": "Every pattern says its scope, except a placeholder, which has no content yet.",
@@ -162,7 +174,114 @@
       }
     },
     {
-      "$comment": "A solution architecture is SA-NNN and names the patterns it realises in realises_ras.",
+      "$comment": "The series says the type: an architecture pattern (legacy) is AP-NNN, composes only ABBs and other APs, and applies no other pattern.",
+      "if": {
+        "properties": {
+          "pattern_type": {
+            "const": "architecture-pattern"
+          }
+        },
+        "required": [
+          "pattern_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AP-\\d{3}$"
+          },
+          "composes": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                { "$ref": "envelope.schema.json#/$defs/abbId" },
+                { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }
+              ]
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "implements"
+          ]
+        }
+      }
+    },
+    {
+      "$comment": "A reference architecture is RA-NNN. It reuses other composites by composes, never by implementing an abstract parent: implements stays defined above for legacy documents but is no longer required. Its building blocks are SBBs, any ABB still awaiting its SBB, local roles, and the composites it composes (RA, or SA with a warning from the pattern skill's conformance check).",
+      "if": {
+        "properties": {
+          "pattern_type": {
+            "const": "reference-architecture"
+          }
+        },
+        "required": [
+          "pattern_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^RA-\\d{3}$"
+          },
+          "composes": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                { "$ref": "envelope.schema.json#/$defs/sbbId" },
+                { "$ref": "envelope.schema.json#/$defs/abbId" },
+                { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" },
+                { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" }
+              ]
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "implemented_by"
+          ]
+        }
+      }
+    },
+    {
+      "$comment": "A collaboration is CL-NNN, names its participants without building-block rigour, and neither applies nor is applied by another pattern.",
+      "if": {
+        "properties": {
+          "pattern_type": {
+            "const": "collaboration"
+          }
+        },
+        "required": [
+          "pattern_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CL-\\d{3}$"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "implements"
+              ]
+            },
+            {
+              "required": [
+                "implemented_by"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "$comment": "A solution architecture is SA-NNN: one solution for one consumer. It names the reference architectures it realises in primary_ra and realises_ras (primary first, also listed), as an SBB names primary_abb and realises_abbs, and does not use implements. It may compose any building block.",
       "if": {
         "properties": {
           "pattern_type": {
@@ -182,32 +301,22 @@
           "realises_ras": {
             "type": "array",
             "minItems": 1
+          },
+          "composes": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                { "$ref": "envelope.schema.json#/$defs/sbbId" },
+                { "$ref": "envelope.schema.json#/$defs/abbId" },
+                { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" },
+                { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" }
+              ]
+            }
           }
         },
         "required": [
           "realises_ras"
-        ]
-      }
-    },
-    {
-      "$comment": "A collaboration is CL-NNN and names participants without applying or being applied by another pattern.",
-      "if": {
-        "properties": {
-          "pattern_type": {
-            "const": "collaboration"
-          }
-        },
-        "required": [
-          "pattern_type"
-        ]
-      },
-      "then": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^CL-\\d{3}$"
-          }
-        },
+        ],
         "not": {
           "anyOf": [
             { "required": ["implements"] },

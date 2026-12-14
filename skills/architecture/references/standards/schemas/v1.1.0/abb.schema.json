@@ -17,7 +17,7 @@
         "part_of":              { "$ref": "envelope.schema.json#/$defs/bcId" },
         "realises_capabilities":{ "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "minItems": 1, "uniqueItems": true },
         "realised_by":          { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/sbbId" }, "uniqueItems": true },
-        "composed_by":          { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/patternId" }, { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" } ] }, "uniqueItems": true, "description": "The patterns that compose this ABB. The inverse of composes on the pattern. An ABB is atomic and composes nothing." },
+        "composed_by":          { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" } ] }, "uniqueItems": true, "description": "The composites (reference architectures, solution architectures, legacy architecture patterns) that name this ABB among their boxes. The inverse of composes on the composite. An ABB is atomic and composes nothing." },
 
         "requires": {
           "type": "array",
