@@ -5,7 +5,7 @@ different things.
 
 | File | Written by | Read by |
 |---|---|---|
-| [`.agents/skill-bindings.toml`](#skill-bindings) | You | Every skill, through its own `bin/check.mjs --json` (with `--flow` for an architecture flow) or `stage.py --doctor`, and the post-install checks |
+| [`.agents/skill-bindings.toml`](#skill-bindings) | You | Every skill, through its own `bin/check.mjs --json` (with `--flow` for an architecture flow), `stage.py --doctor` or `brief.py --doctor`, and the post-install checks |
 | [`.aaa-config.yaml`](#aaa-configyaml), optional | You, from the template the architecture skill carries | The post-install checks and the ontology validator |
 | [`foundation-workspace.yaml`](#foundation-workspaceyaml) | `scripts/seed-foundation.mjs` | Nothing yet; a record of what was seeded |
 | [Front matter](#front-matter-read-by-the-stage-flow) | The skills, or you | `/architecture stage`, `validate-frontmatter.mjs` |
@@ -24,7 +24,7 @@ Rules that apply to every key below:
 - No key has a default. A flow that needs a key that is missing stops, naming the key. A key a flow reads but does not need, when missing, means the step that needs it is reported as not done.
 - Relative paths resolve against the folder holding the bindings file, never the working directory. With the file in `.agents/`, paths start with `../`.
 - A path that is set must exist. The stage flow also rejects a key the contract does not declare.
-- The file is found by searching upward from the working directory for `.agents/skill-bindings.toml`, then `skill-bindings.toml`, taking the first. `stage.py --bindings <path>` overrides the search for the stage flow.
+- The file is found by searching upward from the working directory for `.agents/skill-bindings.toml`, then `skill-bindings.toml`, taking the first. `stage.py --bindings <path>` overrides the search for the stage flow, and `brief.py --bindings <path>` does the same for the brief flow.
 - Write the file as UTF-8 without a byte order mark. PowerShell 5.1 adds one unless you use `-Encoding ascii`.
 
 ### architecture
@@ -40,12 +40,12 @@ Rules that apply to every key below:
 | `useCaseDir` | dir | strategy | | `UC-NNN` folders. May be the same folder as `outcomeDir` |
 | `capabilityDir` | dir | capability | context, abb, stage | `CAP-NNN` folders (or `capabilityIdPattern`), with `capability-model.md` and its two CSVs |
 | `contextDir` | dir | context | abb, service | `BC-NNN` folders |
-| `abbDir` | dir | abb | sbb, stage | `ABB-NNN` folders |
-| `sbbDir` | dir | sbb | service, stage | `SBB-NNN` folders, composites included |
+| `abbDir` | dir | abb | sbb, stage, brief | `ABB-NNN` folders |
+| `sbbDir` | dir | sbb, brief | service, stage | `SBB-NNN` folders, composites included |
 | `serviceDir` | dir | service | | Service definitions, one file per service |
 | `decisionDir` | dir | | stage | Decision records, `kind: decision-record` |
 | `considerationDir` | dir | | stage | Considerations, `kind: consideration` |
-| `patternDir` | dir | | stage | Patterns, read for `realises`, `flows`, `references` and their Building Blocks tables |
+| `patternDir` | dir | | stage, brief | Patterns, read for `realises`, `flows`, `references` and their Building Blocks tables, and by the brief for `composed_by` |
 | `localPattern` | str | | stage | Regex for a model-local box id, such as `07` in `07 Gateway` |
 | `capabilityIdPattern` | str | | capability, context, abb, stage | Regex a capability id matches in full. Default `^CAP-\d{3}$` |
 | `agentProfileSchema` | file | | runtime-agent | The JSON Schema an agent profile is validated against |

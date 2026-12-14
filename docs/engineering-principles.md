@@ -51,6 +51,8 @@ The SBB page records the boundary of that chain: its ports, the modules and depl
 
 ## 4. What an agent does
 
+A Builder implements one solution building block from the packet `/architecture brief` compiles. It stops when the work needs a change to an architecture building block, a port contract, or a pattern, and that change belongs to the Architect. [Architect and Builder](architect-and-builder.md) is the split.
+
 These six rules are the procedure.
 
 <!-- engineering-rules -->

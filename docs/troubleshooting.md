@@ -83,7 +83,7 @@ The table is empty or missing, and no old `[suite.aaa-*]` table answers either. 
 
 The repository still answers the ten skills' old tables. It works for this release. Move each key named into `[suite.architecture]` and delete the old table; a key is read from only one table, and when two old tables disagree the first is used and the conflict is a second warning.
 
-#### `architecture has no flow <name>; its flows are platform, strategy, capability, context, abb, sbb, service, runtime-agent, stage, check`
+#### `architecture has no flow <name>; its flows are platform, strategy, capability, context, abb, sbb, service, runtime-agent, stage, check, specify, triage, assess, report, brief`
 
 `--flow` names a flow the skill does not have. Use one of those listed. `rung`, the stage flow's former name, still selects it. Exit code 2.
 

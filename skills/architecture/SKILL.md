@@ -1,11 +1,11 @@
 ---
 name: architecture
-description: "Author, check and assess an architecture on the architecture continuum, one flow per level: platforms, outcomes and use cases, capabilities, bounded contexts, architecture and solution building blocks, services and runtime agents, each to its standard with traceability kept; a capability's definition stage; a check of pages and registers; and the assessment of a design: specify it as data, triage it, assess it, report on it. Use when asked to create one of those artefacts (/architecture platform, strategy, capability, context, abb, sbb, service, runtime-agent), a capability's stage (/architecture stage, formerly rung), whether an architecture is compliant (/architecture check), or to specify, triage, assess or report on a design (/architecture specify, triage, assess, report). Also answers to its former names: aaa-create-platform, aaa-create-strategy, aaa-create-capability, aaa-create-context, aaa-create-abb, aaa-create-sbb, aaa-create-service, aaa-create-runtime-agent, aaa-rung, aaa-continuum."
+description: "Author, check and assess an architecture on the architecture continuum, one flow per level: platforms, outcomes and use cases, capabilities, bounded contexts, architecture and solution building blocks, services and runtime agents, each to its standard; a capability's definition stage; a check of pages and registers; and the assessment of a design: specify it as data, triage it, assess it, report on it. Use when asked to create one of those artefacts (/architecture platform, strategy, capability, context, abb, sbb, service, runtime-agent), a capability's stage (/architecture stage), whether an architecture is compliant (/architecture check), or to specify, triage, assess or report on a design (/architecture specify, triage, assess, report), or a builder brief (/architecture brief). Also answers to its former names: aaa-create-platform, aaa-create-strategy, aaa-create-capability, aaa-create-context, aaa-create-abb, aaa-create-sbb, aaa-create-service, aaa-create-runtime-agent, aaa-rung, aaa-continuum."
 license: CC-BY-4.0 AND Apache-2.0
-compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage flow. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
+compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage and brief flows. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
-  version: "0.20.1"
+  version: "0.21.0"
   last_modified: "2026-12-14"
 ---
 
@@ -28,6 +28,7 @@ This skill was ten skills, `aaa-create-platform` to `aaa-create-runtime-agent`, 
 | `/architecture service`, "a deployable service" | A runtime service that implements an SBB inside one context | [references/flows/service.md](references/flows/service.md) |
 | `/architecture runtime-agent`, "a runtime agent", "an agent profile" | An autonomous agent with tiered guardrails, scope and provenance | [references/flows/runtime-agent.md](references/flows/runtime-agent.md) |
 | `/architecture stage [CAP-NNN]` (or `rung`, its former name), "what stage is this capability at" | Read-only. Each capability's stage, per flow, and what blocks the next | [references/flows/stage.md](references/flows/stage.md) |
+| `/architecture brief SBB-NNN`, "a builder brief", "what does the builder need to implement this block" | Read-only. A scoped packet for implementing one solution building block: the block, the architecture building blocks it realises, and the patterns that govern it | [references/flows/brief.md](references/flows/brief.md) |
 | `/architecture check`, "is this compliant", `/architecture scaffold` | Read-only. Every page and register against the continuum's standards; or the layout of a new root | [references/flows/check.md](references/flows/check.md) |
 | `/architecture specify`, "turn this design into a specification", "write the design as data" | Writes only the specification. A design document turned into a design specification valid against the schema, with a list of what the document does not say. A solution design written from the pattern skill's template is translated table by table | [references/flows/specify.md](references/flows/specify.md) |
 | `/architecture triage`, "what assessment does this need", "which tier is this agent" | Read-only except for the triage record. The assessment type and risk tier, AT1 to AT4, and the plan they set | [references/flows/triage.md](references/flows/triage.md) |
@@ -44,7 +45,7 @@ Resolve the bindings first and use only the paths printed. The skill carries the
 node <skills>/architecture/bin/check.mjs --json --flow <flow>
 ```
 
-`<skills>` is the directory the skill is installed in. Run it from the workspace root. It prints each binding as an absolute path, or `null` when it is not declared, and exits non-zero when a binding the flow needs is missing or a declared path does not exist. Do not proceed on an error and do not guess a path. The stage and check flows resolve their own bindings too, as their references say.
+`<skills>` is the directory the skill is installed in. Run it from the workspace root. It prints each binding as an absolute path, or `null` when it is not declared, and exits non-zero when a binding the flow needs is missing or a declared path does not exist. Do not proceed on an error and do not guess a path. The stage, brief and check flows resolve their own bindings too, as their references say.
 
 All bindings sit in one table, `[suite.architecture]` of `.agents/skill-bindings.toml`, and paths resolve against that file's directory. The contract, with the flows that need each binding, is [inputs.toml](inputs.toml):
 
@@ -68,8 +69,8 @@ A repository that still has the old tables, `[suite.aaa-create-abb]` and the res
 1. Never invent a parent. Where a flow needs a parent that does not exist, propose it with a plausible name and create it only when the user agrees.
 2. Load the standards the flow's discovery reference names before writing anything. A copy the workspace holds wins over the skill's copy in `references/standards/`.
 3. Every artefact links back to its parent in its front matter, and the parent's inverse list is updated in the same change.
-4. The stage, check, specify, triage, assess and report flows never edit a page or a design document. They report, with the file and what to change, and write only their own output: a specification, a triage record, an assessment record, or a report and readout.
-5. A change that adds or alters source code follows [references/engineering-principles.md](references/engineering-principles.md) in the same change. Rule 4 still holds: those six flows do not edit a page.
+4. The stage, brief, check, specify, triage, assess and report flows never edit a page or a design document. They report, with the file and what to change, and write only their own output: a specification, a triage record, an assessment record, a report and readout, or a builder brief.
+5. A change that adds or alters source code follows [references/engineering-principles.md](references/engineering-principles.md) in the same change. Rule 4 still holds: those flows do not edit a page.
 
 ## Standards
 

@@ -19,7 +19,7 @@ requires_any = true
 # The tables the ten skills this one replaced were answered in. A key missing from
 # [suite.architecture] is read from them for one release, with a warning.
 legacy_suites = ["aaa-create-platform", "aaa-create-strategy", "aaa-create-capability", "aaa-create-context", "aaa-create-abb", "aaa-create-sbb", "aaa-create-service", "aaa-create-runtime-agent", "aaa-rung", "aaa-continuum"]
-flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "stage", "check", "specify", "triage", "assess", "report"]
+flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "stage", "check", "specify", "triage", "assess", "report", "brief"]
 
 # A flow's former name, which still selects it.
 [inputs.flow_aliases]
@@ -78,15 +78,15 @@ description = """Where bounded context folders are created, one per BC-NNN; read
 
 [inputs.options.abbDir]
 type = "dir"
-flows = ["abb", "sbb", "stage"]
+flows = ["abb", "sbb", "stage", "brief"]
 required_by = ["abb"]
-description = """Where ABB folders are created, one per ABB-NNN; read by the SBB flow for the ABB it realises, and by the stage flow."""
+description = """Where ABB folders are created, one per ABB-NNN; read by the SBB flow for the ABB it realises, by the stage flow, and by the brief flow for the parent pages."""
 
 [inputs.options.sbbDir]
 type = "dir"
-flows = ["sbb", "service", "stage"]
-required_by = ["sbb"]
-description = """Where SBB folders are created, one per SBB-NNN; read by the service flow for the SBB it implements, and by the stage flow."""
+flows = ["sbb", "service", "stage", "brief"]
+required_by = ["sbb", "brief"]
+description = """Where SBB folders are created, one per SBB-NNN; read by the service flow for the SBB it implements, by the stage flow, and by the brief flow, which cannot run without it."""
 
 [inputs.options.serviceDir]
 type = "dir"
@@ -106,8 +106,8 @@ description = """Considerations (CN-NNN), searched recursively by the stage flow
 
 [inputs.options.patternDir]
 type = "dir"
-flows = ["stage"]
-description = """Architecture patterns and reference architectures, with realises: [CAP-NNN] (or ids matching capabilityIdPattern) in their front matter, searched recursively by the stage flow."""
+flows = ["stage", "brief"]
+description = """Architecture patterns and reference architectures, with realises: [CAP-NNN] (or ids matching capabilityIdPattern) in their front matter, searched recursively by the stage flow and by the brief flow for the patterns a solution building block names in composed_by."""
 
 [inputs.options.localPattern]
 type = "str"
