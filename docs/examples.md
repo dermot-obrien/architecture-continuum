@@ -12,6 +12,7 @@ Each standard carries a worked example the skills compare their output against.
 | `standards/building-blocks/architecture-building-blocks/example-requires/` | Five ABBs (`ABB-010` to `ABB-014`) whose `requires` lists form a dependency graph, for gap analysis | [/architecture abb](skills/architecture/abb.md), [/architecture stage](skills/architecture/stage.md) |
 | `standards/building-blocks/solution-building-blocks/example/` | A simple SBB mapping each ABB component to a product, with its diagrams | [/architecture sbb](skills/architecture/sbb.md) |
 | `standards/building-blocks/solution-building-blocks/example-composite/` | A composite SBB with parts, ports and connectors (`index.md`), and the C4 System Context view of the same system from outside (`c4-context.md`) | [/architecture sbb](skills/architecture/sbb.md) |
+| `standards/exemplars/` | Finished pages in the current form, each folder with its draw.io diagram, SVG, risks and controls views and scenario walkthrough: ABB-952 Activity lease, SBB-951 Branch activity lease (which realises it), AP-951 Dispatch and RA-951 Components in use, from an invented task dispatcher, with the bindings and the neutral palette they are drawn in | [/architecture abb](skills/architecture/abb.md), [/architecture sbb](skills/architecture/sbb.md) |
 | `standards/ontology/example-identity-platform.json` | One platform described in the modernisation ontology: capabilities, components, changes and milestones | [Ontology](ontology.md) |
 
 ## The foundation seed

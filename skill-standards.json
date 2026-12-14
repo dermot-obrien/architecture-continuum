@@ -16,6 +16,8 @@
       "standards/building-blocks/solution-building-blocks/standard-sbb-document.md",
       "standards/building-blocks/standard-building-block-calibration.md",
       "standards/building-blocks/standard-building-block-document.md",
+      "standards/building-blocks/standard-code-profiles.md",
+      "standards/exemplars/",
       "standards/building-blocks/standard-c4-context-diagram.md",
       "standards/capabilities/standard-capability-diagram.md",
       "standards/capabilities/standard-capability-document.md",
@@ -39,6 +41,10 @@
       {
         "from": "docs/continuum.md",
         "to": "references/continuum.md"
+      },
+      {
+        "from": "docs/engineering-principles.md",
+        "to": "references/engineering-principles.md"
       },
       {
         "from": "docs/organisation-criteria.md",

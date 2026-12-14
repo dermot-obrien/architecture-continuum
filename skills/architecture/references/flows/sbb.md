@@ -107,11 +107,11 @@ When internal structure is useful, retain Composition immediately after Ports an
 local id in the table; list the lines between parts and ports in an Internal Connections table;
 show Ports on the boundary using simple boxes, not UML notation, provided ports dark and
 required ports white, each labelled with its name only. Show the components view straight after the Summary (between deck:skip tags, so
-the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example.
+the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example. Compare the page and its folder against the shipped exemplar [SBB-951](../standards/exemplars/sbb/SBB-951/index.md), which realises [ABB-952](../standards/exemplars/abb/ABB-952/index.md) and names its parts' code ([exemplars](../standards/exemplars/README.md)).
 Use the model skill to extract, emit, arrange and validate the
 diagram, which carries a generated key. On later changes use `sync`, not `emit --force`, then validate and render
 `components.svg` with its render record. Do not invent connectors or claim their delegation
-is checked. When no composition is needed, remove that section, its model declaration, its composition deck tags
+is checked. When the SBB is built rather than bought and its parts are code, add the Kind, Realises, Code and Tests columns to the Parts table and the `code` block to front matter, as the building block document standard, section 7, sets out: one `composition` part, every port delegated to an adapter, every adapter joined to its interface by an `implements` connection, and code references in the scheme of the code profile named by `code.language` (the code profiles standard). Claim in `code.level` only the conformance level that holds. Read the code to fill the references; never invent a symbol. When no composition is needed, remove that section, its model declaration, its composition deck tags
 and the components view after the Summary.
 
 ### Step 3: deck

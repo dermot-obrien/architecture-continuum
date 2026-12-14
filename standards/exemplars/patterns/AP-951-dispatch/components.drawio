@@ -1,0 +1,202 @@
+<mxfile host="model-skill" type="device" compressed="false">
+  <diagram id="p-dispatch" name="Dispatch">
+    <mxGraphModel dx="1422" dy="798" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" background="#F8FAFC" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" value="Structure" parent="0" />
+        <mxCell id="controls-layer" value="Controls" parent="0" visible="0" />
+        <mxCell id="risks-layer" value="Risks" parent="0" visible="0" />
+        <object id="ABB-951" label="ABB-951&#10;Dispatch engine" abb_id="ABB-951" pattern="Runtime" kind="logical" role_in_this_pattern="Finds eligible work and runs the worker and broker loops" source="loose">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="1000" y="334" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-952" label="ABB-952&#10;Activity lease" abb_id="ABB-952" pattern="Runtime" kind="logical" role_in_this_pattern="Exclusive claim on one activity" source="AP-952">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="1000" y="80" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-953" label="ABB-953&#10;Context broker" abb_id="ABB-953" pattern="Shared control" kind="logical" role_in_this_pattern="Decides whether a worker may read or change a context" source="AP-954">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="80" y="334" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-954" label="ABB-954&#10;Worker" abb_id="ABB-954" pattern="Runtime" kind="logical" role_in_this_pattern="Executes one leased activity and does not land it" source="AP-952">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="540" y="334" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-955" label="ABB-955&#10;Integrator" abb_id="ABB-955" pattern="Runtime" kind="logical" role_in_this_pattern="The only principal that enqueues landings for one repository" source="AP-953">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="540" y="588" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-956" label="ABB-956&#10;Context registry" abb_id="ABB-956" pattern="Shared control" kind="logical" role_in_this_pattern="The bound list of real target repositories and the policy on each" source="AP-954">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="80" y="588" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-957" label="ABB-957&#10;Credential vending" abb_id="ABB-957" pattern="Shared control" kind="logical" role_in_this_pattern="A short-lived credential for one admitted action" source="AP-954">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="540" y="80" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-958" label="ABB-958&#10;Assurance catalog" abb_id="ABB-958" pattern="Shared control" kind="logical" role_in_this_pattern="Risks, controls, and the assessment that is their context" source="AP-955">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="80" y="80" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-959" label="ABB-959&#10;Work record" abb_id="ABB-959" pattern="Runtime" kind="logical" role_in_this_pattern="The work item, its activities, and its tasks" source="AP-952">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;dashed=1;dashPattern=6 4;fontColor=#1F2A3D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="1000" y="588" width="230" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-951-port-P01" label="01" box_port="P01" direction="provided" side="left">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-951">
+            <mxGeometry x="-9" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-951-port-P02" label="02" box_port="P02" direction="required" side="bottom">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-951">
+            <mxGeometry x="106" y="76" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-954-port-P04" label="04" box_port="P04" direction="required" side="right">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-954">
+            <mxGeometry x="221" y="48" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-954-port-P05" label="05" box_port="P05" direction="required" side="right">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-954">
+            <mxGeometry x="221" y="20" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-954-port-P01" label="01" box_port="P01" direction="provided" side="bottom">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-954">
+            <mxGeometry x="106" y="76" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-954-port-P07" label="07" box_port="P07" direction="required" side="top">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-954">
+            <mxGeometry x="106" y="-8" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-952-port-P01" label="01" box_port="P01" direction="provided" side="left">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-952">
+            <mxGeometry x="-9" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-955-port-P02" label="02" box_port="P02" direction="required" side="top">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-955">
+            <mxGeometry x="106" y="-8" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-955-port-P03" label="03" box_port="P03" direction="required" side="left">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-955">
+            <mxGeometry x="-9" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-955-port-P01" label="01" box_port="P01" direction="provided" side="right">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-955">
+            <mxGeometry x="221" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-956-port-P01" label="01" box_port="P01" direction="provided" side="right">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-956">
+            <mxGeometry x="221" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-953-port-P02" label="02" box_port="P02" direction="required" side="bottom">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-953">
+            <mxGeometry x="106" y="76" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-953-port-P01" label="01" box_port="P01" direction="provided" side="right">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-953">
+            <mxGeometry x="221" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-953-port-P03" label="03" box_port="P03" direction="required" side="top">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-953">
+            <mxGeometry x="106" y="-8" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-957-port-P02" label="02" box_port="P02" direction="required" side="left">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-957">
+            <mxGeometry x="-9" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-957-port-P01" label="01" box_port="P01" direction="provided" side="bottom">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-957">
+            <mxGeometry x="106" y="76" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-959-port-P01" label="01" box_port="P01" direction="provided" side="top">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-959">
+            <mxGeometry x="106" y="-8" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-959-port-P06" label="06" box_port="P06" direction="required" side="left">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-959">
+            <mxGeometry x="-9" y="34" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ABB-958-port-P01" label="01" box_port="P01" direction="provided" side="bottom">
+          <mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="ABB-958">
+            <mxGeometry x="106" y="76" width="18" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-01" label="activity id" iface_id="IF-01" source_port="P01" target_port="P04">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-951-port-P01" target="ABB-954-port-P04">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-02" label="lease" iface_id="IF-02" source_port="P01" target_port="P05">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-952-port-P01" target="ABB-954-port-P05">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-03" label="branch ref" iface_id="IF-03" source_port="P01" target_port="P02">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-954-port-P01" target="ABB-955-port-P02">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-04" label="policy" iface_id="IF-04" source_port="P01" target_port="P03">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-956-port-P01" target="ABB-955-port-P03">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-05" label="policy" iface_id="IF-05" source_port="P01" target_port="P02">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-956-port-P01" target="ABB-953-port-P02">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-06" label="decision" iface_id="IF-06" source_port="P01" target_port="P02">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-953-port-P01" target="ABB-957-port-P02">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-07" label="credential" iface_id="IF-07" source_port="P01" target_port="P07">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-957-port-P01" target="ABB-954-port-P07">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-08" label="activity list" iface_id="IF-08" source_port="P01" target_port="P02">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-959-port-P01" target="ABB-951-port-P02">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-09" label="control ids" iface_id="IF-09" source_port="P01" target_port="P03">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-958-port-P01" target="ABB-953-port-P03">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IF-10" label="landing record" iface_id="IF-10" source_port="P01" target_port="P06">
+          <mxCell style="html=1;strokeColor=#2F3B4C;strokeWidth=3;startArrow=block;endArrow=none;fontSize=14;labelBackgroundColor=#F8FAFC;fontColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ABB-955-port-P01" target="ABB-959-port-P06">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ctl-c-01-abb-005" label="C-01" control_id="C-01" applies_to="ABB-955" tooltip="C-01 Combination test before the default branch moves. A candidate is tested with everything already accepted to land ahead of it."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="718" y="661" width="48" height="22" as="geometry" /></mxCell></object><object id="ctl-c-02-abb-005" label="C-02" control_id="C-02" applies_to="ABB-955" tooltip="C-02 One enqueue principal per target repository. One integrator per target repository is the only principal that enqueues a landing."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="666" y="661" width="48" height="22" as="geometry" /></mxCell></object><object id="ctl-c-04-abb-001" label="C-04" control_id="C-04" applies_to="ABB-951" tooltip="C-04 Worker delivery loop. Delivery runs through the engine's worker loop."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="1178" y="407" width="48" height="22" as="geometry" /></mxCell></object><object id="ctl-c-04-abb-004" label="C-04" control_id="C-04" applies_to="ABB-954" tooltip="C-04 Worker delivery loop. Delivery runs through the engine's worker loop."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="718" y="407" width="48" height="22" as="geometry" /></mxCell></object><object id="ctl-c-14-abb-003" label="C-14" control_id="C-14" applies_to="ABB-953" tooltip="C-14 Default deny for live write. No write credential is issued until the context is admitted."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="258" y="407" width="48" height="22" as="geometry" /></mxCell></object><object id="ctl-c-14-abb-007" label="C-14" control_id="C-14" applies_to="ABB-957" tooltip="C-14 Default deny for live write. No write credential is issued until the context is admitted."><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1F2A37;strokeColor=#1F2A37;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="controls-layer"><mxGeometry x="718" y="153" width="48" height="22" as="geometry" /></mxCell></object><object id="risk-lr-01-abb-004" label="LR-01" local_risk_id="LR-01" applies_to="ABB-954" tooltip="LR-01 Two changes that each pass on their own can still break the tree when they land together"><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="773" y="323" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-01-abb-005" label="LR-01" local_risk_id="LR-01" applies_to="ABB-955" tooltip="LR-01 Two changes that each pass on their own can still break the tree when they land together"><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="773" y="577" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-02-abb-001" label="LR-02" local_risk_id="LR-02" applies_to="ABB-951" tooltip="LR-02 Delivery can run outside any path the engine enforces, so each worker chooses its own order"><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="1233" y="323" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-02-abb-004" label="LR-02" local_risk_id="LR-02" applies_to="ABB-954" tooltip="LR-02 Delivery can run outside any path the engine enforces, so each worker chooses its own order"><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="773" y="349" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-03-abb-003" label="LR-03" local_risk_id="LR-03" applies_to="ABB-953" tooltip="LR-03 A worker can change a repository that was not on its approved list"><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="313" y="323" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-03-abb-006" label="LR-03" local_risk_id="LR-03" applies_to="ABB-956" tooltip="LR-03 A worker can change a repository that was not on its approved list"><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="313" y="577" width="53" height="22" as="geometry" /></mxCell></object><object id="risk-lr-03-abb-007" label="LR-03" local_risk_id="LR-03" applies_to="ABB-957" tooltip="LR-03 A worker can change a repository that was not on its approved list"><mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="risks-layer"><mxGeometry x="773" y="69" width="53" height="22" as="geometry" /></mxCell></object><mxCell id="lyr-S1" value="S1 A finished activity is landed by the integrator" parent="0" visible="0" /><object id="S1-badge-1" label="1" scenario="S1" step="1" at="ABB-951" at_box="1000,334,230,84"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="985" y="319" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-1" label="1" scenario="S1" step="1" iface_id="IF-01" from="ABB-951" to="ABB-954" at_box="1000,334,230,84|540,334,230,84"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;" edge="1" parent="lyr-S1" source="ABB-951" target="ABB-954"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-2" label="2" scenario="S1" step="2" at="ABB-954" at_box="540,334,230,84"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="525" y="319" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-2" label="2" scenario="S1" step="2" iface_id="IF-02" from="ABB-954" to="ABB-952" at_box="540,334,230,84|1000,80,230,84"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;" edge="1" parent="lyr-S1" source="ABB-954" target="ABB-952"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-3" label="3" scenario="S1" step="3" at="ABB-954" at_box="540,334,230,84"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="561" y="319" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-3" label="3" scenario="S1" step="3" iface_id="IF-07" from="ABB-954" to="ABB-957" at_box="540,334,230,84|540,80,230,84"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;" edge="1" parent="lyr-S1" source="ABB-954" target="ABB-957"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-4" label="4" scenario="S1" step="4" at="ABB-954" at_box="540,334,230,84"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="597" y="319" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-4" label="4" scenario="S1" step="4" iface_id="IF-03" from="ABB-954" to="ABB-955" at_box="540,334,230,84|540,588,230,84"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;" edge="1" parent="lyr-S1" source="ABB-954" target="ABB-955"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-5" label="5" scenario="S1" step="5" at="ABB-955" at_box="540,588,230,84"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="525" y="573" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-5" label="5" scenario="S1" step="5" iface_id="IF-04" from="ABB-955" to="ABB-956" at_box="540,588,230,84|80,588,230,84"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;" edge="1" parent="lyr-S1" source="ABB-955" target="ABB-956"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="S1-badge-6" label="6" scenario="S1" step="6" at="ABB-955" at_box="540,588,230,84"><mxCell style="ellipse;whiteSpace=wrap;html=1;fillColor=#C25B54;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="lyr-S1"><mxGeometry x="561" y="573" width="30" height="30" as="geometry" /></mxCell></object><object id="S1-flow-6" label="6" scenario="S1" step="6" iface_id="IF-10" from="ABB-955" to="ABB-959" at_box="540,588,230,84|1000,588,230,84"><mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#C25B54;" edge="1" parent="lyr-S1" source="ABB-955" target="ABB-959"><mxGeometry relative="1" as="geometry" /></mxCell></object><object id="key-panel" label="" model_key="1"><mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DEDEDE;" vertex="1" parent="1"><mxGeometry x="80" y="712" width="1326" height="44" as="geometry" /></mxCell></object><object id="key-title" label="KEY" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;fontStyle=1;fontColor=#202A36;" vertex="1" parent="1"><mxGeometry x="96" y="722" width="40" height="24" as="geometry" /></mxCell></object><object id="key-swatch-node-group-runtime-logical" label="" model_key="1"><mxCell style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;dashed=1;dashPattern=6 4;fontSize=1;" vertex="1" parent="1"><mxGeometry x="152" y="724" width="34" height="20" as="geometry" /></mxCell></object><object id="key-label-node-group-runtime-logical" label="Runtime, no SBB selected yet" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="194" y="722" width="208" height="24" as="geometry" /></mxCell></object><object id="key-swatch-node-group-shared-control-logical" label="" model_key="1"><mxCell style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;fontColor=#1F2A3D;dashed=1;dashPattern=6 4;fontSize=1;" vertex="1" parent="1"><mxGeometry x="426" y="724" width="34" height="20" as="geometry" /></mxCell></object><object id="key-label-node-group-shared-control-logical" label="Shared control, no SBB selected yet" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="468" y="722" width="257" height="24" as="geometry" /></mxCell></object><object id="key-swatch-connection-main" label="" model_key="1"><mxCell style="shape=line;html=1;strokeWidth=3;strokeColor=#2F3B4C;" vertex="1" parent="1"><mxGeometry x="749" y="724" width="34" height="20" as="geometry" /></mxCell></object><object id="key-arrow-connection-main" label="" model_key="1"><mxCell style="triangle;html=1;direction=east;fillColor=#2F3B4C;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="783" y="728" width="10" height="12" as="geometry" /></mxCell></object><object id="key-label-connection-main" label="Connection" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="801" y="722" width="82" height="24" as="geometry" /></mxCell></object><object id="key-swatch-port-provided" label="01" model_key="1"><mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#2F3B4C;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="908" y="726" width="18" height="16" as="geometry" /></mxCell></object><object id="key-label-port-provided" label="Offered integration point" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="949" y="722" width="187" height="24" as="geometry" /></mxCell></object><object id="key-swatch-port" label="01" model_key="1"><mxCell style="rounded=0;spacing=0;spacingTop=0;spacingBottom=0;spacingLeft=0;spacingRight=0;whiteSpace=wrap;html=1;resizable=0;points=[];fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1161" y="726" width="18" height="16" as="geometry" /></mxCell></object><object id="key-label-port" label="Needed integration point" model_key="1"><mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1"><mxGeometry x="1202" y="722" width="180" height="24" as="geometry" /></mxCell></object></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

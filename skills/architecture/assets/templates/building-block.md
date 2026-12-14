@@ -19,6 +19,12 @@ building_block:
   short_name: "<abbreviation>"
   category: "<domain category>"
 realises: ["<ABB-NNN>"]                   # SBB only: coverage is in ABB Traceability
+# SBB only, when its parts are code (Building Block Document Standard, section 7):
+# code:
+#   language: python          # the code profile: python, java
+#   repository: "."           # or the URL of the repository holding the code
+#   root: src                 # optional; the profile's default otherwise
+#   level: 1                  # optional; conformance level claimed, 1 to 3
 # When Internals is present:
 # model:
 #   diagram: components.drawio
@@ -98,12 +104,16 @@ name and description in a simple box inside a plain boundary. Each integration p
 the boundary side it faces, with its name beside it and no direction in the label: a provided
 integration point is filled dark with white digits, a needed integration point white. The model skill draws a key
 along the bottom. Parts are not independently deployable building blocks. The diagram owns
-layout. Do not invent relationships between parts. ABB-124 AI Agent is the worked example. -->
+layout. Do not invent relationships between parts. ABB-124 AI Agent is the worked example; references/standards/exemplars/ holds ABB-952 and SBB-951 in this form, with their diagrams and views. -->
 
 <One paragraph: what the parts are, that components.drawio, shown after the Summary, is the validated view of the ports, parts and internal connections, and which overlays (scenarios, risks, controls) are drawn on it.>
 
 <!-- ABB: Part, Description, Feature (the feature each part realises).
-SBB: Part, Description, Technology, Vendor. -->
+SBB: Part, Description, Technology, Vendor.
+SBB whose parts are code (standard section 7): Part, Description, Kind, Realises, Technology, Code, Tests.
+Kind is interface, adapter, domain or composition. Realises is the ABB part (ABB-NNN 02). Code and Tests
+are code references in the profile's scheme, such as `py:package.module:Symbol` or `java:package.Type`.
+Record each adapter's interface as a secondary connection labelled implements, from the adapter to the interface. -->
 
 | Part | Description | Feature |
 |---|---|---|
