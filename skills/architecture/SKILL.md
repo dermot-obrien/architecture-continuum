@@ -5,8 +5,8 @@ license: CC-BY-4.0 AND Apache-2.0
 compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage flow. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
-  version: "0.17.0"
-  last_modified: "2026-12-12"
+  version: "0.20.0"
+  last_modified: "2026-12-14"
 ---
 
 # Architecture
@@ -69,9 +69,10 @@ A repository that still has the old tables, `[suite.aaa-create-abb]` and the res
 2. Load the standards the flow's discovery reference names before writing anything. A copy the workspace holds wins over the skill's copy in `references/standards/`.
 3. Every artefact links back to its parent in its front matter, and the parent's inverse list is updated in the same change.
 4. The stage, check, specify, triage, assess and report flows never edit a page or a design document. They report, with the file and what to change, and write only their own output: a specification, a triage record, an assessment record, or a report and readout.
+5. A change that adds or alters source code follows [references/engineering-principles.md](references/engineering-principles.md) in the same change. Rule 4 still holds: those six flows do not edit a page.
 
 ## Standards
 
-The skill's copies, written from the continuum's `standards/` and checked against it in CI, are in [references/standards/](references/standards/). Each create flow's own list, with the order a workspace copy is preferred in, is in `references/discovery/<flow>.md`. The continuum itself is described in [references/continuum.md](references/continuum.md), and the framework-level traceability checks in [references/traceability.md](references/traceability.md).
+The skill's copies, written from the continuum's `standards/` and checked against it in CI, are in [references/standards/](references/standards/). Each create flow's own list, with the order a workspace copy is preferred in, is in `references/discovery/<flow>.md`. The continuum itself is described in [references/continuum.md](references/continuum.md), the code-to-architecture engineering playbook in [references/engineering-principles.md](references/engineering-principles.md), and the framework-level traceability checks in [references/traceability.md](references/traceability.md).
 
-An ABB and an SBB are written in one form, the [Building Block Document Standard](references/standards/building-blocks/standard-building-block-document.md): unnumbered sections, the same port identifiers, and a `## Summary` that a decision pack prints in place of the document. The template both flows start from is [assets/templates/building-block.md](assets/templates/building-block.md). An optional Composition after Ports uses the model skill to keep simple-box parts and boundary ports in sync with draw.io, and the markdown-deck skill builds slides from the tagged document. A catalogue-level box in a pattern is a building block; a part is internal to one building block.
+An ABB and an SBB are written in one form, the [Building Block Document Standard](references/standards/building-blocks/standard-building-block-document.md): unnumbered sections, the same port identifiers, and a `## Summary` that a decision pack prints in place of the document. The template both flows start from is [assets/templates/building-block.md](assets/templates/building-block.md), and [references/standards/exemplars/](references/standards/exemplars/README.md) holds finished pages to compare against: ABB-952 and SBB-951 for blocks, AP-951 and RA-951 for patterns, each with its diagram, risks and controls views and scenario walkthrough. Diagrams are drawn in palette roles, never an organisation's colours: [references/standards/exemplars/palette.toml](references/standards/exemplars/palette.toml) is the neutral palette, and a workspace names its own palette file in its binding's `[palette] file` (the model skill's house style). An optional Composition after Ports uses the model skill to keep simple-box parts and boundary ports in sync with draw.io, and the markdown-deck skill builds slides from the tagged document. A catalogue-level box in a pattern is a building block; a part is internal to one building block. A built SBB may name each part's code, kind and tests (section 7), with references resolved by the [Code Profiles Standard](references/standards/building-blocks/standard-code-profiles.md) for Python or Java.

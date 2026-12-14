@@ -1,0 +1,73 @@
+bindingsVersion = "1.0"
+
+# The bindings the exemplars were generated and validated with: the tables of a building
+# block (Internals) and of a pattern (Building Blocks, Connections), the scenarios, risks
+# and controls, the house style and the palette they are drawn in.
+
+[model]
+node_id_attrs = ["abb_id", "sbb_id"]
+edge_id_attr = "iface_id"
+group_attr = "pattern"
+local_pattern = '[0-9]{1,3}'
+
+[[markdown.tables]]
+section = "Building Blocks"
+entity = "node"
+id_pattern = '(ABB|SBB)-[0-9]{3}'
+columns = { id = "Building Block", label = "Building Block", group = "Group", kind = "Kind" }
+
+# A pattern's connections, as in the pattern template: each names the integration point it
+# uses at each end (Provider integration point, Consumer integration point), so a line
+# attaches to the point rather than to the box. Kind secondary draws an identity flow dashed.
+[[markdown.tables]]
+section = "Connections"
+entity = "edge"
+id_pattern = '(IF-[0-9]{2}|ABB-[0-9]{3}|SBB-[0-9]{3})'
+columns = { id = "Connection", source = "Provider", target = "Consumer", label = "Payload" }
+
+# A building block's own parts, as in the ABB-124 exemplar: local ids (01 Name), drawn inside
+# one boundary with its integration points (model.kind: composite-structure).
+[[markdown.tables]]
+section = "Internals"
+entity = "node"
+columns = { id = "Part", label = "Part", description = "Description" }
+
+[markdown.scenarios]
+section = "Scenarios"
+heading_pattern = '^(S[0-9]+)\b[\s:.-]*(.*)$'
+columns = { step = "Step", actor = "Actor", action = "Action", edge = "Connection|Interface", target = "Target" }
+
+# Controls are register ids (C-04) or local (LC-01); Enforcement point names the parts,
+# integration points and features each is enforced at. Risks are local (LR-01).
+[markdown.controls]
+section = "Controls and Guardrails"
+id_pattern = 'C-[0-9]{2,3}'
+local_pattern = 'LC-[0-9]{2}'
+columns = { id = "Control", name = "Description", applies = "Enforcement point", mitigates = "Mitigates" }
+
+[markdown.risks]
+section = "Risks"
+local_pattern = 'LR-[0-9]{2}'
+columns = { id = "Risk", name = "Description", applies = "Arises at", source = "Source", controls = "Controls" }
+
+
+[palette]
+file = "palette.toml"
+
+[style]
+key_part = "Part"
+key_port_provided = "Offered integration point"
+key_port_required = "Needed integration point"
+key_composite_edge_request = "Call and its response"
+key_composite_edge_flow = "One-way runtime flow"
+key_composite_edge_secondary = "Declared binding, not a call"
+
+# A pattern's boxes coloured by group, in palette roles: runtime against shared control.
+# A logical box in a group is still drawn dashed: an ABB with no SBB selected yet.
+node_group_runtime = "rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor={primary_fill};strokeColor={primary_stroke};fontColor=#1F2A3D;fontSize=14;"
+node_group_shared_control = "rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor={secondary_fill};strokeColor={secondary_stroke};fontColor=#1F2A3D;fontSize=14;"
+key_group_runtime = "Runtime"
+key_group_shared_control = "Shared control"
+key_logical = "ABB, no SBB selected yet"
+key_group_runtime_logical = "Runtime, no SBB selected yet"
+key_group_shared_control_logical = "Shared control, no SBB selected yet"
