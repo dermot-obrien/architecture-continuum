@@ -18,9 +18,9 @@ Author the level that is missing, and stop when the next level would be code.
 | A capability | `/architecture capability` | The capability is in the model, with its level and its parent |
 | A bounded context | `/architecture context` | The context has its language, and it names the capabilities it realises |
 | A technology-neutral responsibility | `/architecture abb` | The architecture building block has its ports, and it names the context and the capabilities |
-| Blocks working together, products not yet chosen | The pattern skill, type architecture pattern (`AP-NNN`) | Every box is a local role or an architecture building block, and the scenarios walk the ports |
-| The same arrangement with products chosen | The pattern skill, type reference architecture (`RA-NNN`) | Every box is a solution building block or a named technology |
-| Participants that are not yet catalogued blocks | The pattern skill, type collaboration (`CL-NNN`) | The page says who works together, and it does not pretend the boxes are building blocks |
+| Blocks working together, products not yet chosen | The pattern skill, type architecture pattern (`AP-NNN`) | Every box is a local role, an architecture building block, or an architecture pattern, and the scenarios walk the ports |
+| The same arrangement with products chosen | The pattern skill, type reference architecture (`RA-NNN`) | Every box is a local role, a solution building block, or a reference architecture |
+| Architecture building blocks, solution building blocks, named technologies, or pattern types together | The pattern skill, type collaboration (`CL-NNN`) | The page arranges those. A named technology is written in the document and has no catalogue identifier |
 | One consumer's instantiation | The pattern skill, type solution architecture (`SA-NNN`) | It names the reference architectures it instantiates |
 | A block that can be built | `/architecture sbb` | Technologies are chosen, and the ports keep the architecture building block's identifiers |
 | A design that will be assessed | `/architecture specify` | The specification validates, and every gap is a question you will answer, not a guess |

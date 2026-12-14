@@ -61,7 +61,7 @@
           }
         },
         "realised_by_services":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
-        "composed_by":           { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/solutionArchitectureId" } ] }, "uniqueItems": true, "description": "The composites (reference architectures, solution architectures, legacy architecture patterns) that name this SBB among their boxes. The inverse of composes on the composite. An SBB is atomic and composes nothing; a composite SBB's internal structure is its parts, not composes." },
+        "composed_by":           { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/collaborationId" } ] }, "uniqueItems": true, "description": "The patterns that name this SBB among their boxes: a reference architecture or a collaboration. The inverse of composes on that pattern. An SBB is atomic and composes nothing; a composite SBB's internal structure is its parts, not composes." },
 
         "technologies": {
           "type": "array",
