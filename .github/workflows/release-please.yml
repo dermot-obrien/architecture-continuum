@@ -52,7 +52,7 @@ jobs:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
-          # develop is the default branch (Git Flow); releases are cut on main only.
+          # Trunk-based: main is the only long-lived branch, and releases are cut on it.
           target-branch: main
 
       # Runs after Release Please, which tags and publishes every release its own pull request
