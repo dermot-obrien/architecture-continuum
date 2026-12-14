@@ -558,12 +558,21 @@ export function check(config, modules) {
     }
   }
 
-  // --- patterns (unified: PAT-NNN and legacy AP/RA/CL/SA; solution architectures still bind primary_ra in realises_ras)
+  // --- the two kinds of pattern document
   for (const p of pages.filter((p) => p.kind === "pattern")) {
+    for (const t of targetsOf(p.fm, "implements")) {
+      const q = byId.get(t);
+      if (q && !(q.kind === "pattern" && q.fm.pattern_type === "architecture-pattern")) R.error("PAT-001", p.file, `implements ${t}, which is not an architecture pattern: a reference architecture applies architecture patterns`);
+    }
+    for (const t of targetsOf(p.fm, "implemented_by")) {
+      const q = byId.get(t);
+      if (q && !(q.kind === "pattern" && q.fm.pattern_type === "reference-architecture")) R.error("PAT-001", p.file, `implemented_by ${t}, which is not a reference architecture`);
+    }
+    // A solution architecture realises reference architectures, as an SBB realises ABBs.
     for (const field of ["primary_ra", "realises_ras"]) {
       for (const t of targetsOf(p.fm, field)) {
         const q = byId.get(t);
-        if (q && q.kind !== "pattern") R.error("PAT-002", p.file, `${field} names ${t}, which is not a pattern`);
+        if (q && !(q.kind === "pattern" && q.fm.pattern_type === "reference-architecture")) R.error("PAT-002", p.file, `${field} names ${t}, which is not a reference architecture: a solution architecture realises reference architectures only`);
       }
     }
     if (p.fm.pattern_type === "solution-architecture" && p.fm.primary_ra && !targetsOf(p.fm, "realises_ras").includes(p.fm.primary_ra)) R.error("PAT-002", p.file, `primary_ra ${p.fm.primary_ra} is not listed in realises_ras: list it there too, first`);
@@ -628,9 +637,8 @@ const SCHEMES_ROWS = [
   ["bounded-context", "BC", "BC-[0-9]{3}", "Bounded context", "solution/contexts/{id}-*/index.md", "solution/contexts.csv", "", "linked", ""],
   ["abb", "ABB", "ABB-[0-9]{3}", "Architecture building block", "solution/abbs/{id}-*/index.md", "solution/abbs.csv", "", "linked", "One C4 container each (the calibration standard)"],
   ["sbb", "SBB", "SBB-[0-9]{3}", "Solution building block", "solution/sbbs/{id}-*/index.md", "solution/sbbs.csv", "", "linked", "One C4 container each"],
-  ["pattern", "PAT", "PAT-[0-9]{3}", "Pattern (any combination of ABBs, SBBs, and nested patterns)", "solution/patterns/{id}-*/index.md", "", "", "linked", "Unified pattern series on the continuum"],
-  ["architecture-pattern", "AP", "AP-[0-9]{3}", "Legacy architecture pattern series (kept resolvable as kind pattern)", "solution/patterns/{id}-*/index.md", "", "pattern-logical", "linked", "Legacy pattern series"],
-  ["reference-architecture", "RA", "RA-[0-9]{3}", "Legacy reference architecture series (kept resolvable as kind pattern)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "Legacy pattern series"],
+  ["architecture-pattern", "AP", "AP-[0-9]{3}", "Architecture pattern (conceptual or logical; technology-agnostic)", "solution/patterns/{id}-*/index.md", "", "pattern-logical", "linked", "The continuum's series for the kind"],
+  ["reference-architecture", "RA", "RA-[0-9]{3}", "Reference architecture (physical; technology-specific; applies architecture patterns)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "The continuum's series for the kind"],
   ["collaboration", "CL", "CL-[0-9]{3}", "Collaboration (participants working together, with lighter rules than an architecture pattern)", "solution/patterns/{id}-*/index.md", "", "", "linked", "The continuum's series for the kind"],
   ["solution-architecture", "SA", "SA-[0-9]{3}", "Solution architecture (one solution for one consumer; realises reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "Three digits exactly, so NIST's unpadded SA-11 never matches"],
   ["contract", "CT", "CT-[0-9]{3}", "Contract: an interface, API, event or published artefact", "", "solution/contracts.csv", "", "off", "A row of solution/contracts.csv with no page of its own"],
@@ -726,11 +734,15 @@ patternDir       = "${relRoot}/solution/patterns"
 
 [suite.pattern]
 outputDir = "${relRoot}/solution/patterns"
-idSeries  = "PAT"
+idSeries  = "AP"
 
-[suite.pattern.types.pattern]
-label    = "Pattern"
-idSeries = "PAT"
+[suite.pattern.types.architecture-pattern]
+label    = "Architecture pattern"
+idSeries = "AP"
+
+[suite.pattern.types.reference-architecture]
+label    = "Reference architecture"
+idSeries = "RA"
 
 [suite.pattern.types.collaboration]
 label    = "Collaboration"

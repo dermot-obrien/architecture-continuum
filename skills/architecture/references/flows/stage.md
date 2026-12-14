@@ -50,9 +50,9 @@ These are the checks from the Definition Ladder Standard (section 2; this skill'
 |---|---|
 | R1 Named | The capability document has `level`; `parent` if L2 or L3 (either may sit in a nested `capability:` block instead of at the top level); a purpose, as `description` or a Purpose section; and `required_by_outcomes` or `demand_assumption` |
 | R2 Bounded | `realised_by_abbs` is non-empty; each ABB has a document that declares `requires` (an empty list is enough); and a consideration affects the capability or one of its ABBs, or the capability declares `open_questions: none` |
-| R3 Decided | Every consideration affecting the capability or its ABBs, other than withdrawn ones, is `resolved` by a decision record whose status is `accepted` or `active`; and a realising pattern has every box a catalogued ABB, SBB or pattern |
-| R4 Buildable | Every ABB is realised by an SBB whose status is `accepted` or `active`; and a realising pattern covers the concrete SBBs (physical) with a `cost-model` reference |
-| R5 Proven | A realising pattern with concrete SBBs has an `evidence` reference |
+| R3 Decided | Every consideration affecting the capability or its ABBs, other than withdrawn ones, is `resolved` by a decision record whose status is `accepted` or `active`; and a realising pattern has every box an ABB (or is already physical) |
+| R4 Buildable | Every ABB is realised by an SBB whose status is `accepted` or `active`; and a realising pattern is physical, every box an SBB, with a `cost-model` reference |
+| R5 Proven | A physical realising pattern has an `evidence` reference |
 | R6 In service | The capability's status is `active`, and it or a realising pattern has a `runbook` reference |
 
 A pattern's abstraction is derived from the identifiers in its Building Blocks or Required Building Blocks table, by the `model` skill's rule: all local roles is conceptual, ABBs with or without local roles is logical, all SBBs is physical, anything else is mixed. Rows marked `external` or `context` in a Kind column are ignored, and an ABB or SBB id with no document counts as unknown, which makes the pattern mixed.
