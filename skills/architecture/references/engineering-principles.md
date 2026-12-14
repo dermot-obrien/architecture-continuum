@@ -21,7 +21,7 @@ These principles keep conceptual architecture (ABBs and patterns), concrete desi
 Every production behaviour is owned by one solution building block. The traceable chain is:
 
 ```text
-Pattern (composes ABBs, SBBs, and nested Patterns)
+Architecture pattern (local roles, ABBs, architecture patterns)
   └─► ABB (responsibility + technology-neutral ports)
         └─► SBB (concrete technology realisation + ports)
               └─► Code interface (Protocol / ABC / interface per SBB port)
@@ -33,7 +33,7 @@ Pattern (composes ABBs, SBBs, and nested Patterns)
 
 The SBB page records the boundary of that chain: its ports, the modules and deployable that run it, and its key classes. A helper inside a key class is not a separate link in the chain. Code references go on the SBB page. An ABB does not carry them.
 
-- A pattern may contain ABBs, SBBs, nested patterns, or any mixture of those. Say what each contained element is doing: which SBB realises an ABB, which ports connect, and which ABB choice is still open.
+- An architecture pattern arranges local roles, architecture building blocks, and architecture patterns. A reference architecture arranges local roles, solution building blocks, and reference architectures. A solution architecture is one consumer's instance of reference architectures. A collaboration is an arrangement of architecture building blocks, solution building blocks, named technologies, or any pattern type. Say what each contained element is doing: which solution building block realises an architecture building block, which ports connect, and which architecture building block choice is still open.
 - Every SBB names its implementing module or modules and the deployable service, or externally managed product, that runs it. One deployable service may realise more than one SBB.
 
 ## 2. Ports, interfaces, and exposed services

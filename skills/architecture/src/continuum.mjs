@@ -558,11 +558,11 @@ export function check(config, modules) {
     }
   }
 
-  // --- the two kinds of pattern document
+  // --- the four pattern types
   for (const p of pages.filter((p) => p.kind === "pattern")) {
     for (const t of targetsOf(p.fm, "implements")) {
       const q = byId.get(t);
-      if (q && !(q.kind === "pattern" && q.fm.pattern_type === "architecture-pattern")) R.error("PAT-001", p.file, `implements ${t}, which is not an architecture pattern: a reference architecture applies architecture patterns`);
+      if (q && !(q.kind === "pattern" && q.fm.pattern_type === "architecture-pattern")) R.error("PAT-001", p.file, `implements ${t}, which is not an architecture pattern`);
     }
     for (const t of targetsOf(p.fm, "implemented_by")) {
       const q = byId.get(t);
@@ -575,7 +575,7 @@ export function check(config, modules) {
         if (q && !(q.kind === "pattern" && q.fm.pattern_type === "reference-architecture")) R.error("PAT-002", p.file, `${field} names ${t}, which is not a reference architecture: a solution architecture realises reference architectures only`);
       }
     }
-    if (p.fm.pattern_type === "solution-architecture" && p.fm.primary_ra && !targetsOf(p.fm, "realises_ras").includes(p.fm.primary_ra)) R.error("PAT-002", p.file, `primary_ra ${p.fm.primary_ra} is not listed in realises_ras: list it there too, first`);
+    if (p.fm.pattern_type === "solution-architecture" && p.fm.primary_ra && !targetsOf(p.fm, "realises_ras").includes(p.fm.primary_ra)) R.error("PAT-002", p.file, `primary_ra ${p.fm.primary_ra} is not listed in realises_ras`);
   }
 
   // --- models: the diagram exists, and every committed view was rendered from it as it is now
@@ -637,10 +637,10 @@ const SCHEMES_ROWS = [
   ["bounded-context", "BC", "BC-[0-9]{3}", "Bounded context", "solution/contexts/{id}-*/index.md", "solution/contexts.csv", "", "linked", ""],
   ["abb", "ABB", "ABB-[0-9]{3}", "Architecture building block", "solution/abbs/{id}-*/index.md", "solution/abbs.csv", "", "linked", "One C4 container each (the calibration standard)"],
   ["sbb", "SBB", "SBB-[0-9]{3}", "Solution building block", "solution/sbbs/{id}-*/index.md", "solution/sbbs.csv", "", "linked", "One C4 container each"],
-  ["architecture-pattern", "AP", "AP-[0-9]{3}", "Architecture pattern (conceptual or logical; technology-agnostic)", "solution/patterns/{id}-*/index.md", "", "pattern-logical", "linked", "The continuum's series for the kind"],
-  ["reference-architecture", "RA", "RA-[0-9]{3}", "Reference architecture (physical; technology-specific; applies architecture patterns)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "The continuum's series for the kind"],
-  ["collaboration", "CL", "CL-[0-9]{3}", "Collaboration (participants working together, with lighter rules than an architecture pattern)", "solution/patterns/{id}-*/index.md", "", "", "linked", "The continuum's series for the kind"],
-  ["solution-architecture", "SA", "SA-[0-9]{3}", "Solution architecture (one solution for one consumer; realises reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "Three digits exactly, so NIST's unpadded SA-11 never matches"],
+  ["architecture-pattern", "AP", "AP-[0-9]{3}", "Architecture pattern (technology-agnostic; local roles, architecture building blocks, or architecture patterns)", "solution/patterns/{id}-*/index.md", "", "pattern-logical", "linked", "The continuum's series for the kind"],
+  ["reference-architecture", "RA", "RA-[0-9]{3}", "Reference architecture (technology-specific; local roles, solution building blocks, or reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "The continuum's series for the kind"],
+  ["collaboration", "CL", "CL-[0-9]{3}", "Collaboration (architecture building blocks, solution building blocks, named technologies, or any pattern type)", "solution/patterns/{id}-*/index.md", "", "", "linked", "The continuum's series for the kind"],
+  ["solution-architecture", "SA", "SA-[0-9]{3}", "Solution architecture (one consumer's instance of reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "Three digits exactly, so NIST's unpadded SA-11 never matches"],
   ["contract", "CT", "CT-[0-9]{3}", "Contract: an interface, API, event or published artefact", "", "solution/contracts.csv", "", "off", "A row of solution/contracts.csv with no page of its own"],
   ["service", "SV", "SV-[0-9]{3}", "Service (a deployable unit)", "runtime/services/{id}-*/index.md", "runtime/services.csv", "", "linked", "The page's id is the service's slug; SV-NNN is its numeric_id"],
   ["deployment-node", "DN", "DN-[0-9]{3}", "Deployment node", "", "runtime/nodes.csv", "", "off", "A row of runtime/nodes.csv"],
