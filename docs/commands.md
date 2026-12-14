@@ -5,7 +5,7 @@ Every command this repository ships, with its options as its `--help` prints the
 On macOS and Linux type `python3` where this page says `python`.
 
 - [Installing](#installing): `update-skills`, `skills.mjs`, the seeder
-- [Skill tools](#skill-tools): `stage.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
+- [Skill tools](#skill-tools): `stage.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
 - [Validation](#validation): skills, bundle, front matter
 - [Ontology tools](#ontology-tools): validate, consolidate, namespace-divergent
 - [Maintainer scripts](#maintainer-scripts)
@@ -97,6 +97,27 @@ no folder bound), `note` (latent evidence, or a capability named elsewhere with 
 
 Exit codes: 0 done, 1 `--check` found a claim above the evidence, 2 the bindings did not
 resolve.
+
+### brief.py
+
+```text
+python .agents/skills/architecture/bin/brief.py [SBB-NNN] [--workspace DIR] [--bindings BINDINGS] [--out FILE] [--doctor]
+```
+
+Compiles a scoped packet for implementing one solution building block: the block, the architecture building blocks named in `realises`, and the patterns named in `composed_by`. Read-only. `/architecture brief` runs it.
+
+| Option | Effect |
+|---|---|
+| `SBB-NNN` | The solution building block, by the `id` in its front matter. Required unless `--doctor` |
+| `--workspace DIR` | Root that source paths in the brief are relative to. Default: the working directory |
+| `--bindings BINDINGS` | The bindings file to use. Default: the nearest `.agents/skill-bindings.toml` above the workspace |
+| `--out FILE` | Write the brief to this file instead of stdout |
+| `--doctor` | Resolve the bindings, print `sbbDir`, `abbDir` and `patternDir`, and stop |
+| `--help`, `-h` | Print usage |
+
+`execution.context_scope` on the page narrows the ports, the patterns and the paths the brief includes. An empty list does not narrow anything. Warnings name an artefact that was declared and not loaded, and are printed on stderr.
+
+Exit codes: 0 the brief was written, 1 the solution building block was not found, 2 the bindings did not resolve, `sbbDir` is not bound, or no identifier was given. `--doctor` exits 2 when `sbbDir` is not bound.
 
 ### continuum.mjs
 

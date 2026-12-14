@@ -47,8 +47,28 @@
         "to": "references/engineering-principles.md"
       },
       {
+        "from": "docs/playbook.md",
+        "to": "references/playbook.md"
+      },
+      {
+        "from": "docs/playbook-architect.md",
+        "to": "references/playbook-architect.md"
+      },
+      {
+        "from": "docs/playbook-builder.md",
+        "to": "references/playbook-builder.md"
+      },
+      {
         "from": "docs/organisation-criteria.md",
         "to": "references/organisation-criteria.md"
+      },
+      {
+        "from": "docs/architect-and-builder.md",
+        "to": "references/architect-and-builder.md"
+      },
+      {
+        "from": "docs/opencode.example.json",
+        "to": "references/opencode.example.json"
       }
     ]
   }

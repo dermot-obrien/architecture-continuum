@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "plan": {
+      "description": "Architect: authors capabilities, bounded contexts, architecture building blocks, ports and patterns. Does not implement a solution building block.",
+      "model": "google/gemini-4-neon",
+      "permission": {
+        "edit": "allow",
+        "bash": "ask"
+      }
+    },
+    "build": {
+      "description": "Builder: implements one solution building block and its contract tests from the packet /architecture brief prints. Does not edit architecture pages.",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    }
+  }
+}

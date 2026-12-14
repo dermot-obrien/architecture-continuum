@@ -172,6 +172,30 @@ No other field is allowed in the block.
 
 `portfolio.state` is independent of `status`: `status` is the document's own review lifecycle (§3), `portfolio.state` what the portfolio is doing about it.
 
+### 2.10 Execution
+
+Any artefact may carry an `execution` block: who is authorised to author the page, and what a Builder may load and write when realising it. It is optional. Absent, `/architecture brief` derives the boundary from `realises`, `ports` and `composed_by`. The roles are described in [Architect and Builder](../architect-and-builder.md).
+
+```yaml
+execution:
+  authoring_role: architect          # architect | builder
+  recommended_tier: frontier         # frontier | standard | budget
+  context_scope:
+    ports: ["P01"]                   # empty means every port on the page
+    patterns: ["AP-010"]             # empty means composed_by
+    allowed_paths: ["src/orders/**", "tests/orders/**"]
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `authoring_role` | enum | `architect` or `builder`. An architecture page stays with the architect. The builder writes code inside the boundary the page names. |
+| `recommended_tier` | enum | `frontier`, `standard` or `budget`. A suggestion for the model that authors or implements the artefact. |
+| `context_scope.ports` | array of port ids | Port identifiers (`P01`, `I1`) the builder may treat as its contract. Empty means every port on the page. |
+| `context_scope.patterns` | array of strings | Pattern identifiers the builder may load. Empty means `composed_by`. |
+| `context_scope.allowed_paths` | array of strings | Repository path globs the builder may write. |
+
+No other field is allowed in the block or in `context_scope`. `context_scope.ports` and `context_scope.patterns` narrow the derived boundary. They do not add a port or a pattern the page does not already name.
+
 ---
 
 ## 3. Status Lifecycle

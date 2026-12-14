@@ -3,7 +3,7 @@ title: "Continuum Engineering Principles"
 sidebar_label: "Engineering principles"
 status: Draft
 version: "0.1"
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 author: "Dermot O'Brien"
 provenance:
   origin: ai-generated
@@ -12,7 +12,7 @@ provenance:
 
 # Continuum Engineering Principles
 
-These principles keep conceptual architecture (ABBs and patterns), concrete design (SBBs and ports), and source code aligned in both directions, whether you are adding behaviour or recording code that already exists.
+These principles keep conceptual architecture (ABBs and patterns), concrete design (SBBs and ports), and source code aligned in both directions, whether you are adding behaviour or recording code that already exists. The workflow they sit inside is the [playbook](playbook.md). The Architect authors the pages. The Builder implements one solution building block and records the trace from the code back to that page.
 
 `AGENTS.md` sends every agent here before they change code. Sections 1 to 3 are the chain. Section 4 is what you do.
 
@@ -51,11 +51,13 @@ The SBB page records the boundary of that chain: its ports, the modules and depl
 
 ## 4. What an agent does
 
+A Builder implements one solution building block from the packet `/architecture brief` compiles. It stops when the work needs a change to an architecture building block, a port contract, or a pattern, and that change belongs to the Architect. [Architect and Builder](architect-and-builder.md) is the split.
+
 These six rules are the procedure.
 
 <!-- engineering-rules -->
 1. Production behaviour is owned by one solution building block (SBB). Name the code on that SBB's page under `docs/architecture/solution/sbbs/`. Do not put a code reference on an architecture building block (ABB).
-2. When no SBB owns the behaviour, add the SBB page in the same change. When no ABB states that responsibility, add the ABB page in the same change. Add an ADR when the new block is a decision. Leave a bounded context, a capability, or a cross-cutting sub-block off the page unless the person asked for that page.
+2. When no SBB owns the behaviour, the Architect adds the SBB page, and the ABB page when no ABB states that responsibility. The Builder stops and returns that gap. Add an ADR when the new block is a decision. Leave a bounded context, a capability, or a cross-cutting sub-block off the page unless the person asked for that page.
 3. Update the SBB page in the same change when you add or change a port, an exposed endpoint, a module or deployable mapping, or a key class. A port is an Integration Points row backed by a `Protocol` or `ABC` in code. An exposed endpoint names its port, its wire contract, its handler, and its contract test. A key class is an orchestrator, a port implementation, or an adapter: an Internals part with a `py:package.module:Object` reference and the test that holds it. When the boundary is new, write the port and the key class on the SBB page before the implementation.
 4. A helper used only inside a key class the page already names gets no catalogue row and no code interface. A bug fix or refactor inside that class leaves the page unchanged when the port, the endpoint, the module mapping, and the class's responsibility are unchanged. Run the tests.
 5. Do not invent a reference, a port, or an interface the code does not have. Record a gap as a gap.
