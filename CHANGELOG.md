@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.15.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.14.0...v0.15.0) (2026-12-14)
+
+
+### Added
+
+* **architecture:** name each part's code, kind and tests on a built SBB ([#107](https://github.com/dermot-obrien/architecture-continuum/issues/107)) ([12f198e](https://github.com/dermot-obrien/architecture-continuum/commit/12f198e0c9532397fac1768cdf86ad45440627b6))
+* **architecture:** one pattern kind, PAT-NNN, and the engineering principles ([#109](https://github.com/dermot-obrien/architecture-continuum/issues/109)) ([9058b93](https://github.com/dermot-obrien/architecture-continuum/commit/9058b931667c4ba8207bc6ab0e96e6979b9dd859))
+* **architecture:** ship ABB, SBB and pattern exemplars ([#108](https://github.com/dermot-obrien/architecture-continuum/issues/108)) ([5c6af1e](https://github.com/dermot-obrien/architecture-continuum/commit/5c6af1e3f848742cfe24fa9ddc620655d89a550b))
+
 ## [0.14.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.13.2...v0.14.0) (2026-12-12)
 
 
