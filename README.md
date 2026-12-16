@@ -31,6 +31,7 @@ Each level takes its definition from the practice that owns it, and the handover
 | [Preparing a design for assessment](docs/design-author-guide.md) | For the author of a design being assessed: what the assessment reads, how to write the design specification, the blockers to clear first, and what to do with the findings |
 | [An organisation's own assessment criteria](docs/organisation-criteria.md) | For an organisation that assesses against criteria of its own: keeping its lenses, exclusions and severities in its own repository, checks a tool applies without code, and publishing its criteria register |
 | [Architecture and cybersecurity assessment](docs/architecture-and-cybersecurity.md) | For architects and security colleagues: where an architecture assessment ends and a cybersecurity assessment begins, a test for placing any control, examples, how the two meet, and what to agree |
+| [Playbook: working with SAFe](docs/playbook-safe.md) | For an organisation that runs SAFe: where each SAFe term lands on the continuum, in Delivery Planning and in AI-Assisted Work, the one name that collides (Capability), and what does not map cleanly |
 | [Architect and Builder](docs/architect-and-builder.md) | The two roles in an AI-assisted workflow, the handover a Builder receives for one solution building block, and when that work returns to the Architect |
 
 ## What the bundle holds
