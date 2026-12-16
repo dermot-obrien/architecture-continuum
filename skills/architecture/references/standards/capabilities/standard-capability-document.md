@@ -246,9 +246,10 @@ This section defines the relationship between this capability and the Architectu
 
 The capability-to-ABB relationship follows these rules:
 
-- An L3 capability and its ABB are **one-to-one**: the ABB realises the capability's technology component and no other capability's. The capability stays technology-agnostic; the ABB is how its technology need is met, not what the capability is.
-- A **capability group** lists the ABBs of its capabilities, each as `Primary`. A capability area aggregates its groups' mappings.
-- **Cross-cutting ABBs** (e.g. IAM, Observability, Governance) are each their own capability, usually in an enabling area. Other capabilities depend on them through the ABB's `requires`, not by sharing them. Mark them as `cross-cutting` in a group's mapping table to show the dependency.
+- An L3 capability and its ABB are **one-to-one**: exactly one ABB is `primary` for an L3 capability, realising its technology component, and that ABB is primary for no other capability. The capability keeps its people, process and information components and stays technology-agnostic; the ABB is how its technology need is met, not what the capability is.
+- An L3 capability's `supporting` and `cross-cutting` rows are not realisation. They record what its primary ABB depends on, and the ABB's `requires` carries the same dependency.
+- A **capability group** lists the primary ABBs of its capabilities. A capability area aggregates its groups' mappings.
+- **Cross-cutting ABBs** (e.g. IAM, Observability, Governance) are each their own capability, usually in an enabling area. Other capabilities depend on them through the ABB's `requires`, not by sharing them. Mark them as `cross-cutting` in a mapping table to show the dependency.
 - A capability that needs technology and has no ABB realisation yet is a **gap** — the architecture does not yet support this business need. A capability that needs no technology has no ABB and no gap.
 
 #### 4.2 ABB Mapping
@@ -363,7 +364,7 @@ The taxonomy is one flat registry table, not a tree of nested headings. The hier
 | **CAP-004** Name | **Primary** | Cross-cutting |
 ```
 
-Rows are ordered by level, then by identifier. `Parent ID` is `-` for an L1 capability. `Platform` is the providing Platform (`PL-NNN` and its name), `—` where the capability spans platforms. The traceability matrix has one row per capability group and one column per ABB, with each cell `Primary`, `Supporting`, `Cross-cutting` or `-`.
+Rows are ordered by level, then by identifier. `Parent ID` is `-` for an L1 capability. `Platform` is the providing Platform (`PL-NNN` and its name), `—` where the capability spans platforms. The traceability matrix has one row per L3 capability and one column per ABB, with each cell `Primary`, `Supporting`, `Cross-cutting` or `-`. A row has at most one `Primary` cell, and a column has at most one; a row with none is a gap unless the capability needs no technology.
 
 ### Derived CSVs
 

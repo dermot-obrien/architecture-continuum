@@ -6,7 +6,7 @@ sidebar_position: 0
 
 # Capability Model
 
-This is the master capability taxonomy for the architecture. It defines the complete hierarchy of capability areas (L1), capability groups (L2) and capabilities (L3) with maturity tracking. This catalogue predates the rule that an L3 capability's technology is realised by exactly one ABB: its L3 entries map to several ABBs each, and read as capability groups under the current standard. Every capability folder must have a corresponding entry here.
+This is the master capability taxonomy for the architecture. It defines the complete hierarchy of capability areas (L1), capability groups (L2) and capabilities (L3) with maturity tracking. This catalogue predates the rule that an L3 capability's technology is realised by exactly one ABB. Its L3 entries list three to six ABBs each, but most rows are `supporting` or `cross-cutting`, which are dependencies, not realisation. Ten L3 capabilities have exactly one primary ABB and already fit; twenty-two have none and are gaps awaiting their own ABB; and two ABBs are primary for two capabilities each (ABB-001 for CAP-004 and CAP-005, ABB-008 for CAP-014 and CAP-044), so either the ABB is split or the two capabilities are one ability. Every capability folder must have a corresponding entry here.
 
 Diagram views for this model live under:
 
