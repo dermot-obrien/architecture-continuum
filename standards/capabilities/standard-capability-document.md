@@ -30,16 +30,29 @@ Goal / Outcome
 Use Case
   |  requires
   v
-Capability  (L1 -> L2 -> L3)       <-- this standard
-  |  realised by
+Capability area (L1)                <-- this standard, all three levels
+  |  groups
   v
-Architecture Building Block (ABB)
+Capability group (L2)
+  |  groups
+  v
+Capability (L3)  ==  one Architecture Building Block (ABB)
   |  implemented by
   v
 Solution Building Block (SBB)
 ```
 
-Only **L3 capabilities** map directly to ABBs. L1 and L2 are organisational groupings.
+### The three levels
+
+| Level | Name | What it is |
+|---|---|---|
+| L1 | Capability area | The top-level grouping, such as Platform Foundations. A capability map draws one area per box. |
+| L2 | Capability group | A coherent set of capabilities inside an area, such as Identity and Access. Where a capability document is the unit of planning and of the definition ladder, it is usually a group. |
+| L3 | Capability | One thing the organisation can do, one-to-one with the ABB that is its technology side. |
+
+The word capability on its own means an L3 capability. Say capability area and capability group for the other two levels, so that the word keeps one meaning.
+
+An L3 capability and its ABB are one-to-one. An L3 capability is usually expressed only as its ABB, with no capability document of its own; where it has one, the document names exactly one ABB in `realised_by_abbs`. A capability group's `realised_by_abbs` lists the ABBs of its capabilities. The level codes `L1`, `L2` and `L3` are unchanged in front matter.
 
 
 ## File Structure
@@ -94,8 +107,8 @@ A metadata table immediately after the heading:
 |----------|-------|-------|
 | **Capability ID** | `CAP-NNN` | Unique identifier. Sequential numbering, zero-padded to 3 digits. |
 | **Capability Name** | Full name | Human-readable name of the capability. |
-| **Level** | `L1` / `L2` / `L3` | Position in the capability hierarchy. |
-| **Parent** | `CAP-NNN` or `—` | Parent capability ID (for L2 and L3). L1 capabilities have no parent. |
+| **Level** | `L1` / `L2` / `L3` | Position in the capability hierarchy: capability area, capability group or capability. |
+| **Parent** | `CAP-NNN` or `—` | Parent ID: the area for a group, the group for a capability. An area has no parent. |
 | **Version** | `MAJOR.MINOR.PATCH` | Semantic versioning. |
 | **Status** | `draft`| Current lifecycle status. |
 | **Platform** | Platform name | The L1 platform this capability belongs to (e.g. `Models`, `Agents`, `Governance`). |
@@ -199,7 +212,7 @@ Describe the key steps needed to move from the current maturity level to the tar
 - **<Current> → <Target>.** <What must change to advance.>
 ```
 
-This section is optional for L1 and L2 capabilities. It is REQUIRED for L3 capabilities.
+This section is optional for capability areas. It is REQUIRED for capability groups, and for an L3 capability that has a document of its own.
 
 #### 3.4 Definition Stage
 
@@ -228,9 +241,9 @@ This section defines the relationship between this capability and the Architectu
 
 The capability-to-ABB relationship follows these rules:
 
-- The relationship is **many-to-many**: a single L3 capability may be realised by multiple ABBs, and a single ABB may contribute to multiple capabilities.
-- Only **L3 capabilities** map directly to ABBs. L1 and L2 capabilities aggregate their children's mappings.
-- **Cross-cutting ABBs** (e.g. IAM, Observability, Governance) are referenced by most capabilities but are not "owned" by any single capability. Mark these as `cross-cutting` in the mapping table.
+- An L3 capability and its ABB are **one-to-one**: the ABB is the capability's technology side, and it realises no other capability.
+- A **capability group** lists the ABBs of its capabilities, each as `Primary`. A capability area aggregates its groups' mappings.
+- **Cross-cutting ABBs** (e.g. IAM, Observability, Governance) are each their own capability, usually in an enabling area. Other capabilities depend on them through the ABB's `requires`, not by sharing them. Mark them as `cross-cutting` in a group's mapping table to show the dependency.
 - A capability that has no ABB realisation yet is a **gap** — the architecture does not yet support this business need.
 
 #### 4.2 ABB Mapping
@@ -271,13 +284,13 @@ If there are no gaps, state "All technology needs are realised by the mapped ABB
 
 **Heading:** `## 5  Sub-Capabilities`
 
-For L1 and L2 capabilities only. List the child capabilities:
+For capability areas and groups only. List the child groups or capabilities. A capability with no document of its own is listed by its ABB:
 
 | Capability ID | Name | Level | Maturity |
 |---------------|------|-------|----------|
-| [CAP-NNN](../CAP-NNN/) | Name | L2 / L3 | 0–5 |
+| [CAP-NNN](../CAP-NNN/) or [ABB-NNN](../../building-blocks/architecture-building-blocks/ABB-NNN/) | Name | L2 / L3 | 0–5 |
 
-For L3 capabilities, this section is omitted.
+For an L3 capability, this section is omitted.
 
 
 ### Section 6 — Revision History
@@ -333,10 +346,10 @@ The taxonomy is one flat registry table, not a tree of nested headings. The hier
 
 ### Hierarchy rules
 
-1. Capability depth is capped at three levels: L1 -> L2 -> L3.
+1. Capability depth is capped at three levels: capability area (L1), capability group (L2), capability (L3).
 2. `CAP-NNN` identifiers are stable and non-semantic. They do not encode hierarchy.
 3. Re-parenting a capability updates `Parent ID` and links only; it does not require renumbering.
-4. Only L3 capabilities map directly to ABBs.
+4. An L3 capability is one-to-one with an ABB. A group lists its capabilities' ABBs.
 
 ## Capability-to-ABB Traceability Matrix
 
@@ -345,7 +358,7 @@ The taxonomy is one flat registry table, not a tree of nested headings. The hier
 | **CAP-004** Name | **Primary** | Cross-cutting |
 ```
 
-Rows are ordered by level, then by identifier. `Parent ID` is `-` for an L1 capability. `Platform` is the providing Platform (`PL-NNN` and its name), `—` where the capability spans platforms. The traceability matrix has one row per L3 capability and one column per ABB, with each cell `Primary`, `Supporting`, `Cross-cutting` or `-`.
+Rows are ordered by level, then by identifier. `Parent ID` is `-` for an L1 capability. `Platform` is the providing Platform (`PL-NNN` and its name), `—` where the capability spans platforms. The traceability matrix has one row per capability group and one column per ABB, with each cell `Primary`, `Supporting`, `Cross-cutting` or `-`.
 
 ### Derived CSVs
 
@@ -374,7 +387,7 @@ In the mapping CSV, coverage and scope follow the relationship by a fixed rule: 
 - **Horizontal rules:** Do not use `---` horizontal rules between sections. Markdown headings provide sufficient visual separation.
 - **Cross-references:** All links to ABBs MUST use relative folder paths (e.g. `../../building-blocks/architecture-building-blocks/ABB-001/`). All links to sibling capabilities use `../CAP-NNN/`. See the [Traceability & Hierarchy Standard](../standard-traceability.md) for full rules.
 - **Bullet lead-ins:** When a bullet starts with a bold term, follow it with a full stop and a space, not a dash. Write `**Name.** Description text.` not `**Name** — Description text.`
-- **L3 granularity:** An L3 capability should be specific enough that it maps to 1–5 ABBs. If an L3 maps to more than 5 ABBs, consider splitting it into multiple L3 capabilities. If it maps to zero ABBs, it is either a gap (document in Section 4.3) or too abstract (demote to L2 and create L3 children).
+- **Granularity:** An L3 capability maps to exactly one ABB. If a capability needs more than one, it is a capability group: make it L2 and give each ABB its own capability. If it maps to none, it is a gap (document in Section 4.3). A group usually holds one to five capabilities.
 
 
 ## AI Agent Self-Verification Checklist
@@ -386,12 +399,12 @@ Before finalising a capability document, verify:
 3. [ ] **Correct Identifier**: Does the `CAP-NNN` identifier follow the sequential order and match the folder name?
 4. [ ] **Level Correct**: Is the capability level (L1/L2/L3) consistent with its position in the hierarchy?
 5. [ ] **Parent Set**: For L2/L3 capabilities, is the parent capability ID set correctly?
-6. [ ] **ABB Mapping (L3)**: Does Section 4.2 list all ABBs that realise this capability?
+6. [ ] **ABB Mapping (L2, L3)**: Does Section 4.2 list the ABBs of every capability in this group, or the one ABB of this capability?
 7. [ ] **Gaps Documented**: Are unmet technology needs listed in Section 4.3?
 8. [ ] **Maturity Assessed**: Does Section 3.2 contain a current maturity assessment?
 9. [ ] **Taxonomy Updated**: Does the capability have a row in the registry table of `capability-model.md`, and do the derived CSVs match it?
 10. [ ] **British English**: Did you use British English spelling?
-11. [ ] **Sub-Capabilities (L1/L2)**: Does Section 5 list all child capabilities?
+11. [ ] **Sub-Capabilities (L1/L2)**: Does Section 5 list every child group or capability?
 12. [ ] **Stage Not Maturity**: If a definition stage is stated, is it kept separate from the maturity score, and does the capability sit at its lowest flow's stage?
 
 
