@@ -409,7 +409,7 @@ tier: solo | growth | scale | null   # optional cost-tier classifier
 kind: capability
 id: CAP-004
 title: "CAP-004 Identity Lifecycle Management"
-level: L1 | L2 | L3                  # required
+level: L1 | L2 | L3                  # required: capability area, capability group, capability
 parent: CAP-003 | null               # required for L2/L3; null for L1
 
 components:                          # TOGAF G189 four-component definition
@@ -425,7 +425,7 @@ maturity:
 
 provided_by_platform: PL-001         # required for L3 (L1/L2 span platforms, so optional)
 required_by_outcomes: [OC-001, OC-002]
-realised_by_abbs: [ABB-001, ABB-003]   # recommended; an unrealised L3 capability is a gap, not an error
+realised_by_abbs: [ABB-001, ABB-003]   # recommended: a group lists its capabilities' ABBs; an L3 capability names exactly one
 gaps: ["Continuous Access Evaluation not yet implemented"]
 
 # Definition ladder (all optional; see capabilities/standard-definition-ladder.md)
@@ -436,9 +436,9 @@ flows:
   - { id: rotate-credentials, name: "Rotate credentials", stage: R2 }
 ```
 
-Blocks attach at the lowest level a capability is defined to (the continuum's decision D4): an L1 or L2 capability with no children may carry `realised_by_abbs`, and nothing restricts it to L3.
+The three levels are the capability area (L1), the capability group (L2) and the capability (L3). An L3 capability is one-to-one with its ABB and is usually expressed only as that ABB, so most capability documents are areas and groups, and a group's `realised_by_abbs` lists its capabilities' ABBs (the continuum's decision D4). An L3 capability that has a document of its own names exactly one ABB. See the [Capability Document Standard](./capabilities/standard-capability-document.md#the-three-levels).
 
-> **Realisation completeness is a gap, not a validation error.** `realised_by_abbs` is *recommended*, never required — an L3 capability with no realising ABB is a legitimate architecture **gap** surfaced by gap analysis (the foundation catalogue ships such placeholders deliberately, awaiting their ABBs). `provided_by_platform` is required only for L3 capabilities; L1/L2 capabilities are cross-platform groupings and may omit it.
+> **Realisation completeness is a gap, not a validation error.** `realised_by_abbs` is *recommended*, never required — a capability with no realising ABB is a legitimate architecture **gap** surfaced by gap analysis (the foundation catalogue ships such placeholders deliberately, awaiting their ABBs). `provided_by_platform` is required only for L3 capabilities; L1/L2 capabilities are cross-platform groupings and may omit it.
 
 **Definition ladder fields.** These are optional and additive: a capability without them still validates. They are read by the [Definition Ladder Standard](./capabilities/standard-definition-ladder.md) and derived against by `/architecture stage`.
 
