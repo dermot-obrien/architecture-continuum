@@ -122,7 +122,8 @@ jobs:
       - name: Install the skills
         run: |
           mkdir -p /tmp/ws/.claude && cd /tmp/ws && git init -q .
-          node "$GITHUB_WORKSPACE/aaw/bin/skills.mjs" install --bundle "$GITHUB_WORKSPACE/aaa"
+          # The installer now runs each skill's check after installing; a later step runs them unbound and bound.
+          node "$GITHUB_WORKSPACE/aaw/bin/skills.mjs" install --no-check --bundle "$GITHUB_WORKSPACE/aaa"
 
       - name: Check the installed skills resolve
         run: |
