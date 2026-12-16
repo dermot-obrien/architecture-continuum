@@ -114,6 +114,20 @@ diagram, which carries a generated key. On later changes use `sync`, not `emit -
 is checked. When the SBB is built rather than bought and its parts are code, add the Kind, Realises, Code and Tests columns to the Parts table and the `code` block to front matter, as the building block document standard, section 7, sets out: one `composition` part, every port delegated to an adapter, every adapter joined to its interface by an `implements` connection, and code references in the scheme of the code profile named by `code.language` (the code profiles standard). Claim in `code.level` only the conformance level that holds. Read the code to fill the references; never invent a symbol. When no composition is needed, remove that section, its model declaration, its composition deck tags
 and the components view after the Summary.
 
+### Step 2a: diagram and document in step
+
+When the block has a `components.drawio`, keep it and the tables as one model, per the building
+block document standard, section 8: declare it in `model.diagram` (with `model.kind`), add, rename
+or remove a part, integration point or connection in the tables only (`model rename` for an id),
+then `model sync`, `model validate`, and render and stamp `components.svg` and the risks and
+controls views. Keep no `summary.md`, no `summary.drawio` and no second hand-drawn diagram of the
+same structure beside the page: the Summary is a section of `index.md`. When revising an older
+block that has them, fold what they say into the Summary and Internals, and remove them in the
+same change.
+
+Give every row of Controls and Guardrails an Evidence cell: the finding, test, record or
+assessment id that shows the control is met, or `none yet`, named as a gap (standard, section 2.1).
+
 ### Step 3: deck
 
 Use the markdown-deck skill on the tagged `index.md`, as for a reference architecture.
@@ -131,6 +145,8 @@ section 6, describes: `model rename <doc> ABB-NNN SBB-NNN.n`, then the pattern s
 
 Execute the AI Agent Self-Verification Checklist from the standards listed above, then confirm
 the framework-level checks in [references/traceability.md](../traceability.md).
+Then run `continuum check` over the workspace and clear every `MOD` and `CTL` finding on the
+pages this flow wrote, and `model validate` on each `index.md` that declares a diagram.
 
 ## Related flows
 

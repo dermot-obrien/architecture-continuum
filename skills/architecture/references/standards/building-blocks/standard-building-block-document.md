@@ -2,16 +2,17 @@
 document_type: standards
 title: "Building Block Document Standard"
 classification: internal
-version: 1.1.0
+version: 1.2.0
 status: draft
 created: 2026-11-27
-last_modified: 2026-12-12
+last_modified: 2026-12-17
 owner: "Architecture Team"
 triggers:
   - "Creating or reviewing an ABB or an SBB"
   - "Replacing an ABB in a pattern or reference architecture with the SBB chosen to realise it"
   - "Writing the Summary of a building block for a decision pack"
   - "Composing a reference architecture from other reference architectures"
+  - "Changing a building block's or a pattern's tables, or its components.drawio"
 ---
 
 # Building Block Document Standard
@@ -39,6 +40,8 @@ The conceptual terms align with UML 2.5.1 composite structure, but a building bl
 | Aggregation | Whether a pattern owns a building block (`composite`) or uses one owned elsewhere (`shared`) | Aggregation kind |
 
 In patterns and reference architectures call a catalogue-level box a building block, not a part. Inside a building block's own composition, use part for its internal components.
+
+The template, the [exemplars](../exemplars/README.md) and the binding they are validated with use the reader's words for three of these terms, and this standard means the same things by its own: a port is an **integration point**, under the heading `## Integration Points`, whose direction is `offered` (provided) or `needed` (required); the composition is `## Internals`; and a pattern's Connections table names the port at each end in `Consumer integration point` and `Provider integration point` (the `Consumer Port` and `Provider Port` of section 3, rule 6). A workspace's binding names the headings and columns its model skill reads, so a catalogue keeps to one set of words throughout.
 
 ## 2. One skeleton
 
@@ -68,6 +71,7 @@ Controls say what is done and how it is evidenced, but not why. Risks say why: a
 - **An ABB states inherent risks.** Each row names the risk, where it arises (the parts, ports or connections that expose it, `P02, 04 Tools`; none named means the whole block) and its catalogued source: an OWASP Agentic AI threat, an OWASP LLM Top 10 entry or a risk register id. Risk ids are local to the document, `LR-01`.
 - **A realisation assesses them.** An SBB, a reference or solution architecture, or an agent instance states each risk's likelihood, consequence and materiality, and the evidence that its controls work. The ABB says none of these.
 - **Materiality is the stopping rule.** A realisation may scope out the controls of a risk it assesses as not material, giving the reason. That keeps control overhead proportionate.
+- **A realisation evidences every control.** The Controls and Guardrails table of an SBB, a reference architecture and a solution architecture has an Evidence column: the finding, test, record or assessment id that shows the control is met where it is enforced, or `none yet`, which is then a gap named in the Risks or the points of note. An ABB and an architecture pattern design their controls and carry no Evidence column: there is nothing built to evidence. A control the realisation scopes out as not material says so in Evidence, with the reason.
 - **Controls and risks trace both ways.** The Controls and Guardrails table has a Mitigates column naming the risks each control mitigates. Every control mitigates at least one listed risk, and every listed risk has at least one mitigating control or is named as an accepted gap. The model skill draws risks as a Risks layer of badges and warns on an unmitigated risk, a control that mitigates no listed risk and a Mitigates id that is not listed.
 
 Front matter is kept to what tooling reads: identity, lifecycle, provenance, the building block's type and abstraction, the `realises` relation, when a composition is modelled, the diagram declaration and, when its parts are code, the `code` block of section 7. Everything a reader needs is in the body, written once: the definition under the H1, the ports in Ports, the technologies in Additional Information or Composition and the realisation coverage in ABB Traceability.
@@ -237,6 +241,62 @@ A repository adopts this section a level at a time, and an SBB may state the lev
 
 Existing code that is not yet modular starts at level 1 with references to what exists, and rises as it is divided.
 
+## 8. Diagram and document
+
+A building block's or a pattern's `index.md` and its `components.drawio` are two views of one model. This section fixes which owns what, what each kind's diagram shows, what the folder holds and how the two are kept in step, so a reader can trust that the picture and the tables say the same thing.
+
+### 8.1 Which owns what
+
+| Representation | Owns | Rule |
+|---|---|---|
+| The tables of `index.md` | What exists and what connects to what: building blocks or parts, integration points, connections, scenario steps, risks, controls | The only place an element is added, renamed or removed |
+| `components.drawio` | Layout: position, routing, size and the order of layers | Generated from the tables by the model skill (`emit`), then kept in step (`sync`). An edit in draw.io other than layout is either carried back to the tables first or lost on the next `sync` |
+| `components.svg` and the other views | Nothing | Rendered from the diagram and stamped with a render record (`components.svg.render.json`), so a stale view is found |
+
+The document is the source of truth. Where the diagram and the tables disagree, the tables are right and the diagram is regenerated, unless the disagreement is a layout change, which the diagram keeps.
+
+### 8.2 What each kind shows
+
+| Kind | Diagram | Boxes from | Lines from | On the boundary | Layers |
+|---|---|---|---|---|---|
+| ABB | Composite structure (`model.kind: composite-structure`): one block's parts in one plain boundary | Internals (Composition), local ids `01 Name` | Internal Connections | Integration points as numbered squares, offered dark and needed white | Structure, one per scenario, Risks, Controls |
+| SBB | The same, on the concrete parts | Internals, with Technology and, when built, Code | Internal Connections | The ABB's integration point ids, kept; added ones numbered after the ABB's highest | Structure, one per scenario, Risks, Controls |
+| Architecture pattern | Box and line: building blocks coloured by Group, drawn dashed while logical | Building Blocks: ABBs, APs and local roles | Connections, each from the consumer's integration point to the provider's | None; lines end on the building blocks' integration points | Structure, Participating patterns when Patterns Applied is not empty, one per scenario, Risks, Controls |
+| Reference or solution architecture | The same, drawn solid once physical | Building Blocks: SBBs, RAs and local roles | Connections | None | The same as an architecture pattern; the Controls table carries Evidence (section 2.1) |
+
+Every row of those tables has one shape or line carrying its id, and every shape or line that carries an id has a row. A box with no catalogue entry carries a local id. The capability a block realises and the bounded context that holds it are relations in front matter (`realises_capabilities`, `part_of`), not boxes on its diagram.
+
+### 8.3 What the folder holds
+
+| File | Made by |
+|---|---|
+| `index.md` | Written |
+| `components.drawio` | The model skill, from the tables; layout by hand |
+| `components.svg` and `components.svg.render.json` | `model render`, or an export from draw.io and `model stamp` |
+| `components-risks.svg`, `components-controls.svg` | `model risks-view`, `model controls-view` |
+| `scenarios.html` | `model animate`, when the document has scenarios |
+
+Nothing else repeats the model. There is no `summary.md` (the Summary is a section of `index.md`, section 4) and no second hand-drawn diagram of the same structure, such as a `summary.drawio`. A view drawn for another purpose, such as a context diagram, is declared as its own model or lives with the element it describes.
+
+### 8.4 Keeping them in step
+
+1. Declare the pair in front matter: `model.diagram: components.drawio`, and for a block `model.kind: composite-structure`. A diagram that is not declared is checked by nothing.
+2. Change the tables, never the diagram, to add, rename or remove an element. Rename an id in both at once with `model rename`.
+3. After any change to the tables: `model sync <doc> components.drawio`, then `model validate <doc>`, then render and stamp the views. Use `emit --force` only to start a diagram again.
+4. After a layout change in draw.io: `model validate <doc>`, then render and stamp. A validate that reports an element in one view and not the other means a change was made on the wrong side: carry it into the tables and sync.
+5. A pull request that changes either file changes both, and its views, together.
+
+### 8.5 What checks it
+
+| Check | Finds |
+|---|---|
+| `model validate <doc>` or `model scan <folder>` (diagram-model) | An element in the tables and not the diagram, or the reverse; a re-pointed line; a misplaced badge or step |
+| `continuum check` `MOD-001` to `MOD-003` (architecture skill) | A declared diagram that is missing; a stale view; a diagram with no view |
+| `continuum check` `MOD-004` | A `components.drawio` beside a building block or pattern that does not declare it |
+| `continuum check` `MOD-005` | A `summary.md` or `summary.drawio` beside a building block or pattern |
+| `continuum check` `MOD-006` | Every finding of `model validate`, when the model skill is installed in the workspace |
+| `continuum check` `CTL-001` | A realisation whose Controls and Guardrails table has no Evidence column |
+
 ## AI Agent Self-Verification Checklist
 
 1. [ ] **One skeleton.** Are the sections unnumbered and ordered as in section 2, with optional Composition immediately after Ports?
@@ -246,3 +306,5 @@ Existing code that is not yet modular starts at level 1 with references to what 
 5. [ ] **Terms.** Are catalogue-level pattern boxes called building blocks, and internal composition boxes called parts?
 6. [ ] **Composition.** If present, do the parts, ports and Internal Connections tables agree with the validated draw.io and current render, with provided ports dark, required ports white, port labels carrying the name only, and the generated key present? Is every pattern used as a building block listed in Patterns Applied with its aggregation, run by participation steps, and reached only through its boundary?
 7. [ ] **Parts in code.** Where an SBB names its parts' code, does every part have a Kind (`interface`, `adapter`, `domain` or `composition`), a resolving Code reference in its profile's scheme and, for interfaces and adapters, Tests; does every port delegate to an adapter, every adapter implement one interface by an `implements` connection, every dependency point inward, and is there exactly one composition, named by the Service as its entry point? Does `code.level` claim no more than holds?
+8. [ ] **Diagram and document.** Does the front matter declare `model.diagram` (and, for a block, `model.kind`), does `model validate` pass, are the views stamped from the diagram as it is now, and is there no `summary.md` or second diagram of the same structure (section 8)?
+9. [ ] **Evidence.** On an SBB, a reference or a solution architecture, does every control have Evidence, or `none yet` named as a gap?
