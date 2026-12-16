@@ -425,7 +425,7 @@ maturity:
 
 provided_by_platform: PL-001         # required for L3 (L1/L2 span platforms, so optional)
 required_by_outcomes: [OC-001, OC-002]
-realised_by_abbs: [ABB-001, ABB-003]   # recommended: a group lists its capabilities' ABBs; an L3 capability names exactly one
+realised_by_abbs: [ABB-001, ABB-003]   # recommended: a group lists its capabilities' ABBs; an L3 capability names the one ABB that realises its technology
 gaps: ["Continuous Access Evaluation not yet implemented"]
 
 # Definition ladder (all optional; see capabilities/standard-definition-ladder.md)
@@ -436,7 +436,7 @@ flows:
   - { id: rotate-credentials, name: "Rotate credentials", stage: R2 }
 ```
 
-The three levels are the capability area (L1), the capability group (L2) and the capability (L3). An L3 capability is one-to-one with its ABB and is usually expressed only as that ABB, so most capability documents are areas and groups, and a group's `realised_by_abbs` lists its capabilities' ABBs (the continuum's decision D4). An L3 capability that has a document of its own names exactly one ABB. See the [Capability Document Standard](./capabilities/standard-capability-document.md#the-three-levels).
+The three levels are the capability area (L1), the capability group (L2) and the capability (L3). All three are capabilities in TOGAF's sense and stay technology-agnostic. An L3 capability's technology is realised by exactly one ABB, and an L3 capability often has no document of its own, only a row in the capability model, so most capability documents are areas and groups, and a group's `realised_by_abbs` lists its capabilities' ABBs (the continuum's decision D4). An L3 capability that has a document of its own names exactly one ABB. See the [Capability Document Standard](./capabilities/standard-capability-document.md#the-three-levels).
 
 > **Realisation completeness is a gap, not a validation error.** `realised_by_abbs` is *recommended*, never required — a capability with no realising ABB is a legitimate architecture **gap** surfaced by gap analysis (the foundation catalogue ships such placeholders deliberately, awaiting their ABBs). `provided_by_platform` is required only for L3 capabilities; L1/L2 capabilities are cross-platform groupings and may omit it.
 

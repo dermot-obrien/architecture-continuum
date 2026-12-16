@@ -45,9 +45,10 @@ propose it rather than inventing it.
 4. **The proposal**: "To justify this capability, I suggest we also define the parent Platform,
    Outcome, and Use Case. Should I create this strategic slice for you?"
 5. **Details**: once agreed, gather level and maturity. The levels are capability area (L1),
-   capability group (L2) and capability (L3). An L3 capability is one-to-one with its ABB and is
-   usually written only as that ABB (`/architecture abb`), so a new capability document is
-   usually an area or a group. If what is proposed needs more than one ABB, it is a group.
+   capability group (L2) and capability (L3). An L3 capability's technology is realised by exactly one
+   ABB (`/architecture abb`), and an L3 capability is often only a row in the capability model,
+   so a new capability document is usually an area or a group. If what is proposed holds more
+   than one business ability, it is a group. Name the ability, never the technology.
 
 If the proposed name contains a product or vendor, it is not a capability. Rename it to the
 ability and record the product against the SBB that realises it.

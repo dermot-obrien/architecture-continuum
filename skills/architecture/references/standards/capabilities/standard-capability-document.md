@@ -36,7 +36,10 @@ Capability area (L1)                <-- this standard, all three levels
 Capability group (L2)
   |  groups
   v
-Capability (L3)  ==  one Architecture Building Block (ABB)
+Capability (L3)
+  |  its technology realised by exactly one
+  v
+Architecture Building Block (ABB)
   |  implemented by
   v
 Solution Building Block (SBB)
@@ -48,11 +51,13 @@ Solution Building Block (SBB)
 |---|---|---|
 | L1 | Capability area | The top-level grouping, such as Platform Foundations. A capability map draws one area per box. |
 | L2 | Capability group | A coherent set of capabilities inside an area, such as Identity and Access. Where a capability document is the unit of planning and of the definition ladder, it is usually a group. |
-| L3 | Capability | One thing the organisation can do, one-to-one with the ABB that is its technology side. |
+| L3 | Capability | The lowest level of the map: one business ability, technology-agnostic like the levels above it. Where it needs technology, exactly one ABB realises that part. |
 
-The word capability on its own means an L3 capability. Say capability area and capability group for the other two levels, so that the word keeps one meaning.
+All three levels are capabilities in TOGAF's sense: an ability the organisation has, which says what it does and not how, and which is realised through people, processes, information and resources, technology among them. Capability area and capability group name TOGAF's Level 1 and Level 2; capability, used without a level, means Level 3. TOGAF finds three to six levels common in practice; this standard caps the map at three.
 
-An L3 capability and its ABB are one-to-one. An L3 capability is usually expressed only as its ABB, with no capability document of its own; where it has one, the document names exactly one ABB in `realised_by_abbs`. A capability group's `realised_by_abbs` lists the ABBs of its capabilities. The level codes `L1`, `L2` and `L3` are unchanged in front matter.
+An L3 capability and the ABB that realises its technology are one-to-one. The ABB is the capability's technology component, not the capability: the people, processes and information stay with the capability. An L3 capability need not have a document of its own; it can be a row in the capability model's registry, named with its one ABB. Where it has a document, the document names exactly one ABB in `realised_by_abbs`. An L3 capability realised by people and processes alone has no ABB, and that is not a gap. A capability group's `realised_by_abbs` lists the ABBs of its capabilities. The level codes `L1`, `L2` and `L3` are unchanged in front matter.
+
+A capability here is never a unit of work. SAFe uses Capability for a backlog item, large solution functionality delivered within one planning interval; that is an epic or a feature in delivery planning, which advances a capability's flows but is not the capability. Team Topologies' platform capabilities are the products a platform offers, recorded through the platform's `provides_capabilities`.
 
 
 ## File Structure
@@ -241,10 +246,10 @@ This section defines the relationship between this capability and the Architectu
 
 The capability-to-ABB relationship follows these rules:
 
-- An L3 capability and its ABB are **one-to-one**: the ABB is the capability's technology side, and it realises no other capability.
+- An L3 capability and its ABB are **one-to-one**: the ABB realises the capability's technology component and no other capability's. The capability stays technology-agnostic; the ABB is how its technology need is met, not what the capability is.
 - A **capability group** lists the ABBs of its capabilities, each as `Primary`. A capability area aggregates its groups' mappings.
 - **Cross-cutting ABBs** (e.g. IAM, Observability, Governance) are each their own capability, usually in an enabling area. Other capabilities depend on them through the ABB's `requires`, not by sharing them. Mark them as `cross-cutting` in a group's mapping table to show the dependency.
-- A capability that has no ABB realisation yet is a **gap** — the architecture does not yet support this business need.
+- A capability that needs technology and has no ABB realisation yet is a **gap** — the architecture does not yet support this business need. A capability that needs no technology has no ABB and no gap.
 
 #### 4.2 ABB Mapping
 
@@ -349,7 +354,7 @@ The taxonomy is one flat registry table, not a tree of nested headings. The hier
 1. Capability depth is capped at three levels: capability area (L1), capability group (L2), capability (L3).
 2. `CAP-NNN` identifiers are stable and non-semantic. They do not encode hierarchy.
 3. Re-parenting a capability updates `Parent ID` and links only; it does not require renumbering.
-4. An L3 capability is one-to-one with an ABB. A group lists its capabilities' ABBs.
+4. An L3 capability's technology is realised by exactly one ABB. A group lists its capabilities' ABBs.
 
 ## Capability-to-ABB Traceability Matrix
 
@@ -387,7 +392,7 @@ In the mapping CSV, coverage and scope follow the relationship by a fixed rule: 
 - **Horizontal rules:** Do not use `---` horizontal rules between sections. Markdown headings provide sufficient visual separation.
 - **Cross-references:** All links to ABBs MUST use relative folder paths (e.g. `../../building-blocks/architecture-building-blocks/ABB-001/`). All links to sibling capabilities use `../CAP-NNN/`. See the [Traceability & Hierarchy Standard](../standard-traceability.md) for full rules.
 - **Bullet lead-ins:** When a bullet starts with a bold term, follow it with a full stop and a space, not a dash. Write `**Name.** Description text.` not `**Name** — Description text.`
-- **Granularity:** An L3 capability maps to exactly one ABB. If a capability needs more than one, it is a capability group: make it L2 and give each ABB its own capability. If it maps to none, it is a gap (document in Section 4.3). A group usually holds one to five capabilities.
+- **Granularity:** Decompose by business ability, not by technology. An L3 capability's technology maps to exactly one ABB. If an L3 capability seems to need more than one ABB, it usually holds more than one ability: make it a capability group with a capability for each. If it is truly one ability, its ABBs are drawn too fine: merge them. If it needs technology and maps to none, it is a gap (document in Section 4.3). A group usually holds one to five capabilities.
 
 
 ## AI Agent Self-Verification Checklist
