@@ -99,7 +99,9 @@ column naming the ABB integration point each realises. -->
 
 <!-- Optional. Remove this section, its deck tags and the model declaration when no composition is needed.
 The tables are the source of the parts, integration points and internal connections: the model skill emits,
-syncs and validates the diagram. Use local ids for parts, not catalogue ids. Show each part's
+syncs and validates the diagram. Change the tables, never the diagram, to add, rename or remove a part,
+integration point or connection, then run model sync, model validate, and render and stamp the views
+(Building Block Document Standard, section 8). Keep no summary.md or second diagram beside this page. Use local ids for parts, not catalogue ids. Show each part's
 name and description in a simple box inside a plain boundary. Each integration point is a numbered square on
 the boundary side it faces, with its name beside it and no direction in the label: a provided
 integration point is filled dark with white digits, a needed integration point white. The model skill draws a key
@@ -190,6 +192,11 @@ the block has no Internals. -->
 ## Controls and Guardrails
 
 <Controls and enforcement points, including identity, observability and governance. Cite registered controls where applicable. Mitigates names the risks, from Risks, that each control mitigates; a risk no control mitigates is named as a gap.>
+
+<!-- ABB: Control, Description, Enforcement point, Mitigates. An ABB designs its controls and carries no evidence.
+SBB: add How it is met and Evidence after Mitigates. Evidence is the finding, test, record or assessment id that
+shows the control is met where it is enforced, or `none yet`, named as a gap in Risks or the points of note
+(Building Block Document Standard, section 2.1). The architecture check warns (CTL-001) on an SBB without it. -->
 
 <!-- deck:skip -->
 ![Controls: where they are enforced](./components-controls.svg)

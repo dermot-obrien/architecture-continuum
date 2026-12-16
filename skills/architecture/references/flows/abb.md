@@ -128,6 +128,17 @@ skill to extract, emit, arrange and validate the diagram, which carries a genera
 invent connectors or claim their delegation is checked. When no composition is needed, remove
 that section, its model declaration, its composition deck tags and the components view after the Summary.
 
+### Step 2a: diagram and document in step
+
+When the block has a `components.drawio`, keep it and the tables as one model, per the building
+block document standard, section 8: declare it in `model.diagram` (with `model.kind`), add, rename
+or remove a part, integration point or connection in the tables only (`model rename` for an id),
+then `model sync`, `model validate`, and render and stamp `components.svg` and the risks and
+controls views. Keep no `summary.md`, no `summary.drawio` and no second hand-drawn diagram of the
+same structure beside the page: the Summary is a section of `index.md`. When revising an older
+block that has them, fold what they say into the Summary and Internals, and remove them in the
+same change.
+
 ### Step 2b: C4 System Context diagram, on the capability only
 
 An ABB is one container and carries no context diagram; there is no top-level ABB. The
@@ -147,6 +158,8 @@ the outputs are non-empty. Publish only when requested. The document remains the
 Execute the AI Agent Self-Verification Checklist from the ABB document standard and the
 traceability standard, then confirm the framework-level checks in
 [references/traceability.md](../traceability.md).
+Then run `continuum check` over the workspace and clear every `MOD` and `CTL` finding on the
+pages this flow wrote, and `model validate` on each `index.md` that declares a diagram.
 
 ## Related flows
 
