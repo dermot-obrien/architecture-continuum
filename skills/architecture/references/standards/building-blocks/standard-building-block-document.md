@@ -26,22 +26,22 @@ The [ABB Document Standard](./architecture-building-blocks/standard-abb-document
 
 ## 1. Terms
 
-The conceptual terms align with UML 2.5.1 composite structure, but a building block's Composition diagram uses simple boxes rather than UML notation. A box in a pattern is called a **building block (BB)**; inside an ABB or SBB's own composition, a **part** is an internal component of that block, not a separately catalogued building block.
+The conceptual terms align with UML 2.5.1 composite structure, but a building block's components diagram uses simple boxes rather than UML notation. A box in a pattern is called a **building block (BB)**; inside an ABB or SBB's own composition, a **part** is an internal component of that block, not a separately catalogued building block.
 
 | Term | Meaning | UML 2.5.1 |
 |---|---|---|
 | Building block (BB) | A box in a pattern, typed by a catalogued ABB, SBB, architecture pattern (AP) or reference architecture (RA), or by a local id while it has no entry | Part (a property typed by a classifier) |
 | Abstract building block | An ABB, or an AP used as a box | Abstract classifier |
 | Concrete building block | An SBB that realises an ABB, or an RA that implements an AP | Classifier that realises the abstract one |
-| Port | A named interaction point on a building block's boundary, `P01`, `P02` and on. `provided`: a contract the block offers. `required`: a contract it consumes | Port, with a provided or required interface |
-| Connection | A consumer using one of a provider's ports, `IF-NN` in a pattern's Connections table | Assembly connector |
-| Delegation | A port handed inward to the component that implements it | Delegation connector |
+| Integration point | A named interaction point on a building block's boundary, `P01`, `P02` and on. `offered`: a contract the block offers. `needed`: a contract it consumes | Port, with a provided or required interface |
+| Connection | A consumer using one of a provider's integration points, `IF-NN` in a pattern's Connections table | Assembly connector |
+| Delegation | An integration point handed inward to the component that implements it | Delegation connector |
 | Component / internal part | A grouping of functionality inside one container, given a local model id when drawn; no catalogue entry or folder | A part of the block's internal structure |
 | Aggregation | Whether a pattern owns a building block (`composite`) or uses one owned elsewhere (`shared`) | Aggregation kind |
 
 In patterns and reference architectures call a catalogue-level box a building block, not a part. Inside a building block's own composition, use part for its internal components.
 
-The template, the [exemplars](../exemplars/README.md) and the binding they are validated with use the reader's words for three of these terms, and this standard means the same things by its own: a port is an **integration point**, under the heading `## Integration Points`, whose direction is `offered` (provided) or `needed` (required); the composition is `## Internals`; and a pattern's Connections table names the port at each end in `Consumer integration point` and `Provider integration point` (the `Consumer Port` and `Provider Port` of section 3, rule 6). A workspace's binding names the headings and columns its model skill reads, so a catalogue keeps to one set of words throughout.
+These are the reader's words, used by the template, the [exemplars](../exemplars/README.md) and the binding they are validated with: an integration point is listed under the heading `## Integration Points`, its direction is `offered` or `needed`, the parts are under `## Internals`, and a pattern's Connections table names the integration point at each end in `Consumer integration point` and `Provider integration point` (section 3, rule 6). Earlier versions of this standard said port, `provided` and `required`, Composition, and Consumer Port and Provider Port for the same things, and the model skill still reads them. Front matter `ports`, and a composite SBB's `ports[]`, keep the schema's field names and its `provided` and `required` values.
 
 ## 2. One skeleton
 
@@ -53,66 +53,66 @@ Both kinds have the same sections in the same order, so each section of an SBB a
 | H1 and definition | `ABB-NNN Name`, then one or two sentences defining it | `SBB-NNN Name`, then one or two sentences naming the ABB it realises and the technologies |
 | `## Summary` | Overview and points of note, section 4 | Overview and points of note, section 4 |
 | Features | Technology-neutral features and measures | The same identifiers, made concrete |
-| Ports | Contracts and interoperability | The same port ids, with protocol and the component each delegates to |
-| Composition (optional) | Internal parts and their diagram, using simple boxes and showing boundary ports, optionally with an Internal Connections subsection (allowed only under Composition) | The same, identifying technologies where known, and for a built SBB the Kind, Realises, Code and Tests of each part (section 7) |
-| Scenarios (optional) | Walkthroughs across the parts and ports, drawn as diagram layers | The same, on the concrete parts |
+| Integration Points | Contracts and interoperability | The same integration point ids, with protocol and the component each delegates to |
+| Internals (optional) | Internal parts and their diagram, using simple boxes and showing boundary integration points, optionally with an Internal Connections subsection (allowed only under Internals) | The same, identifying technologies where known, and for a built SBB the Kind, Realises, Code and Tests of each part (section 7) |
+| Scenarios (optional) | Walkthroughs across the parts and integration points, drawn as diagram layers | The same, on the concrete parts |
 | Risks (optional) | Inherent risks, where each arises and its catalogued source | The same risks, with likelihood, consequence, materiality and evidence |
 | Controls and Guardrails | Required controls, their enforcement points and the risks each mitigates | How the same controls are met |
-| Additional Information | Purpose, functionality, mapping, candidate SBBs and uncovered ports | Technologies, topology, mapping and ABB traceability |
+| Additional Information | Purpose, functionality, mapping, candidate SBBs and uncovered integration points | Technologies, topology, mapping and ABB traceability |
 | References | Sources | Sources |
 | Revisions | Changes | Changes |
 
-The template's section headings are unnumbered. Composition, when useful, follows Ports; omit it and its model and deck tags when it is not needed. Risks, when present, comes after Composition and any Scenarios and immediately before Controls and Guardrails.
+The template's section headings are unnumbered. Internals, when useful, follows Integration Points; omit it and its model and deck tags when it is not needed. Risks, when present, comes after Internals and any Scenarios and immediately before Controls and Guardrails.
 
 ### 2.1 Risks and controls
 
 Controls say what is done and how it is evidenced, but not why. Risks say why: a block leads with the risks its controls exist to mitigate.
 
-- **An ABB states inherent risks.** Each row names the risk, where it arises (the parts, ports or connections that expose it, `P02, 04 Tools`; none named means the whole block) and its catalogued source: an OWASP Agentic AI threat, an OWASP LLM Top 10 entry or a risk register id. Risk ids are local to the document, `LR-01`.
+- **An ABB states inherent risks.** Each row names the risk, where it arises (the parts, integration points or connections that expose it, `P02, 04 Tools`; none named means the whole block) and its catalogued source: an OWASP Agentic AI threat, an OWASP LLM Top 10 entry or a risk register id. Risk ids are local to the document, `LR-01`.
 - **A realisation assesses them.** An SBB, a reference or solution architecture, or an agent instance states each risk's likelihood, consequence and materiality, and the evidence that its controls work. The ABB says none of these.
 - **Materiality is the stopping rule.** A realisation may scope out the controls of a risk it assesses as not material, giving the reason. That keeps control overhead proportionate.
 - **A realisation evidences every control.** The Controls and Guardrails table of an SBB, a reference architecture and a solution architecture has an Evidence column: the finding, test, record or assessment id that shows the control is met where it is enforced, or `none yet`, which is then a gap named in the Risks or the points of note. An ABB and an architecture pattern design their controls and carry no Evidence column: there is nothing built to evidence. A control the realisation scopes out as not material says so in Evidence, with the reason.
 - **Controls and risks trace both ways.** The Controls and Guardrails table has a Mitigates column naming the risks each control mitigates. Every control mitigates at least one listed risk, and every listed risk has at least one mitigating control or is named as an accepted gap. The model skill draws risks as a Risks layer of badges and warns on an unmitigated risk, a control that mitigates no listed risk and a Mitigates id that is not listed.
 
-Front matter is kept to what tooling reads: identity, lifecycle, provenance, the building block's type and abstraction, the `realises` relation, when a composition is modelled, the diagram declaration and, when its parts are code, the `code` block of section 7. Everything a reader needs is in the body, written once: the definition under the H1, the ports in Ports, the technologies in Additional Information or Composition and the realisation coverage in ABB Traceability.
+Front matter is kept to what tooling reads: identity, lifecycle, provenance, the building block's type and abstraction, the `realises` relation, when a composition is modelled, the diagram declaration and, when its parts are code, the `code` block of section 7. Everything a reader needs is in the body, written once: the definition under the H1, the integration points in Integration Points, the technologies in Additional Information or Composition and the realisation coverage in ABB Traceability.
 
-The Composition and Ports tables are the source for internal parts and boundary ports, and the Internal Connections table under Composition (`Connection`, `From`, `To`, `Label`, `Kind`) for the lines between them; draw.io owns layout. Declare `model.diagram: components.drawio` and `model.kind: composite-structure`, emit the diagram with the model skill, and thereafter sync and validate it against the document. Render `components.svg` with its render record, and build the tagged document with markdown-deck. Use simple boxes rather than UML notation. The diagram does not validate port delegation or invent connectors. Components inside the boundary are not separately deployable building blocks.
+The Internals and Integration Points tables are the source for internal parts and boundary integration points, and the Internal Connections table under Internals (`Connection`, `From`, `To`, `Label`, `Kind`) for the lines between them; draw.io owns layout. Declare `model.diagram: components.drawio` and `model.kind: composite-structure`, emit the diagram with the model skill, and thereafter sync and validate it against the document. Render `components.svg` with its render record, and build the tagged document with markdown-deck. Use simple boxes rather than UML notation. The diagram does not validate integration point delegation or invent connectors. Components inside the boundary are not separately deployable building blocks.
 
-On the diagram, each port is a square on the boundary side it faces, showing its digits (`01`), with its name beside it and nothing else: a **provided** port is filled dark with white digits, a **required** port is white with dark digits, so the direction is never written into the label. A connection's Kind sets its line: `request` is solid and two-headed (a call and its response), `flow` (or empty) solid and one-headed, `secondary` dashed grey (a declared binding that steers, grounds, enables or authorises, not a call). A key along the bottom shows a part, each port direction and each kind of line drawn; the model skill generates and maintains it. ABB-124 AI Agent is the worked example; the shipped exemplars in [`exemplars/`](../exemplars/README.md) (ABB-952 and SBB-951 for blocks, AP-951 and RA-951 for patterns) show the form in full, with their diagrams and views.
+On the diagram, each integration point is a square on the boundary side it faces, showing its digits (`01`), with its name beside it and nothing else: a **offered** integration point is filled dark with white digits, a **needed** integration point is white with dark digits, so the direction is never written into the label. A connection's Kind sets its line: `request` is solid and two-headed (a call and its response), `flow` (or empty) solid and one-headed, `secondary` dashed grey (a declared binding that steers, grounds, enables or authorises, not a call). A key along the bottom shows a part, each integration point direction and each kind of line drawn; the model skill generates and maintains it. ABB-124 AI Agent is the worked example; the shipped exemplars in [`exemplars/`](../exemplars/README.md) (ABB-952 and SBB-951 for blocks, AP-951 and RA-951 for patterns) show the form in full, with their diagrams and views.
 
-## 3. Ports
+## 3. Integration points
 
-A building block's interfaces are its ports. They are declared once, in the Ports table, and nowhere else.
+A building block's interfaces are its integration points. They are declared once, in the Integration Points table, and nowhere else.
 
 ABB-124 AI Agent is the worked example:
 
-| Port | Name | Direction | Type | Contract | Delegates to |
+| Integration point | Name | Direction | Type | Contract | Delegates to |
 |---|---|---|---|---|---|
-| P01 | Agent invocation and triggers | provided | request | Accept a user, agent, event or scheduled request and return a response, stream or task status | 07 Interfaces and Triggers |
-| P02 | Tool and action execution | required | request | Invoke an allowed operation with typed inputs, execution authority, results and explicit failures | 04 Tools |
-| P05 | Telemetry and audit | required | event | Send attributed events to a telemetry or audit sink | 02 Cognition, 08 Identity Anchor |
+| P01 | Agent invocation and triggers | offered | request | Accept a user, agent, event or scheduled request and return a response, stream or task status | 07 Interfaces and Triggers |
+| P02 | Tool and action execution | needed | request | Invoke an allowed operation with typed inputs, execution authority, results and explicit failures | 04 Tools |
+| P05 | Telemetry and audit | needed | event | Send attributed events to a telemetry or audit sink | 02 Cognition, 08 Identity Anchor |
 
 An SBB's table adds a Protocol column before Contract. Type is `request`, `event`, `stream`, `callback` or `query`.
 
 Rules:
 
-1. **A port is a runtime interaction.** It is where the running block is called, or calls out, while it runs: a driving or a driven port, in ports-and-adapters terms. Something done *to* the block at build, deployment or load time, such as registering it, admitting it to a platform, binding it to a runtime or resolving its configuration, is not one of its ports; it is a port of whatever does it (for an agent, the Agent Harness, ABB-127) or a control. A required port is consumed when its capability is used; it does not oblige every instance to use it.
-2. **A port id is `P` and two digits.** `P01` to `P99`, numbered from `P01` in the order of the table, provided ports first, with no gaps in a new block. The prefix is `P` because `I1` reads as `11` or `l1` in most fonts. On a diagram the square shows the digits only (`01`), with the name beside it; its fill shows the direction (provided dark, required white), never the label. The earlier `I<N>` form is still read by the tooling and is converted when a block is next revised; once published, ids are not renumbered except in a deliberate, recorded migration of every consumer.
-3. **A port names a contract, not a counterpart.** Write `required: audit event sink`, not `ABB-024 → ABB-036`. Who satisfies a required port is a pattern's decision, made in its Connections table. A sentence after the table may say which block *typically* satisfies it. Naming the counterpart in the block itself couples the block to one assembly, so every block that names an ABB has to be edited when that ABB gains an SBB.
-4. **An SBB keeps its ABB's port ids.** It may add ports, numbered after the ABB's highest, and must not renumber or reuse one. A port id carries no meaning beyond identity: it is `P` and two digits, never a compound such as `P02.1`. Where the SBB realises one ABB port through several concrete ports, one keeps the ABB port's id and the others are numbered after the ABB's highest, as added ports are; the Ports table's ABB port column, and ABB Traceability, say which ABB port each realises (SBB-040 Copilot Studio AI Agent realises ABB-124 P02 as P02 connector action, P08 MCP tool and P09 flow invocation). A port it does not realise is listed with coverage `none` in ABB Traceability, never dropped. The same holds for the ABB component identifiers when mapped.
-5. **Direction is `provided` or `required`.** `in`, `out` and `bidirectional` are the earlier vocabulary, still read: `in` is `provided`, `out` is `required`, and a bidirectional interface is two ports.
-6. **A pattern connects to ports.** Its Connections table names the port at each end in a `Provider Port` and a `Consumer Port` column (the model skill reads both), so replacing a building block keeps every connection, section 6. A consumer port is one the block declares `required`; a provider port, one it declares `provided`.
+1. **An integration point is a runtime interaction.** It is where the running block is called, or calls out, while it runs: a driving or a driven port, in ports-and-adapters terms. Something done *to* the block at build, deployment or load time, such as registering it, admitting it to a platform, binding it to a runtime or resolving its configuration, is not one of its integration points; it is an integration point of whatever does it (for an agent, the Agent Harness, ABB-127) or a control. A required integration point is consumed when its capability is used; it does not oblige every instance to use it.
+2. **An integration point id is `P` and two digits.** `P01` to `P99`, numbered from `P01` in the order of the table, offered integration points first, with no gaps in a new block. The prefix is `P` because `I1` reads as `11` or `l1` in most fonts. On a diagram the square shows the digits only (`01`), with the name beside it; its fill shows the direction (offered dark, needed white), never the label. The earlier `I<N>` form is still read by the tooling and is converted when a block is next revised; once published, ids are not renumbered except in a deliberate, recorded migration of every consumer.
+3. **An integration point names a contract, not a counterpart.** Write `needed: audit event sink`, not `ABB-024 → ABB-036`. Who satisfies a needed integration point is a pattern's decision, made in its Connections table. A sentence after the table may say which block *typically* satisfies it. Naming the counterpart in the block itself couples the block to one assembly, so every block that names an ABB has to be edited when that ABB gains an SBB.
+4. **An SBB keeps its ABB's integration point ids.** It may add integration points, numbered after the ABB's highest, and must not renumber or reuse one. An integration point id carries no meaning beyond identity: it is `P` and two digits, never a compound such as `P02.1`. Where the SBB realises one ABB integration point through several concrete integration points, one keeps the ABB integration point's id and the others are numbered after the ABB's highest, as added integration points are; the Integration Points table's ABB integration point column, and ABB Traceability, say which ABB integration point each realises (SBB-040 Copilot Studio AI Agent realises ABB-124 P02 as P02 connector action, P08 MCP tool and P09 flow invocation). An integration point it does not realise is listed with coverage `none` in ABB Traceability, never dropped. The same holds for the ABB component identifiers when mapped.
+5. **Direction is `offered` or `needed`.** `provided` and `required` are the earlier words for them and are still read; in front matter, `in`, `out` and `bidirectional` are older still: `in` is `offered`, `out` is `needed`, and a bidirectional interface is two integration points.
+6. **A pattern connects to integration points.** Its Connections table names the integration point at each end in a `Provider integration point` and a `Consumer integration point` column (the model skill reads both), so replacing a building block keeps every connection, section 6. A consumer integration point is one the block declares `needed`; a provider integration point, one it declares `offered`.
 
 ### 3.1 Realisation and coverage
 
 An SBB names the ABBs it realises in front matter and says how much of each it realises in ABB Traceability:
 
-| ABB | Coverage | Ports covered |
+| ABB | Coverage | Integration points covered |
 |---|---|---|
 | ABB-018 | full | all |
 | ABB-124 | partial | P01, P02, P03, P04, P05, P06, P07 |
 
-followed by every port of each ABB, what realises it and its coverage (`full`, `partial` or `none`). A partial realisation leaves the ABB's other ports open, and a pattern that needs them must bind another building block to them or record the gap. That is how "partially realised by SBB-008, no SBB for HITL deferral" becomes a checkable table rather than prose.
+followed by every integration point of each ABB, what realises it and its coverage (`full`, `partial` or `none`). A partial realisation leaves the ABB's other integration points open, and a pattern that needs them must bind another building block to them or record the gap. That is how "partially realised by SBB-008, no SBB for HITL deferral" becomes a checkable table rather than prose.
 
 ## 4. The Summary
 
@@ -121,7 +121,7 @@ Every building block, ABB, SBB, architecture pattern and reference architecture 
 It holds only two things:
 
 1. **An overview.** What the building block is, its responsibility and boundary, what realises it or what it realises, and where it stands (chosen, candidate, or no SBB selected). One paragraph of at most five sentences for an ABB or SBB. On a pattern the Summary is also its opening section, in place of a Context or Intent, so it may run to three short paragraphs and a short list of key properties.
-2. **Points of note.** At most five bullets, each one sentence: what a reader of another building block must not miss. An open decision or consideration, cited by its `ADR-NNNN` or `CDN-NNN`; a partial realisation and the ports it leaves open; a constraint or dependency that shapes how it is composed; a known gap. Omit them when there is nothing of note.
+2. **Points of note.** At most five bullets, each one sentence: what a reader of another building block must not miss. An open decision or consideration, cited by its `ADR-NNNN` or `CDN-NNN`; a partial realisation and the integration points it leaves open; a constraint or dependency that shapes how it is composed; a known gap. Omit them when there is nothing of note.
 
 ```markdown
 ## Summary
@@ -137,7 +137,7 @@ by RFC 8693 exchange and routes the call, recording every decision.
 
 Rules:
 
-1. **No tables, no component or port lists, no headings, no images.** Those are the document's body, a link away. The Summary is prose and, optionally, bullets, so it reads the same on a site page, on a deck slide and pulled into a PDF. One exception: a building block with a Composition shows its components view straight after its points of note, between `deck:skip` tags, with its slide tag just before the Features slide tag. Tools that pull the Summary out leave `deck:skip` blocks and comments behind, so the pulled Summary is still prose and points.
+1. **No tables, no component or integration point lists, no headings, no images.** Those are the document's body, a link away. The Summary is prose and, optionally, bullets, so it reads the same on a site page, on a deck slide and pulled into a PDF. One exception: a building block with Internals shows its components view straight after its points of note, between `deck:skip` tags, with its slide tag just before the Features slide tag. Tools that pull the Summary out leave `deck:skip` blocks and comments behind, so the pulled Summary is still prose and points.
 2. **It stands alone.** It never says "below" or "this section", never links by relative path, and names other building blocks by identifier and name. Where it is pulled out, the reader has nothing else of the document.
 3. **Nothing depends on where the block is used.** Its role in a particular reference architecture belongs to that reference architecture's Building Blocks table; an output that pulls the Summary into a pattern's report adds that role beside it.
 4. **Identifiers only, no free-text decisions.** An open choice is a decision record, cited by its `ADR-NNNN`; an open question is a consideration, cited by its `CDN-NNN`.
@@ -161,7 +161,7 @@ A composing pattern uses another pattern as a building block by:
 1. listing it in **Patterns Applied**, with its **Aggregation**: `shared` when its building blocks are instances owned and approved elsewhere (a shared ingress every agent route uses), `composite` when this pattern deploys them;
 2. running its scenarios with participation steps, `Uses: RA-029 S1 (01=SBB-108.11, 02=SBB-126.1)`, the role binding mapping its local boxes to this pattern's building blocks (the pattern skill's composition reference);
 3. drawing its boxes that this pattern's scenarios touch, so the region can be drawn round them; and
-4. reaching it only through its boundary: the boxes its scenarios declare as `Start` and `Finish`, and the ports on them. A composing pattern that needs a box inside is asking the composed one for a new boundary, in a new version.
+4. reaching it only through its boundary: the boxes its scenarios declare as `Start` and `Finish`, and the integration points on them. A composing pattern that needs a box inside is asking the composed one for a new boundary, in a new version.
 
 Pin what a decision rests on: once the composing pattern is approved, a composed pattern is approved first, at a version the composing one names. A `shared` building block that is already approved is not decided again: a decision pack pulls in its Summary, not its building blocks.
 
@@ -169,15 +169,15 @@ Pin what a decision rests on: once the composing pattern is approved, a composed
 
 When an SBB is chosen for an ABB that a pattern uses:
 
-1. Confirm the SBB realises the ABB (`realises`) and keeps the ABB's port ids. If it covers only some ports, decide what covers the rest before continuing.
-2. Replace the identifier everywhere it lives, document and diagram, in one step: `model rename <doc> ABB-024 SBB-024.1`. Lines attach to ports, so nothing is rewired.
+1. Confirm the SBB realises the ABB (`realises`) and keeps the ABB's integration point ids. If it covers only some integration points, decide what covers the rest before continuing.
+2. Replace the identifier everywhere it lives, document and diagram, in one step: `model rename <doc> ABB-024 SBB-024.1`. Lines attach to integration points, so nothing is rewired.
 3. Refresh the names beside every identifier: the pattern skill's `name-endpoints.py <doc>`.
 4. Update the building block's row: its kind and the "No SBB selected" wording, which becomes the SBB's role.
 5. `model sync` and `model validate`, then republish. On a reference architecture, the derived abstraction moves towards `physical`; when every box is an SBB it is `physical`, which is evidence for the capability's definition stage.
 
 ## 7. Parts in code
 
-An SBB that is built, rather than bought, is code, and its parts are where that code is divided. Where those parts are written as modules, the SBB says so in its Parts table and every part names the code that is it. The catalogue can then be checked against the code: every port is implemented, every adapter keeps its contract, and the code's dependencies follow the shape the document draws. This section is optional, applies to SBBs only, and needs nothing new from the ABB beyond the part ids it already has.
+An SBB that is built, rather than bought, is code, and its parts are where that code is divided. Where those parts are written as modules, the SBB says so in its Parts table and every part names the code that is it. The catalogue can then be checked against the code: every integration point is implemented, every adapter keeps its contract, and the code's dependencies follow the shape the document draws. This section is optional, applies to SBBs only, and needs nothing new from the ABB beyond the part ids it already has.
 
 A part in code is still a part. It is a component inside one container, with a local id and no catalogue entry or folder, as the [Building Block Calibration Standard, section 4](./standard-building-block-calibration.md#4-below-the-container-components-and-code) requires. Naming its code does not promote it.
 
@@ -192,7 +192,7 @@ An SBB whose parts are code adds four columns to its Parts table, after Descript
 | 03 Dispatcher | Picks the next ready activity and runs it | domain | ABB-002 01 | Python | `py:dispatch.worker.domain.dispatcher` | `py:tests.domain.test_dispatcher` |
 | 04 Worker main | Reads configuration and wires the adapters | composition | | Python | `py:dispatch.worker.main:main` | |
 
-- **Kind** is one of four, the roles of ports and adapters (hexagonal) code. `interface`: the contract in code that a port is built on, a Python abstract class or protocol, a Java interface. `adapter`: an implementation of an interface for one technology, either driving (it receives a provided port's calls and calls the domain) or driven (the domain calls it through an interface and it calls out through a required port). `domain`: the logic, which knows interfaces and other domain parts and nothing else. `composition`: the one place that constructs adapters and hands them to the domain, the program's entry point. The kind is called `interface` and not `port` so that it is never confused with the block's boundary ports, `P01` onward, which it serves.
+- **Kind** is one of four, the roles of ports and adapters (hexagonal) code. `interface`: the contract in code that an integration point is built on, a Python abstract class or protocol, a Java interface. `adapter`: an implementation of an interface for one technology, either driving (it receives an offered integration point's calls and calls the domain) or driven (the domain calls it through an interface and it calls out through a needed integration point). `domain`: the logic, which knows interfaces and other domain parts and nothing else. `composition`: the one place that constructs adapters and hands them to the domain, the program's entry point. The kind is called `interface` and not `integration point` so that it is never confused with the block's boundary integration points, `P01` onward, which it serves.
 - **Realises** names the ABB part this part makes concrete, as the ABB id and the part's local id (`ABB-002 02`), the "ABB component identifiers when mapped" of section 3 rule 4. It is empty for a part with no counterpart in the ABB, such as the composition.
 - **Code** is a code reference, section 7.2: the symbol, module or package that is this part. One part, one reference. A part that would need two is two parts, or a package named by its root.
 - **Tests** is a code reference to the tests that hold the part to its contract: for an interface, its contract suite (section 7.3); for an adapter, the test that runs that suite against it; for a domain part, its own tests. It may be empty for a composition part.
@@ -222,7 +222,7 @@ The [Code Profiles Standard](./standard-code-profiles.md) defines each scheme: h
 
 ### 7.3 Rules
 
-1. **Every port is delegated to an adapter.** The Ports table's Delegates to names an `adapter` part for each port the SBB realises in code: a driving adapter for a provided port, a driven adapter for a required one.
+1. **Every integration point is delegated to an adapter.** The Integration Points table's Delegates to names an `adapter` part for each integration point the SBB realises in code: a driving adapter for an offered integration point, a driven adapter for a needed one.
 2. **Every adapter implements one interface.** The Internal Connections table records it as a `secondary` connection labelled `implements` from the adapter to the interface part, and the adapter's code symbol implements the interface's symbol, as the profile defines implementing.
 3. **Dependencies point inward.** A `domain` part depends on `interface` and other `domain` parts only. An `adapter` depends on its `interface` and its technology, never on another adapter. Only the `composition` part depends on adapters. A connection drawn against this direction is an error in the document before it is one in the code.
 4. **One composition per deployable.** An SBB has exactly one `composition` part, and the Service that runs the SBB names its code as its entry point (the [Standard Service](../runtime/standard-service.md) `entry_points`).
@@ -236,7 +236,7 @@ A repository adopts this section a level at a time, and an SBB may state the lev
 | Level | What holds |
 |---|---|
 | 1 Linked | Every part has a Kind and a Code reference, and every reference resolves |
-| 2 Contracted | Level 1, and rules 1, 2, 4 and 5: every port delegates to an adapter, every adapter implements one interface and runs its contract suite, and the composition is the Service's entry point |
+| 2 Contracted | Level 1, and rules 1, 2, 4 and 5: every integration point delegates to an adapter, every adapter implements one interface and runs its contract suite, and the composition is the Service's entry point |
 | 3 Enforced | Level 2, and rule 3 enforced on every build by boundary rules generated from the document |
 
 Existing code that is not yet modular starts at level 1 with references to what exists, and rises as it is divided.
@@ -259,7 +259,7 @@ The document is the source of truth. Where the diagram and the tables disagree, 
 
 | Kind | Diagram | Boxes from | Lines from | On the boundary | Layers |
 |---|---|---|---|---|---|
-| ABB | Composite structure (`model.kind: composite-structure`): one block's parts in one plain boundary | Internals (Composition), local ids `01 Name` | Internal Connections | Integration points as numbered squares, offered dark and needed white | Structure, one per scenario, Risks, Controls |
+| ABB | Composite structure (`model.kind: composite-structure`): one block's parts in one plain boundary | Internals, local ids `01 Name` | Internal Connections | Integration points as numbered squares, offered dark and needed white | Structure, one per scenario, Risks, Controls |
 | SBB | The same, on the concrete parts | Internals, with Technology and, when built, Code | Internal Connections | The ABB's integration point ids, kept; added ones numbered after the ABB's highest | Structure, one per scenario, Risks, Controls |
 | Architecture pattern | Box and line: building blocks coloured by Group, drawn dashed while logical | Building Blocks: ABBs, APs and local roles | Connections, each from the consumer's integration point to the provider's | None; lines end on the building blocks' integration points | Structure, Participating patterns when Patterns Applied is not empty, one per scenario, Risks, Controls |
 | Reference or solution architecture | The same, drawn solid once physical | Building Blocks: SBBs, RAs and local roles | Connections | None | The same as an architecture pattern; the Controls table carries Evidence (section 2.1) |
@@ -299,12 +299,12 @@ Nothing else repeats the model. There is no `summary.md` (the Summary is a secti
 
 ## AI Agent Self-Verification Checklist
 
-1. [ ] **One skeleton.** Are the sections unnumbered and ordered as in section 2, with optional Composition immediately after Ports?
-2. [ ] **Ports.** Does the Ports table declare each contract as `provided` or `required`, without naming a counterpart?
-3. [ ] **SBB ports.** Does an SBB keep every port id of its ABB, and does `realises` state its coverage?
-4. [ ] **Summary.** Is there a `## Summary` after the H1: an overview and at most five points of note, with no tables, lists of components or ports, headings or images (other than the components view between `deck:skip` tags after the points), standing alone and citing identifiers only, and is it in no other building block's document?
+1. [ ] **One skeleton.** Are the sections unnumbered and ordered as in section 2, with optional Internals immediately after Integration Points?
+2. [ ] **Integration points.** Does the Integration Points table declare each contract as `offered` or `needed`, without naming a counterpart?
+3. [ ] **SBB integration points.** Does an SBB keep every integration point id of its ABB, and does `realises` state its coverage?
+4. [ ] **Summary.** Is there a `## Summary` after the H1: an overview and at most five points of note, with no tables, lists of components or integration points, headings or images (other than the components view between `deck:skip` tags after the points), standing alone and citing identifiers only, and is it in no other building block's document?
 5. [ ] **Terms.** Are catalogue-level pattern boxes called building blocks, and internal composition boxes called parts?
-6. [ ] **Composition.** If present, do the parts, ports and Internal Connections tables agree with the validated draw.io and current render, with provided ports dark, required ports white, port labels carrying the name only, and the generated key present? Is every pattern used as a building block listed in Patterns Applied with its aggregation, run by participation steps, and reached only through its boundary?
-7. [ ] **Parts in code.** Where an SBB names its parts' code, does every part have a Kind (`interface`, `adapter`, `domain` or `composition`), a resolving Code reference in its profile's scheme and, for interfaces and adapters, Tests; does every port delegate to an adapter, every adapter implement one interface by an `implements` connection, every dependency point inward, and is there exactly one composition, named by the Service as its entry point? Does `code.level` claim no more than holds?
+6. [ ] **Internals.** If present, do the parts, integration points and Internal Connections tables agree with the validated draw.io and current render, with offered integration points dark, needed integration points white, integration point labels carrying the name only, and the generated key present? Is every pattern used as a building block listed in Patterns Applied with its aggregation, run by participation steps, and reached only through its boundary?
+7. [ ] **Parts in code.** Where an SBB names its parts' code, does every part have a Kind (`interface`, `adapter`, `domain` or `composition`), a resolving Code reference in its profile's scheme and, for interfaces and adapters, Tests; does every integration point delegate to an adapter, every adapter implement one interface by an `implements` connection, every dependency point inward, and is there exactly one composition, named by the Service as its entry point? Does `code.level` claim no more than holds?
 8. [ ] **Diagram and document.** Does the front matter declare `model.diagram` (and, for a block, `model.kind`), does `model validate` pass, are the views stamped from the diagram as it is now, and is there no `summary.md` or second diagram of the same structure (section 8)?
 9. [ ] **Evidence.** On an SBB, a reference or a solution architecture, does every control have Evidence, or `none yet` named as a gap?

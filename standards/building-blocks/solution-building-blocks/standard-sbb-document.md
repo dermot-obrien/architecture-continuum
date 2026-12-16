@@ -2,10 +2,10 @@
 document_type: standards
 title: "Solution Building Block (SBB) — Document Standard"
 classification: internal
-version: 1.0
+version: 1.1
 status: draft
 created: 2024-10-01
-last_modified: 2026-03-07
+last_modified: 2026-12-17
 owner: "Architecture Team"
 triggers:
   - "Creating or modifying SBB implementation documents (index.md)"
@@ -20,7 +20,7 @@ This standard defines the structure, sections, and conventions for a Solution Bu
 
 An SBB has the grain of its ABB: one C4 container, with its products chosen. The [Building Block Calibration Standard](../standard-building-block-calibration.md) applies before this one. No SBB is created for a component or for code, and an assembly of separately deployed building blocks is a system, written as a reference architecture.
 
-An SBB and the ABB it realises share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, **the ABB's port identifiers kept unchanged**, and a one-page `## Summary` directly after the description. That is what lets a pattern replace the ABB with this SBB without rewiring. This standard says what an SBB puts in that form; where the two differ, the Building Block Document Standard wins.
+An SBB and the ABB it realises share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, **the ABB's integration point identifiers kept unchanged**, and a one-page `## Summary` directly after the description. That is what lets a pattern replace the ABB with this SBB without rewiring. This standard says what an SBB puts in that form; where the two differ, the Building Block Document Standard wins.
 
 
 ## File Structure
@@ -73,13 +73,13 @@ short_name: "<Acronym or abbreviation for diagrams and cross-references>"
 
 # SBB-specific (required by sbb.schema.json)
 realises: [<ABB-NNN>, ...]             # one or more parent ABBs this SBB realises (≥1); a bare id is full coverage
-# realises:                            # or, where coverage is partial, the ports covered
+# realises:                            # or, where coverage is partial, the integration points covered
 #   - { abb: <ABB-NNN>, coverage: full }
 #   - { abb: <ABB-NNN>, coverage: partial, ports: [P01, P02] }
 building_block:
   type: SBB
   abstraction: physical
-ports:                                 # the realised ABB's port ids, unchanged; added ports follow its highest
+ports:                                 # the realised ABB's integration point ids, unchanged; added integration points follow its highest
   - { id: P01, name: "<name>", direction: provided, type: request, protocol: "<protocol>", contract: "<contract>" }
 technologies:                          # ≥1 technology: a product bought, a service subscribed to or a component built
   - { name: "<Technology name>", vendor: "<Vendor>", licensing: "<Licensing model>" }
@@ -104,7 +104,7 @@ The front matter captures all identity and classification metadata for the SBB. 
 
 **Heading:** `## Summary`
 
-Directly after the description: one overview paragraph and at most five points of note, no tables or lists of components and ports, written to be pulled into decision packs and other generated outputs, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) sets out. On an SBB, the overview names the products and the ABB it realises, and a point of note names any port of that ABB it leaves open.
+Directly after the description: one overview paragraph and at most five points of note, no tables or lists of components and integration points, written to be pulled into decision packs and other generated outputs, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) sets out. On an SBB, the overview names the products and the ABB it realises, and a point of note names any integration point of that ABB it leaves open.
 
 ### Section 1 — Purpose
 
@@ -240,13 +240,13 @@ Include this section when the SBB involves human interaction with time-sensitive
 
 **Heading:** `### 3.1  Overview`
 
-A table listing the SBB's ports, the same entries as `ports` in front matter:
+A table listing the SBB's integration points, the same entries as `ports` in front matter:
 
-| Port | Direction | Type | Protocol | Contract | Delegates to |
+| Integration point | Direction | Type | Protocol | Contract | Delegates to |
 |------|-----------|------|----------|----------|--------------|
-| **P01** | provided | request | e.g. HTTPS, MCP Streamable HTTP | What the contract is | C1 Component (product) |
+| **P01** | offered | request | e.g. HTTPS, MCP Streamable HTTP | What the contract is | C1 Component (product) |
 
-Port IDs MUST be the parent ABB's port IDs, unchanged. A port the SBB adds is numbered after the ABB's highest. A port ID is `P` and two digits and carries no meaning beyond identity; compound IDs such as `P02.1` are not used. Where several concrete ports realise one ABB port, one keeps its ID and the others are numbered after the ABB's highest, and the Ports table's ABB port column names the ABB port each realises. A port of the ABB that this SBB does not realise is not dropped: it is shown with coverage `none` in section 5. A port names a contract, never a counterpart; who satisfies a required port is the pattern's decision ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-ports)).
+Integration point IDs MUST be the parent ABB's integration point IDs, unchanged. An integration point the SBB adds is numbered after the ABB's highest. An integration point ID is `P` and two digits and carries no meaning beyond identity; compound IDs such as `P02.1` are not used. Where several concrete integration points realise one ABB integration point, one keeps its ID and the others are numbered after the ABB's highest, and the Integration Points table's ABB integration point column names the ABB integration point each realises. An integration point of the ABB that this SBB does not realise is not dropped: it is shown with coverage `none` in section 5. An integration point names a contract, never a counterpart; who satisfies a needed integration point is the pattern's decision ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-integration-points)).
 
 #### 3.2 Dependent Building Blocks
 
@@ -445,7 +445,7 @@ Before finalising an SBB document, verify:
 2. [ ] **Product Mapping**: Does Section 2.2 map every component from the parent ABB to a specific product/service?
 3. [ ] **Cross-Cutting Sections**: Does the document include all three mandatory sections — 2.5 (IAM), 2.6 (Observability), 2.7 (Governance & Policy)?
 4. [ ] **Technology-Specific**: Does the document correctly name products, vendors, and cloud providers?
-5. [ ] **Ports**: Are the parent ABB's port IDs kept unchanged, any added port numbered after the ABB's highest, and does `realises` state partial coverage with the ports covered?
+5. [ ] **Integration points**: Are the parent ABB's integration point IDs kept unchanged, any added integration point numbered after the ABB's highest, and does `realises` state partial coverage with the integration points covered?
 6. [ ] **Folder-Relative Links**: Did you avoid using `index.md` in any cross-references?
 7. [ ] **Cross-Cutting Diagram**: Does the component diagram show IAM, Observability, and Governance & Policy as containers with products?
 8. [ ] **Revision History**: Is the versioning and history updated for this change?
@@ -460,7 +460,7 @@ Before finalising an SBB document, verify:
 1. **Summary**: Overview and points of note, after the description, pulled into decision packs and reports.
 2. **Purpose**: Realises `<ABB-ID>` + Specific Products + Deployment Topology.
 3. **Building block**: Diagram + Product Mapping + Design Decisions + Message Flow + **IAM** + **Observability** + **Governance & Policy** + Constraints.
-4. **Interfaces**: Ports, with the ABB's IDs + Direction provided/required + Protocol + Contract.
+4. **Interfaces**: Integration points, with the ABB's IDs + Direction offered/needed + Protocol + Contract.
 5. **Mapping**: Entity and Policy mapping at product level.
-6. **ABB Traceability**: Capability-to-Realisation mapping table, with port coverage.
+6. **ABB Traceability**: Capability-to-Realisation mapping table, with integration point coverage.
 7. **Revision History**: Semantic versioning log.

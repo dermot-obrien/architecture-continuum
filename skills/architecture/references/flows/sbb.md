@@ -66,7 +66,7 @@ the test in the SBB document standard under "When to use composite vs simple SBB
 doubt, start simple: a composite that turns out to be simple is easy to collapse, and the
 reverse is not.
 
-When internal seams are worth showing, use the optional Composition section and its model
+When internal seams are worth showing, use the optional Internals section and its model
 declaration, not duplicate parts or connectors in front matter. The document's table owns
 the parts; draw.io owns layout. Keep external services outside the part boundary.
 
@@ -87,13 +87,13 @@ Every component from the parent ABB must be mapped to a product or service in th
 unmapped ABB component is a gap: name it as one rather than leaving it silently absent.
 Include `sidebar_position` in the frontmatter, conventionally matching the SBB number.
 
-Keep the parent ABB's port ids unchanged in the Ports table, adding the
-protocol; number any port the SBB adds after the ABB's highest. Port ids are `P` and two digits
-and carry no meaning: where several concrete ports realise one ABB port, one keeps its id, the
-others follow the ABB's highest, and an ABB port column names the ABB port each realises; never
+Keep the parent ABB's integration point ids unchanged in the Integration Points table, adding the
+protocol; number any integration point the SBB adds after the ABB's highest. Integration point ids are `P` and two digits
+and carry no meaning: where several concrete integration points realise one ABB integration point, one keeps its id, the
+others follow the ABB's highest, and an ABB integration point column names the ABB integration point each realises; never
 use compounds such as `P02.1`. Where the SBB realises only
-some of an ABB's ports, write `realises: [{ abb: ABB-NNN, coverage: partial, ports: [...] }]`
-and show the uncovered ports in ABB Traceability.
+some of an ABB's integration points, write `realises: [{ abb: ABB-NNN, coverage: partial, ports: [...] }]`
+and show the uncovered integration points in ABB Traceability.
 
 Write the `## Summary` directly after the description: one overview paragraph naming the
 products and the ABB realised, and at most five points of note, no tables, per the building
@@ -102,16 +102,16 @@ repeating the SBB.
 
 ### Step 2: optional composition model
 
-When internal structure is useful, retain Composition immediately after Ports and declare
+When internal structure is useful, retain Internals immediately after Integration Points and declare
 `model.diagram: components.drawio` and `model.kind: composite-structure`. Give each part a
-local id in the table; list the lines between parts and ports in an Internal Connections table;
-show Ports on the boundary using simple boxes, not UML notation, provided ports dark and
-required ports white, each labelled with its name only. Show the components view straight after the Summary (between deck:skip tags, so
+local id in the table; list the lines between parts and integration points in an Internal Connections table;
+show integration points on the boundary using simple boxes, not UML notation, offered integration points dark and
+needed integration points white, each labelled with its name only. Show the components view straight after the Summary (between deck:skip tags, so
 the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example. Compare the page and its folder against the shipped exemplar [SBB-951](../standards/exemplars/sbb/SBB-951/index.md), which realises [ABB-952](../standards/exemplars/abb/ABB-952/index.md) and names its parts' code ([exemplars](../standards/exemplars/README.md)).
 Use the model skill to extract, emit, arrange and validate the
 diagram, which carries a generated key. On later changes use `sync`, not `emit --force`, then validate and render
 `components.svg` with its render record. Do not invent connectors or claim their delegation
-is checked. When the SBB is built rather than bought and its parts are code, add the Kind, Realises, Code and Tests columns to the Parts table and the `code` block to front matter, as the building block document standard, section 7, sets out: one `composition` part, every port delegated to an adapter, every adapter joined to its interface by an `implements` connection, and code references in the scheme of the code profile named by `code.language` (the code profiles standard). Claim in `code.level` only the conformance level that holds. Read the code to fill the references; never invent a symbol. When no composition is needed, remove that section, its model declaration, its composition deck tags
+is checked. When the SBB is built rather than bought and its parts are code, add the Kind, Realises, Code and Tests columns to the Parts table and the `code` block to front matter, as the building block document standard, section 7, sets out: one `composition` part, every integration point delegated to an adapter, every adapter joined to its interface by an `implements` connection, and code references in the scheme of the code profile named by `code.language` (the code profiles standard). Claim in `code.level` only the conformance level that holds. Read the code to fill the references; never invent a symbol. When no composition is needed, remove that section, its model declaration, its composition deck tags
 and the components view after the Summary.
 
 ### Step 2a: diagram and document in step
