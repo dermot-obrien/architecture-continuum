@@ -16,7 +16,7 @@ triggers:
 
 This standard defines the visual conventions, structure, and Draw.io XML format for capability diagrams. All colours are referenced by their identifier from the [Visual Design Standards](../visual-design/visual-design-standard.md) — never by hex code.
 
-Capability diagrams are fundamentally different from ABB component diagrams. ABB diagrams show the internal structure of a single building block. Capability diagrams show the **hierarchy of business capabilities** across a domain or the entire enterprise, using nested boxes to represent the decomposition into capability areas (L1), capability groups (L2) and capabilities (L3), each capability one-to-one with an ABB.
+Capability diagrams are fundamentally different from ABB component diagrams. ABB diagrams show the internal structure of a single building block. Capability diagrams show the **hierarchy of business capabilities** across a domain or the entire enterprise, using nested boxes to represent the decomposition into capability areas (L1), capability groups (L2) and capabilities (L3), each a business ability whose technology is realised by exactly one ABB.
 
 
 ## Diagram Types

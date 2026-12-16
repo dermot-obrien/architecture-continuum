@@ -12,7 +12,7 @@
         "kind": { "const": "capability" },
         "id":   { "type": "string", "pattern": "^CAP-\\d{3}$" },
 
-        "level":  { "type": "string", "enum": ["L1", "L2", "L3"], "description": "L1 capability area, L2 capability group, L3 capability. An L3 capability is one-to-one with its ABB." },
+        "level":  { "type": "string", "enum": ["L1", "L2", "L3"], "description": "L1 capability area, L2 capability group, L3 capability (TOGAF Levels 1 to 3). An L3 capability's technology is realised by exactly one ABB." },
         "parent": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/capabilityId" }, { "type": "null" }] },
 
         "components": {
