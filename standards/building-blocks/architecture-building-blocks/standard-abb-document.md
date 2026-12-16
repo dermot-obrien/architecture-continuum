@@ -2,10 +2,10 @@
 document_type: standards
 title: "Architecture Building Block (ABB) — Document Standard"
 classification: internal
-version: 1.0
+version: 1.1
 status: draft
 created: 2024-10-01
-last_modified: 2026-03-07
+last_modified: 2026-12-17
 owner: "Architecture Team"
 triggers:
   - "Creating or modifying ABB narrative documents (index.md)"
@@ -20,9 +20,9 @@ This standard defines the structure, sections, and conventions for an Architectu
 
 Before this standard applies, the [Building Block Calibration Standard](../standard-building-block-calibration.md) decides whether the candidate is an ABB at all: an ABB is one C4 container, never a component inside one and never a whole system.
 
-An ABB and the SBBs that realise it share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, the same port identifiers, and a one-page `## Summary` directly after the description. This standard says what an ABB puts in that form; where the two differ, the Building Block Document Standard wins.
+An ABB and the SBBs that realise it share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, the same integration point identifiers, and a one-page `## Summary` directly after the description. This standard says what an ABB puts in that form; where the two differ, the Building Block Document Standard wins.
 
-> **Current form.** New and revised ABBs use the unnumbered skeleton, Ports table, optional Composition with Internal Connections, optional Scenarios and Risks, and body-held definition of the Building Block Document Standard and the template `assets/templates/building-block.md`; ABB-124 AI Agent is the worked example, and the shipped exemplars in [`exemplars/`](../../exemplars/README.md) (ABB-952 and SBB-951 for blocks, AP-951 and RA-951 for patterns) show the form in full, with their diagrams and views. The numbered sections, Document Control table, front-matter `ports` and `summary.drawio` panel below describe the earlier form, still read for ABBs not yet conformed.
+> **Current form.** New and revised ABBs use the unnumbered skeleton, Integration Points table, optional Internals with Internal Connections, optional Scenarios and Risks, and body-held definition of the Building Block Document Standard and the template `assets/templates/building-block.md`; ABB-124 AI Agent is the worked example, and the shipped exemplars in [`exemplars/`](../../exemplars/README.md) (ABB-952 and SBB-951 for blocks, AP-951 and RA-951 for patterns) show the form in full, with their diagrams and views. The numbered sections, Document Control table, front-matter `ports` and `summary.drawio` panel below describe the earlier form, still read for ABBs not yet conformed.
 
 
 ## File Structure
@@ -74,7 +74,7 @@ A single paragraph immediately after Document Control that defines the building 
 
 **Heading:** `## Summary`
 
-Directly after the description: one overview paragraph and at most five points of note, no tables or lists of components and ports, written to be pulled into decision packs and other generated outputs, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) sets out. On an ABB, the overview says which SBBs realise it, or that none is selected, and a point of note names any port no SBB covers yet.
+Directly after the description: one overview paragraph and at most five points of note, no tables or lists of components and integration points, written to be pulled into decision packs and other generated outputs, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) sets out. On an ABB, the overview says which SBBs realise it, or that none is selected, and a point of note names any integration point no SBB covers yet.
 
 ### Heading
 
@@ -212,15 +212,15 @@ Describe how the ABB is governed and how policies are enforced:
 
 **Heading:** `### 3.1  Overview`
 
-A table listing the ABB's ports, the same entries as `ports` in front matter:
+A table listing the ABB's integration points, the same entries as `ports` in front matter:
 
-| Port | Direction | Type | Contract | Delegates to |
+| Integration point | Direction | Type | Contract | Delegates to |
 |------|-----------|------|----------|--------------|
-| **P01** | provided | request | What the contract is (e.g. OIDC authorization code, RFC 8693 token exchange, event stream) | C1 Component |
+| **P01** | offered | request | What the contract is (e.g. OIDC authorization code, RFC 8693 token exchange, event stream) | C1 Component |
 
-Port IDs use the format `P<NN>`, `P01` onward with two digits (the [Building Block Document Standard](../standard-building-block-document.md#3-ports) sets the rule). Every SBB that realises this ABB keeps them.
+Integration point IDs use the format `P<NN>`, `P01` onward with two digits (the [Building Block Document Standard](../standard-building-block-document.md#3-integration-points) sets the rule). Every SBB that realises this ABB keeps them.
 
-**Direction** is `provided` (a contract this ABB offers) or `required` (one it consumes). A port names a contract, never a counterpart: who satisfies a required port is decided by the pattern that composes the ABB ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-ports)). The earlier form, `<Source> → <Target>`, is still read; `in` maps to `provided` and `out` to `required`.
+**Direction** is `offered` (a contract this ABB offers) or `needed` (one it consumes). An integration point names a contract, never a counterpart: who satisfies a needed integration point is decided by the pattern that composes the ABB ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-integration-points)). The earlier form, `<Source> → <Target>`, is still read; `in` maps to `offered` and `out` to `needed`.
 
 <!-- The earlier table, retained for documents not yet migrated: -->
 
@@ -228,7 +228,7 @@ Port IDs use the format `P<NN>`, `P01` onward with two digits (the [Building Blo
 |----|-----------|------|-------------|
 | **P01** | Source → Target | Type (e.g. Message payload, Token exchange, Event stream) | What flows across this interface |
 
-Interface IDs use the format `P<NN>`, `P01` onward with two digits (the [Building Block Document Standard](../standard-building-block-document.md#3-ports) sets the rule).
+Interface IDs use the format `P<NN>`, `P01` onward with two digits (the [Building Block Document Standard](../standard-building-block-document.md#3-integration-points) sets the rule).
 
 #### 3.2 Interoperability
 
@@ -258,7 +258,7 @@ Where §3.3 lists *interface-level* dependencies (which named interface this ABB
 - Internal composition of this ABB (its own components — those live in §2.2).
 - Runtime product wiring — that is the realising SBB's concern.
 
-**`requires` vs composite-SBB parts.** A `requires` relationship is an **abstract dependency between logical building blocks**: it asserts *that* an Agent Memory ABB must exist, with what multiplicity, and why. The [parts and connectors of a composite SBB](../solution-building-blocks/standard-sbb-document.md#composite-sbbs) are the **concrete wiring**: *this* memory product is plugged into *that* port over *this* protocol. The ABB layer says what logical pieces must be present; the SBB layer says how a specific set of products is assembled to satisfy them. One `requires` entry on an ABB may be satisfied by a part in many different composite SBBs.
+**`requires` vs composite-SBB parts.** A `requires` relationship is an **abstract dependency between logical building blocks**: it asserts *that* an Agent Memory ABB must exist, with what multiplicity, and why. The [parts and connectors of a composite SBB](../solution-building-blocks/standard-sbb-document.md#composite-sbbs) are the **concrete wiring**: *this* memory product is plugged into *that* integration point over *this* protocol. The ABB layer says what logical pieces must be present; the SBB layer says how a specific set of products is assembled to satisfy them. One `requires` entry on an ABB may be satisfied by a part in many different composite SBBs.
 
 **How `requires` feeds gap analysis.** Because `requires` names ABB IDs, it is machine-checkable. A standing gap-analysis check walks every ABB's `requires` list and flags any required `abb` that is **absent from the catalogue** (no folder, or only a placeholder) as an **architecture gap** — a logical building block the architecture depends on but has not yet defined or realised. Cardinality sharpens the report: a missing `cardinality: "1"` dependency is a hard gap (the dependent ABB cannot function); a missing `0..1`/`0..n` dependency is an optional/enhancement gap. The realising SBBs add the second half of the picture — an ABB whose `requires` are all catalogued but whose required ABBs have no accepted SBB is a *realisation* gap.
 
@@ -438,7 +438,7 @@ Before finalising an ABB document, verify:
 9. [ ] **Summary**: Is there a `## Summary` after the description, an overview and at most five points of note, as the [Building Block Document Standard, section 4](../standard-building-block-document.md#4-the-summary) requires? Where a `summary.drawio` panel is kept, is it in sync with that section?
 10. [ ] **Capability Dependencies**: If the ABB depends on other logical ABBs, are they declared in the `requires` frontmatter (with cardinality and rationale) and reflected in §3.4? Are the referenced ABB IDs valid (`ABB-NNN`)?
 11. [ ] **Grain**: Does the ABB pass the container test in the [Building Block Calibration Standard](../standard-building-block-calibration.md)? Is nothing in §2.2 an ABB in its own right, and is the ABB not a whole system that should be a Capability?
-12. [ ] **Ports**: Does front matter declare `ports`, each `provided` or `required` and naming a contract rather than a counterpart, matching the §3.1 table?
+12. [ ] **Integration points**: Does front matter declare `ports`, each `provided` or `required` (the schema's words for offered and needed) and naming a contract rather than a counterpart, matching the §3.1 table?
 
 
 ## Quick Reference Sections
@@ -446,7 +446,7 @@ Before finalising an ABB document, verify:
 1. **Summary**: Overview and points of note, after the description, pulled into decision packs and reports.
 2. **Purpose**: Why it exists (agnostic).
 3. **Building block**: Component Diagram + Functionality + Attributes + Semantic + **IAM** + **Observability** + **Governance & Policy**.
-4. **Interfaces**: Ports (ID + Direction provided/required + Type + Contract) + **Capability dependencies (`requires`)**.
+4. **Interfaces**: Integration points (ID + Direction offered/needed + Type + Contract) + **Capability dependencies (`requires`)**.
 5. **Mapping**: To business entities, policies, and capabilities.
 6. **SBB Guidance**: Structural patterns and shared capabilities.
 7. **Revision History**: Semantic versioning log.

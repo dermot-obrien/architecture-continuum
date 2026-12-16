@@ -1,7 +1,7 @@
 ---
 # One template for an ABB and an SBB: the Building Block Document Standard.
 # Front matter holds only identity, lifecycle, provenance and the relations tooling reads.
-# Everything a reader needs (definition, ports, coverage, technologies) is in the body.
+# Everything a reader needs (definition, integration points, coverage, technologies) is in the body.
 # Keep the lines for the kind you are writing; delete the others.
 title: "<ABB-NNN | SBB-NNN> <Name>"
 sidebar_label: "<ABB-NNN | SBB-NNN> <Name>"
@@ -45,9 +45,9 @@ realises: ["<ABB-NNN>"]                   # SBB only: coverage is in ABB Traceab
 
 ## Summary
 
-<One paragraph, at most five sentences: what this building block is, its responsibility and boundary, what realises it (ABB) or what it realises and with which technologies (SBB), and where it stands. No tables, lists of components or ports, headings or images: it is pulled word for word into decision packs and reports.>
+<One paragraph, at most five sentences: what this building block is, its responsibility and boundary, what realises it (ABB) or what it realises and with which technologies (SBB), and where it stands. No tables, lists of components or integration points, headings or images: it is pulled word for word into decision packs and reports.>
 
-- <At most five points of note, one sentence each: an open ADR-NNNN or CDN-NNN, a partial realisation and the ports it leaves open, a constraint that shapes composition, a known gap. Delete the list when there is nothing of note.>
+- <At most five points of note, one sentence each: an open ADR-NNNN or CDN-NNN, a partial realisation and the integration points it leaves open, a constraint that shapes composition, a known gap. Delete the list when there is nothing of note.>
 
 <!-- With Internals: the components view comes straight after the Summary, before the Features,
 Integration points and parts tables: on the page between deck:skip tags, which tools that pull the Summary into
@@ -84,12 +84,12 @@ meaning beyond identity, never compounds such as P02.1: where several concrete i
 ABB integration point, one keeps its id and the others follow the ABB's highest, and an SBB adds an ABB integration point
 column naming the ABB integration point each realises. -->
 
-| Integration point | Name | Direction | Type | <Protocol (SBB)> | Contract | Delegates to | <ABB port (SBB)> |
+| Integration point | Name | Direction | Type | <Protocol (SBB)> | Contract | Delegates to | <ABB integration point (SBB)> |
 |---|---|---|---|---|---|---|---|
 | P01 | <name> | offered | request | | <contract> | 01 | |
 | P02 | <name> | needed | event | | <contract> | 02 | |
 
-<Optional: one sentence on which building block typically satisfies each required port.>
+<Optional: one sentence on which building block typically satisfies each needed integration point.>
 
 ### Interoperability / Dependent building blocks
 
@@ -108,7 +108,7 @@ integration point is filled dark with white digits, a needed integration point w
 along the bottom. Parts are not independently deployable building blocks. The diagram owns
 layout. Do not invent relationships between parts. ABB-124 AI Agent is the worked example; references/standards/exemplars/ holds ABB-952 and SBB-951 in this form, with their diagrams and views. -->
 
-<One paragraph: what the parts are, that components.drawio, shown after the Summary, is the validated view of the ports, parts and internal connections, and which overlays (scenarios, risks, controls) are drawn on it.>
+<One paragraph: what the parts are, that components.drawio, shown after the Summary, is the validated view of the integration points, parts and internal connections, and which overlays (scenarios, risks, controls) are drawn on it.>
 
 <!-- ABB: Part, Description, Feature (the feature each part realises).
 SBB: Part, Description, Technology, Vendor.
@@ -134,7 +134,7 @@ should have a connection to that integration point. -->
 
 | Connection | From | To | Label | Kind |
 |---|---|---|---|---|
-| IC-01 | P01 <port name> | 01 <Part name> | <label> | request |
+| IC-01 | P01 <integration point name> | 01 <Part name> | <label> | request |
 
 ## Scenarios
 
@@ -152,7 +152,7 @@ or Target may be a part or a boundary integration point. -->
 
 | Step | Actor | Target | Action |
 |---:|---|---|---|
-| 1 | P01 <port name> | 01 <Part name> | <what happens> |
+| 1 | P01 <integration point name> | 01 <Part name> | <what happens> |
 
 <!-- With Internals: model risks-view writes components-risks.svg. The view comes before the table: its slide
 tag sits before this section's slide tag, and its page image before the table. Delete both when
@@ -222,7 +222,7 @@ shows the control is met where it is enforced, or `none yet`, named as a gap in 
 
 ### SBB Guidance / ABB Traceability
 
-<ABB: candidate SBBs, and which ports no SBB covers yet.>
+<ABB: candidate SBBs, and which integration points no SBB covers yet.>
 
 <!-- SBB: one row per ABB realised, then every integration point of each ABB and what realises it; an integration point it
 does not realise is listed with coverage none, never dropped. -->
