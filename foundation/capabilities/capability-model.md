@@ -6,7 +6,7 @@ sidebar_position: 0
 
 # Capability Model
 
-This is the master capability taxonomy for the architecture. It defines the complete hierarchy of capability areas (L1), capability groups (L2) and capabilities (L3) with maturity tracking. An L3 capability's technology is realised by exactly one primary ABB. Fifteen L3 capabilities have exactly one primary ABB. Twenty-two have none and remain gaps. ABB-009 is the primary for CAP-045. ABB-010 is the primary for CAP-005 and ABB-011 is the primary for CAP-044, so ABB-001 is primary only for CAP-004 and ABB-008 is primary only for CAP-014. Every capability folder must have a corresponding entry here.
+This is the master capability taxonomy for the architecture. It defines the complete hierarchy of capability areas (L1), capability groups (L2) and capabilities (L3) with maturity tracking. An L3 capability's technology is realised by exactly one primary ABB. Eleven L3 capabilities have exactly one primary ABB. Twenty-two have none and remain gaps. ABB-009 is the primary for CAP-045. ABB-010 is the primary for CAP-005 and ABB-011 is the primary for CAP-044, so ABB-001 is primary only for CAP-004 and ABB-008 is primary only for CAP-014. Every capability folder must have a corresponding entry here.
 
 Diagram views for this model live under:
 
