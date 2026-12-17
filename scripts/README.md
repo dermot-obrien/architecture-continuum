@@ -60,6 +60,14 @@ node scripts/sync-skill-standards.mjs
 node scripts/sync-skill-standards.mjs --check
 ```
 
+## check-risk-control-register.mjs
+
+Checks the foundation's risk and control register, `foundation/risks-and-controls/`, against the building blocks it is harvested from. It fails when an id is malformed or repeated, when a row names a block that is not in the foundation, when a statement is not on its block's page word for word, when a NIST SP 800-53 id is malformed, when a risk and its control do not name each other, or when a foundation page cites a `C-NNN` or `R-NNN` the register does not hold. CI runs it. Zero-dependency Node.
+
+```bash
+node scripts/check-risk-control-register.mjs
+```
+
 ## sync-cap-abb-frontmatter.mjs
 
 Aligns each L3 capability's `realised_by_abbs` frontmatter with the traceability matrix in `capability-model.md`, so the model, the per-capability frontmatter, and the mapping CSV stay in lock-step. Idempotent, zero-dependency Node.
