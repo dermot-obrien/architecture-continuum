@@ -13,8 +13,10 @@ provides_capabilities:
   - CAP-008
   - CAP-010
   - CAP-011
+  - CAP-045
 contains_bounded_contexts:
   - BC-010
+  - BC-013
 owns_outcomes:
   - OC-011
 ---
@@ -39,9 +41,11 @@ The **Integration Platform** ensures seamless interoperability between disparate
 - **[CAP-008 Integration Services](../../capabilities/CAP-008/)**
 - **[CAP-010 API Mediation & Contract Enforcement](../../capabilities/CAP-010/)**
 - **[CAP-011 Event Streaming & Asynchronous Integration](../../capabilities/CAP-011/)**
+- **[CAP-045 Use a Foundation Model](../../capabilities/CAP-045/)**
 
 ## 4. Bounded Contexts
 - **[BC-010 Integration](../../contexts/BC-010/)**
+- **[BC-013 AI services](../../contexts/BC-013/)**
 
 ## 5. Self-Service Interfaces
 - **API gateway onboarding portal.** Self-service registration of APIs, route configuration, and rate-limit policies with environment-scoped credentials.
