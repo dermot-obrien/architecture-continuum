@@ -269,7 +269,7 @@ The document is the source of truth. Where the diagram and the tables disagree, 
 
 Every row of those tables has one shape or line carrying its id, and every shape or line that carries an id has a row. A box with no catalogue entry carries a local id. The capability a block realises and the bounded context that holds it are relations in front matter (`realises_capabilities`, `part_of`), not boxes on its diagram.
 
-A Delivery layer is generated at architecture pattern, reference architecture and solution architecture level, and on a building block, from the Delivery table: one mark per increment, labelled with the increment id. Where the table says `none yet`, there is no Delivery layer, and the table still says `none yet`. The layer is generated only by the tool that already generates the diagram from the tables. This repository describes the layer and does not emit diagrams, so a foundation picture is not redrawn for it.
+A Delivery layer is generated at architecture pattern, reference architecture and solution architecture level, and on a building block, from the Delivery table: one mark per increment, labelled with the increment id. Where the table says `none yet`, there is no Delivery layer, and the table still says `none yet`. The layer is generated only by the tool that already generates the diagram from the tables: the model skill's `sync` draws it, and its `delivery-view` writes the view for one period with `--period` or the plateau at the end of a period with `--by`. Each mark carries its period, so one layer serves every period. This repository describes the layer and does not emit diagrams, so a foundation picture is not redrawn for it.
 
 ### 8.3 What the folder holds
 

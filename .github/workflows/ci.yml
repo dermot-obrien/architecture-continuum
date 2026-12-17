@@ -32,6 +32,11 @@ jobs:
       - name: The architecture ontology module builds on the work layer and the base
         run: node scripts/test-architecture-ontology.mjs
 
+      # The foundation's risk and control register is harvested from the building blocks;
+      # this fails when a row drifts from its block or a page cites an id the register lacks.
+      - name: The risk and control register matches the foundation
+        run: node scripts/check-risk-control-register.mjs
+
       # Each skill carries its own copy of the standards it reads, so it works installed on its
       # own. The copies are written from standards/ by the script; this fails when one differs.
       - name: Each skill's copy of the standards matches standards/
