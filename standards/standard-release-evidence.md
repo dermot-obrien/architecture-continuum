@@ -2,10 +2,10 @@
 document_type: standards
 title: "Release Evidence Standard"
 classification: internal
-version: 1.0.0
+version: 1.1.0
 status: draft
 created: 2026-12-17
-last_modified: 2026-12-17
+last_modified: 2026-12-18
 owner: "Architecture Team"
 triggers:
   - "Deciding what evidence a release must show"
@@ -31,4 +31,4 @@ controls:
 
 `control` is `C-NNN`, from the [Risk and Control Identifiers](standard-risk-control.md). `evidence` is the finding, test, record or assessment id, or `none yet`. `none yet` is a named gap. A control with neither is not acceptable. The record may omit a control the release does not touch. It does not invent a control, and a control may name the cybersecurity outcome it serves on its own page rather than here.
 
-This repository does not hold a pipeline that collects the evidence, and it does not add a workflow that would. The record is written by whoever releases. The shape above is the whole of what this standard adds.
+This repository does not hold a pipeline that collects the evidence, and it does not add a workflow that would. The record is written by whoever releases, by hand or with the architecture skill's `bin/evidence.py`, which a pipeline calls with the pages it releases and the evidence its own steps found. The writer takes the controls from the pages' Controls and Guardrails tables, takes each control's evidence from the pipeline or from the page's Evidence cell, writes `none yet` where neither has any, and never adds a control the pages do not name. The shape above is the whole of what this standard adds.
