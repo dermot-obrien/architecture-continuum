@@ -6,7 +6,7 @@ sidebar_position: 0
 
 # Capability Model
 
-This is the master capability taxonomy for the architecture. It defines the complete hierarchy of capability areas (L1), capability groups (L2) and capabilities (L3) with maturity tracking. This catalogue predates the rule that an L3 capability's technology is realised by exactly one ABB. Its L3 entries list three to six ABBs each, but most rows are `supporting` or `cross-cutting`, which are dependencies, not realisation. Ten L3 capabilities have exactly one primary ABB and already fit; twenty-two have none and are gaps awaiting their own ABB; and two ABBs are primary for two capabilities each (ABB-001 for CAP-004 and CAP-005, ABB-008 for CAP-014 and CAP-044), so either the ABB is split or the two capabilities are one ability. Every capability folder must have a corresponding entry here.
+This is the master capability taxonomy for the architecture. It defines the complete hierarchy of capability areas (L1), capability groups (L2) and capabilities (L3) with maturity tracking. An L3 capability's technology is realised by exactly one primary ABB. Fourteen L3 capabilities have exactly one primary ABB. Twenty-two have none and remain gaps. ABB-009 stays reserved. ABB-010 is the primary for CAP-005 and ABB-011 is the primary for CAP-044, so ABB-001 is primary only for CAP-004 and ABB-008 is primary only for CAP-014. Every capability folder must have a corresponding entry here.
 
 Diagram views for this model live under:
 
@@ -90,40 +90,40 @@ This table is the authoritative source for hierarchy and maturity. Parent-child 
 
 This matrix shows the many-to-many relationship between L3 capabilities and Architecture Building Blocks. Only L3 capabilities map directly to ABBs.
 
-| Capability | ABB-001 IAM | ABB-002 Observability | ABB-003 Governance | ABB-004 API Gateway | ABB-005 Event Messaging | ABB-006 Compute Platform | ABB-007 Storage Platform | ABB-008 Network Platform |
-|------------|------------|----------------------|-------------------|--------------------|------------------------|-------------------------|-------------------------|--------------------------|
-| **CAP-004** Identity Lifecycle Management | **Primary** | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-005** Policy-Based Access Control | **Primary** | Cross-cutting | Supporting | - | - | - | - | - |
-| **CAP-006** Operational Monitoring & Alerting | Cross-cutting | **Primary** | Cross-cutting | - | - | - | - | - |
-| **CAP-007** Compliance Evidence & Reporting | Cross-cutting | Supporting | **Primary** | - | - | - | - | - |
-| **CAP-010** API Mediation & Contract Enforcement | Cross-cutting | Supporting | Cross-cutting | **Primary** | Supporting | - | - | - |
-| **CAP-011** Event Streaming & Asynchronous Integration | Cross-cutting | Supporting | Cross-cutting | Supporting | **Primary** | - | - | - |
-| **CAP-012** Compute Runtime & Scheduling | Cross-cutting | Cross-cutting | Supporting | - | - | **Primary** | Supporting | Supporting |
-| **CAP-013** Data Storage & Lifecycle Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | **Primary** | - |
-| **CAP-014** Network Connectivity & Security | Cross-cutting | Cross-cutting | Supporting | - | - | Supporting | - | **Primary** |
-| **CAP-016** Self-Service Provisioning | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-017** Golden Path & Template Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-018** Service Catalog & Developer Portal | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-020** Cost Visibility & Allocation | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-021** Cost Optimisation & Rightsizing | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-022** Budget Governance & Anomaly Detection | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-024** SLO Management & Error Budgets | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-025** Disaster Recovery & Business Continuity | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-026** Chaos Engineering & Resilience Testing | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-028** Artifact Provenance & Signing | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-029** Dependency & Vulnerability Scanning | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-030** SBOM Management & Compliance | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-032** Data Classification & Privacy | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-033** Data Lifecycle & Retention | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-034** Data Sovereignty & Residency | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-036** Centralised Configuration Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-037** Secret Lifecycle & Rotation | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-038** Feature Management & Progressive Delivery | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-040** Build & Test Automation | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - |
-| **CAP-041** Deployment Orchestration | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | - | - |
-| **CAP-042** Artifact Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | Supporting | - |
-| **CAP-043** Environment Lifecycle Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | - | - |
-| **CAP-044** Service Mesh & Connectivity | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | - | **Primary** |
+| Capability | ABB-001 IAM | ABB-002 Observability | ABB-003 Governance | ABB-004 API Gateway | ABB-005 Event Messaging | ABB-006 Compute Platform | ABB-007 Storage Platform | ABB-008 Network Platform | ABB-010 Policy | ABB-011 Mesh |
+|------------|------------|----------------------|-------------------|--------------------|------------------------|-------------------------|-------------------------|--------------------------|-----------------|----------------|
+| **CAP-004** Identity Lifecycle Management | **Primary** | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-005** Policy-Based Access Control | Cross-cutting | Cross-cutting | Supporting | - | - | - | - | - | **Primary** | - |
+| **CAP-006** Operational Monitoring & Alerting | Cross-cutting | **Primary** | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-007** Compliance Evidence & Reporting | Cross-cutting | Supporting | **Primary** | - | - | - | - | - | - | - |
+| **CAP-010** API Mediation & Contract Enforcement | Cross-cutting | Supporting | Cross-cutting | **Primary** | Supporting | - | - | - | - | - |
+| **CAP-011** Event Streaming & Asynchronous Integration | Cross-cutting | Supporting | Cross-cutting | Supporting | **Primary** | - | - | - | - | - |
+| **CAP-012** Compute Runtime & Scheduling | Cross-cutting | Cross-cutting | Supporting | - | - | **Primary** | Supporting | Supporting | - | - |
+| **CAP-013** Data Storage & Lifecycle Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | **Primary** | - | - | - |
+| **CAP-014** Network Connectivity & Security | Cross-cutting | Cross-cutting | Supporting | - | - | Supporting | - | **Primary** | - | - |
+| **CAP-016** Self-Service Provisioning | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-017** Golden Path & Template Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-018** Service Catalog & Developer Portal | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-020** Cost Visibility & Allocation | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-021** Cost Optimisation & Rightsizing | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-022** Budget Governance & Anomaly Detection | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-024** SLO Management & Error Budgets | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-025** Disaster Recovery & Business Continuity | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-026** Chaos Engineering & Resilience Testing | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-028** Artifact Provenance & Signing | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-029** Dependency & Vulnerability Scanning | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-030** SBOM Management & Compliance | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-032** Data Classification & Privacy | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-033** Data Lifecycle & Retention | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-034** Data Sovereignty & Residency | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-036** Centralised Configuration Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-037** Secret Lifecycle & Rotation | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-038** Feature Management & Progressive Delivery | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-040** Build & Test Automation | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | - | - | - | - |
+| **CAP-041** Deployment Orchestration | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | - | - | - | - |
+| **CAP-042** Artifact Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | - | Supporting | - | - | - |
+| **CAP-043** Environment Lifecycle Management | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | - | - | - | - |
+| **CAP-044** Service Mesh & Connectivity | Cross-cutting | Cross-cutting | Cross-cutting | - | - | Supporting | - | Supporting | - | **Primary** |
 
 ### Reading the matrix
 
