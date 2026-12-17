@@ -30,6 +30,7 @@
       "standards/schemas/v1.1.0/",
       "standards/schemas/v1.1.0/agent-profile.schema.json",
       "standards/standard-frontmatter.md",
+      "standards/standard-release-evidence.md",
       "standards/standard-traceability.md",
       "standards/strategy/standard-strategy.md",
       "standards/visual-design/visual-design-standard.md",
