@@ -1,302 +1,129 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
-  <diagram id="obs-abb" name="Observability ABB">
-    <mxGraphModel dx="2593" dy="1529" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="1080" background="#FFFFFF" math="0" shadow="0">
+<mxfile host="model-skill" type="device" compressed="false">
+  <diagram id="p-abb-002-observability" name="ABB-002 Observability">
+    <mxGraphModel dx="1422" dy="798" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" background="#F8FAFC" math="0" shadow="0">
       <root>
         <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="obs-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="890" width="900" x="30" y="20" as="geometry" />
-        </mxCell>
-        <mxCell id="obs-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;ABB: Observability&lt;/font&gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="230" x="38" y="27" as="geometry" />
-        </mxCell>
-        <mxCell id="ingest-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F0F2F5;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="400" width="220" x="50" y="62" as="geometry" />
-        </mxCell>
-        <mxCell id="ingest-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;Ingestion&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="120" x="56" y="68" as="geometry" />
-        </mxCell>
-        <mxCell id="trace-collector" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#9B72CF;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#1A1A2E;verticalAlign=top;spacingTop=10;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Trace Collector&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color: #1A1A2E;&quot;&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Receives distributed trace spans. Assembles end-to-end traces across building block boundaries.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="185" x="67" y="102" as="geometry" />
-        </mxCell>
-        <mxCell id="metrics-collector" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#9B72CF;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#1A1A2E;verticalAlign=top;spacingTop=10;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Metrics Collector&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color: #1A1A2E;&quot;&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Receives time-series metrics. Push and pull collection models.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="78" width="190" x="65" y="198" as="geometry" />
-        </mxCell>
-        <mxCell id="log-aggregator" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Log Aggregator&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Receives structured log entries. Normalises to common schema.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="78" width="190" x="65" y="289" as="geometry" />
-        </mxCell>
-        <mxCell id="audit-ingest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Audit Ingestion&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Receives append-only audit events. Tamper-evident from ingestion.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="78" width="190" x="65" y="373" as="geometry" />
-        </mxCell>
-        <mxCell id="process-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F0F2F5;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="338" width="220" x="300" y="62" as="geometry" />
-        </mxCell>
-        <mxCell id="process-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;Processing&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="130" x="306" y="68" as="geometry" />
-        </mxCell>
-        <mxCell id="correlation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#9B72CF;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#1A1A2E;verticalAlign=top;spacingTop=10;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Signal Correlation Engine&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color: #1A1A2E;&quot;&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Correlates traces, metrics, logs, and audit events using shared context identifiers.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="190" x="315" y="100" as="geometry" />
-        </mxCell>
-        <mxCell id="enrichment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Signal Enrichment&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Augments signals with context metadata: identity, environment, version, classification.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="80" width="190" x="315" y="203" as="geometry" />
-        </mxCell>
-        <mxCell id="alert-eval" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Alert Evaluation&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Evaluates signals against alert rules. Threshold, anomaly, absence-of-signal detection.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="80" width="190" x="315" y="312" as="geometry" />
-        </mxCell>
-        <mxCell id="e-corr-enrich" edge="1" parent="1" source="correlation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="enrichment">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-enrich-alert" edge="1" parent="1" source="enrichment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="alert-eval">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="storage-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F0F2F5;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="128" width="580" x="180" y="492" as="geometry" />
-        </mxCell>
-        <mxCell id="storage-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;Storage&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="100" x="190" y="496" as="geometry" />
-        </mxCell>
-        <mxCell id="hot-storage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Hot Storage&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Recent signals (hours to days). Low-latency, queryable for real-time dashboards.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="80" width="157.5" x="190" y="527" as="geometry" />
-        </mxCell>
-        <mxCell id="warm-storage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Warm Storage&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Medium-term (days to months). Trend analysis and incident retrospectives.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="88" width="150" x="375" y="523" as="geometry" />
-        </mxCell>
-        <mxCell id="cold-storage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#9B72CF;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#1A1A2E;verticalAlign=top;spacingTop=10;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Cold Storage&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color: #1A1A2E;&quot;&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Long-term (months to years). Immutable, compliance-grade archive.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="150" x="600" y="522" as="geometry" />
-        </mxCell>
-        <mxCell id="e-hot-warm" edge="1" parent="1" source="hot-storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="warm-storage">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-warm-cold" edge="1" parent="1" source="warm-storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cold-storage">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="consume-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F0F2F5;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="418" width="195" x="556" y="62" as="geometry" />
-        </mxCell>
-        <mxCell id="consume-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;Consumption&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="145" x="556" y="68" as="geometry" />
-        </mxCell>
-        <mxCell id="dashboard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#9B72CF;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#1A1A2E;verticalAlign=top;spacingTop=10;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Dashboard Engine&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color: #1A1A2E;&quot;&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Renders operational dashboards. Drill-down from health indicators to traces, metrics, and logs.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="175" x="565" y="100" as="geometry" />
-        </mxCell>
-        <mxCell id="query-iface" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Query Interface&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Structured query over all storage tiers for investigation, incident response, and evidence.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="80" width="175" x="565" y="201" as="geometry" />
-        </mxCell>
-        <mxCell id="compliance-rpt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#B86B9A;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Compliance Reporting&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Regulatory and governance reports. GDPR, AI Act, and internal audit evidence.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="80" width="175" x="565" y="297" as="geometry" />
-        </mxCell>
-        <mxCell id="notif-router" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=11;" value="&lt;b&gt;Notification Router&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Delivers alert events to operators and automated response systems via configured channels.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="80" width="175" x="565" y="393" as="geometry" />
-        </mxCell>
-        <mxCell id="e-dash-query" edge="1" parent="1" source="dashboard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="query-iface">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-query-comp" edge="1" parent="1" source="query-iface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="compliance-rpt">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-comp-notif" edge="1" parent="1" source="compliance-rpt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="notif-router">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="producer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=middle;align=center;" value="&lt;b style=&quot;font-size:14px;color:#FFFFFF;&quot;&gt;Producer&lt;br&gt;ABB&lt;/b&gt;" vertex="1">
-          <mxGeometry height="90" width="100" x="810" y="81" as="geometry" />
-        </mxCell>
-        <mxCell id="consumer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=middle;align=center;" value="&lt;b style=&quot;font-size:14px;color:#FFFFFF;&quot;&gt;Consumer&lt;/b&gt;" vertex="1">
-          <mxGeometry height="90" width="100" x="810" y="300" as="geometry" />
-        </mxCell>
-        <mxCell id="notification" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=middle;align=center;" value="&lt;b style=&quot;font-size:14px;color:#FFFFFF;&quot;&gt;Notification&lt;br&gt;Systems&lt;/b&gt;" vertex="1">
-          <mxGeometry height="90" width="100" x="810" y="450" as="geometry" />
-        </mxCell>
-        <mxCell id="i1-trace" edge="1" parent="1" source="producer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1A1A2E;strokeWidth=2;endArrow=open;endSize=8;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" target="trace-collector" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="860" y="40" />
-              <mxPoint x="290" y="40" />
-              <mxPoint x="290" y="132" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="i1-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I1&lt;/b&gt; Traces  &lt;b&gt;I2&lt;/b&gt; Metrics  &lt;b&gt;I3&lt;/b&gt; Logs  &lt;b&gt;I4&lt;/b&gt; Audit" vertex="1">
-          <mxGeometry height="14" width="280" x="347.5" y="44" as="geometry" />
-        </mxCell>
-        <mxCell id="i5-query" edge="1" parent="1" source="query-iface" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C4724E;strokeWidth=2;endArrow=open;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="consumer" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="i5-label" parent="1" style="text;html=1;align=left;verticalAlign=bottom;fontSize=11;fontFamily=Helvetica;fontColor=#C4724E;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I5&lt;/b&gt;  Query results" vertex="1">
-          <mxGeometry height="14" width="60" x="760" y="372" as="geometry" />
-        </mxCell>
-        <mxCell id="i6-dash" edge="1" parent="1" source="dashboard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C4724E;strokeWidth=2;endArrow=open;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="consumer" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="790" y="143" />
-              <mxPoint x="790" y="325" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="i6-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;fontColor=#C4724E;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I6&lt;/b&gt;  Dashboard feed" vertex="1">
-          <mxGeometry height="14" width="70" x="800" y="270" as="geometry" />
-        </mxCell>
-        <mxCell id="i7-alert" edge="1" parent="1" source="notif-router" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1A1A2E;strokeWidth=2;endArrow=open;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="notification" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="i7-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I7&lt;/b&gt;  Alert events" vertex="1">
-          <mxGeometry height="14" width="100" x="795" y="430" as="geometry" />
-        </mxCell>
-        <mxCell id="e-ingest-process" edge="1" parent="1" source="trace-collector" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="correlation" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-process-store" edge="1" parent="1" source="enrichment" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="hot-storage" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="410" y="290" />
-              <mxPoint x="308" y="290" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-store-consume" edge="1" parent="1" source="hot-storage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.937;exitY=0.013;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitPerimeter=0;" target="dashboard" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="338" y="526" />
-              <mxPoint x="338" y="526" />
-              <mxPoint x="338" y="444" />
-              <mxPoint x="540" y="444" />
-              <mxPoint x="540" y="164" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="iam-abb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F0F2F5;strokeColor=#4B5BAA;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="150" width="420" x="50" y="645" as="geometry" />
-        </mxCell>
-        <mxCell id="iam-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#4B5BAA;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;ABB: Identity &amp;amp; Access Management&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="335" x="118" y="651" as="geometry" />
-        </mxCell>
-        <mxCell id="producer-authn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#4B5BAA;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=10;" value="&lt;b&gt;Producer Authentication&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Workload identity authentication for all signal producers at ingestion endpoints.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="165" x="65" y="685" as="geometry" />
-        </mxCell>
-        <mxCell id="data-access-rbac" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#4B5BAA;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=10;" value="&lt;b&gt;Data Access Control&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;RBAC scoped to building block, environment, and data classification. JIT for audit data.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="185" x="265" y="685" as="geometry" />
-        </mxCell>
-        <mxCell id="gov-abb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F0F2F5;strokeColor=#B86B9A;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="150" width="350" x="490" y="645" as="geometry" />
-        </mxCell>
-        <mxCell id="gov-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#B86B9A;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;ABB: Governance &amp;amp; Policy&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="230" x="600" y="651" as="geometry" />
-        </mxCell>
-        <mxCell id="retention-policy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#B86B9A;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=10;" value="&lt;b&gt;Retention &amp;amp; Purge Policies&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Data-retention schedules per tier. Automated purge and archive. Legal hold support.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="145" x="505" y="685" as="geometry" />
-        </mxCell>
-        <mxCell id="classification-policy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#B86B9A;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=10;" value="&lt;b&gt;Data Classification&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Classification tags at ingestion. PII routing, sensitive-data masking, and access governance.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="170" x="660" y="685" as="geometry" />
-        </mxCell>
-        <mxCell id="i8-compliance" edge="1" parent="1" source="compliance-rpt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#B86B9A;strokeWidth=2;dashed=1;dashPattern=1 2;endArrow=open;endSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="retention-policy" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="550" y="337" />
-              <mxPoint x="550" y="549" />
-              <mxPoint x="578" y="549" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="i8-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;fontColor=#B86B9A;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I8&lt;/b&gt;  Compliance reports" vertex="1">
-          <mxGeometry height="14" width="130" x="587.5" y="627" as="geometry" />
-        </mxCell>
-        <mxCell id="i9-iam" edge="1" parent="1" source="trace-collector" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4B5BAA;strokeWidth=2;dashed=1;dashPattern=1 1;endArrow=open;endSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="producer-authn" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="40" y="144" />
-              <mxPoint x="40" y="728" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="i9-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;fontColor=#4B5BAA;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I9&lt;/b&gt;  Access request" vertex="1">
-          <mxGeometry height="14" width="100" x="50" y="617" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F0F2F5;strokeColor=#BFC5CC;strokeWidth=1;" value="" vertex="1">
-          <mxGeometry height="96" width="790" x="50" y="801" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-title" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=none;strokeColor=none;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
-          <mxGeometry height="15" width="50" x="62" y="804" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-obs1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#9B72CF;strokeColor=#2C3038;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="62" y="826" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-obs1-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Observability — Primary" vertex="1">
-          <mxGeometry height="15" width="130" x="82" y="823" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-obs2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CDB9E7;strokeColor=#6B7280;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="62" y="844" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-obs2-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Observability — Secondary" vertex="1">
-          <mxGeometry height="15" width="140" x="82" y="841" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l2id" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#4B5BAA;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="62" y="862" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l2id-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Cross-cutting — Identity-linked" vertex="1">
-          <mxGeometry height="15" width="150" x="82" y="859" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l2gov" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#B86B9A;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="62" y="879" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l2gov-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Cross-cutting — Governance-linked" vertex="1">
-          <mxGeometry height="15" width="170" x="82" y="876" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-arrow1" edge="1" parent="1" style="endArrow=open;endSize=6;strokeColor=#1A1A2E;strokeWidth=2;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="280" y="832" as="sourcePoint" />
-            <mxPoint x="311" y="832" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="leg-a1-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Outbound flow" vertex="1">
-          <mxGeometry height="15" width="80" x="317" y="825" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-arrow2" edge="1" parent="1" style="endArrow=open;endSize=6;strokeColor=#C4724E;strokeWidth=2;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="280" y="850" as="sourcePoint" />
-            <mxPoint x="311" y="850" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="leg-a2-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Inbound / return flow" vertex="1">
-          <mxGeometry height="15" width="105" x="317" y="843" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-arrow3" edge="1" parent="1" style="endArrow=open;endSize=6;strokeColor=#4B5BAA;strokeWidth=2;dashed=1;dashPattern=1 1;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="280" y="868" as="sourcePoint" />
-            <mxPoint x="311" y="868" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="leg-a3-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Identity / authentication" vertex="1">
-          <mxGeometry height="15" width="115" x="317" y="861" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-arrow4" edge="1" parent="1" style="endArrow=open;endSize=6;strokeColor=#B86B9A;strokeWidth=2;dashed=1;dashPattern=1 2;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="280" y="885" as="sourcePoint" />
-            <mxPoint x="311" y="885" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="leg-a4-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Policy enforcement" vertex="1">
-          <mxGeometry height="15" width="100" x="317" y="878" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-arrow5" edge="1" parent="1" style="endArrow=open;endSize=6;strokeColor=#2C3038;strokeWidth=2;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="480" y="832" as="sourcePoint" />
-            <mxPoint x="511" y="832" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="leg-a5-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Internal dependency" vertex="1">
-          <mxGeometry height="15" width="100" x="517" y="825" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-stroke1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=none;strokeColor=#4B5BAA;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="480" y="850" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-s1-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="IAM sub-ABB stroke (2.1)" vertex="1">
-          <mxGeometry height="15" width="150" x="500" y="847" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-stroke2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=none;strokeColor=#B86B9A;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="480" y="868" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-s2-txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Governance sub-ABB stroke (2.5)" vertex="1">
-          <mxGeometry height="15" width="170" x="500" y="865" as="geometry" />
-        </mxCell>
+        <mxCell id="1" value="Structure" parent="0" />
+        <object id="composite-boundary" label="ABB-002 Observability" composite_boundary="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#2F3B4C;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="240" y="50" width="880" height="310" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P01" label="01" boundary_port="P01" direction="provided">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="-16" y="52" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P01" label="Signal Stream" boundary_port_label="P01">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P01">
+            <mxGeometry x="-238" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P05" label="05" boundary_port="P05" direction="provided">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="-16" y="102" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P05" label="Query" boundary_port_label="P05">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P05">
+            <mxGeometry x="-238" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P07" label="07" boundary_port="P07" direction="required">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="864" y="52" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P07" label="Alert" boundary_port_label="P07">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P07">
+            <mxGeometry x="40" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-01" label="&lt;b&gt;Trace Collector&lt;/b&gt;&lt;br&gt;Receives distributed tracing data from instrumented services." local_id="01">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="60" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-02" label="&lt;b&gt;Metrics Collector&lt;/b&gt;&lt;br&gt;Aggregates numeric time-series data for system performance and health." local_id="02">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="320" y="60" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-03" label="&lt;b&gt;Log Aggregator&lt;/b&gt;&lt;br&gt;Collects structured and unstructured log data from containers and platforms." local_id="03">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="600" y="60" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-04" label="&lt;b&gt;Signal Correlation&lt;/b&gt;&lt;br&gt;Links disparate signals (e.g., a log entry to a specific trace span) via shared context IDs." local_id="04">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="180" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-05" label="&lt;b&gt;Alert Evaluation&lt;/b&gt;&lt;br&gt;Evaluates incoming signals against predefined rules to trigger notifications." local_id="05">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="320" y="180" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-01" label="Alert" edge_id="IC-01">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#3E4C5E;strokeWidth=1.5;fontSize=14;fontColor=#3E4C5E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="local-05" target="boundary-port-P07">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-panel" label="" model_key="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DEDEDE;" vertex="1" parent="1">
+            <mxGeometry x="240" y="442" width="877" height="44" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-title" label="KEY" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;fontStyle=1;fontColor=#202A36;" vertex="1" parent="1">
+            <mxGeometry x="256" y="452" width="40" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-part" label="" model_key="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;spacing=6;fontSize=1;" vertex="1" parent="1">
+            <mxGeometry x="312" y="454" width="34" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-part" label="Part" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="354" y="452" width="40" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-port-provided" label="01" model_key="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="418" y="454" width="20" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-port-provided" label="Offered integration point" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="446" y="452" width="187" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-port-required" label="02" model_key="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="657" y="454" width="20" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-port-required" label="Needed integration point" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="685" y="452" width="180" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-connection-flow" label="" model_key="1">
+          <mxCell style="shape=line;html=1;strokeWidth=1.5;strokeColor=#3E4C5E;" vertex="1" parent="1">
+            <mxGeometry x="889" y="454" width="34" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-arrow-connection-flow" label="" model_key="1">
+          <mxCell style="triangle;html=1;fillColor=#3E4C5E;strokeColor=none;direction=east;" vertex="1" parent="1">
+            <mxGeometry x="923" y="458" width="10" height="12" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-connection-flow" label="One-way runtime flow" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="941" y="452" width="152" height="24" as="geometry" />
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>
