@@ -1,0 +1,22 @@
+bindingsVersion = "1.0"
+
+# Parts are the Internals table. The palette and the integration-point key labels are the exemplar's.
+
+[model]
+local_pattern = '[0-9]{1,3}'
+
+[[markdown.tables]]
+section = "Internals"
+entity = "node"
+columns = { id = "Part", label = "Part", description = "Description" }
+
+[palette]
+file = "../../standards/exemplars/palette.toml"
+
+[style]
+key_part = "Part"
+key_port_provided = "Offered integration point"
+key_port_required = "Needed integration point"
+key_composite_edge_request = "Call and its response"
+key_composite_edge_flow = "One-way runtime flow"
+key_composite_edge_secondary = "Declared binding, not a call"

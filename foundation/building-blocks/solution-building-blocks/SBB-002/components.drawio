@@ -1,158 +1,189 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
-  <diagram id="sbb-002-otel-full-fidelity" name="SBB-002 -- OTel &amp; Azure Monitor (Complete)">
-    <mxGraphModel dx="2852" dy="1682" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="1080" background="#FFFFFF" math="0" shadow="0">
+<mxfile host="model-skill" type="device" compressed="false">
+  <diagram id="p-sbb-002-observability-ingestion-service-otel" name="SBB-002 Observability Ingestion Service (OTel)">
+    <mxGraphModel dx="1422" dy="798" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" background="#F8FAFC" math="0" shadow="0">
       <root>
         <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <!-- SBB Boundary -->
-        <mxCell id="sbb-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=none;strokeColor=#1A1A2E;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="930" width="1010" x="20" y="124" as="geometry" />
-        </mxCell>
-        <mxCell id="sbb-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;whiteSpace=wrap;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;SBB: Observability Ingestion Service -- OTel &amp;amp; Azure Monitor&lt;/font&gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="22" width="580" x="46" y="126" as="geometry" />
-        </mxCell>
-
-        <!-- Platform Container: OpenTelemetry -->
-        <mxCell id="otel-cont" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F0F2F5;strokeColor=#4A90D9;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="340" width="350" x="58" y="162" as="geometry" />
-        </mxCell>
-        <mxCell id="otel-lbl" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#4A90D9;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;whiteSpace=wrap;" value="&lt;b&gt;OpenTelemetry (Ingestion)&lt;/b&gt;" vertex="1">
-          <mxGeometry height="24" width="250" x="64" y="166" as="geometry" />
-        </mxCell>
-
-        <!-- Component: OTel Collector -->
-        <mxCell id="collector" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1A1A2E;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=top;spacingTop=10;spacingLeft=12;align=left;fontSize=10;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;OTel Collector&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#8D8D97;&quot;/&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;Unified ingestion pipeline. Normalises traces, metrics, and logs to OTLP schema.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="96" width="310" x="78" y="200" as="geometry" />
-        </mxCell>
-        <mxCell id="v1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=#D1D1D5;strokeColor=#1A1A2E;strokeWidth=1;rounded=1;spacingLeft=4;spacingRight=4;" value="ABB: Signal Collector" vertex="1">
-          <mxGeometry height="14" width="100" x="280" y="207" as="geometry" />
-        </mxCell>
-
-        <!-- Component: Enrichment -->
-        <mxCell id="enrichment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#6B7280;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=12;align=left;fontSize=10;" value="&lt;b&gt;Attributes Processor&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;/&gt;&lt;font style=&quot;color: rgb(44, 48, 56);&quot;&gt;Adds resource and domain metadata (env, version, service) to every signal.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="76" width="310" x="78" y="316" as="geometry" />
-        </mxCell>
-        <mxCell id="v2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=#D1D1D5;strokeColor=#1A1A2E;strokeWidth=1;rounded=1;spacingLeft=4;spacingRight=4;" value="ABB: Signal Enrichment" vertex="1">
-          <mxGeometry height="14" width="100" x="280" y="322" as="geometry" />
-        </mxCell>
-
-        <!-- Platform Container: Azure Monitor -->
-        <mxCell id="az-cont" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F0F2F5;strokeColor=#1A1A2E;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="220" width="350" x="58" y="520" as="geometry" />
-        </mxCell>
-        <mxCell id="az-lbl" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;whiteSpace=wrap;" value="&lt;b&gt;Azure Monitor (Platform)&lt;/b&gt;" vertex="1">
-          <mxGeometry height="24" width="220" x="64" y="524" as="geometry" />
-        </mxCell>
-
-        <!-- Component: Log Analytics -->
-        <mxCell id="log-analytics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1A1A2E;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=top;spacingTop=10;spacingLeft=12;align=left;fontSize=10;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;Log Analytics Workspace&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#8D8D97;&quot;/&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;Central signal storage. Provides KQL-based querying for operational telemetry.&lt;/font&gt;" vertex="1">
-          <mxGeometry height="96" width="310" x="78" y="560" as="geometry" />
-        </mxCell>
-        <mxCell id="v3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=#D1D1D5;strokeColor=#1A1A2E;strokeWidth=1;rounded=1;spacingLeft=4;spacingRight=4;" value="ABB: Signal Storage" vertex="1">
-          <mxGeometry height="14" width="90" x="290" y="567" as="geometry" />
-        </mxCell>
-
-        <!-- External Actors -->
-        <mxCell id="producer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#1A1A2E;strokeColor=#1A1A2E;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=middle;align=center;fontSize=11;" value="&lt;b&gt;Producer SBB&lt;/b&gt;&lt;br&gt;Building Block" vertex="1">
-          <mxGeometry height="80" width="140" x="860" y="200" as="geometry" />
-        </mxCell>
-        <mxCell id="operator" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1A1A2E;strokeColor=none;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=middle;align=center;" value="&lt;b style=&quot;font-size:14px;&quot;&gt;SRE /&lt;br&gt;Op&lt;/b&gt;" vertex="1">
-          <mxGeometry height="90" width="100" x="880" y="350" as="geometry" />
-        </mxCell>
-        <mxCell id="alerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#1A1A2E;strokeColor=#1A1A2E;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;verticalAlign=middle;align=center;fontSize=11;" value="&lt;b&gt;Notification SBB&lt;/b&gt;&lt;br&gt;Slack / Logic App" vertex="1">
-          <mxGeometry height="80" width="140" x="860" y="550" as="geometry" />
-        </mxCell>
-
-        <!-- Interface: I1 OTLP Ingestion -->
-        <mxCell id="i1-edge" edge="1" parent="1" source="producer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1A1A2E;strokeWidth=2;endArrow=open;endSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="collector" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="i1-lbl" parent="1" style="text;html=1;align=center;verticalAlign=bottom;fontSize=11;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I1&lt;/b&gt; OTLP signal admission" vertex="1">
-          <mxGeometry height="15" width="150" x="410" y="225" as="geometry" />
-        </mxCell>
-
-        <!-- Interface: I5 Data Visualization -->
-        <mxCell id="i5-edge" edge="1" parent="1" source="operator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1A1A2E;strokeWidth=2;endArrow=open;endSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="log-analytics" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="430" y="395" />
-              <mxPoint x="430" y="608" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="i5-lbl" parent="1" style="text;html=1;align=center;verticalAlign=bottom;fontSize=11;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I5&lt;/b&gt; KQL query (Grafana/Kusto)" vertex="1">
-          <mxGeometry height="15" width="160" x="410" y="580" as="geometry" />
-        </mxCell>
-
-        <!-- Interface: I7 Alert Notification -->
-        <mxCell id="i7-edge" edge="1" parent="1" source="az-cont" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C4724E;strokeWidth=2;endArrow=open;endSize=8;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="alerts" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="i7-lbl" parent="1" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontFamily=Helvetica;fontColor=#C4724E;fillColor=none;strokeColor=none;whiteSpace=wrap;" value="&lt;b&gt;I7&lt;/b&gt; Alert notification" vertex="1">
-          <mxGeometry height="15" width="120" x="410" y="670" as="geometry" />
-        </mxCell>
-
-        <!-- Internal Connection: Process to Storage -->
-        <mxCell id="e1" edge="1" parent="1" source="enrichment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2C3038;strokeWidth=2;endArrow=open;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="log-analytics" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <!-- Posture Containers -->
-        <mxCell id="iam-slice" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F0F2F5;strokeColor=#4B5BAA;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="162" width="240" x="58" y="759" as="geometry" />
-        </mxCell>
-        <mxCell id="iam-lbl-slice" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#4B5BAA;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;Identity &amp;amp; Access&lt;/b&gt;" vertex="1">
-          <mxGeometry height="23" width="160" x="64" y="766" as="geometry" />
-        </mxCell>
-        <mxCell id="managed-id" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=12;align=left;fontSize=10;" value="&lt;b&gt;Managed Identity&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;/&gt;Secure OTel-to-Azure authentication without secrets." vertex="1">
-          <mxGeometry height="87" width="200" x="78" y="801" as="geometry" />
-        </mxCell>
-
-        <mxCell id="obs-slice" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F0F2F5;strokeColor=#9B72CF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="162" width="226" x="355" y="759" as="geometry" />
-        </mxCell>
-        <mxCell id="obs-lbl-p" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#9B72CF;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;whiteSpace=wrap;" value="&lt;b&gt;Observability&lt;/b&gt;" vertex="1">
-          <mxGeometry height="23" width="216" x="360" y="766" as="geometry" />
-        </mxCell>
-        <mxCell id="meta-telemetry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#9B72CF;strokeColor=#2C3038;strokeWidth=2;fontFamily=Helvetica;fontColor=#1A1A2E;verticalAlign=top;spacingTop=10;spacingLeft=10;align=left;fontSize=10;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(26, 26, 46);&quot;&gt;Collector Health&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color: #1A1A2E;&quot;&gt;I8 Diagnostic self-monitoring signals (queue, dropped)." vertex="1">
-          <mxGeometry height="87" width="200" x="368" y="801" as="geometry" />
-        </mxCell>
-
-        <mxCell id="gov-slice" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F0F2F5;strokeColor=#B86B9A;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="162" width="220" x="630" y="759" as="geometry" />
-        </mxCell>
-        <mxCell id="gov-lbl-slice" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#FFFFFF;fillColor=#B86B9A;strokeColor=none;strokeWidth=2;rounded=1;spacingLeft=12;spacingRight=12;whiteSpace=wrap;" value="&lt;b&gt;Governance&lt;/b&gt;" vertex="1">
-          <mxGeometry height="23" width="210" x="635" y="766" as="geometry" />
-        </mxCell>
-        <mxCell id="retention" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#B86B9A;strokeWidth=2;fontFamily=Helvetica;fontColor=#2C3038;verticalAlign=top;spacingTop=8;spacingLeft=10;align=left;fontSize=10;" value="&lt;b&gt;Retention Policies&lt;/b&gt;&lt;hr style=&quot;border-color:#BFC5CC;&quot;&gt;I9 Data lifecycle enforcement for operational signals." vertex="1">
-          <mxGeometry height="87" width="200" x="640" y="801" as="geometry" />
-        </mxCell>
-
-        <!-- Legend -->
-        <mxCell id="legend-bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F0F2F5;strokeColor=#BFC5CC;strokeWidth=1;" value="" vertex="1">
-          <mxGeometry height="110" width="920" x="20" y="940" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-title" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=none;strokeColor=none;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
-          <mxGeometry height="15" width="60" x="30" y="945" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1A1A2E;strokeColor=#2C3038;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="30" y="970" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l1-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="L1 - Primary Realisation" vertex="1">
-          <mxGeometry height="15" width="130" x="50" y="967" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#A5ADD4;strokeColor=#6B7280;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry height="10" width="15" x="30" y="990" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-l2-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="L2 - Supporting Service" vertex="1">
-          <mxGeometry height="15" width="130" x="50" y="987" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-abb" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;fontFamily=Helvetica;fontColor=#1A1A2E;fillColor=#D1D1D5;strokeColor=#1A1A2E;strokeWidth=1;rounded=1;spacingLeft=4;spacingRight=4;" value="ABB ref" vertex="1">
-          <mxGeometry height="12" width="45" x="200" y="969" as="geometry" />
-        </mxCell>
-        <mxCell id="leg-abb-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#2C3038;fillColor=none;strokeColor=none;" value="Traceability to logical ABB" vertex="1">
-          <mxGeometry height="15" width="150" x="250" y="967" as="geometry" />
-        </mxCell>
+        <mxCell id="1" value="Structure" parent="0" />
+        <object id="composite-boundary" label="SBB-002 Observability Ingestion Service (OTel)" composite_boundary="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#2F3B4C;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="240" y="50" width="880" height="790" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P01" label="01" boundary_port="P01" direction="provided">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="-16" y="52" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P01" label="Signal Stream" boundary_port_label="P01">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P01">
+            <mxGeometry x="-238" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P05" label="05" boundary_port="P05" direction="provided">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="-16" y="102" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P05" label="Query" boundary_port_label="P05">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P05">
+            <mxGeometry x="-238" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-P07" label="07" boundary_port="P07" direction="required">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="864" y="52" width="32" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="boundary-port-label-P07" label="Alert" boundary_port_label="P07">
+          <mxCell style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="boundary-port-P07">
+            <mxGeometry x="40" y="-5" width="230" height="42" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-01" label="&lt;b&gt;Trace Collector&lt;/b&gt;&lt;br&gt;OTel OTLP Receiver. Ingests spans from OTel-instrumented services." local_id="01">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="60" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-02" label="&lt;b&gt;Metrics Collector&lt;/b&gt;&lt;br&gt;OTel Prometheus Receiver. Pulls or pushes metrics into the collector." local_id="02">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="320" y="60" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-03" label="&lt;b&gt;Log Aggregator&lt;/b&gt;&lt;br&gt;OTel Filelog Receiver. Collects container and system logs." local_id="03">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="600" y="60" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-04" label="&lt;b&gt;Audit Ingestion&lt;/b&gt;&lt;br&gt;Azure Monitor Ingestion API. Secure ingestion of tamper-evident audit logs." local_id="04">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="180" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-05" label="&lt;b&gt;Signal Correlation Engine&lt;/b&gt;&lt;br&gt;Azure Monitor (App Insights). Automatic correlation via TraceID and SpanID." local_id="05">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="320" y="180" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-06" label="&lt;b&gt;Signal Enrichment&lt;/b&gt;&lt;br&gt;OTel Attributes Processor. Adds domain, environment, and version tags." local_id="06">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="600" y="180" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-07" label="&lt;b&gt;Alert Evaluation&lt;/b&gt;&lt;br&gt;Azure Monitor Alerts. KQL-based alert rules and evaluation." local_id="07">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="300" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-08" label="&lt;b&gt;Hot Storage&lt;/b&gt;&lt;br&gt;Azure Data Explorer (ADX). Low-latency telemetry storage." local_id="08">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="320" y="300" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-09" label="&lt;b&gt;Warm Storage&lt;/b&gt;&lt;br&gt;Log Analytics Workspace. Standard operational signal storage." local_id="09">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="600" y="300" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-10" label="&lt;b&gt;Cold Storage&lt;/b&gt;&lt;br&gt;Azure Storage (Immutable). WORM-compliant storage for audit logs." local_id="10">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="420" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-11" label="&lt;b&gt;Dashboard Engine&lt;/b&gt;&lt;br&gt;Azure Managed Grafana. Visualisation of metrics and traces." local_id="11">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="320" y="420" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-12" label="&lt;b&gt;Query Interface&lt;/b&gt;&lt;br&gt;Kusto Query Language (KQL). Unified query language for all signals." local_id="12">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="600" y="420" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-13" label="&lt;b&gt;Compliance Reporting&lt;/b&gt;&lt;br&gt;Azure Monitor Workbooks. Pre-built compliance and audit report templates." local_id="13">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="540" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-14" label="&lt;b&gt;Notification Router&lt;/b&gt;&lt;br&gt;Azure Action Groups. Routes alerts to email, SMS, and Logic Apps." local_id="14">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="320" y="540" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-15" label="&lt;b&gt;Identity (cross-cutting)&lt;/b&gt;&lt;br&gt;Entra Managed Identity. Used for secure OTel-to-Azure communication." local_id="15">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="600" y="540" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="local-16" label="&lt;b&gt;Governance (cross-cutting)&lt;/b&gt;&lt;br&gt;Azure Policy (Guest Config). Enforces agent presence and compliance." local_id="16">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=12;spacing=6;" vertex="1" parent="composite-boundary">
+            <mxGeometry x="40" y="660" width="220" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-01" label="Query" edge_id="IC-01">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#3E4C5E;strokeWidth=1.5;fontSize=14;fontColor=#3E4C5E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="boundary-port-P05" target="local-12">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="IC-02" label="Alert" edge_id="IC-02">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#3E4C5E;strokeWidth=1.5;fontSize=14;fontColor=#3E4C5E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="local-07" target="boundary-port-P07">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-panel" label="" model_key="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DEDEDE;" vertex="1" parent="1">
+            <mxGeometry x="240" y="922" width="877" height="44" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-title" label="KEY" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;fontStyle=1;fontColor=#202A36;" vertex="1" parent="1">
+            <mxGeometry x="256" y="932" width="40" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-part" label="" model_key="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;spacing=6;fontSize=1;" vertex="1" parent="1">
+            <mxGeometry x="312" y="934" width="34" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-part" label="Part" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="354" y="932" width="40" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-port-provided" label="01" model_key="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#2F3B4C;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="418" y="934" width="20" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-port-provided" label="Offered integration point" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="446" y="932" width="187" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-port-required" label="02" model_key="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F3B4C;fontColor=#1F2A3D;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="657" y="934" width="20" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-port-required" label="Needed integration point" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="685" y="932" width="180" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-swatch-connection-flow" label="" model_key="1">
+          <mxCell style="shape=line;html=1;strokeWidth=1.5;strokeColor=#3E4C5E;" vertex="1" parent="1">
+            <mxGeometry x="889" y="934" width="34" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-arrow-connection-flow" label="" model_key="1">
+          <mxCell style="triangle;html=1;fillColor=#3E4C5E;strokeColor=none;direction=east;" vertex="1" parent="1">
+            <mxGeometry x="923" y="938" width="10" height="12" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="key-label-connection-flow" label="One-way runtime flow" model_key="1">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+            <mxGeometry x="941" y="932" width="152" height="24" as="geometry" />
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>
