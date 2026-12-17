@@ -113,3 +113,4 @@ CAP-044,Service Mesh & Connectivity,ABB-003,Governance & Policy Enforcement,cros
 CAP-044,Service Mesh & Connectivity,ABB-006,Compute Orchestration Platform,supporting,partial,core,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
 CAP-044,Service Mesh & Connectivity,ABB-008,Network Connectivity & Security,supporting,partial,core,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
 CAP-044,Service Mesh & Connectivity,ABB-011,Service Mesh and Connectivity,primary,full,core,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
+CAP-045,Use a Foundation Model,ABB-009,Generic AI Service,primary,full,core,capabilities/CAP-045/index.md,4.2 ABB Mapping,2026-06-07
