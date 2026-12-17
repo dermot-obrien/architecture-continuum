@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.21.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.20.0...v0.21.0) (2026-12-17)
+
+
+### Added
+
+* **architecture:** derive a solution architecture's lower layers as dependencies ([#141](https://github.com/dermot-obrien/architecture-continuum/issues/141)) ([c1fed91](https://github.com/dermot-obrien/architecture-continuum/commit/c1fed912258e1815f472dade17e84a5ebfc65737))
+* **architecture:** write a release's evidence record for a pipeline ([#143](https://github.com/dermot-obrien/architecture-continuum/issues/143)) ([c53917a](https://github.com/dermot-obrien/architecture-continuum/commit/c53917a2524ad3c9fa2676834f9cfef2034a000c))
+* **foundation:** add the risk and control register with a NIST SP 800-53 mapping ([#142](https://github.com/dermot-obrien/architecture-continuum/issues/142)) ([e75b791](https://github.com/dermot-obrien/architecture-continuum/commit/e75b791f7076467716fe2743c0573bd1ae7cdcef))
+
+
+### Documentation
+
+* **exemplars:** move the third solution exemplar to summarisation ([#144](https://github.com/dermot-obrien/architecture-continuum/issues/144)) ([bbf6ba8](https://github.com/dermot-obrien/architecture-continuum/commit/bbf6ba81a8086ce094d6e95de5b2cc8eb0d35ded))
+* **playbook:** add the playbook from business vision to deployed code ([#146](https://github.com/dermot-obrien/architecture-continuum/issues/146)) ([aba2d19](https://github.com/dermot-obrien/architecture-continuum/commit/aba2d19ca44c61616af531ab829e90ee43d85312))
+
 ## [0.20.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.19.0...v0.20.0) (2026-12-17)
 
 
