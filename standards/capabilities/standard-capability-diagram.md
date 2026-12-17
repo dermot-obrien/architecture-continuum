@@ -16,7 +16,7 @@ triggers:
 
 This standard defines the visual conventions, structure, and Draw.io XML format for capability diagrams. All colours are referenced by their identifier from the [Visual Design Standards](../visual-design/visual-design-standard.md) — never by hex code.
 
-Capability diagrams are fundamentally different from ABB component diagrams. ABB diagrams show the internal structure of a single building block. Capability diagrams show the **hierarchy of business capabilities** across a domain or the entire enterprise, using nested boxes to represent the L1/L2/L3 decomposition.
+Capability diagrams are fundamentally different from ABB component diagrams. ABB diagrams show the internal structure of a single building block. Capability diagrams show the **hierarchy of business capabilities** across a domain or the entire enterprise, using nested boxes to represent the decomposition into capability areas (L1), capability groups (L2) and capabilities (L3), each a business ability whose technology is realised by exactly one ABB.
 
 
 ## Diagram Types
@@ -25,8 +25,8 @@ This standard defines two diagram types:
 
 | Type | Filename | Canvas | Purpose |
 |------|----------|--------|---------|
-| **Capability Map (L1 domain view)** | `diagrams/l1/<l1-domain>-capability-map.drawio` | 1920 x 1080 | Nested-box hierarchy showing one L1 domain and its L2/L3 capabilities |
-| **Capability-ABB Traceability** | `diagrams/traceability/capability-abb-traceability.drawio` | 1920 x 1080 | Matrix showing L3 capabilities mapped to ABBs |
+| **Capability Map (capability area view)** | `diagrams/l1/<l1-domain>-capability-map.drawio` | 1920 x 1080 | Nested-box hierarchy showing one capability area and its groups and capabilities |
+| **Capability-ABB Traceability** | `diagrams/traceability/capability-abb-traceability.drawio` | 1920 x 1080 | Matrix showing capability groups mapped to their capabilities' ABBs |
 
 Both use a **full-slide canvas** (1920 x 1080). Unlike ABB diagrams, capability diagrams do not use a two-panel layout with a summary panel. The diagram IS the presentation artefact.
 
@@ -50,7 +50,7 @@ The capability map uses **nested rectangles** — the universal pattern across L
 │  Title: "<Domain> Capability Map"                    Version | Date    │
 ├─────────────────────────────────────────────────────────────────────────┤
 │                                                                         │
-│  ┌─ L1 DOMAIN A ─────────────────────┐  ┌─ L1 DOMAIN B ─────────────┐ │
+│  ┌─ L1 AREA A ───────────────────────┐  ┌─ L1 AREA B ───────────────┐ │
 │  │                                    │  │                            │ │
 │  │  ┌─ L2 Group ──┐  ┌─ L2 Group ─┐  │  │  ┌─ L2 Group ──────────┐  │ │
 │  │  │ L3   L3     │  │ L3   L3    │  │  │  │ L3   L3   L3        │  │ │
@@ -59,34 +59,34 @@ The capability map uses **nested rectangles** — the universal pattern across L
 │  │                                    │  │                            │ │
 │  └────────────────────────────────────┘  └────────────────────────────┘ │
 │                                                                         │
-│  ┌─ L1 DOMAIN C (spanning, e.g. "Enabling") ────────────────────────┐  │
+│  ┌─ L1 AREA C (spanning, e.g. "Enabling") ──────────────────────────┐  │
 │  │  ┌─ L2 Group ──┐  ┌─ L2 Group ──┐  ┌─ L2 Group ──────────────┐  │  │
 │  │  │ L3   L3     │  │ L3   L3     │  │ L3   L3   L3            │  │  │
 │  │  └─────────────┘  └─────────────┘  └──────────────────────────┘  │  │
 │  └───────────────────────────────────────────────────────────────────┘  │
 │                                                                         │
-│  Legend: [L1 Domain] [L2 Group] [L3 Capability]   Total: X caps        │
+│  Legend: [L1 Area] [L2 Group] [L3 Capability]   Total: X caps          │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Key Layout Rules
 
-1. **L1 domains** are the outermost containers. Arrange them to fill the canvas width, stacking vertically if needed. Spanning domains (e.g. "Enabling", "Cross-Cutting") sit at the bottom, full width.
-2. **L2 groups** are boxes inside their L1 parent, arranged as columns within the L1 container.
-3. **L3 capabilities** are the smallest boxes, arranged inside their L2 parent. They flow left-to-right, wrapping to new rows as needed.
+1. **L1 capability areas** are the outermost containers. Arrange them to fill the canvas width, stacking vertically if needed. Spanning domains (e.g. "Enabling", "Cross-Cutting") sit at the bottom, full width.
+2. **L2 capability groups** are boxes inside their L1 parent, arranged as columns within the L1 container.
+3. **L3 capabilities** are the smallest boxes, one per ABB, arranged inside their L2 parent. They flow left-to-right, wrapping to new rows as needed.
 4. **No connectors or edges.** Capability maps show hierarchy through nesting, not arrows. Dependencies between capabilities are implicit.
 5. **No external actors.** Capability maps are an internal view of the organisation's abilities.
-6. **10 or fewer L1 domains.** More than 10 L1 domains makes the map unreadable on a single slide. If the model exceeds 10 L1 domains, produce one map per related cluster of L1 domains.
+6. **10 or fewer capability areas.** More than 10 capability areas make the map unreadable on a single slide. If the model exceeds 10, produce one map per related cluster of areas.
 7. **Title bar** at the top with diagram name, version, and date.
 8. **Legend** at the bottom showing the three hierarchy levels with colour swatches and total capability count.
 
 ### Colour Assignments
 
-Capability maps use **domain-based colouring** — each L1 domain has a dedicated colour from the visual design palette. This differs from ABB diagrams where colour indicates component hierarchy level.
+Capability maps use **domain-based colouring** — each capability area (L1) has a dedicated colour from the visual design palette. This differs from ABB diagrams where colour indicates component hierarchy level.
 
-#### L1 Domain Colours
+#### L1 Capability Area Colours
 
-Assign L1 domains to colours from the secondary palette. The assignment is workspace-specific — use the table below as the default, and override in your workspace's visual design standard if needed.
+Assign capability areas (L1) to colours from the secondary palette. The assignment is workspace-specific — use the table below as the default, and override in your workspace's visual design standard if needed.
 
 | Domain Position | Fill (L1 box) | Stroke (L1 box) | L2 Fill | L3 Fill | Text |
 |----------------|---------------|-----------------|---------|---------|------|
@@ -97,7 +97,7 @@ Assign L1 domains to colours from the secondary palette. The assignment is works
 | Domain 5 | `2.3.3` | `2.3` | `2.3.2` | `1.3` | `1.1` |
 | Domain 6 | `2.6.3` | `2.6` | `2.6.2` | `1.3` | `1.1` |
 
-If there are more than 6 L1 domains, cycle through the palette. Ensure adjacent domains use distinct colours.
+If there are more than 6 capability areas (L1), cycle through the palette. Ensure adjacent domains use distinct colours.
 
 #### Title Bar
 
@@ -116,7 +116,7 @@ If there are more than 6 L1 domains, cycle through the palette. Ensure adjacent 
 
 All boxes use **rounded corners (`arcSize=5`)** to match the ABB "whimsy" rule.
 
-#### L1 Domain Box
+#### L1 Capability Area Box
 
 ```
 style="rounded=1;arcSize=5;fillColor=/*domain-20%-tint*/;strokeColor=/*domain-base*/;strokeWidth=2;fontFamily=Helvetica;verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;"
@@ -124,7 +124,7 @@ style="rounded=1;arcSize=5;fillColor=/*domain-20%-tint*/;strokeColor=/*domain-ba
 
 **Label:** Bold domain name, `fontSize=16`. Positioned at the top-left of the box.
 
-#### L2 Group Box
+#### L2 Capability Group Box
 
 ```
 style="rounded=1;arcSize=5;fillColor=/*domain-50%-tint*/;strokeColor=/*domain-base*/;strokeWidth=1.5;fontFamily=Helvetica;verticalAlign=top;align=left;spacingTop=6;spacingLeft=8;"
@@ -175,7 +175,7 @@ Same as Capability Map (1920 x 1080, 300 DPI, Helvetica).
 
 ### Layout Structure
 
-A matrix with L3 capabilities as rows and ABBs as columns:
+A matrix with capability groups as rows and ABBs as columns, each ABB being one capability of a group:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -232,16 +232,16 @@ Capability diagrams are views. In a workspace, keep them separate from canonical
 capabilities/
   diagrams/
     l0/
-      enterprise-capability-map.drawio                 # Optional L0 map across L1 domains
+      enterprise-capability-map.drawio                 # Optional L0 map across capability areas (L1)
     l1/
-      <l1-domain>-capability-map.drawio               # One map per L1 domain
+      <l1-domain>-capability-map.drawio               # One map per capability area (L1)
     traceability/
       capability-abb-traceability.drawio              # Capability-to-ABB matrix
   archive/
     capability-map-copy.drawio                        # Historical/working copy (optional)
 ```
 
-If the model is large enough to require multiple maps (more than ~30 capabilities), split by L1 domain:
+If the model is large enough to require multiple maps (more than ~30 capabilities), split by capability area (L1):
 
 ```
 capabilities/diagrams/l1/
@@ -266,24 +266,24 @@ Before finalising a capability diagram, verify:
 2. [ ] **Whimsy Applied**: Are all boxes set to `arcSize=5`?
 3. [ ] **Hierarchy Correct**: Do L1 boxes contain L2 boxes which contain L3 boxes — no orphaned capabilities?
 4. [ ] **No Connectors**: Are there zero edges/arrows on the capability map? (Hierarchy is shown by nesting only.)
-5. [ ] **Domain Colours**: Does each L1 domain use a distinct colour from the secondary palette?
+5. [ ] **Domain Colours**: Does each capability area (L1) use a distinct colour from the secondary palette?
 6. [ ] **L3 Content**: Does each L3 box show the capability name (not ID) in readable text?
 7. [ ] **Legend Present**: Does the legend show the hierarchy level colour scheme (or maturity scale if heat map)?
 8. [ ] **Title Bar**: Does the title bar include diagram name, version, and date?
 9. [ ] **Canvas Specs**: Is the canvas 1920 x 1080 with background `1.3` and grid 10px?
 10. [ ] **Maturity Overlay (if used)**: Are only L3 boxes recoloured? Are L1/L2 containers unchanged?
-11. [ ] **Traceability Matrix (if present)**: Does every L3 capability appear as a row? Does every ABB appear as a column? Are relationship colours correct?
+11. [ ] **Traceability Matrix (if present)**: Does every capability group appear as a row? Does every ABB appear as a column? Are relationship colours correct?
 12. [ ] **Consistency**: Does the diagram match the capability-model.md taxonomy exactly?
 
 
 ## Quick Reference Style Snippets
 
-**L1 Domain Box (Domain 1 - Indigo):**
+**L1 Capability Area Box (Domain 1 - Indigo):**
 ```
 style="rounded=1;arcSize=5;fillColor=/*2.1.3*/;strokeColor=/*2.1*/;strokeWidth=2;fontFamily=Helvetica;fontColor=/*1.1*/;verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;fontSize=16;fontStyle=1;"
 ```
 
-**L2 Group Box (Domain 1 - Indigo):**
+**L2 Capability Group Box (Domain 1 - Indigo):**
 ```
 style="rounded=1;arcSize=5;fillColor=/*2.1.2*/;strokeColor=/*2.1*/;strokeWidth=1.5;fontFamily=Helvetica;fontColor=/*1.1*/;verticalAlign=top;align=left;spacingTop=6;spacingLeft=8;fontSize=12;fontStyle=1;"
 ```
