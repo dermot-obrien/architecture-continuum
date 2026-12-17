@@ -96,7 +96,7 @@ Components inside these sub-ABBs follow the standard Level 1 / Level 2 colour ro
 
 ## Delivery layer
 
-The Delivery table of the building block document owns the capability increments that move the block. Where that table names an increment, the diagram draws a Delivery layer, one mark per increment, labelled with the increment id. Where the table says `none yet`, there is no Delivery layer, and the table still says `none yet`. The same rule generates a Delivery layer at architecture pattern, reference architecture and solution architecture level, from that document's Delivery table, and only where the diagram is already generated from the tables. This repository does not emit those diagrams. The layer follows the [Building Block Document Standard](../standard-building-block-document.md), section 8.
+The Delivery table of the building block document owns the capability increments that move the block. Where that table names an increment, the diagram draws a Delivery layer, one mark per increment, labelled with the increment id. Where the table says `none yet`, there is no Delivery layer, and the table still says `none yet`. The same rule generates a Delivery layer at architecture pattern, reference architecture and solution architecture level, from that document's Delivery table, and only where the diagram is already generated from the tables. The model skill's `delivery-view` writes the view for one period or the plateau at the end of one. This repository does not emit those diagrams. The layer follows the [Building Block Document Standard](../standard-building-block-document.md), section 8.
 
 ## Component Content
 
