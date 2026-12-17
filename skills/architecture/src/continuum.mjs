@@ -589,11 +589,54 @@ export function check(config, modules) {
       for (const token of targetsOf(a.fm, fieldA)) {
         const b = byId.get(token);
         if (!b || b.kind !== kindB) continue;
+        // contains and realised_by_abbs are derived. An omitted derived side is read from the
+        // stored side and is not a disagreement. A derived side that is present and omits the
+        // id still disagrees.
+        const derived = (kindB === "bounded-context" && fieldB === "contains")
+          || (kindB === "capability" && fieldB === "realised_by_abbs");
+        if (derived && at(b.fm, fieldB) === undefined) continue;
         const back = targetsOf(b.fm, fieldB);
         if (!back.some((t) => aNames.has(t))) R.warn("REL-002", b.file, `${a.id} ${fieldA} ${token}, but ${fieldB} here does not list ${a.id}: the two sides of a relation agree`);
       }
     }
   }
+
+  // Building blocks a pattern scenario names: front matter steps, else the matching markdown table.
+  const scenarioBlocks = (scenario, raw) => {
+    const fromFm = [];
+    if (Array.isArray(scenario.steps)) {
+      for (const step of scenario.steps) {
+        if (step && typeof step.block === "string" && /^(?:ABB|SBB)-\d{3}$/.test(step.block)) fromFm.push(step.block);
+      }
+      return fromFm;
+    }
+    const id = String(scenario.id ?? "");
+    if (!id || !raw) return [];
+    const lines = String(raw).split(/\r?\n/);
+    const heading = new RegExp(`^###\\s+${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s|$)`);
+    let on = false;
+    let header = null;
+    const found = [];
+    for (const line of lines) {
+      if (/^###\s/.test(line)) {
+        if (on) break;
+        on = heading.test(line);
+        header = null;
+        continue;
+      }
+      if (!on || /^##\s/.test(line)) { if (on && /^##\s/.test(line)) break; continue; }
+      if (!/^\s*\|/.test(line)) { header = null; continue; }
+      const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+      if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+      if (!header) { header = cells.map((c) => c.toLowerCase()); continue; }
+      header.forEach((name, i) => {
+        if (["actor", "target", "block", "building block"].includes(name)) {
+          found.push(...[...String(cells[i] ?? "").matchAll(/\b(?:ABB|SBB)-\d{3}\b/g)].map((m) => m[0]));
+        }
+      });
+    }
+    return found;
+  };
 
   // --- the four pattern types
   for (const p of pages.filter((p) => p.kind === "pattern")) {
@@ -613,6 +656,21 @@ export function check(config, modules) {
       }
     }
     if (p.fm.pattern_type === "solution-architecture" && p.fm.primary_ra && !targetsOf(p.fm, "realises_ras").includes(p.fm.primary_ra)) R.error("PAT-002", p.file, `primary_ra ${p.fm.primary_ra} is not listed in realises_ras`);
+    for (const scenario of Array.isArray(p.fm.scenarios) ? p.fm.scenarios : []) {
+      if (!scenario || typeof scenario.follows !== "string") continue;
+      const followed = /^UC-(\d{3})\/(S[0-9]+|[a-z][a-z0-9]*(?:-[a-z0-9]+)*)$/.exec(scenario.follows);
+      if (!followed) continue;
+      const uc = byId.get(`UC-${followed[1]}`);
+      const needed = (Array.isArray(uc?.fm?.steps) ? uc.fm.steps : [])
+        .filter((s) => s && s.scenario === followed[2] && typeof s.needs === "string" && /^ABB-\d{3}$/.test(s.needs))
+        .map((s) => s.needs);
+      const blocks = scenarioBlocks(scenario, p.raw);
+      if (!needed.length || !blocks.length) continue;
+      const have = new Set(needed);
+      for (const block of blocks) {
+        if (!have.has(block)) R.warn("PAT-003", p.file, `scenario ${scenario.id ?? "(unnamed)"} names ${block}, which ${scenario.follows} does not name in its steps`);
+      }
+    }
   }
 
   // --- models: the diagram exists, and every committed view was rendered from it as it is now

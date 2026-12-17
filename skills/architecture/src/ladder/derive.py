@@ -54,6 +54,7 @@ KIND_LEVELS = {
     "external": None, "context": None,
 }
 BOX_SECTION_RE = re.compile(r"^(required\s+)?building\s+blocks$", re.I)
+LAYER_RE = re.compile(r"^LY-(\d+)$")
 
 
 def stage_index(stage: str) -> int:
@@ -84,6 +85,7 @@ class Pattern:
         self.realises = [text(x) for x in as_list(doc.get("realises")) if text(x)]
         self.flows = [text(x) for x in as_list(doc.get("flows")) if text(x)]
         self.boxes = self._boxes(ws)
+        self.controls = self._controls()
         self.abstraction = abstraction([b.level for b in self.boxes])
 
     def _ident(self) -> str:
@@ -118,6 +120,25 @@ class Pattern:
                     if not cell:
                         continue
                     out.append(ws.classify(cell, row.get(kindcol, "") if kindcol else ""))
+        return out
+
+    def _controls(self) -> list:
+        """(id, evidence) from Controls and Guardrails. evidence is None when the column is absent."""
+        content = docs.section_text(self.doc.body, r"^controls and guardrails$")
+        if not content:
+            return []
+        out = []
+        for rows in docs.tables(content):
+            for row in rows:
+                keys = {k.lower(): k for k in row}
+                cid = (row.get(keys.get("control", ""), "") or "").strip()
+                if not cid:
+                    continue
+                if "evidence" not in keys:
+                    ev = None
+                else:
+                    ev = (row.get(keys["evidence"], "") or "").strip()
+                out.append((cid, ev))
         return out
 
     def has_reference(self, rtype: str) -> bool:
@@ -194,6 +215,8 @@ class Workspace:
         self.sbbs = self._index(paths.get("sbbDir"), "sbb", r"^SBB-\d{3}(\.\d+){0,2}$")
         self.decisions = self._index(paths.get("decisionDir"), "decision-record", r"^DR-\d{3}$")
         self.considerations = self._index(paths.get("considerationDir"), "consideration", r"^CN-\d{3}$")
+        self.contexts = self._index(paths.get("contextDir"), "bounded-context", r"^BC-\d{3}$")
+        self.platforms = self._index(paths.get("platformDir"), "platform", r"^PL-\d{3}$")
         root = paths.get("patternDir")
         self.patterns = [Pattern(d, root, self) for d in (docs.scan(root) if root else [])
                          if not d.problems and text(d.get("kind")) in ("", "pattern")
@@ -338,6 +361,111 @@ class Derivation:
         }
 
 
+def _layer_index(doc) -> int | None:
+    if doc is None:
+        return None
+    m = LAYER_RE.fullmatch(text(doc.get("layer")))
+    return int(m.group(1)) if m else None
+
+
+def _primary_abb(ws: Workspace, doc, cid: str) -> str:
+    """The one architecture building block a capability's platform is read from."""
+    named = [text(x) for x in as_list(capability_field(doc, "realised_by_abbs")) if text(x)]
+    if len(named) == 1:
+        return named[0]
+    found = [i for i, d in ws.abbs.items()
+             if cid in [text(x) for x in as_list(d.get("realises_capabilities"))]]
+    return found[0] if len(found) == 1 else ""
+
+
+def _context_of(ws: Workspace, ident: str) -> str:
+    if ident.startswith("ABB-"):
+        d = ws.abbs.get(ident)
+        return text(d.get("part_of")) if d else ""
+    if ident.startswith("SBB-"):
+        d = ws.sbbs.get(ident) or ws.sbbs.get(ident.split(".")[0])
+        if not d:
+            return ""
+        for abb in as_list(d.get("realises")):
+            ctx = _context_of(ws, text(abb))
+            if ctx:
+                return ctx
+    return ""
+
+
+def _platform_of_context(ws: Workspace, bc: str) -> str:
+    d = ws.contexts.get(bc) if bc else None
+    return text(d.get("part_of")) if d else ""
+
+
+def _blocks_of(pattern: Pattern) -> list:
+    steps = []
+    for sc in as_list(pattern.doc.get("scenarios")):
+        if not isinstance(sc, dict):
+            continue
+        for st in as_list(sc.get("steps")):
+            if isinstance(st, dict) and text(st.get("block")):
+                steps.append(text(st.get("block")))
+    if steps:
+        return steps
+    return [b.ident for b in pattern.boxes if b.ident and (b.ident.startswith("ABB-") or b.ident.startswith("SBB-"))]
+
+
+def _relationship(ws: Workspace, left: str, right: str) -> str:
+    for src, dst in ((left, right), (right, left)):
+        d = ws.contexts.get(src)
+        if not d:
+            continue
+        for rel in as_list(d.get("relationships")):
+            if isinstance(rel, dict) and text(rel.get("with")) == dst and text(rel.get("pattern")):
+                return text(rel.get("pattern"))
+    return ""
+
+
+def _home_platform(ws: Workspace, doc, cid: str) -> tuple:
+    """(platform id or '', warnings). The platform is derived, not read from provided_by_platform."""
+    primary = _primary_abb(ws, doc, cid)
+    home = _platform_of_context(ws, _context_of(ws, primary)) if primary else ""
+    stored = text(capability_field(doc, "provided_by_platform"))
+    warnings = []
+    if stored and home and stored != home:
+        warnings.append(
+            f"{cid} records provided_by_platform {stored}; its primary building block {primary} derives {home}")
+    return home, warnings
+
+
+def flow_reading(ws: Workspace, pats, home: str) -> dict:
+    """Contexts and platforms the patterns of one flow cross, and a higher-layer warning."""
+    blocks = []
+    for p in pats:
+        blocks.extend(_blocks_of(p))
+    contexts = []
+    for b in blocks:
+        ctx = _context_of(ws, b)
+        if ctx and (not contexts or contexts[-1] != ctx):
+            contexts.append(ctx)
+    crossings = []
+    for i in range(1, len(contexts)):
+        rel = _relationship(ws, contexts[i - 1], contexts[i])
+        crossings.append({"from": contexts[i - 1], "to": contexts[i], "relationship": rel or None})
+    platforms = []
+    for ctx in contexts:
+        plat = _platform_of_context(ws, ctx)
+        if plat and (not platforms or platforms[-1] != plat):
+            platforms.append(plat)
+    warning = ""
+    home_layer = _layer_index(ws.platforms.get(home)) if home else None
+    if home_layer is not None:
+        for plat in platforms:
+            if plat == home:
+                continue
+            layer = _layer_index(ws.platforms.get(plat))
+            if layer is not None and layer > home_layer:
+                warning = (f"depends on {plat} in LY-{layer}, a higher layer than {home} in LY-{home_layer}")
+                break
+    return {"contexts": contexts, "crossings": crossings, "platforms": platforms, "warning": warning}
+
+
 def derive_capability(ws: Workspace, cid: str) -> dict:
     doc = ws.capabilities.get(cid)
     if doc is None:
@@ -351,7 +479,12 @@ def derive_capability(ws: Workspace, cid: str) -> dict:
                "evidence_elsewhere": where}
         return out
 
-    abb_ids = [text(x) for x in as_list(doc.get("realised_by_abbs")) if text(x)]
+    named = [text(x) for x in as_list(doc.get("realised_by_abbs")) if text(x)]
+    via = [i for i, d in ws.abbs.items()
+           if cid in [text(x) for x in as_list(d.get("realises_capabilities"))]]
+    # realises_capabilities on the block is stored. realised_by_abbs is derived. Either side
+    # is enough; a page that still lists both contributes both.
+    abb_ids = list(dict.fromkeys([*named, *via]))
     shared = {1: _r1(doc, cid), 2: _r2(ws, doc, cid, abb_ids)}
     considerations = ws.considerations_affecting({cid, *abb_ids})
     r3_questions = _r3_questions(ws, considerations)
@@ -378,13 +511,29 @@ def derive_capability(ws: Workspace, cid: str) -> dict:
         pats = [p for p in patterns if not p.flows or fid in p.flows]
         d = Derivation(checks_for(pats, f" for flow {fid}"), recorded_stage(f))
         flows_out.append({"id": fid, "name": text(f.get("name")), **d.to_dict(),
-                          "patterns": [p.id for p in pats]})
+                          "patterns": [p.id for p in pats], "_pats": pats})
 
-    warnings = []
+    home, warnings = _home_platform(ws, doc, cid)
     for p in patterns:
         for fl in p.flows:
             if fl not in declared:
                 warnings.append(f"pattern {p.id} names flow {fl}, which {cid} does not declare")
+    reading = None
+    if flows_out:
+        for f in flows_out:
+            one = flow_reading(ws, f.pop("_pats"), home)
+            f.update({k: one[k] for k in ("contexts", "crossings", "platforms")})
+            scoped = [p for p in patterns if not p.flows or f["id"] in p.flows]
+            for gap in _control_gaps(scoped):
+                warnings.append(f"{cid}/{f['id']} {gap}")
+            if one["warning"]:
+                warnings.append(f"{cid}/{f['id']} {one['warning']}")
+    else:
+        reading = flow_reading(ws, patterns, home)
+        for gap in _control_gaps(patterns):
+            warnings.append(f"{cid} {gap}")
+        if reading["warning"]:
+            warnings.append(f"{cid} {reading['warning']}")
 
     if flows_out:
         lowest = min(flows_out, key=lambda f: stage_index(f["stage"]))
@@ -409,7 +558,7 @@ def derive_capability(ws: Workspace, cid: str) -> dict:
         "patterns": [p.to_dict() for p in patterns],
         "considerations": [c.id for c in considerations],
         "warnings": warnings,
-    }
+    } | ({k: reading[k] for k in ("contexts", "crossings", "platforms")} if reading else {})
 
 
 def recorded_stage(flow) -> str:
@@ -507,25 +656,53 @@ def _r4_sbbs(ws, abb_ids) -> list:
     return out
 
 
+def _control_blockers(pats) -> list:
+    """A control on a physical pattern needs evidence, or none yet as a named gap."""
+    out = []
+    for p in pats:
+        if not p.physical:
+            continue
+        for cid, ev in p.controls:
+            if ev is None or ev == "":
+                out.append(f"control {cid} on {p.id} has no evidence and is not named none yet")
+    return out
+
+
+def _control_gaps(pats) -> list:
+    """none yet is a named gap. It satisfies the gate and is still reported."""
+    out = []
+    for p in pats:
+        if not p.physical:
+            continue
+        for cid, ev in p.controls:
+            if ev and ev.lower() == "none yet":
+                out.append(f"control {cid} on {p.id}: none yet")
+    return out
+
+
 def _r4_pattern(pats, cid, label) -> list:
     physical = [p for p in pats if p.physical]
     if any(p.has_reference("cost-model") for p in physical):
-        return []
-    if physical:
-        return [f"pattern {p.id} is physical but has no cost-model reference" for p in physical]
-    if not pats:
-        return [f"no pattern realises {cid}{label}"]
-    return [f"no physical pattern realises {cid}{label}: pattern {p.id} {p.why_not('physical')}"
-            for p in pats]
+        base = []
+    elif physical:
+        base = [f"pattern {p.id} is physical but has no cost-model reference" for p in physical]
+    elif not pats:
+        base = [f"no pattern realises {cid}{label}"]
+    else:
+        base = [f"no physical pattern realises {cid}{label}: pattern {p.id} {p.why_not('physical')}"
+                for p in pats]
+    return base + _control_blockers(physical)
 
 
 def _r5(pats, cid, label) -> list:
     physical = [p for p in pats if p.physical]
     if any(p.has_reference("evidence") for p in physical):
-        return []
-    if physical:
-        return [f"pattern {p.id} links no evidence: add a reference of type evidence" for p in physical]
-    return [f"no physical pattern realises {cid}{label} to link evidence from"]
+        base = []
+    elif physical:
+        base = [f"pattern {p.id} links no evidence: add a reference of type evidence" for p in physical]
+    else:
+        base = [f"no physical pattern realises {cid}{label} to link evidence from"]
+    return base + _control_blockers(physical)
 
 
 def _r6(doc, cid, pats) -> list:

@@ -32,7 +32,7 @@ In practice this is TOGAF's Enterprise Continuum applied to an organisation's ow
 
 The word is chosen to avoid a clash. TOGAF's Architecture Landscape means the architectures held in the repository at strategic, segment and capability level, and the industry's application landscape means the inventory of applications; this level is the map of platforms, so it is called the platform landscape.
 
-In the bundle a landscape is `LS-NNN`, kind `landscape`, with its `layers` (`L0` at the bottom, each listing the platforms it holds) and its `dependencies` (which platform consumes which, and through which contracts); each platform names its `landscape` and `layer`. A layer is declared on the landscape and is not a kind of its own. The metamodel's Organisation and Platform grouping and the ontology's platform entity have yet to follow. In patternode-platform the landscape is `docs/architecture/platform-of-platforms.md`, with five layers L0 to L4; in LifeGuide it is `docs/2-architecture/platform-architecture.md`, with platforms PL-01 to PL-08 in layers L0 to L4.
+In the bundle a landscape is `LS-NNN`, kind `landscape`, with its `layers` (`LY-0` at the bottom, each listing the platforms it holds) and its `dependencies` (which platform consumes which, and through which contracts); each platform names its `landscape` and `layer`. A layer id is `LY-n`, so it is not read as a capability level L1, L2 or L3. A layer is declared on the landscape and is not a kind of its own. Relationships between platforms follow layer order: a platform depends only on a platform in a lower layer, through that platform's contracts. The metamodel's Organisation and Platform grouping and the ontology's platform entity have yet to follow. In patternode-platform the landscape is `docs/architecture/platform-of-platforms.md`, with five layers still written L0 to L4; in LifeGuide it is `docs/2-architecture/platform-architecture.md`, with platforms PL-01 to PL-08 in layers still written L0 to L4. This bundle's id for the same idea is `LY-n`.
 
 ### Platform
 
@@ -159,16 +159,19 @@ The golden thread the bundle has always drawn, Outcome to Service, extended with
 | Use case | is realised by | Architecture pattern, through its scenarios | Use case `realised_by`, pattern `serves`; the pattern's scenarios walk the use case's |
 | Use case | follows | Capability flow | Use case `follows`, as `CAP-NNN/<flow id>` |
 | Use case step | needs | Architecture building block | Use case `steps[].needs`, as `ABB-NNN`. Context, platform, layer and solution building block are read from that block |
+| Use case | sits on | Value stream | Optional `value_stream` as `VS-NNN`, and `value_stream_stage`. No value stream page is required |
 | Pattern scenario | realises | Use case scenario | Pattern `scenarios[].follows`, the same field, as `UC-NNN/<scenario id>` |
+| Pattern scenario step | crosses | Integration point | Optional `crosses`, a P-id. The step stores no context, increment or period |
+| Solution architecture | serves | Use case | Optional `serves`, as `UC-NNN` |
 | Product | has | Feature | Feature `part_of`, product `features` |
 | Feature | is implemented by | Service, in one or more bounded contexts | Feature `implemented_by` |
 | Team | owns | Product, Platform, Bounded context | Platform `owner`, context `owner`, product `team` |
 | Product | requires | Capability, optionally some flows | Product `requires`, `requires_flows` |
 | Product | runs | Service | Product `runs`; service `run_by` |
 | Capability | is realised by | Bounded context | Context `realises_capabilities` |
-| Capability | is realised by | Architecture building block | ABB `realises_capabilities`, capability `realised_by_abbs` |
+| Capability | is realised by | Architecture building block | Stored as ABB `realises_capabilities`. Capability `realised_by_abbs` is the derived reading |
 | Capability | is realised by | Architecture pattern, reference architecture | `realises` on either, read by `/architecture stage` |
-| Bounded context | contains | Architecture building block | Context `contains`, ABB `part_of` |
+| Bounded context | contains | Architecture building block | Stored as ABB `part_of`. Context `contains` is the derived reading |
 | Bounded context | relates to | Bounded context | Context `relationships`, with the context map pattern |
 | Architecture building block | requires | Architecture building block | ABB `requires` |
 | Architecture building block | is realised by | Solution building block | SBB `realises`, ABB `realised_by` |
@@ -284,7 +287,7 @@ The same words, as each repository uses them on 16 October 2026.
 
 | Word | This bundle | architecture-pattern | patternode-architecture | LifeGuide |
 |---|---|---|---|---|
-| Landscape, layer | Not an entity | Not in scope | Platform of platforms, L0 to L4, still in patternode-platform | Platform architecture, L0 to L4, PL-01 to PL-08 |
+| Landscape, layer | `LY-0` upwards on `LS-NNN`, not a capability level | Not in scope | Platform of platforms, L0 to L4, still in patternode-platform | Platform architecture, L0 to L4, PL-01 to PL-08 |
 | Platform | `PL-NNN`, replaces domain as the grouping | Not in scope; `platform` is a pattern scope | No platform page yet; products name a platform "not yet in the topology" | PL-01 to PL-08 in layers, each holding contexts |
 | Domain | Replaced by platform | `domain` is a pattern scope | Four groups of contexts: trading, data, knowledge, platform | Core and supporting contexts |
 | Capability | `CAP-NNN`, L1 to L3, maturity and stage | `realises: [CAP-NNN]` on an architecture pattern or a reference architecture | One area, thirteen L2 at R1, L3 inline | Not used |

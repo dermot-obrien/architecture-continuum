@@ -37,9 +37,9 @@
           }
         },
 
-        "provided_by_platform":  { "$ref": "envelope.schema.json#/$defs/platformId" },
+        "provided_by_platform":  { "$ref": "envelope.schema.json#/$defs/platformId", "description": "Optional, and not required. The platform is derived from the primary architecture building block: that block's part_of is the context, and the context's part_of is the platform. Record this only when that derivation cannot be made. A page that already records it stays valid." },
         "required_by_outcomes":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
-        "realised_by_abbs":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "uniqueItems": true, "description": "The ABBs that realise the capability. A capability group (L2) lists the ABBs of its capabilities; an L3 capability names exactly one, its own. An area or group with no children defined may carry them." },
+        "realised_by_abbs":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "uniqueItems": true, "description": "Derived from realises_capabilities on the architecture building block, which is the stored direction. A page may still list the blocks; when it does, the list agrees. An L3 capability names exactly one, its primary. An L3 capability with no block is a gap, not a validation error, so the field is not required." },
         "gaps":                  { "type": "array", "items": { "type": "string" } },
 
         "demand_assumption": {
@@ -81,14 +81,7 @@
         "properties": { "parent": { "type": "string", "pattern": "^CAP-\\d{3}$" } }
       },
       "else": {
-        "$comment": "L1 — parent should be null or omitted."
-      }
-    },
-    {
-      "$comment": "L3 capabilities are provided by exactly one Platform, so provided_by_platform is required for them; L1/L2 capabilities are cross-platform groupings and may omit it. Realisation by ABBs (realised_by_abbs) is intentionally NOT required, even for L3: an L3 capability with no realising ABB is a legitimate architecture GAP surfaced by gap analysis, not a structural-validity error. The foundation catalogue ships such unrealised placeholders deliberately.",
-      "if":   { "properties": { "level": { "const": "L3" } } },
-      "then": {
-        "required": ["provided_by_platform"]
+        "$comment": "L1 parent should be null or omitted. provided_by_platform is never required: the platform is derived from the primary architecture building block's bounded context when that block is known."
       }
     }
   ]
