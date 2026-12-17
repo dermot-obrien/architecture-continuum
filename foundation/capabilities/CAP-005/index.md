@@ -33,9 +33,10 @@ maturity:
   assessment_date: "2026-03-07"
   assessor: Architecture Team
 realised_by_abbs:
-  - ABB-001
+  - ABB-010
   - ABB-003
   - ABB-002
+  - ABB-001
 ---
 
 # CAP-005 Policy-Based Access Control
@@ -122,19 +123,20 @@ Basic role-based access control is in place, but conditional access policies are
 
 ### 4.1  Relationship Model
 
-This capability illustrates the **many-to-many relationship** between capabilities and ABBs. The IAM ABB (ABB-001) provides the policy evaluation engine, role management, and conditional access enforcement. The Governance ABB (ABB-003) provides the policy authoring, versioning, and distribution infrastructure. Neither ABB alone fully realises this capability — both are required.
+ABB-010 is the primary realisation of this capability. It evaluates policy and returns the decision. ABB-001 provides the identity the decision is about, and is cross-cutting here. ABB-003 provides policy authoring and distribution, and is supporting.
 
 ### 4.2  ABB Mapping
 
 | ABB ID | ABB Name | Relationship | Coverage | Notes |
 |--------|----------|-------------|----------|-------|
-| [ABB-001](../../building-blocks/architecture-building-blocks/ABB-001/) | Identity & Access Management | `primary` | `partial` | Provides the policy evaluation engine, role & permission management, conditional access, and token-based enforcement. Does not cover policy authoring or distribution. |
+| [ABB-010](../../building-blocks/architecture-building-blocks/ABB-010/) | Policy-Based Access Control | `primary` | `full` | Evaluates whether an identity may perform an action, and returns permit, deny, or step-up. |
+| [ABB-001](../../building-blocks/architecture-building-blocks/ABB-001/) | Identity & Access Management | `cross-cutting` | `full` | Provides the identity the decision is about. Policy evaluation is no longer part of this block. |
 | [ABB-003](../../building-blocks/architecture-building-blocks/ABB-003/) | Governance & Policy Enforcement | `supporting` | `partial` | Provides policy authoring, policy repository, and policy distribution. Does not provide the real-time evaluation engine or role management. |
 | [ABB-002](../../building-blocks/architecture-building-blocks/ABB-002/) | Observability | `cross-cutting` | `full` | Receives access decision telemetry, policy evaluation metrics, and denial event alerts. |
 
 ### 4.3  Gaps
 
-All technology needs are realised by the combination of ABB-001 and ABB-003. No gaps exist when both ABBs are implemented.
+Policy evaluation is realised by ABB-010. Identity lifecycle stays with ABB-001.
 
 
 ## 6  Revision History

@@ -43,16 +43,6 @@ ports:
     direction: provided
     type: request
     contract: "Request to verify a presented token's integrity, expiry, audience, and claims."
-  - id: P04
-    name: "Policy evaluation"
-    direction: provided
-    type: request
-    contract: "Request to evaluate whether an identity may perform a specific action on a specific resource."
-  - id: P05
-    name: "Policy decision"
-    direction: required
-    type: callback
-    contract: "Permit, deny, or step-up decision returned to the requesting building block."
   - id: P06
     name: "Workload identity assertion"
     direction: provided
@@ -84,7 +74,7 @@ ports:
 
 ## Summary
 
-This building block provides the shared, reusable capability for establishing, verifying, and governing identities across all enterprise building blocks. It covers the full lifecycle of identity (provisioning, authentication, authorisation, federation, credential management, and decommissioning) for both human users and non-human workloads. By centralising these concerns, the architecture achieves consistent least-privilege enforcement, auditable access decisions, and credential-less workload identity.
+This building block provides the shared, reusable capability for establishing and verifying identities across all enterprise building blocks. It covers the lifecycle of identity (provisioning, authentication, federation, credential management, and decommissioning) for both human users and non-human workloads. Whether an identity may perform an action is ABB-010.
 
 - Identity & Access. The IAM platform authenticates its own access using credential-less patterns. Administrative operations require privileged-access management with just-in-time elevation.
 - Observability. Every authentication attempt, policy evaluation, identity lifecycle event, and privilege escalation is logged in an append-only, tamper-evident audit trail.
@@ -99,8 +89,6 @@ This building block provides the shared, reusable capability for establishing, v
 | P01 | Token request | offered | request | Authentication request from a building block's identity (human or non-human) to obtain a security token. |  |
 | P02 | Token response | needed | callback | Issued security token carrying identity claims, roles, and scopes. |  |
 | P03 | Token validation | offered | request | Request to verify a presented token's integrity, expiry, audience, and claims. | 05 Token Validation |
-| P04 | Policy evaluation | offered | request | Request to evaluate whether an identity may perform a specific action on a specific resource. | 07 Policy Evaluation Engine |
-| P05 | Policy decision | needed | callback | Permit, deny, or step-up decision returned to the requesting building block. |  |
 | P06 | Workload identity assertion | offered | query | Platform-native assertion (compute metadata, signed claim) exchanged for a security token without stored secrets. |  |
 | P07 | Federation token | offered | request | Inbound federated authentication from an external identity provider or partner organisation. |  |
 | P08 | Event stream | needed | stream | Authentication events, policy decisions, identity lifecycle events, and privilege-escalation alerts. |  |
@@ -119,9 +107,6 @@ components.drawio draws these parts and the integration points.
 | 04 Token Issuance | Issues short-lived security tokens after successful authentication. Tokens carry claims (identity, roles, scopes) consumed by downstream authorisation decisions. |
 | 05 Token Validation | Verifies token integrity, issuer trust, expiry, audience, and claim content on every request. Rejects expired, tampered, or improperly scoped tokens. |
 | 06 Multi-Factor Authentication | Provides step-up authentication when risk signals or policy require a higher assurance level. Supports multiple factor types (possession, biometric, knowledge). |
-| 07 Policy Evaluation Engine | Evaluates access requests against a policy set combining role assignments, attribute conditions, risk signals, and contextual factors (location, device, time). Returns permit, deny, or step-up decisions. |
-| 08 Role & Permission Management | Defines and assigns roles with scoped permissions. Supports role-based access control (RBAC) and attribute-based access control (ABAC). Enforces separation of duties and least privilege. |
-| 09 Conditional Access | Applies real-time policy decisions that evaluate session risk, device compliance, location, and identity risk score. Can block, allow, or require step-up authentication. |
 | 10 Identity Federation | Establishes trust relationships with external identity providers, partner organisations, and cloud platform identity services. Enables cross-boundary authentication without credential sharing. |
 | 11 Workload Identity Federation | Enables non-human workloads to obtain tokens from a trusted identity provider using platform-native assertions (e.g. compute metadata, signed runtime claims) without stored secrets. |
 | 12 Directory Services | Provides a centralised identity store (users, groups, roles, service principals) that all authentication and authorisation components query. Supports group-based and attribute-based lookups. |
@@ -133,7 +118,6 @@ A connection runs from the integration point to the part it delegates to, or fro
 | Connection | From | To | Label | Kind |
 |---|---|---|---|---|
 | IC-01 | P03 Token validation | 05 Token Validation | Token validation | request |
-| IC-02 | P04 Policy evaluation | 07 Policy Evaluation Engine | Policy evaluation | request |
 
 ## Additional Information
 
@@ -253,7 +237,7 @@ Tokens and claims follow open standards (OAuth 2.1, OpenID Connect, SAML for leg
 | Capability ID | Capability Name | Relationship |
 |---------------|-----------------|-------------|
 | [CAP-004](../../../capabilities/CAP-004/) | Identity Lifecycle Management | `primary` |
-| [CAP-005](../../../capabilities/CAP-005/) | Policy-Based Access Control | `primary` |
+| [CAP-005](../../../capabilities/CAP-005/) | Policy-Based Access Control | `cross-cutting` |
 
 
 ### 5. Solution Building Block (SBB) Guidance
