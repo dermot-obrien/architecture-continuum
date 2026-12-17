@@ -120,6 +120,22 @@ Criteria follow the same rule. An outcome measure has an identifier of the form 
 (see the [Strategy Standard](strategy/standard-strategy.md)), and planning cites those
 identifiers as `advances_criterion_ids` to say which measures a piece of work moves.
 
+## Fields the neighbours record
+
+These fields are optional. A page that omits them stays valid. The continuum does not copy them onto its own artefacts, except `delivers` on a building block, which names the increments that move that block.
+
+AI-Assisted Work, work skill 3.7.0:
+
+- An initiative may carry `vision` and `priority`. The vision and its priority live on the initiative. They are not a continuum artefact above the outcome.
+- A key result may carry `measure_ref`, an outcome measure identifier `OC-NNN-M<n>`. Planning cites the same identifiers as `advances_criterion_ids`.
+- A deliverable may carry `element_ref`, the building block, service or context that deliverable changes.
+
+Delivery Planning, delivery ontology 1.4.0:
+
+- A capability increment may carry `element_ids`, the building blocks, services and contexts it changes beyond its lane's primary architecture building block. The knowledge graph reads a period's plateaus, and `deliveredBy` and `inPlateau`, from the increment when the graph is built. Those readings are not stored on the architecture side. The draw.io overlay is one layer per period, specified in Delivery Planning's roadmap overlay reference. This repository does not generate that layer.
+
+On a continuum building block, `delivers` and the Delivery table name the capability increments that move the block. Where the block has none, the table says none yet.
+
 ## Vocabulary alignment (no drift)
 
 | Concept | AAW and Delivery Planning | Architecture Continuum |
@@ -131,6 +147,11 @@ identifiers as `advances_criterion_ids` to say which measures a piece of work mo
 | progress of architecture work | an epic's movement between definition stages, per flow | a definition stage, derived by `/architecture stage` |
 | what a product evidences | deliverable type and its `stage` | artefact kind |
 | a criterion work advances | `advances_criterion_ids` | an outcome measure id (`OC-NNN-M<n>`) |
+| a business vision and its priority | initiative vision and priority | not a continuum artefact |
+| a key result's measure | `measure_ref` | an outcome measure id (`OC-NNN-M<n>`) |
+| the element a deliverable changes | deliverable `element_ref` | a building block, service or context id |
+| the elements an increment changes | capability increment `element_ids` | the same ids, beyond the lane's primary architecture building block |
+| which increments move a block | | building block `delivers`, and its Delivery table |
 
 The continuum owns the architecture metamodel and artefacts; AAW owns the class definitions and the
 delivery lifecycle; Delivery Planning owns the period's budget, epics and framing. The seam is `decision → DR`, `cross-cutting intervention → building
