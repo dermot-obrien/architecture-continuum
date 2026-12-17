@@ -157,7 +157,7 @@ or Target may be a part or a boundary integration point. -->
 
 ## Delivery
 
-<!-- The capability increments in front matter `delivers`. Where the block has none, the table says none yet. Do not invent an increment. The diagram draws these rows on a Delivery layer. -->
+<!-- The capability increments in front matter `delivers`. Where the block has none, the table says none yet and the diagram has no Delivery layer. Do not invent an increment. -->
 
 | Increment | Capability | What it moves |
 |---|---|---|

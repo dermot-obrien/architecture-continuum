@@ -111,8 +111,23 @@
     },
     "layerId": {
       "type": "string",
-      "pattern": "^L\\d+$",
-      "description": "A layer of a platform landscape: L0 at the bottom, numbered upwards. Declared on the landscape, not a kind of its own."
+      "pattern": "^LY-\\d+$",
+      "description": "A layer of a platform landscape: LY-0 at the bottom, numbered upwards. The prefix is LY so a layer is not read as a capability level L1, L2 or L3. Declared on the landscape, not a kind of its own."
+    },
+    "valueStreamId": {
+      "type": "string",
+      "pattern": "^VS-\\d{3}$",
+      "description": "A value stream: VS-NNN. A use case may name one and a stage on it. Not a kind, and this bundle does not require a value stream page."
+    },
+    "riskId": {
+      "type": "string",
+      "pattern": "^R-\\d{3}$",
+      "description": "A catalogued risk: R-NNN. Not a kind, and this bundle does not require a risk page."
+    },
+    "controlId": {
+      "type": "string",
+      "pattern": "^C-\\d{3}$",
+      "description": "A catalogued control: C-NNN. A control may cite an external framework id. Not a kind, and this bundle does not require a control page."
     },
     "productId": {
       "type": "string",

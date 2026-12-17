@@ -204,7 +204,7 @@ class Bindings(unittest.TestCase):
             p = self.write(tmp, 'bindingsVersion = "1.0"\n')
             b = bindings.load(p)
             self.assertEqual(b.paths, {})
-            self.assertEqual(set(b.unbound), set(derive.DIR_KEYS))
+            self.assertEqual(set(b.unbound), set(derive.DIR_KEYS) | {"platformDir", "contextDir"})
 
     def test_every_directory_is_optional(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -212,7 +212,8 @@ class Bindings(unittest.TestCase):
             b = bindings.load(p)
             self.assertEqual(set(b.paths), {"capabilityDir"})
             self.assertEqual(set(b.unbound),
-                             {"abbDir", "sbbDir", "decisionDir", "considerationDir", "patternDir"})
+                             {"abbDir", "sbbDir", "decisionDir", "considerationDir", "patternDir",
+                              "platformDir", "contextDir"})
 
     def test_paths_resolve_against_the_bindings_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -503,6 +504,172 @@ class PartlyBound(unittest.TestCase):
                 code = cli.main(["--bindings", p, "--doctor"])
             self.assertEqual(code, 0)
             self.assertIn("capabilityDir     (not bound)", out.getvalue())
+
+
+def _page(folder, name, body):
+    d = os.path.join(folder, name)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.md"), "w", encoding="utf-8") as fh:
+        fh.write(body)
+
+
+class CrossingsAndControls(unittest.TestCase):
+    """Contexts and platforms are read, not stored on the step. A control needs evidence or none yet."""
+
+    def workspace(self, evidence):
+        tmp = tempfile.TemporaryDirectory()
+        root = tmp.name
+        _page(os.path.join(root, "capabilities"), "CAP-001", """---
+kind: capability
+id: CAP-001
+title: "CAP-001 One"
+level: L1
+description: "A purpose"
+demand_assumption: assumed
+open_questions: none
+provided_by_platform: PL-009
+realised_by_abbs: [ABB-001]
+flows:
+  - { id: ask, name: Ask }
+---
+# CAP-001 One
+""")
+        _page(os.path.join(root, "abbs"), "ABB-001", """---
+kind: abb
+id: ABB-001
+title: "ABB-001"
+part_of: BC-001
+realises_capabilities: [CAP-001]
+requires: []
+---
+# ABB-001
+""")
+        _page(os.path.join(root, "abbs"), "ABB-002", """---
+kind: abb
+id: ABB-002
+title: "ABB-002"
+part_of: BC-002
+requires: []
+---
+# ABB-002
+""")
+        _page(os.path.join(root, "contexts"), "BC-001", """---
+kind: bounded-context
+id: BC-001
+title: "BC-001"
+part_of: PL-001
+relationships:
+  - { with: BC-002, pattern: customer-supplier }
+---
+# BC-001
+""")
+        _page(os.path.join(root, "contexts"), "BC-002", """---
+kind: bounded-context
+id: BC-002
+title: "BC-002"
+part_of: PL-002
+---
+# BC-002
+""")
+        _page(os.path.join(root, "platforms"), "PL-001", """---
+kind: platform
+id: PL-001
+title: "PL-001"
+layer: LY-1
+---
+# PL-001
+""")
+        _page(os.path.join(root, "platforms"), "PL-002", """---
+kind: platform
+id: PL-002
+title: "PL-002"
+layer: LY-2
+---
+# PL-002
+""")
+        _page(os.path.join(root, "sbbs"), "SBB-001", """---
+kind: sbb
+id: SBB-001
+title: "SBB-001"
+status: active
+realises: [ABB-001]
+---
+# SBB-001
+""")
+        _page(os.path.join(root, "patterns"), "RA-001", f"""---
+kind: pattern
+id: RA-001
+title: "RA-001"
+pattern_type: reference-architecture
+realises: [CAP-001]
+flows: [ask]
+references:
+  - {{ type: cost-model, ref: cost }}
+  - {{ type: evidence, ref: ev }}
+scenarios:
+  - id: main
+    follows: UC-001/S1
+    steps:
+      - {{ step: "1", block: ABB-001 }}
+      - {{ step: "2", block: ABB-002 }}
+---
+# RA-001
+
+## Building Blocks
+
+| Building Block | Kind |
+|---|---|
+| SBB-001 | solution building block |
+
+## Controls and Guardrails
+
+| Control | Description | Enforcement point | Mitigates | Evidence |
+|---|---|---|---|---|
+| C-001 | A control | SBB-001 | R-001 | {evidence} |
+""")
+        paths = {
+            "capabilityDir": os.path.join(root, "capabilities"),
+            "abbDir": os.path.join(root, "abbs"),
+            "sbbDir": os.path.join(root, "sbbs"),
+            "patternDir": os.path.join(root, "patterns"),
+            "contextDir": os.path.join(root, "contexts"),
+            "platformDir": os.path.join(root, "platforms"),
+        }
+        return tmp, derive.Workspace(paths)
+
+    def test_a_flow_names_the_contexts_and_warns_on_a_higher_layer(self):
+        tmp, ws = self.workspace("none yet")
+        try:
+            cap = derive.derive_capability(ws, "CAP-001")
+            self.assertEqual(cap["stage"], "R5", cap["blockers"])
+            flow = cap["flows"][0]
+            self.assertEqual(flow["contexts"], ["BC-001", "BC-002"])
+            self.assertEqual(flow["crossings"], [
+                {"from": "BC-001", "to": "BC-002", "relationship": "customer-supplier"}])
+            self.assertEqual(flow["platforms"], ["PL-001", "PL-002"])
+            self.assertTrue(any("higher layer" in w for w in cap["warnings"]), cap["warnings"])
+            self.assertTrue(any("provided_by_platform PL-009" in w for w in cap["warnings"]), cap["warnings"])
+            self.assertTrue(any("none yet" in w for w in cap["warnings"]), cap["warnings"])
+            text = cli.render({"capabilities": [cap], "unbound": [], "warnings": []})
+            self.assertIn("BC-002 (customer-supplier)", text)
+            self.assertIn("PL-002", text)
+        finally:
+            tmp.cleanup()
+
+    def test_a_blank_control_blocks_and_a_logical_pattern_is_not_asked(self):
+        tmp, ws = self.workspace("")
+        try:
+            cap = derive.derive_capability(ws, "CAP-001")
+            self.assertEqual(cap["stage"], "R3", cap["blockers"])
+            self.assertTrue(any("no evidence" in b for b in cap["blockers"]), cap["blockers"])
+        finally:
+            tmp.cleanup()
+
+        class Logical:
+            physical = False
+            controls = [("C-001", None)]
+
+        self.assertEqual(derive._control_blockers([Logical()]), [])
 
 
 if __name__ == "__main__":

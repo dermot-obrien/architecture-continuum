@@ -48,9 +48,9 @@ description = """A folder of the continuum's front matter schemas (envelope.sche
 
 [inputs.options.platformDir]
 type = "dir"
-flows = ["platform", "capability", "context"]
+flows = ["platform", "capability", "context", "stage"]
 required_by = ["platform", "capability", "context"]
-description = """Where platform documents live, one per PL-NNN: created by the platform flow, and read by the capability and context flows for the parent link."""
+description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability and context flows for the parent link, and read by the stage flow for the platforms a flow crosses and the layer of each. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
 
 [inputs.options.outcomeDir]
 type = "dir"
@@ -72,9 +72,9 @@ description = """Where capability folders are created, one per CAP-NNN (or capab
 
 [inputs.options.contextDir]
 type = "dir"
-flows = ["context", "abb", "service"]
+flows = ["context", "abb", "service", "stage"]
 required_by = ["context"]
-description = """Where bounded context folders are created, one per BC-NNN; read by the ABB and service flows for the parent link."""
+description = """Where bounded context folders are created, one per BC-NNN; read by the ABB and service flows for the parent link, and by the stage flow for the contexts a flow crosses and the relationship at each crossing. Unset, the stage flow still reads a block's part_of when the block is loaded."""
 
 [inputs.options.abbDir]
 type = "dir"

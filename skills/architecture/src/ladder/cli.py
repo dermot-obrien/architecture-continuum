@@ -87,6 +87,25 @@ def _wrap(s: str, width: int) -> str:
     return s if len(s) <= width else s[: width - 3] + "..."
 
 
+def _crossing_note(prefix: str, item: dict) -> str | None:
+    """Contexts a flow crosses, the relationship at each later context, and the platforms."""
+    contexts = item.get("contexts") or []
+    platforms = item.get("platforms") or []
+    if not contexts and not platforms:
+        return None
+    rels = {c.get("to"): c.get("relationship") for c in item.get("crossings") or []}
+    shown = []
+    for i, ctx in enumerate(contexts):
+        rel = rels.get(ctx) if i else None
+        shown.append(f"{ctx} ({rel})" if rel else ctx)
+    bits = []
+    if shown:
+        bits.append("contexts " + ", ".join(shown))
+    if platforms:
+        bits.append("platforms " + ", ".join(platforms))
+    return f"{prefix} crosses " + "; ".join(bits)
+
+
 def render(report: dict, verbose: bool = False) -> str:
     rows = [("Capability", "Flow", "Stage", "Recorded", "Blocking the next stage")]
     notes = []
@@ -113,6 +132,14 @@ def render(report: dict, verbose: bool = False) -> str:
         if c.get("latent"):
             notes.append(f"{c['id']}: latent evidence at {', '.join(c['latent'])}, "
                          f"not counted until the stages below hold")
+        for f in c["flows"]:
+            note = _crossing_note(f"{c['id']}/{f['id']}", f)
+            if note:
+                notes.append(note)
+        if not c["flows"]:
+            note = _crossing_note(c["id"], c)
+            if note:
+                notes.append(note)
         if c.get("evidence_elsewhere"):
             notes.append(f"{c['id']}: named by {', '.join(c['evidence_elsewhere'])} "
                          f"but has no capability document")

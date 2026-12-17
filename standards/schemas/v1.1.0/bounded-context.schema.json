@@ -12,11 +12,12 @@
         "kind": { "const": "bounded-context" },
         "id":   { "type": "string", "pattern": "^BC-\\d{3}$" },
 
-        "part_of":  { "$ref": "envelope.schema.json#/$defs/platformId" },
-        "contains": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "minItems": 1, "uniqueItems": true },
+        "part_of":  { "$ref": "envelope.schema.json#/$defs/platformId", "description": "Stored. The one platform this context belongs to." },
+        "contains": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "minItems": 1, "uniqueItems": true, "description": "Derived. The architecture building blocks whose part_of is this context. part_of on the block is the stored direction. A page may still list the blocks; when it does, the list agrees with those blocks." },
 
         "realises_capabilities": {
           "type": "array",
+          "description": "Derived. The capabilities realised by the blocks this context contains. realises_capabilities on each block is the stored direction. A page may still list them; when it does, the list agrees with those blocks.",
           "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" },
           "minItems": 1,
           "uniqueItems": true
@@ -66,7 +67,7 @@
         }
       },
       "$comment": "`contains` (the ABBs inside this context) is recommended but NOT required: a Bounded Context may be catalogued before its ABBs are authored (a placeholder context awaiting realisation). An empty context is an architecture GAP surfaced by gap analysis, not a structural-validity error.",
-      "required": ["part_of", "realises_capabilities", "ubiquitous_language", "owner"]
+      "required": ["part_of", "ubiquitous_language", "owner"]
     }
   ]
 }

@@ -16,6 +16,8 @@
         "secondary_actors": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
         "scenario":         { "type": "string", "minLength": 1 },
         "follows":          { "type": "string", "pattern": "^CAP-\\d{3}/[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "The capability flow this use case follows, as CAP-NNN/<flow id>. The same field on a pattern scenario names the use case scenario that scenario realises." },
+        "value_stream":     { "type": "string", "pattern": "^VS-\\d{3}$", "description": "Optional. The value stream this use case sits on, VS-NNN. The bundle keeps the id rule and does not require a value stream page." },
+        "value_stream_stage": { "type": "string", "minLength": 1, "description": "Optional. The stage of that value stream. Omit it when value_stream is omitted, or when the stage is not known." },
         "steps": {
           "type": "array",
           "description": "Each entry is one step of one scenario and names the architecture building block that step needs. Context, platform, layer and solution building block are read from that block and are not stored on the step.",
