@@ -2,7 +2,7 @@
 document_type: standards
 title: "Architecture Building Block (ABB) — Draw.io Diagram Standard"
 classification: internal
-version: 1.1
+version: 1.2
 status: draft
 created: 2024-10-01
 last_modified: 2026-12-17
@@ -93,6 +93,10 @@ Components inside these sub-ABBs follow the standard Level 1 / Level 2 colour ro
 **Rationale:** TOGAF mandates security and manageability for every building block. NIST CSF 2.0 elevated Governance to a cross-cutting function. Zero Trust (NIST SP 800-207) requires verifiable identity for every resource. All cloud Well-Architected Frameworks treat these as non-negotiable pillars.
 
 ---
+
+## Delivery layer
+
+The Delivery table of the building block document owns the capability increments that move the block. The diagram draws them on a Delivery layer, one mark per increment, labelled with the increment id. Where the table says `none yet`, the layer carries that label and no increment is drawn. The layer follows the [Building Block Document Standard](../standard-building-block-document.md), section 8.
 
 ## Component Content
 
