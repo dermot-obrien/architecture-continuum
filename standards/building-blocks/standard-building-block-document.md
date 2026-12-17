@@ -2,7 +2,7 @@
 document_type: standards
 title: "Building Block Document Standard"
 classification: internal
-version: 1.2.0
+version: 1.3.0
 status: draft
 created: 2026-11-27
 last_modified: 2026-12-17
@@ -56,13 +56,16 @@ Both kinds have the same sections in the same order, so each section of an SBB a
 | Integration Points | Contracts and interoperability | The same integration point ids, with protocol and the component each delegates to |
 | Internals (optional) | Internal parts and their diagram, using simple boxes and showing boundary integration points, optionally with an Internal Connections subsection (allowed only under Internals) | The same, identifying technologies where known, and for a built SBB the Kind, Realises, Code and Tests of each part (section 7) |
 | Scenarios (optional) | Walkthroughs across the parts and integration points, drawn as diagram layers | The same, on the concrete parts |
+| Delivery | The capability increments that move this block, or `none yet` | The same increments, on the concrete block |
 | Risks (optional) | Inherent risks, where each arises and its catalogued source | The same risks, with likelihood, consequence, materiality and evidence |
 | Controls and Guardrails | Required controls, their enforcement points and the risks each mitigates | How the same controls are met |
 | Additional Information | Purpose, functionality, mapping, candidate SBBs and uncovered integration points | Technologies, topology, mapping and ABB traceability |
 | References | Sources | Sources |
 | Revisions | Changes | Changes |
 
-The template's section headings are unnumbered. Internals, when useful, follows Integration Points; omit it and its model and deck tags when it is not needed. Risks, when present, comes after Internals and any Scenarios and immediately before Controls and Guardrails.
+The template's section headings are unnumbered. Internals, when useful, follows Integration Points; omit it and its model and deck tags when it is not needed. Delivery follows Scenarios, or Internals when the block has no scenarios. Risks, when present, comes after Delivery and immediately before Controls and Guardrails.
+
+The front matter field `delivers` lists the capability increments, held by Delivery Planning, that move this block. The Delivery table lists the same increments: the increment id, the capability it moves, and what it moves. Where the block has none, `delivers` is empty or omitted and the table says `none yet`. An increment is not invented to fill the table.
 
 ### 2.1 Risks and controls
 
@@ -249,7 +252,7 @@ A building block's or a pattern's `index.md` and its `components.drawio` are two
 
 | Representation | Owns | Rule |
 |---|---|---|
-| The tables of `index.md` | What exists and what connects to what: building blocks or parts, integration points, connections, scenario steps, risks, controls | The only place an element is added, renamed or removed |
+| The tables of `index.md` | What exists and what connects to what: building blocks or parts, integration points, connections, scenario steps, risks, controls, delivery increments | The only place an element is added, renamed or removed |
 | `components.drawio` | Layout: position, routing, size and the order of layers | Generated from the tables by the model skill (`emit`), then kept in step (`sync`). An edit in draw.io other than layout is either carried back to the tables first or lost on the next `sync` |
 | `components.svg` and the other views | Nothing | Rendered from the diagram and stamped with a render record (`components.svg.render.json`), so a stale view is found |
 
@@ -259,9 +262,9 @@ The document is the source of truth. Where the diagram and the tables disagree, 
 
 | Kind | Diagram | Boxes from | Lines from | On the boundary | Layers |
 |---|---|---|---|---|---|
-| ABB | Composite structure (`model.kind: composite-structure`): one block's parts in one plain boundary | Internals, local ids `01 Name` | Internal Connections | Integration points as numbered squares, offered dark and needed white | Structure, one per scenario, Risks, Controls |
-| SBB | The same, on the concrete parts | Internals, with Technology and, when built, Code | Internal Connections | The ABB's integration point ids, kept; added ones numbered after the ABB's highest | Structure, one per scenario, Risks, Controls |
-| Architecture pattern | Box and line: building blocks coloured by Group, drawn dashed while logical | Building Blocks: ABBs, APs and local roles | Connections, each from the consumer's integration point to the provider's | None; lines end on the building blocks' integration points | Structure, Participating patterns when Patterns Applied is not empty, one per scenario, Risks, Controls |
+| ABB | Composite structure (`model.kind: composite-structure`): one block's parts in one plain boundary | Internals, local ids `01 Name` | Internal Connections | Integration points as numbered squares, offered dark and needed white | Structure, one per scenario, Risks, Controls, Delivery |
+| SBB | The same, on the concrete parts | Internals, with Technology and, when built, Code | Internal Connections | The ABB's integration point ids, kept; added ones numbered after the ABB's highest | Structure, one per scenario, Risks, Controls, Delivery |
+| Architecture pattern | Box and line: building blocks coloured by Group, drawn dashed while logical | Building Blocks: ABBs, APs and local roles | Connections, each from the consumer's integration point to the provider's | None; lines end on the building blocks' integration points | Structure, Participating patterns when Patterns Applied is not empty, one per scenario, Risks, Controls, Delivery |
 | Reference or solution architecture | The same, drawn solid once physical | Building Blocks: SBBs, RAs and local roles | Connections | None | The same as an architecture pattern; the Controls table carries Evidence (section 2.1) |
 
 Every row of those tables has one shape or line carrying its id, and every shape or line that carries an id has a row. A box with no catalogue entry carries a local id. The capability a block realises and the bounded context that holds it are relations in front matter (`realises_capabilities`, `part_of`), not boxes on its diagram.
@@ -308,3 +311,4 @@ Nothing else repeats the model. There is no `summary.md` (the Summary is a secti
 7. [ ] **Parts in code.** Where an SBB names its parts' code, does every part have a Kind (`interface`, `adapter`, `domain` or `composition`), a resolving Code reference in its profile's scheme and, for interfaces and adapters, Tests; does every integration point delegate to an adapter, every adapter implement one interface by an `implements` connection, every dependency point inward, and is there exactly one composition, named by the Service as its entry point? Does `code.level` claim no more than holds?
 8. [ ] **Diagram and document.** Does the front matter declare `model.diagram` (and, for a block, `model.kind`), does `model validate` pass, are the views stamped from the diagram as it is now, and is there no `summary.md` or second diagram of the same structure (section 8)?
 9. [ ] **Evidence.** On an SBB, a reference or a solution architecture, does every control have Evidence, or `none yet` named as a gap?
+10. [ ] **Delivery.** Does the Delivery table list the increments in `delivers`, or say `none yet`?

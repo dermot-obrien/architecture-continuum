@@ -9,8 +9,8 @@
     {
       "name": "architecture",
       "path": "skills/architecture",
-      "version": "0.28.0",
-      "purl": "pkg:generic/dermot-obrien/architecture-continuum/architecture@0.28.0",
+      "version": "0.29.0",
+      "purl": "pkg:generic/dermot-obrien/architecture-continuum/architecture@0.29.0",
       "requires": [],
       "check": {
         "command": [
