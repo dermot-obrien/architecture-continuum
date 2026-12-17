@@ -17,6 +17,7 @@ The architecture skill was ten skills, `aaa-create-strategy` to `aaa-continuum`,
 | [/architecture stage](architecture/stage.md) | Derives each capability's stage on the definition ladder and what blocks the next | Nothing: read-only |
 | [/architecture brief](architecture/brief.md) | Compiles a scoped packet for implementing one solution building block | Nothing: prints a brief, or writes the file named by `--out` |
 | [/architecture check](architecture/check.md) | Checks every page and register of an architecture against the continuum's standards, and scaffolds the layout for a new repository | Nothing, or the empty layout |
+| [/architecture evidence](architecture/evidence.md) | Writes a release's evidence record from the pages it releases and the evidence a pipeline found | The record, to standard output or the file named by `--out` |
 | [workspace](workspace.md) | Clears out what retired tooling left in a repository, installs the declared skills, wires a build that runs without them, and builds the site | `scripts/architecture.mjs`, the installer, npm scripts and `.gitignore` lines |
 
 ## How the eight create flows work
