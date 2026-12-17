@@ -369,6 +369,8 @@ volume: "≥ 10k decisions/sec"
 supports_outcome: OC-001             # required
 requires_capabilities: [CAP-004]     # the capabilities that make it possible
 follows: CAP-004/ask                 # optional; the capability flow this use case follows
+value_stream: VS-001                 # optional; no value stream page is required
+value_stream_stage: "Order taken"    # optional; the stage of that value stream
 steps:
   - { scenario: S1, step: "1", needs: ABB-001 }
 realised_by: [AP-001]                # the architecture patterns that realise it (and reference architectures that make them concrete)
@@ -377,7 +379,7 @@ fulfilled_by_features: [FE-003]      # the product features that fulfil it
 
 A use case whose `portfolio.state` is `placeholder` (§2.9) need not yet carry `primary_actor`, `supports_outcome` or `success_criteria`.
 
-On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `follows` names the capability flow the use case follows, as `CAP-NNN/<flow id>`. The same field on a pattern scenario names the use case scenario that scenario realises, as `UC-NNN/<scenario id>`. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`. `steps` is optional. Each entry is one step of one scenario and `needs` names the architecture building block that step needs, as `ABB-NNN`. The step does not store a context, a platform, a layer or a solution building block. Those are read from the catalogue: the context is that block's `part_of`, the platform is the one whose `contains_bounded_contexts` includes that context, the layer is that platform's `layer`, and the solution building blocks are those whose `realises` lists the block. Where a step has no block yet, the entry is omitted. A use case also reaches its building blocks through `steps[].needs` where a step names one.
+On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `follows` names the capability flow the use case follows, as `CAP-NNN/<flow id>`. The same field on a pattern scenario names the use case scenario that scenario realises, as `UC-NNN/<scenario id>`. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`. `steps` is optional. Each entry is one step of one scenario and `needs` names the architecture building block that step needs, as `ABB-NNN`. The step does not store a context, a platform, a layer or a solution building block. Those are read from the catalogue: the context is that block's `part_of`, the platform is that context's `part_of`, the layer is that platform's `layer`, and the solution building blocks are those whose `realises` lists the block. Where a step has no block yet, the entry is omitted. A use case also reaches its building blocks through `steps[].needs` where a step names one. `value_stream` is optional and names a value stream as `VS-NNN`, with `value_stream_stage` the stage on it. The bundle keeps that id rule and does not require a value stream page. Where a use case names neither, both fields are omitted.
 
 **Schema:** [`schemas/v1.1.0/use-case.schema.json`](./schemas/v1.1.0/use-case.schema.json).
 
@@ -390,7 +392,7 @@ title: "Identity & Access Platform"
 strategic_owner: "CISO"              # required for Platform
 owner: "Identity Platform Team"
 landscape: LS-001                    # the platform landscape it belongs to
-layer: L1                            # the landscape layer that holds it
+layer: LY-1                          # the landscape layer that holds it; LY-0 at the bottom, not a capability level
 
 owns_outcomes: [OC-001, OC-002]
 provides_capabilities: [CAP-004, CAP-005]   # required, ≥1
@@ -426,7 +428,7 @@ maturity:
   assessment_date: 2026-04-15
   assessor: "Identity Platform Team"
 
-provided_by_platform: PL-001         # required for L3 (L1/L2 span platforms, so optional)
+provided_by_platform: PL-001         # optional; omit when the platform is derived from the primary block
 required_by_outcomes: [OC-001, OC-002]
 realised_by_abbs: [ABB-001, ABB-003]   # recommended: a group lists its capabilities' ABBs; an L3 capability names the one ABB that realises its technology
 gaps: ["Continuous Access Evaluation not yet implemented"]
@@ -441,7 +443,7 @@ flows:
 
 The three levels are the capability area (L1), the capability group (L2) and the capability (L3). All three are capabilities in TOGAF's sense and stay technology-agnostic. An L3 capability's technology is realised by exactly one ABB, and an L3 capability often has no document of its own, only a row in the capability model, so most capability documents are areas and groups, and a group's `realised_by_abbs` lists its capabilities' ABBs (the continuum's decision D4). An L3 capability that has a document of its own names exactly one ABB. See the [Capability Document Standard](./capabilities/standard-capability-document.md#the-three-levels).
 
-> **Realisation completeness is a gap, not a validation error.** `realised_by_abbs` is *recommended*, never required — a capability with no realising ABB is a legitimate architecture **gap** surfaced by gap analysis (the foundation catalogue ships such placeholders deliberately, awaiting their ABBs). `provided_by_platform` is required only for L3 capabilities; L1/L2 capabilities are cross-platform groupings and may omit it.
+Realisation completeness is a gap, not a validation error. `realised_by_abbs` is the derived reading of `realises_capabilities` on the architecture building block, which is the stored direction, and it is never required. A capability with no realising block is a gap surfaced by gap analysis. The foundation catalogue ships such placeholders deliberately, awaiting their blocks. `provided_by_platform` is not required. The platform is derived from the primary architecture building block: the one block in `realised_by_abbs` when the capability names exactly one, otherwise the one block whose `realises_capabilities` names the capability when there is exactly one. That block's `part_of` is the context, and the context's `part_of` is the platform. Record `provided_by_platform` only when that derivation cannot be made. A page that already records it stays valid.
 
 **Definition ladder fields.** These are optional and additive: a capability without them still validates. They are read by the [Definition Ladder Standard](./capabilities/standard-definition-ladder.md) and derived against by `/architecture stage`.
 
@@ -465,9 +467,9 @@ id: BC-001
 title: "BC-001 Identity & Access"
 owner: "Identity Platform Team"
 
-part_of: PL-001                      # required: parent Platform
-contains: [ABB-001]                   # recommended; an empty (placeholder) context is a gap, not an error
-realises_capabilities: [CAP-004]     # required, ≥1
+part_of: PL-001                      # required: parent Platform. Stored.
+contains: [ABB-001]                   # derived from part_of on each block; a page may still list them
+realises_capabilities: [CAP-004]     # derived from realises_capabilities on those blocks
 
 ubiquitous_language:                 # required, 3-50 entries
   - { term: "Principal", definition: "Any actor authenticated by the system" }
@@ -480,6 +482,8 @@ subdomain_kind: core | supporting | generic
 c4_levels: [container] | [component] | [container, component]
 ```
 
+`part_of` on the architecture building block is the stored direction for which context holds the block. `contains` is the derived reading: the blocks whose `part_of` is this context. `realises_capabilities` on the block is the stored direction for which capabilities the block realises. The same field on the context is derived from the blocks it contains, and `realised_by_abbs` on the capability is derived from the blocks. A page may still list the derived side. When both sides are present they agree. When the derived side is omitted, it is read from the stored side and is not a second copy.
+
 **Schema:** [`schemas/v1.1.0/bounded-context.schema.json`](./schemas/v1.1.0/bounded-context.schema.json).
 
 ### 6.6 Architecture Building Block (`ABB-NNN`)
@@ -491,8 +495,8 @@ title: "ABB-001 Identity & Access Management"
 short_name: "IAM"
 category: "Security"
 
-part_of: BC-001                      # required: parent BC
-realises_capabilities: [CAP-004]     # required, ≥1
+part_of: BC-001                      # required: parent BC. Stored. The context's contains is derived from this.
+realises_capabilities: [CAP-004]     # required, ≥1. Stored. The capability's realised_by_abbs is derived from this.
 realised_by: [SBB-001]                # multi: SBBs
 composed_by: [AP-001]                 # an architecture pattern or a collaboration that names it among its boxes
 
@@ -763,10 +767,12 @@ pattern_scope: platform                   # required
 implements: [AP-001]                      # legacy; no longer required (an RA reuses others by composes)
 composes: [SBB-004, SBB-007]              # catalogued boxes: SBBs or RAs here; ABBs or APs in an architecture pattern
 realises: [CAP-002, CAP-003]              # optional; read by /architecture stage
-serves: [UC-001, UC-002]                  # optional; the use cases its scenarios walk
+serves: [UC-001, UC-002]                  # optional; the use cases it serves, including a solution architecture
 scenarios:                            # optional; each follows the use case scenario it realises
   - id: main
-    follows: UC-001/main
+    follows: UC-001/S1
+    steps:
+      - { step: "1", block: ABB-001, crosses: P01 }
 model:
   diagram: components.drawio              # the diagram the model skill keeps in step
 ```
@@ -774,6 +780,8 @@ model:
 A collaboration is an arrangement of architecture building blocks, solution building blocks, named technologies, or any pattern type. Named technologies are written in the document and are not `composes` identifiers. It takes `CL-NNN` and `pattern_type: collaboration`, and carries no `implements` and no `implemented_by`. The blocks and patterns it lists record the collaboration in `composed_by`. A repository binds it as `[suite.pattern.types.collaboration]` with series `CL`. Like the other kinds, it has a diagram, its boxes (Participants), the links between them (Interactions) and its scenarios.
 
 `pattern_type`, with `kind: pattern`, is the signature by which a document is found to be a pattern: a tool decides from the front matter, never from a file or folder name. A placeholder (`portfolio.state: placeholder`, §2.9) need not yet carry `pattern_scope`; every other pattern must. `implements` is legacy and not required.
+
+A pattern scenario step does not store a context. The context is the `part_of` of the architecture building block that step needs, read from the catalogue. `crosses` is optional and names the integration point the step crosses, as a P-id (`P` and two digits). The capability increment and the period that step is live are not stored on the step. They are read from Delivery Planning: the increments in that block's `delivers`, and the period Delivery Planning gives the increment. Where the block has no increment, there is nothing to derive and the Delivery table says `none yet`.
 
 `composes` mirrors the document's Building Blocks table for the boxes that are catalogued. An architecture pattern lists architecture building blocks and architecture patterns. A reference architecture lists solution building blocks and reference architectures. A solution architecture lists reference architectures. A collaboration lists architecture building blocks, solution building blocks, and any pattern type. Local roles and named technologies are not catalogued and are not listed. The inverse is `composed_by` on the block or pattern. An architecture pattern carries no `implements`, and a reference architecture no `implemented_by`.
 
@@ -787,7 +795,10 @@ pattern_scope: application
 primary_ra: RA-028
 realises_ras: [RA-028]
 composes: [RA-028]                         # optional; reference architectures only. The instance link is realises_ras
+serves: [UC-001]                           # optional; the use cases this solution serves, as UC-NNN
 ```
+
+A solution architecture may list the use cases it serves in `serves`. The field is optional. Where it serves none yet, the field is omitted.
 
 **Schema:** [`schemas/v1.1.0/pattern.schema.json`](./schemas/v1.1.0/pattern.schema.json).
 
@@ -846,15 +857,15 @@ written_by: []                       # another writer is a finding against the o
 
 ### 6.21 Platform landscape (`LS-NNN`)
 
-The whole set of platforms an enterprise runs, in layers, so that a platform consumes only the platforms in the layers below it, and only through their contracts. A layer is declared on the landscape (`L0` at the bottom) and named by `layer` on each platform; it is not a kind of its own.
+The whole set of platforms an enterprise runs, in layers, so that a platform consumes only the platforms in the layers below it, and only through their contracts. A layer is declared on the landscape (`LY-0` at the bottom) and named by `layer` on each platform. The id is `LY-n`, not `L1`, `L2` or `L3`, so a landscape layer is not read as a capability level. It is not a kind of its own. Relationships between platforms follow that layer order: the provider is in a lower layer than the consumer.
 
 ```yaml
 kind: landscape
 id: LS-001
 title: "LS-001 Platform of platforms"
 layers:                              # required, ≥1
-  - { id: L0, name: "Foundation and infrastructure", platforms: [PL-001] }
-  - { id: L1, name: "Shared services", platforms: [PL-002, PL-003] }
+  - { id: LY-0, name: "Foundation and infrastructure", platforms: [PL-001] }
+  - { id: LY-1, name: "Shared services", platforms: [PL-002, PL-003] }
 dependencies:                        # the provider is in a lower layer than the consumer
   - { consumer: PL-002, provider: PL-001, through: [API-004] }
 ```

@@ -129,7 +129,7 @@
             "$ref": "envelope.schema.json#/$defs/useCaseId"
           },
           "uniqueItems": true,
-          "description": "The use cases whose scenarios this document's scenarios walk."
+          "description": "Optional. The use cases this document serves, as UC-NNN, including on a solution architecture. The inverse of realised_by on the use case."
         },
         "scenarios": {
           "type": "array",
@@ -140,7 +140,21 @@
             "additionalProperties": false,
             "properties": {
               "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "Kebab-case identifier, unique within the pattern." },
-              "follows": { "type": "string", "pattern": "^UC-\\d{3}/[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "The use case scenario this pattern scenario realises." }
+              "follows": { "type": "string", "pattern": "^UC-\\d{3}/(?:S[0-9]+|[a-z][a-z0-9]*(?:-[a-z0-9]+)*)$", "description": "The use case scenario this pattern scenario realises, as UC-NNN/<scenario id>. The scenario id is the use case step's scenario (S1) or a kebab-case id." },
+              "steps": {
+                "type": "array",
+                "description": "Optional. A step may name the building block it needs and the integration point it crosses. It does not store a context, a capability increment or a period. The context is the part_of of the architecture building block the step needs. The increment and the period are read from Delivery Planning.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["step"],
+                  "properties": {
+                    "step": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+                    "block": { "type": "string", "pattern": "^(?:ABB|SBB)-\\d{3}$", "description": "The building block this step needs. Omit it when the step names none yet." },
+                    "crosses": { "type": "string", "pattern": "^P\\d{2}$", "description": "Optional. The integration point this step crosses, a P-id." }
+                  }
+                }
+              }
             }
           }
         },

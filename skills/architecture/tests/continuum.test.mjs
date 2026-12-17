@@ -303,3 +303,52 @@ test("a diagram nothing declares, a separate summary and an unevidenced control 
     assert.ok(!codes(r).includes("CTL-001"), codes(r).join());
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
+
+test("a pattern step outside the use case it follows warns, and a missing name does not", () => {
+  const { ws, root } = workspace();
+  try {
+    const uc = path.join(root, "demand/use-cases/UC-001-ask/index.md");
+    const ap = path.join(root, "solution/patterns/AP-001-example/index.md");
+    const original = readFileSync(ap, "utf8");
+    const withSteps = (block) => original.replace(
+      "serves: [UC-001]\n",
+      "serves: [UC-001]\nscenarios:\n  - id: main\n    follows: UC-001/S1\n    steps:\n      - { step: \"1\", block: " + block + " }\n");
+    writeFileSync(uc, readFileSync(uc, "utf8").replace(
+      "realised_by: [AP-001, RA-001]\n",
+      "realised_by: [AP-001, RA-001]\nsteps:\n  - { scenario: S1, step: \"1\", needs: ABB-001 }\n"));
+    writeFileSync(ap, withSteps("ABB-009"));
+    let r = run(ws);
+    assert.ok(r.findings.some((f) => f.code === "PAT-003" && f.message.includes("ABB-009")), codes(r).join("\n"));
+    writeFileSync(ap, withSteps("ABB-001"));
+    r = run(ws);
+    assert.ok(!codes(r).includes("PAT-003"), codes(r).join());
+    writeFileSync(uc, readFileSync(uc, "utf8").replace("steps:\n  - { scenario: S1, step: \"1\", needs: ABB-001 }\n", ""));
+    r = run(ws);
+    assert.ok(!codes(r).includes("PAT-003"), codes(r).join());
+    writeFileSync(uc, readFileSync(uc, "utf8").replace(
+      "realised_by: [AP-001, RA-001]\n",
+      "realised_by: [AP-001, RA-001]\nsteps:\n  - { scenario: S1, step: \"1\", needs: ABB-001 }\n"));
+    writeFileSync(ap, readFileSync(ap, "utf8").replace("steps:\n      - { step: \"1\", block: ABB-001 }\n", "steps:\n      - { step: \"1\" }\n"));
+    r = run(ws);
+    assert.ok(!codes(r).includes("PAT-003"), codes(r).join());
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("an omitted derived side is not a disagreement, and a present one that differs is", () => {
+  const { ws, root } = workspace();
+  try {
+    const bc = path.join(root, "solution/contexts/BC-001-answering/index.md");
+    const cap = path.join(root, "demand/capabilities/CAP-001-answering/index.md");
+    writeFileSync(bc, readFileSync(bc, "utf8").replace("contains: [ABB-001]\n", ""));
+    writeFileSync(cap, readFileSync(cap, "utf8").replace("realised_by_abbs: [ABB-001]\n", ""));
+    let r = run(ws);
+    assert.ok(!r.findings.some((f) => f.code === "REL-002" && (f.file.endsWith("BC-001-answering/index.md") || f.file.endsWith("CAP-001-answering/index.md"))), codes(r).join("\n"));
+    const abb = readFileSync(path.join(root, "solution/abbs/ABB-001-agent/index.md"), "utf8");
+    const dir = path.join(root, "solution/abbs/ABB-002-other");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, "index.md"), abb.replaceAll("ABB-001", "ABB-002"));
+    writeFileSync(bc, readFileSync(bc, "utf8").replace("part_of: PL-001\n", "part_of: PL-001\ncontains: [ABB-001]\n"));
+    r = run(ws);
+    assert.ok(r.findings.some((f) => f.code === "REL-002" && f.file.endsWith("BC-001-answering/index.md") && f.message.includes("ABB-002")), r.findings.map((f) => `${f.code} ${f.message}`).join("\n"));
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});

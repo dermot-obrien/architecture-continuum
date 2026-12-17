@@ -26,6 +26,8 @@ Every directory is optional. A repository that does not keep a kind of artefact 
 | `decisionDir` | Decision records (`DR-NNN`) |
 | `considerationDir` | Considerations (`CN-NNN`) |
 | `patternDir` | Patterns, with `realises: [CAP-NNN]` in their front matter |
+| `platformDir` | Platforms, read for the platforms a flow crosses and the layer of each. Unset, crossings are reported from the blocks and contexts that are loaded |
+| `contextDir` | Bounded contexts, read for the relationship at each crossing. Unset, a block's `part_of` is still read when the block is loaded |
 | `localPattern` | The regex for a local box id such as `07`. Falls back to `[model] local_pattern`, then `[0-9]{1,3}` |
 | `capabilityIdPattern` | The regex a capability id matches in full, default `^CAP-\d{3}$`. A capability page with no `id` takes it from its folder name, then the first word of its title or H1 |
 
@@ -40,7 +42,7 @@ python <skills>/architecture/bin/stage.py --json          # for tools, including
 python <skills>/architecture/bin/stage.py --check         # exit 1 if a recorded stage claims more than the evidence
 ```
 
-The table shows, for each capability and each declared flow, the stage held, the stage recorded in `flows[].stage` where there is one (marked `claimed` when above the derived stage and `stale` when below it), and the first blocker for the next stage. Notes follow for latent evidence and for capabilities that patterns or considerations name but that have no document.
+The table shows, for each capability and each declared flow, the stage held, the stage recorded in `flows[].stage` where there is one (marked `claimed` when above the derived stage and `stale` when below it), and the first blocker for the next stage. Notes follow for latent evidence, for the contexts and platforms a flow crosses, and for capabilities that patterns or considerations name but that have no document.
 
 ## The rules it applies
 
@@ -49,10 +51,10 @@ These are the checks from the Definition Ladder Standard (section 2; this skill'
 | Stage | Passes when |
 |---|---|
 | R1 Named | The capability document has `level`; `parent` if L2 or L3 (either may sit in a nested `capability:` block instead of at the top level); a purpose, as `description` or a Purpose section; and `required_by_outcomes` or `demand_assumption` |
-| R2 Bounded | `realised_by_abbs` is non-empty; each ABB has a document that declares `requires` (an empty list is enough); and a consideration affects the capability or one of its ABBs, or the capability declares `open_questions: none` |
+| R2 Bounded | An ABB lists the capability in `realises_capabilities`, or `realised_by_abbs` names a block; each such ABB has a document that declares `requires` (an empty list is enough); and a consideration affects the capability or one of its ABBs, or the capability declares `open_questions: none` |
 | R3 Decided | Every consideration affecting the capability or its ABBs, other than withdrawn ones, is `resolved` by a decision record whose status is `accepted` or `active`; and a realising pattern has every box an ABB (or is already physical) |
-| R4 Buildable | Every ABB is realised by an SBB whose status is `accepted` or `active`; and a realising pattern is physical, every box an SBB, with a `cost-model` reference |
-| R5 Proven | A physical realising pattern has an `evidence` reference |
+| R4 Buildable | Every ABB is realised by an SBB whose status is `accepted` or `active`; and a realising pattern is physical, every box an SBB, with a `cost-model` reference. Each control on that physical pattern has evidence, or `none yet` as a named gap |
+| R5 Proven | A physical realising pattern has an `evidence` reference. Each control on that physical pattern has evidence, or `none yet` as a named gap |
 | R6 In service | The capability's status is `active`, and it or a realising pattern has a `runbook` reference |
 
 A pattern's abstraction is derived from the identifiers in its Building Blocks or Required Building Blocks table, by the `model` skill's rule: all local roles is conceptual, ABBs with or without local roles is logical, all SBBs is physical, anything else is mixed. Rows marked `external` or `context` in a Kind column are ignored, and an ABB or SBB id with no document counts as unknown, which makes the pattern mixed.
@@ -60,6 +62,8 @@ A pattern's abstraction is derived from the identifiers in its Building Blocks o
 Flows. R1 and R2 belong to the capability. From R3 up, a flow counts only the realising patterns that list it in their `flows`, or that list no flows. The capability's stage is its lowest flow's.
 
 Latent evidence. A stage whose own check passes above the stage held is reported as latent and never counted. Running code for a capability with no document is R0, whatever else exists.
+
+Crossings. For each flow, and for a capability that declares no flows, the report lists the contexts the flow's blocks sit in, in step order, and the relationship at each crossing when a context records it. The context is the `part_of` of the architecture building block a step needs. It is not stored on the step. The platforms are those contexts' `part_of`. A flow that depends on a platform in a higher layer than the capability's own platform is a warning. The capability's platform is derived from its primary architecture building block, and a stored `provided_by_platform` that disagrees is a warning too. `none yet` on a control is a warning and the stage still holds. A control with neither evidence nor `none yet` blocks R4 and R5. An architecture pattern is not asked for evidence.
 
 ## Reporting back
 
