@@ -71,10 +71,10 @@ components.drawio draws this part and the integration points. The view is not st
 
 | Risk | Description | Arises at | Source |
 |---|---|---|---|
-| LR-01 | A caller receives an answer with no record of the model that produced it. | 01 Service implementation | local |
+| LR-01 | A caller receives an answer with no record of the model that produced it. | 01 Service implementation | R-001 |
 
 ## Controls and Guardrails
 
 | Control | Description | Enforcement point | Mitigates | How it is met | Evidence |
 |---|---|---|---|---|---|
-| C-01 | The service records the model identifier with the answer it returns. | 01 Service implementation | LR-01 | ChatClient records the model identifier on the answer before it is returned. | none yet |
+| C-055 | The service records the model identifier with the answer it returns. | 01 Service implementation | LR-01 | ChatClient records the model identifier on the answer before it is returned. | none yet |
