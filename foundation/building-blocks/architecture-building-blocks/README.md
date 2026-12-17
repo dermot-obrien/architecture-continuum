@@ -11,3 +11,6 @@ Current seed ABBs:
 - `ABB-005` Event Streaming & Messaging (integration)
 - `ABB-006` Compute Orchestration Platform (infrastructure)
 - `ABB-007` Storage & Persistence Platform (infrastructure)
+- `ABB-008` Network Connectivity & Security (infrastructure)
+- `ABB-010` Policy-Based Access Control (security). Primary for CAP-005. ABB-009 stays reserved.
+- `ABB-011` Service Mesh and Connectivity (infrastructure). Primary for CAP-044.
