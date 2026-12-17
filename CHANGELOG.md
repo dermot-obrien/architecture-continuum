@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.18.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.17.0...v0.18.0) (2026-12-17)
+
+
+### Added
+
+* **architecture:** name the capability levels area, group and capability ([#123](https://github.com/dermot-obrien/architecture-continuum/issues/123)) ([1c4282d](https://github.com/dermot-obrien/architecture-continuum/commit/1c4282d2e47af9356da86f5016b328f3a9bf8957))
+
+
+### Fixed
+
+* **architecture:** bring the AAW work seam up to date ([#122](https://github.com/dermot-obrien/architecture-continuum/issues/122)) ([074b01d](https://github.com/dermot-obrien/architecture-continuum/commit/074b01db5c9a54ce901be47ec3002791304b2096))
+
+
+### Documentation
+
+* record the naming research for pattern types ([#120](https://github.com/dermot-obrien/architecture-continuum/issues/120)) ([8a860bb](https://github.com/dermot-obrien/architecture-continuum/commit/8a860bbfdaafec46b7258f3989c1f5c09b631597))
+
 ## [0.17.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.16.0...v0.17.0) (2026-12-14)
 
 
