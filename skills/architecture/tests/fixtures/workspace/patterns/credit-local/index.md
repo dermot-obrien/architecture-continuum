@@ -3,13 +3,15 @@ title: "PAT-008 Credit Notes Draft"
 document_type: pattern
 pattern_scope: capability-area
 status: Draft
+model:
+  diagram: components.drawio
 realises: [CAP-009]
 flows: [credit-note]
 ---
 
 # PAT-008 Credit Notes Draft
 
-## Context
+## Summary
 
 Illustrative.
 
@@ -22,8 +24,20 @@ Illustrative.
 | ABB-008 Invoice Composer | Composes credits | loose |
 | 07 Dispute Inbox | A role not yet catalogued | loose |
 
-## Interfaces
+## Connections
 
-| Interface | Provider | Consumer | Purpose |
+| Connection | Consumer | Consumer integration point | Provider | Provider integration point | Purpose | Kind |
+|---|---|---|---|---|---|---|
+| IF-01 | 07 Dispute Inbox | P01 | ABB-008 Invoice Composer | P01 | Ask for a credit note | request |
+
+## Risks
+
+| Risk | Description | Arises at | Source | Controls |
+|---|---|---|---|---|
+| LR-01 | A credit is raised for a dispute that was not recorded | ABB-008, 07 | R-01 | C-01 |
+
+## Controls and Guardrails
+
+| Control | Description | Enforcement point | Mitigates |
 |---|---|---|---|
-| IF-01 | x | y | z |
+| C-01 | A credit is composed only from a recorded dispute | ABB-008 | LR-01 |
