@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.19.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.18.1...v0.19.0) (2026-12-17)
+
+
+### Added
+
+* **architecture:** a use case step names the block it needs ([45b4281](https://github.com/dermot-obrien/architecture-continuum/commit/45b4281f284c3933777f9d6df800039e8e5876b4))
+* **architecture:** bring patterns onto the diagram and document standard ([7e4ce93](https://github.com/dermot-obrien/architecture-continuum/commit/7e4ce93706f0befe4356d51e614f6e767f186831))
+* **architecture:** bring the foundation blocks onto one diagram and document ([015e552](https://github.com/dermot-obrien/architecture-continuum/commit/015e552cbc6c2a275e7982e74cc5a2824fb86b30))
+* **architecture:** catalogue the generic AI service ([9be47da](https://github.com/dermot-obrien/architecture-continuum/commit/9be47da41acac2dba5a527210c1ddf52aa518ab6))
+* **architecture:** give CAP-005 and CAP-044 their own primary ABB ([88d578e](https://github.com/dermot-obrien/architecture-continuum/commit/88d578e0a40ed4f5592fd4d479c86f412aa6eb6a))
+* **architecture:** keep each block's and pattern's diagram and document in step ([7241fec](https://github.com/dermot-obrien/architecture-continuum/commit/7241fecf4e8314d76a6501eecd7d86a36df6f220))
+* **architecture:** tie a use case and a pattern scenario with follows ([c8ac765](https://github.com/dermot-obrien/architecture-continuum/commit/c8ac765ce046848efa09b4fe016eedb58a09558c))
+
+
+### Fixed
+
+* **architecture:** match the primary count and ABB-003 ([7219cda](https://github.com/dermot-obrien/architecture-continuum/commit/7219cdac51655d5fd0123bd6b888b85a5a04355f))
+
+
+### Documentation
+
+* **architecture:** record delivery increments on a block ([535afc0](https://github.com/dermot-obrien/architecture-continuum/commit/535afc02ec9841300a551426683aa8b057a88493))
+* **architecture:** state the evidence a release must show ([0b6b3db](https://github.com/dermot-obrien/architecture-continuum/commit/0b6b3db314fb18287fea05765518b248c6279bb6))
+
 ## [0.18.1](https://github.com/dermot-obrien/architecture-continuum/compare/v0.18.0...v0.18.1) (2026-12-17)
 
 
