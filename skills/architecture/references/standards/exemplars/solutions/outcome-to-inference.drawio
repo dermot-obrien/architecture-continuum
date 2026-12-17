@@ -1,0 +1,106 @@
+<mxfile host="draw.io" agent="draw.io" version="32.8.8" type="device" compressed="false">
+  <diagram id="outcome-to-inference" name="From a business outcome to the inference pattern">
+    <mxGraphModel dx="1680" dy="1280" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1280" background="#F8FAFC" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" value="Structure" parent="0"/>
+        <mxCell id="title" value="From a business outcome to the inference pattern" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1F2A3D;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="720" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-outcomes" value="Business outcomes, notional" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F4EC;strokeColor=#E2D3BC;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="56" width="1616" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="oc-business" value="Business outcome&#10;Customers get an answer from the product&#10;Measure: questions answered without a person" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="64" y="108" width="620" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="oc-enabler" value="Enabler outcome&#10;A product team can call a foundation model&#10;Measure: a new service calls the model through one shared service" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="996" y="108" width="620" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-usecase" value="Use case, a service calls the foundation model" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F3;strokeColor=#C5D4C4;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="280" width="1616" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-s1" value="S1&#10;A client calls the API endpoint" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="220" y="340" width="520" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-s2" value="S2&#10;An agent calls the MCP tool" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="900" y="340" width="520" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-capability" value="Capability&#10;the use case requires it" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C5D0DC;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="484" width="1616" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="cap-l1" value="L1 capability area&#10;Applied AI&#10;notional" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="64" y="548" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="cap-l2" value="L2 capability group&#10;Model use&#10;notional" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="610" y="548" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="cap-l3" value="L3 capability&#10;Use a foundation model&#10;proposed, technology is ABB-009" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1156" y="548" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-pattern" value="Inference pattern exemplar&#10;Call the foundation model, walks the use case" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F5F2;strokeColor=#D4CBBF;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="718" width="1616" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="API endpoint&#10;provided port" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="64" y="790" width="240" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp" value="MCP endpoint&#10;provided port" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="64" y="882" width="240" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="abb" value="ABB-009&#10;Generic AI service&#10;SBB-004 realises it" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="460" y="820" width="300" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="port" value="Model inference&#10;required port" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="900" y="836" width="240" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="bedrock" value="Amazon Bedrock&#10;foundation LLM" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="836" width="280" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rests" value="rests on" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8F4EC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="oc-business" target="oc-enabler">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-supported" value="supported by" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layer-outcomes" target="layer-usecase">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-requires" value="requires" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layer-usecase" target="layer-capability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-walked" value="walked by" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layer-capability" target="layer-pattern">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-api" value="S1 lands on" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F7F5F2;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="abb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-mcp" value="S2 lands on" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F7F5F2;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="abb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-port" value="call the model" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F7F5F2;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="abb" target="port">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-bedrock" value="via Bedrock" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F7F5F2;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="port" target="bedrock">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-panel" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DEDEDE;" vertex="1" parent="1">
+          <mxGeometry x="32" y="1022" width="1616" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-title" value="KEY" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#202A36;" vertex="1" parent="1">
+          <mxGeometry x="48" y="1034" width="40" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-runtime" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1038" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-runtime-label" value="On the pattern" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+          <mxGeometry x="142" y="1034" width="110" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-outside" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fillColor=#FCFCFD;strokeColor=#8A939F;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1038" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-outside-label" value="Outside" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+          <mxGeometry x="312" y="1034" width="70" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-note" value="Outcomes, Applied AI and Model use are notional and have no catalogue id. Use a foundation model and the context AI services are proposed. The bottom band is the inference exemplar: ABB-009 realised by SBB-004. The full picture is inference-service-delivery, including foundation health and the Spring Boot base." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#1F2A3D;" vertex="1" parent="1">
+          <mxGeometry x="48" y="1068" width="1560" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
