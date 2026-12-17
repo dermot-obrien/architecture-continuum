@@ -2,7 +2,7 @@
 
 `/architecture brief <sbb-id>` compiles a minimum context packet for a Builder that is about to implement one solution building block. It reads the block, the architecture building blocks it realises, and the patterns that govern it. A neighbouring solution building block is left out.
 
-It never edits a page. It prints the brief, or writes it to the file named by `--out`. Changing a port, an architecture building block or a pattern is still `/architecture abb`, `/architecture sbb` or `/pattern`. The roles, and when the Builder stops, are in [Architect and Builder](../architect-and-builder.md).
+It never edits a page. It prints the brief, or writes it to the file named by `--out`. Changing an integration point, an architecture building block or a pattern is still `/architecture abb`, `/architecture sbb` or `/pattern`. The roles, and when the Builder stops, are in [Architect and Builder](../architect-and-builder.md).
 
 ## Step 0, before anything else
 
@@ -31,14 +31,14 @@ python <skills>/architecture/bin/brief.py SBB-001
 python <skills>/architecture/bin/brief.py SBB-001 --out .agents/tmp/SBB-001-brief.md
 ```
 
-Run it from the workspace root after `/architecture stage` reports nothing blocking the capability's context, its architecture building blocks, or this block's ports. Give the printed brief to the Builder as its context. Do not add the rest of the repository.
+Run it from the workspace root after `/architecture stage` reports nothing blocking the capability's context, its architecture building blocks, or this block's integration points. Give the printed brief to the Builder as its context. Do not add the rest of the repository.
 
 The packet has six parts.
 
 1. The role boundary. The Builder implements this block only, and stops when a contract, a pattern or a repeated test failure needs an Architect.
 2. The solution building block's page.
 3. Each architecture building block named in `realises`. A `realises` entry that is an object is read from its `abb` field. Anything that is not an `ABB-NNN` identifier is skipped.
-4. The ports in the block's front matter. `execution.context_scope.ports` narrows that list to those identifiers. A port on the page and outside the list is named, without its detail. An identifier in the list that is not a port on the page is a warning.
+4. The integration points in the block's front matter. `execution.context_scope.ports` narrows that list to those identifiers. An integration point on the page and outside the list is named, without its detail. An identifier in the list that is not an integration point on the page is a warning.
 5. The patterns in `composed_by`, unless `execution.context_scope.patterns` sets a narrower list. A pattern in `composed_by` and outside that list is named and not loaded. A pattern in the list that the block does not name in `composed_by` is a warning and is not loaded: the scope narrows the packet, and it does not add a page. An empty `ports` or `patterns` list does not narrow anything.
 6. The write boundary. `execution.context_scope.allowed_paths` when the page sets it. Otherwise the code and tests of this block, and no architecture page.
 
@@ -53,6 +53,6 @@ Exit codes: 0 the brief was written, 1 the solution building block was not found
 ## Related flows
 
 - `/architecture stage` says whether the capability is far enough along to implement.
-- `/architecture sbb` authors the solution building block the brief reads, including its ports and `realises`.
+- `/architecture sbb` authors the solution building block the brief reads, including its integration points and `realises`.
 - `/architecture abb` authors a parent the brief includes.
 - `/pattern` authors a pattern the brief includes when `composed_by` names it.

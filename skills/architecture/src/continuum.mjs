@@ -17,6 +17,7 @@
  * stops with the install command and exit 2.
  */
 
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -307,6 +308,42 @@ export const INSTALL_HINT = `the check needs ajv, ajv-formats and js-yaml: run n
 
 // ------------------------------------------------------------------------------ the check
 
+/** The kinds whose page and components.drawio are one model. */
+const MODELLED_KINDS = new Set(["abb", "sbb", "pattern"]);
+/** Files beside a block or pattern that repeat its model, which the standard retires. */
+const SUMMARY_FILES = new Set(["summary.md", "summary.drawio"]);
+
+/** An SBB, a reference architecture or a solution architecture: a page whose controls are evidenced. */
+export const isRealisation = (p) => p.kind === "sbb" || (p.kind === "pattern" && /^(reference-architecture|solution-architecture)$/.test(p.fm?.pattern_type ?? ""));
+
+/** The column names of the first table under `## Controls and Guardrails`, or null when there is none. */
+export function controlsHeader(raw) {
+  const lines = String(raw ?? "").split(/\r?\n/);
+  const start = lines.findIndex((l) => /^##\s+Controls and Guardrails\s*$/.test(l));
+  if (start < 0) return null;
+  for (let i = start + 1; i < lines.length && !/^##\s/.test(lines[i]); i++) {
+    if (/^\s*\|/.test(lines[i])) return lines[i].split("|").slice(1, -1).map((c) => c.trim());
+  }
+  return null;
+}
+
+/**
+ * The model skill's validate, as a function of a page's path, when the skill is installed in the
+ * workspace (.agents/skills/model) or beside this skill, and python is on the PATH; otherwise null,
+ * and MOD-006 is not run. Each call returns { findings } or { problem }.
+ */
+export function modelValidator(config, { find = existsSync, run = spawnSync } = {}) {
+  const script = [config.workspace && path.join(config.workspace, ".agents", "skills", "model", "bin", "model.py"), path.join(SKILL_DIR, "..", "model", "bin", "model.py")].filter(Boolean).find((f) => find(f));
+  if (!script) return null;
+  const py = ["python3", "python", "py"].find((c) => run(c, ["--version"], { stdio: "ignore", shell: false }).status === 0);
+  if (!py) return null;
+  return (file) => {
+    const r = run(py, [script, "validate", path.basename(file), "--json", "--fail-on", "never"], { cwd: path.dirname(file), encoding: "utf8", shell: false, timeout: 120000 });
+    if (r.error || r.status !== 0) return { problem: (r.error?.message ?? String(r.stderr ?? "").trim().split("\n").pop()) || `exit ${r.status}` };
+    try { return { findings: JSON.parse(r.stdout).findings ?? [] }; } catch (e) { return { problem: `its output is not JSON: ${e.message}` }; }
+  };
+}
+
 class Report {
   constructor(root) { this.root = root; this.findings = []; }
   add(level, code, file, message) {
@@ -429,7 +466,7 @@ export function check(config, modules) {
       if (isIndex) R.error("FM-001", file, "index.md front matter has no kind: name the kind so the page can be validated against its schema");
       continue;
     }
-    const page = { file, rel: rel(root, file), dir: path.dirname(file), fm, kind: fm.kind, id: fm.id, ids: [fm.id, fm.numeric_id].filter(Boolean) };
+    const page = { file, rel: rel(root, file), dir: path.dirname(file), fm, kind: fm.kind, id: fm.id, ids: [fm.id, fm.numeric_id].filter(Boolean), raw };
     pages.push(page);
     for (const id of page.ids) {
       if (byId.has(id)) R.error("FM-005", file, `${id} is also the id of ${byId.get(id).rel}: an identifier names one element`);
@@ -597,6 +634,27 @@ export function check(config, modules) {
       const stem = n.slice(0, -".drawio".length);
       if (!entries.some((e) => e.startsWith(stem + ".") && /\.(svg|png)$/.test(e))) R.warn("MOD-003", path.join(p.dir, n), `no exported view (${stem}.svg) beside the diagram, so the page shows nothing of it`);
     }
+    // A building block's or a pattern's diagram and document are one model (Building Block
+    // Document Standard, section 8): declared, with nothing beside them that repeats it.
+    if (!MODELLED_KINDS.has(p.kind)) continue;
+    if (entries.includes("components.drawio") && typeof diagram !== "string") R.warn("MOD-004", p.file, "components.drawio is beside the page but model.diagram does not declare it, so nothing checks that the diagram and the tables agree");
+    for (const n of entries.filter((n) => SUMMARY_FILES.has(n))) R.warn("MOD-005", path.join(p.dir, n), `a separate ${n} repeats the model: the Summary is a section of index.md and the diagram is components.drawio; fold it in and remove it`);
+  }
+
+  // --- models: the diagram agrees with the tables, by the model skill's own validate, when it is installed
+  const validateModel = modelValidator(config);
+  if (validateModel) {
+    for (const p of pages.filter((q) => MODELLED_KINDS.has(q.kind) && typeof q.fm.model?.diagram === "string" && existsSync(path.resolve(q.dir, q.fm.model.diagram)))) {
+      const out = validateModel(p.file);
+      if (out.problem) { R.warn("MOD-006", p.file, `model validate did not run: ${out.problem}`); continue; }
+      for (const f of out.findings) (f.severity === "error" ? R.error : R.warn).call(R, "MOD-006", p.file, `${f.rule}${f.where ? ` at ${f.where}` : ""}: ${f.message}`);
+    }
+  }
+
+  // --- controls: a realisation evidences every control
+  for (const p of pages.filter(isRealisation)) {
+    const header = controlsHeader(p.raw);
+    if (header && !header.some((c) => /^evidence$/i.test(c))) R.warn("CTL-001", p.file, "the Controls and Guardrails table has no Evidence column: a realisation shows, for each control, the finding, test or record that it is met, or none yet as a named gap");
   }
 
   // --- decisions

@@ -283,3 +283,23 @@ test("the portfolio signature: collaborations, candidates, placeholders, archive
     assert.ok(files.some((f) => f.includes("UC-002")), codes(r).join());
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
+
+test("a diagram nothing declares, a separate summary and an unevidenced control are named", () => {
+  const { ws, root } = workspace();
+  try {
+    const sbb = path.join(root, "solution/sbbs/SBB-001-agent-on-lambda");
+    writeFileSync(path.join(sbb, "components.drawio"), "<mxfile>\n  <diagram name=\"Structure\"/>\n</mxfile>\n");
+    writeFileSync(path.join(sbb, "components.svg"), "<svg/>");
+    writeFileSync(path.join(root, "solution/abbs/ABB-001-agent/summary.md"), "# ABB-001 Agent summary\n");
+    const page = path.join(sbb, "index.md");
+    writeFileSync(page, readFileSync(page, "utf8") + "\n## Controls and Guardrails\n\n| Control | Description | Enforcement point | Mitigates |\n|---|---|---|---|\n| C-01 | One caller | 01 | LR-01 |\n");
+    let r = run(ws);
+    assert.ok(r.findings.some((f) => f.code === "MOD-004" && f.file.endsWith("SBB-001-agent-on-lambda/index.md")), codes(r).join());
+    assert.ok(r.findings.some((f) => f.code === "MOD-005" && f.file.endsWith("ABB-001-agent/summary.md")), codes(r).join());
+    assert.ok(r.findings.some((f) => f.code === "CTL-001" && f.file.endsWith("SBB-001-agent-on-lambda/index.md")), codes(r).join());
+    assert.ok(r.findings.filter((f) => ["MOD-004", "MOD-005", "CTL-001"].includes(f.code)).every((f) => f.level === "warn"));
+    writeFileSync(page, readFileSync(page, "utf8").replace("| Mitigates |\n|---|---|---|---|\n| C-01 | One caller | 01 | LR-01 |", "| Mitigates | Evidence |\n|---|---|---|---|---|\n| C-01 | One caller | 01 | LR-01 | none yet |"));
+    r = run(ws);
+    assert.ok(!codes(r).includes("CTL-001"), codes(r).join());
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});

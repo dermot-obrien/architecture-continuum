@@ -3,8 +3,8 @@ title: "SBB-951 Branch activity lease"
 sidebar_label: "SBB-951 Branch activity lease"
 sidebar_position: 1
 status: Draft
-version: "0.2"
-last_modified: 2026-12-13
+version: "0.3"
+last_modified: 2026-12-17
 author: "Example Author"
 provenance:
   origin: ai-generated
@@ -151,12 +151,12 @@ Every risk has at least one control.
 ![Controls: where they are enforced](./components-controls.svg)
 <!-- /deck:skip -->
 
-| Control | Description | Enforcement point | Mitigates | How it is met |
-|---|---|---|---|---|
-| C-08 | One activity locker, separate from landing. One mechanism excludes a second claimant of an activity. That mechanism is not described or used as a lock on the target repository. | 01 Branch Claim; target_write | LR-01 | One locker for the activity, separate from landing. This is the engine's branch lease only. The work skill can still claim the same activity on its own branch. The two lockers are not one. |
-| C-11 | Expired lease is released. On the configured lease backend, reap_expired releases a lease whose heartbeat has passed its TTL, so another worker can claim the activity. | 03 Expiry Scan, P04; target_write | LR-02 | An expired lease is released. The branch provider lists expired leases and does not release them. A person still edits the lease by hand. |
+| Control | Description | Enforcement point | Mitigates | How it is met | Evidence |
+|---|---|---|---|---|---|
+| C-08 | One activity locker, separate from landing. One mechanism excludes a second claimant of an activity. That mechanism is not described or used as a lock on the target repository. | 01 Branch Claim; target_write | LR-01 | One locker for the activity, separate from landing. This is the engine's branch lease only. The work skill can still claim the same activity on its own branch. The two lockers are not one. | F-05 |
+| C-11 | Expired lease is released. On the configured lease backend, reap_expired releases a lease whose heartbeat has passed its TTL, so another worker can claim the activity. | 03 Expiry Scan, P04; target_write | LR-02 | An expired lease is released. The branch provider lists expired leases and does not release them. A person still edits the lease by hand. | F-08 |
 
-Each control is the register's statement. Mitigates follows the control-to-risk register, restricted to the risks this page lists; the gates after each enforcement point are the register's (inspect, target_write, external_mutate). How it is met says what this realisation does, and where it does not yet meet the control.
+Each control is the register's statement. Mitigates follows the control-to-risk register, restricted to the risks this page lists; the gates after each enforcement point are the register's (inspect, target_write, external_mutate). How it is met says what this realisation does, and where it does not yet meet the control. Evidence is the WI-951 finding the assessment of each control rests on.
 
 ## Additional Information
 
@@ -210,3 +210,4 @@ The WI-951 assessment is the context for this page's risks and controls; its fin
 |---|---|---|
 | 0.1 | 2026-12-12 | First draft. |
 | 0.2 | 2026-12-13 | Added the diagram, its risks and controls views, and the scenario walkthrough. |
+| 0.3 | 2026-12-17 | Added Evidence to the Controls and Guardrails table, as every realisation now carries. |
