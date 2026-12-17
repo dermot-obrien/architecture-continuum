@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.18.1](https://github.com/dermot-obrien/architecture-continuum/compare/v0.18.0...v0.18.1) (2026-12-17)
+
+
+### Documentation
+
+* a playbook for working with SAFe ([4c83479](https://github.com/dermot-obrien/architecture-continuum/commit/4c83479a450073617888ad1b01f018dcd9827d11))
+* **exemplars:** add the layered solution exemplars ([a1b0074](https://github.com/dermot-obrien/architecture-continuum/commit/a1b0074090853f5e574807fee83b2c3b930debcf))
+
 ## [0.18.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.17.0...v0.18.0) (2026-12-17)
 
 
