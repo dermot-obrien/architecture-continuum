@@ -42,11 +42,12 @@ const ABB_NAMES = {
   'ABB-006': 'Compute Orchestration Platform',
   'ABB-007': 'Storage & Persistence Platform',
   'ABB-008': 'Network Connectivity & Security',
+  'ABB-009': 'Generic AI Service',
   'ABB-010': 'Policy-Based Access Control',
   'ABB-011': 'Service Mesh and Connectivity',
 };
-// Matrix column order (header row of the traceability matrix). ABB-009 stays reserved.
-const ABB_COLS = ['ABB-001', 'ABB-002', 'ABB-003', 'ABB-004', 'ABB-005', 'ABB-006', 'ABB-007', 'ABB-008', 'ABB-010', 'ABB-011'];
+// Matrix column order (header row of the traceability matrix).
+const ABB_COLS = ['ABB-001', 'ABB-002', 'ABB-003', 'ABB-004', 'ABB-005', 'ABB-006', 'ABB-007', 'ABB-008', 'ABB-009', 'ABB-010', 'ABB-011'];
 
 const cells = (line) => line.split('|').slice(1, -1).map((c) => c.trim());
 const strip = (s) => s.replace(/\*\*/g, '').replace(/`/g, '').trim();
