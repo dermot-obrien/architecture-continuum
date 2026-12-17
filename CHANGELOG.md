@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.20.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.19.0...v0.20.0) (2026-12-17)
+
+
+### Added
+
+* **architecture:** derive delivery, platform, boundary and demand readings ([#139](https://github.com/dermot-obrien/architecture-continuum/issues/139)) ([9be1a0a](https://github.com/dermot-obrien/architecture-continuum/commit/9be1a0a5dad930713b72f4ec78f7c7a0879c69ec))
+
 ## [0.19.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.18.1...v0.19.0) (2026-12-17)
 
 
