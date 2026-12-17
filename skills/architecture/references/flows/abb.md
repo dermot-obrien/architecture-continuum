@@ -49,7 +49,7 @@ declared means the step that needs it is reported as not done, never quietly ski
 Before anything else, apply the container test in the building block calibration standard. An
 ABB is one C4 container: a separately runnable or deployable unit that executes code or stores
 data. If the candidate is a component inside such a unit, or code, it gets no ABB: it belongs
-in the Composition of its container's ABB document, and you say so and stop. If the candidate is a
+in the Internals of its container's ABB document, and you say so and stop. If the candidate is a
 whole system a stakeholder would name, it is a Capability realised by several ABBs, and you
 propose that capability and a pattern instead. Only a candidate that passes the test continues.
 
@@ -76,7 +76,7 @@ than inventing it silently.
 
    Exclude the three mandatory cross-cutting concerns (IAM, Observability, Governance);
    those are always assumed and captured by `mandatory_subabbs`, not `requires`. Exclude
-   internal components, which belong in Composition, and concrete product wiring, which
+   internal components, which belong in Internals, and concrete product wiring, which
    belongs in the realising SBB. If there are no dependencies beyond the cross-cutting trio,
    leave `requires` out entirely.
 
@@ -99,8 +99,8 @@ in the one form an ABB and its SBBs share (the building block document standard,
 
 Link back to the parent Bounded Context and Capability in the metadata. This is mandatory.
 
-Declare the ABB's interfaces once in the Ports table, each `provided` or `required` and
-named by its contract, never by the block that satisfies it. Every SBB that realises the ABB keeps these port ids, so choose them carefully: they are
+Declare the ABB's interfaces once in the Integration Points table, each `offered` or `needed` and
+named by its contract, never by the block that satisfies it. Every SBB that realises the ABB keeps these integration point ids, so choose them carefully: they are
 what lets a pattern replace this ABB with an SBB without rewiring.
 
 Write the `## Summary` directly after the description: one overview paragraph and at most
@@ -115,18 +115,29 @@ from any composite-SBB building block wiring.
 
 ### Step 2: optional composition model
 
-When internal structure is useful, retain Composition immediately after Ports and declare
+When internal structure is useful, retain Internals immediately after Integration Points and declare
 `model.diagram: components.drawio` and `model.kind: composite-structure`. Give each part a
 local id in the table, with the feature it realises; list the standing lines between parts and
-ports in an Internal Connections table; show Ports on the boundary using simple boxes, not UML
-notation, provided ports dark and required ports white, each labelled with its name only.
-Optional Scenarios walk across the parts and ports. Show the components view straight after the Summary (between deck:skip tags, so
+integration points in an Internal Connections table; show integration points on the boundary using simple boxes, not UML
+notation, offered integration points dark and needed integration points white, each labelled with its name only.
+Optional Scenarios walk across the parts and integration points. Show the components view straight after the Summary (between deck:skip tags, so
 the pulled Summary stays prose), and the risks and controls views before their tables. ABB-124 AI Agent is the worked example. Compare the page and its folder against the shipped exemplar [ABB-952](../standards/exemplars/abb/ABB-952/index.md), and a pattern that uses the block against [AP-951](../standards/exemplars/patterns/AP-951-dispatch/index.md) ([exemplars](../standards/exemplars/README.md)).
 Do not model independent containers as internal parts. Use the model
 skill to extract, emit, arrange and validate the diagram, which carries a generated key. On later changes use `sync`, not
 `emit --force`, then validate and render `components.svg` with its render record. Do not
 invent connectors or claim their delegation is checked. When no composition is needed, remove
 that section, its model declaration, its composition deck tags and the components view after the Summary.
+
+### Step 2a: diagram and document in step
+
+When the block has a `components.drawio`, keep it and the tables as one model, per the building
+block document standard, section 8: declare it in `model.diagram` (with `model.kind`), add, rename
+or remove a part, integration point or connection in the tables only (`model rename` for an id),
+then `model sync`, `model validate`, and render and stamp `components.svg` and the risks and
+controls views. Keep no `summary.md`, no `summary.drawio` and no second hand-drawn diagram of the
+same structure beside the page: the Summary is a section of `index.md`. When revising an older
+block that has them, fold what they say into the Summary and Internals, and remove them in the
+same change.
 
 ### Step 2b: C4 System Context diagram, on the capability only
 
@@ -147,6 +158,8 @@ the outputs are non-empty. Publish only when requested. The document remains the
 Execute the AI Agent Self-Verification Checklist from the ABB document standard and the
 traceability standard, then confirm the framework-level checks in
 [references/traceability.md](../traceability.md).
+Then run `continuum check` over the workspace and clear every `MOD` and `CTL` finding on the
+pages this flow wrote, and `model validate` on each `index.md` that declares a diagram.
 
 ## Related flows
 

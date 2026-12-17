@@ -2,10 +2,10 @@
 document_type: standards
 title: "Architecture Building Block (ABB) — Draw.io Diagram Standard"
 classification: internal
-version: 1.0
+version: 1.1
 status: draft
 created: 2024-10-01
-last_modified: 2026-03-07
+last_modified: 2026-12-17
 owner: "Architecture Team"
 triggers:
   - "Designing or modifying ABB architecture diagrams"
@@ -19,7 +19,7 @@ This standard defines the visual conventions, structure, and Draw.io XML format 
 
 The 960 x 1080 canvas is sized to occupy the **left half** of a standard 1920 x 1080 presentation slide, with the right half reserved for the building block summary panel (see the ABB Document Standard).
 
-> **Composite-structure diagrams.** A `components.drawio` declared with `model.kind: composite-structure` is generated and maintained by the model skill from the document's Composition, Ports and Internal Connections tables, and follows the [Building Block Document Standard](../standard-building-block-document.md), section 2, not this standard: simple part boxes in one plain boundary, numbered port squares (provided dark, required white) labelled with the name only, and a generated key. ABB-124 AI Agent is the worked example, and the shipped exemplars in [`exemplars/`](../../exemplars/README.md) (ABB-952 and SBB-951 for blocks, AP-951 and RA-951 for patterns) show the form in full, with their diagrams and views. This standard applies to hand-drawn ABB diagrams.
+> **Composite-structure diagrams.** A `components.drawio` declared with `model.kind: composite-structure` is generated and maintained by the model skill from the document's Internals, Integration Points and Internal Connections tables, and follows the [Building Block Document Standard](../standard-building-block-document.md), section 2, not this standard: simple part boxes in one plain boundary, numbered integration point squares (offered dark, needed white) labelled with the name only, and a generated key. ABB-124 AI Agent is the worked example, and the shipped exemplars in [`exemplars/`](../../exemplars/README.md) (ABB-952 and SBB-951 for blocks, AP-951 and RA-951 for patterns) show the form in full, with their diagrams and views. This standard applies to hand-drawn ABB diagrams.
 
 ---
 
