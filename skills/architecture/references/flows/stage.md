@@ -72,4 +72,4 @@ When the output feeds planning, pass `--json`. An epic's starting stage is the d
 - `/architecture capability` authors the capability document, its flows and its demand.
 - `/architecture abb` and `/architecture sbb` author the building blocks R2 and R4 need.
 - `/pattern` authors the pattern that realises the capability, with `realises`, `flows` and its `cost-model` and `evidence` references.
-- `quarter-planning` (AI-Assisted Work) plans stage movements and reads this skill's `--json` output.
+- `quarter-planning` (Delivery Planning) plans stage movements and reads this skill's `--json` output.
