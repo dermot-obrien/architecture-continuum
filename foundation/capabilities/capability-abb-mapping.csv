@@ -2,9 +2,10 @@ capability_id,capability_name,abb_id,abb_name,relationship,coverage,scope_releva
 CAP-004,Identity Lifecycle Management,ABB-001,Identity & Access Management,primary,full,core,capabilities/CAP-004/index.md,4.2 ABB Mapping,2026-06-07
 CAP-004,Identity Lifecycle Management,ABB-002,Observability,cross-cutting,full,context,capabilities/CAP-004/index.md,4.2 ABB Mapping,2026-06-07
 CAP-004,Identity Lifecycle Management,ABB-003,Governance & Policy Enforcement,cross-cutting,full,context,capabilities/CAP-004/index.md,4.2 ABB Mapping,2026-06-07
-CAP-005,Policy-Based Access Control,ABB-001,Identity & Access Management,primary,full,core,capabilities/CAP-005/index.md,4.2 ABB Mapping,2026-06-07
+CAP-005,Policy-Based Access Control,ABB-001,Identity & Access Management,cross-cutting,full,context,capabilities/CAP-005/index.md,4.2 ABB Mapping,2026-06-07
 CAP-005,Policy-Based Access Control,ABB-002,Observability,cross-cutting,full,context,capabilities/CAP-005/index.md,4.2 ABB Mapping,2026-06-07
 CAP-005,Policy-Based Access Control,ABB-003,Governance & Policy Enforcement,supporting,partial,core,capabilities/CAP-005/index.md,4.2 ABB Mapping,2026-06-07
+CAP-005,Policy-Based Access Control,ABB-010,Policy-Based Access Control,primary,full,core,capabilities/CAP-005/index.md,4.2 ABB Mapping,2026-06-07
 CAP-006,Operational Monitoring & Alerting,ABB-001,Identity & Access Management,cross-cutting,full,context,capabilities/CAP-006/index.md,4.2 ABB Mapping,2026-06-07
 CAP-006,Operational Monitoring & Alerting,ABB-002,Observability,primary,full,core,capabilities/CAP-006/index.md,4.2 ABB Mapping,2026-06-07
 CAP-006,Operational Monitoring & Alerting,ABB-003,Governance & Policy Enforcement,cross-cutting,full,context,capabilities/CAP-006/index.md,4.2 ABB Mapping,2026-06-07
@@ -110,4 +111,5 @@ CAP-044,Service Mesh & Connectivity,ABB-001,Identity & Access Management,cross-c
 CAP-044,Service Mesh & Connectivity,ABB-002,Observability,cross-cutting,full,context,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
 CAP-044,Service Mesh & Connectivity,ABB-003,Governance & Policy Enforcement,cross-cutting,full,context,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
 CAP-044,Service Mesh & Connectivity,ABB-006,Compute Orchestration Platform,supporting,partial,core,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
-CAP-044,Service Mesh & Connectivity,ABB-008,Network Connectivity & Security,primary,full,core,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
+CAP-044,Service Mesh & Connectivity,ABB-008,Network Connectivity & Security,supporting,partial,core,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07
+CAP-044,Service Mesh & Connectivity,ABB-011,Service Mesh and Connectivity,primary,full,core,capabilities/CAP-044/index.md,4.2 ABB Mapping,2026-06-07

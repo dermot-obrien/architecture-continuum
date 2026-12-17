@@ -33,6 +33,7 @@ maturity:
   assessment_date: "2026-03-08"
   assessor: Architecture Team
 realised_by_abbs:
+  - ABB-011
   - ABB-008
   - ABB-006
   - ABB-001
@@ -119,15 +120,18 @@ Service-to-service communication uses direct connections with no mesh. TLS is in
 
 ### 4.1  Relationship Model
 
-ABB mappings will be defined when the relevant ABB is created.
+ABB-011 is the primary realisation of this capability. ABB-008 provides the network the mesh runs on, and is supporting.
 
 ### 4.2  ABB Mapping
 
-*(To be defined)*
+| ABB ID | ABB Name | Relationship | Coverage | Notes |
+|--------|----------|-------------|----------|-------|
+| [ABB-011](../../building-blocks/architecture-building-blocks/ABB-011/) | Service Mesh and Connectivity | `primary` | `full` | Service-to-service connectivity, mutual TLS and traffic policy. |
+| [ABB-008](../../building-blocks/architecture-building-blocks/ABB-008/) | Network Connectivity & Security | `supporting` | `partial` | Network topology, DNS, ingress and egress. |
 
 ### 4.3  Gaps
 
-ABB mappings will be defined when the relevant ABB is created.
+The primary ABB is ABB-011. No further primary is required.
 
 
 ## 6  Revision History

@@ -48,11 +48,6 @@ ports:
     direction: required
     type: request
     contract: "Network interface and policy injection for workload runtimes."
-  - id: P05
-    name: "Identity binding"
-    direction: required
-    type: request
-    contract: "Service mesh identity issuance and network access control."
   - id: P06
     name: "Telemetry stream"
     direction: required
@@ -74,7 +69,7 @@ ports:
 
 ## Summary
 
-Shared network fabric that standardises virtual network topology, traffic routing, DNS resolution, ingress/egress security, and service-to-service connectivity.
+Shared network fabric that standardises virtual network topology, traffic routing, DNS resolution, and ingress and egress security. Service-to-service connectivity is ABB-011.
 
 - Identity & Access. Mesh identities bound to workload identity. Configuration changes require RBAC.
 - Observability. Emits flow logs, DNS metrics, load balancer health, and mesh telemetry.
@@ -90,7 +85,6 @@ Shared network fabric that standardises virtual network topology, traffic routin
 | P02 | Egress traffic | needed | request | Controlled outbound traffic through NAT and firewall rules. |  |
 | P03 | Ingress traffic | offered | request | Inbound traffic through load balancers and WAF. |  |
 | P04 | Network attachment | needed | request | Network interface and policy injection for workload runtimes. |  |
-| P05 | Identity binding | needed | request | Service mesh identity issuance and network access control. |  |
 | P06 | Telemetry stream | needed | stream | Network flow, DNS, load balancer, and mesh telemetry. |  |
 | P07 | Policy query | needed | query | Network segmentation and firewall policy enforcement. |  |
 | P08 | Administrative action | offered | request | Topology changes, peering, and security rule management. |  |
@@ -107,8 +101,6 @@ components.drawio draws these parts and the integration points.
 | 04 Load Balancing & Distribution | Distribute traffic across backends at L4/L7 with health-aware routing. |
 | 05 Ingress Control | Manage inbound traffic entry points with TLS termination, path routing, and WAF integration. |
 | 06 Egress Control | Govern outbound traffic with NAT, firewall rules, and destination filtering. |
-| 07 Service Mesh Control Plane | Provide mutual TLS, traffic shaping, circuit breaking, and observability for east-west service communication. |
-| 08 Network Policy Engine | Define and enforce microsegmentation rules between workloads and namespaces. |
 | 09 DDoS Protection | Detect and mitigate volumetric and protocol-layer denial-of-service attacks. |
 | 10 Certificate Lifecycle Management | Automate issuance, renewal, and rotation of TLS certificates for platform endpoints. |
 
@@ -236,6 +228,7 @@ Workloads integrate through standard network abstractions and connectivity inter
 | Capability ID | Capability Name | Relationship |
 |---------------|-----------------|-------------|
 | [CAP-014](../../../capabilities/CAP-014/) | Network Connectivity & Security | `primary` |
+| [CAP-044](../../../capabilities/CAP-044/) | Service Mesh & Connectivity | `supporting` |
 | [CAP-012](../../../capabilities/CAP-012/) | Compute Runtime & Scheduling | `supporting` |
 
 
