@@ -44,7 +44,11 @@ propose it rather than inventing it.
    operational scenario, for example "I suggest a use case: 'Real-time Signal Analysis'".
 4. **The proposal**: "To justify this capability, I suggest we also define the parent Platform,
    Outcome, and Use Case. Should I create this strategic slice for you?"
-5. **Details**: once agreed, gather level (L1, L2 or L3) and maturity.
+5. **Details**: once agreed, gather level and maturity. The levels are capability area (L1),
+   capability group (L2) and capability (L3). An L3 capability's technology is realised by exactly one
+   ABB (`/architecture abb`), and an L3 capability is often only a row in the capability model,
+   so a new capability document is usually an area or a group. If what is proposed holds more
+   than one business ability, it is a group. Name the ability, never the technology.
 
 If the proposed name contains a product or vendor, it is not a capability. Rename it to the
 ability and record the product against the SBB that realises it.
@@ -74,9 +78,9 @@ Leave `stage` unset unless the user states one; `/architecture stage` derives it
 Add one row for the new capability to the Canonical Capability Registry table in
 `<capabilityDir>/capability-model.md`: identifier, name, level, `Parent ID` (`-` for L1),
 providing Platform, current and target maturity. The registry is one flat table ordered by
-level then identifier. Do not add a heading per L1 or L2 group; the hierarchy is the
-`Parent ID` column. For an L3 capability realised by ABBs, add its row to the
-Capability-to-ABB Traceability Matrix as well.
+level then identifier. Do not add a heading per area or group; the hierarchy is the
+`Parent ID` column. For a capability group, add its row to the Capability-to-ABB Traceability
+Matrix as well, with one column for each of its capabilities' ABBs.
 
 Then bring `capability-hierarchy.csv` and `capability-abb-mapping.csv` beside it into line,
 since both are derived from the registry and the matrix. If the workspace has no generator for
@@ -86,9 +90,9 @@ A capability that exists as a document but not in the registry is invisible to e
 downstream. If `capability-model.md` does not exist, create it in the registry form rather
 than in nested headings.
 
-### Step 3: Capability map, L1 domains only
+### Step 3: Capability map, capability areas only
 
-If this is an L1 domain, create the map diagram per the capability diagram standard and export
+If this is a capability area (L1), create the map diagram per the capability diagram standard and export
 at 300 DPI:
 
 ```bash

@@ -1,14 +1,10 @@
-# AAW Work Seam — Decisions & Interventions ↔ Architecture
+# AAW Work Seam: decisions, interventions and planning
 
-This document defines how AI-Assisted Architecture (**AAA**) connects to the
-[AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) **work-classification
-standard** (`work-classification.md`). It lets architecture artefacts and work items share
-one vocabulary without drift.
+This document defines how Architecture Continuum (formerly AI-Assisted Architecture, AAA) connects to two neighbouring bundles: the [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW) work-classification standard (`docs/concepts/work-classification.md`), which classifies and runs the work, and [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), whose `quarter-planning` and `stage-grid` skills plan a period of that work. It lets architecture artefacts, work items and plans share one vocabulary without drift. The abbreviation AAA is kept below only where an identifier or another bundle still uses it.
 
 ## The seam in one line
 
-> **Architecturally significant work surfaces in AAA as artefacts.** A *decision* becomes a
-> Decision Record; a cross-cutting *intervention* becomes (or revises) a Capability / ABB / SBB.
+> Architecturally significant work surfaces on the continuum as artefacts. A decision becomes a decision record; a cross-cutting intervention creates or revises a capability, an ABB or an SBB.
 
 AAW classifies every unit of work (chore · change · intervention · inquiry). Most never
 touch architecture. The two that do:
@@ -19,12 +15,13 @@ touch architecture. The two that do:
 ## Decisions → Decision Records (ADRs)
 
 Any AAW work that makes an architecturally significant choice produces a **decision**
-deliverable. That decision seams to AAA as a **Decision Record (`DR-NNN`)** — the
-first-class metamodel element for architectural decisions (MADR body + Y-statement
-frontmatter, with `change_type` and `affects_artefacts` relations).
+deliverable. That decision seams to the continuum as a **Decision Record (`DR-NNN`)**, the
+first-class metamodel element for architectural decisions (MADR body and Y-statement
+front matter, with `change_type` and `affects_artefacts` relations). Where it settles an open
+question, the question is a consideration (`CN-NNN`) and the record is its `resolved_by`.
 
 ```
-AAW work (any class) → decision deliverable → AAA Decision Record (DR-NNN)
+AAW work (any class) → decision deliverable → Decision Record (DR-NNN)
 ```
 
 The work item records *what was done*; the Decision Record records *what was decided and
@@ -32,52 +29,56 @@ why*, and links to the artefacts it affects.
 
 ## Cross-cutting interventions → Capability / ABB / SBB
 
-An AAW **intervention** (known · cross-cutting) that changes shared architecture maps onto
-AAA's building blocks — created or revised via the `create-*` agents:
+An AAW **intervention** (known and cross-cutting) that changes shared architecture maps onto
+the continuum's artefacts, created or revised with the flows of the `architecture` skill. The
+`create-*` agents those flows replaced still answer to their old names:
 
-| The intervention changes… | AAA artefact | Agent |
+| The intervention changes | Continuum artefact | Flow |
 |---------------------------|--------------|-------|
-| a business/operational capability | **Capability** (`CAP-NNN`) | `create-capability` |
-| a reusable architecture pattern | **Architecture Building Block** (`ABB-NNN`) | `create-abb` |
-| a concrete technology realisation | **Solution Building Block** (`SBB-NNN`) | `create-sbb` |
-| a bounded context / platform / service | Context · Platform · Service | `create-context` / `create-platform` / `create-service` |
-| a baseline → target migration | the artefacts' `lifecycle_state` (`baseline`, `target`), moved by **Decision Records** (`DR-NNN`) | `create-*` for the artefact |
+| a business or operational capability | **Capability** (`CAP-NNN`) | `/architecture capability` |
+| a technology-neutral responsibility | **Architecture Building Block** (`ABB-NNN`) | `/architecture abb` |
+| a concrete technology realisation | **Solution Building Block** (`SBB-NNN`) | `/architecture sbb` |
+| a bounded context, platform or service | Context, platform or service | `/architecture context`, `/architecture platform`, `/architecture service` |
+| how blocks work together | Architecture pattern (`AP-NNN`) or reference architecture (`RA-NNN`) | The `pattern` skill in architecture-pattern |
+| a baseline → target migration | the artefacts' `lifecycle_state` (`baseline`, `target`), moved by **Decision Records** (`DR-NNN`) | The flow for the artefact |
 | a shortfall knowingly taken on | **Technical debt** (`TD-NNN`), a consequence of a Decision Record | (recorded with the decision) |
 
-A `chore` or `change` rarely reaches here — by definition they're not cross-cutting. When
-they unexpectedly are, AAW's *promotion* rule applies: the work is re-triaged up to an
+A `chore` or `change` rarely reaches here, because by definition it is not cross-cutting. When
+one unexpectedly is, AAW's promotion rule applies: the work is re-triaged up to an
 intervention, and the architecture artefacts above come into play.
 
 ## Direction of flow
 
-- **AAW → AAA**: a delivery item that's architecturally significant emits a Decision Record
-  and/or revises building blocks.
-- **AAA → AAW**: an architecture initiative (e.g. "introduce capability X") is itself an AAW
-  **intervention** — it's planned and executed through AAW's work lifecycle, with AAA's
-  `architecture-work` type and deliverables.
-- **AAR → AAA**: a *validated* research decision (see AAR's inquiry seam,
-  `docs/aaw-inquiry-seam.md` in AI-Assisted Research) lands as a Decision Record here
-  before AAW delivers it. AAR's `/aar-sync-research-result` proposes the record, citing the
-  hypothesis node and its work item, when a finding settles an architectural choice.
+- **AAW to the continuum**: a delivery item that is architecturally significant emits a decision record,
+  revises building blocks, or both.
+- **The continuum to AAW**: an architecture initiative (for example "introduce capability X") is itself an AAW
+  intervention, planned and executed through AAW's work lifecycle with the `architecture`
+  work type and its deliverables.
+- **Delivery Planning to the continuum**: a quarter's epics are framed as movements up the definition ladder
+  this bundle ships, and read their starting and reached stages from `/architecture stage`
+  (below).
+- **AAR to the continuum**: a validated research finding (see the inquiry seam in AI-Assisted Research,
+  `skills/research/references/inquiry-seam.md`) lands as a decision record here before AAW
+  delivers it. `/research sync` records the finding and proposes the re-triage; when the
+  finding settles an architectural choice, the record cites the hypothesis node and its work item.
 
 ## Planning, deliverables and definition stages
 
-Planning is the third seam. AAW plans architecture work a period at a time; AAA says what
-that work has made true. The unit that joins them is a definition stage, a stage on the
+Planning is the third seam. Delivery Planning's `quarter-planning` skill plans work a period at a time, reading epics from AAW work items; the continuum says what that work has made true. The unit that joins them is a definition stage, a stage on the
 [definition ladder](capabilities/standard-definition-ladder.md): a piece of architecture work
 is framed as moving one capability area's flows from one definition stage to another, and a
 planning period opens with the grid of where each area starts and where it is committed to
-finish. A definition stage says how far a capability has been defined and built towards
+finish (`stage-grid` draws that grid). A definition stage says how far a capability has been defined and built towards
 service; it is not a stage of the delivery lifecycle, which AAW owns. The stages were called
 rungs before; the `rung` column and keys are still read.
 
 ### Deliverable types map to artefact kinds, and so to definition stages
 
-Each deliverable type in a workspace's deliverable register names the AAA artefact kind it
+Each deliverable type in a workspace's deliverable register names the continuum artefact kind it
 produces. The artefact kind decides the definition stage the deliverable evidences, so a named product
 says which stage it moves toward. A typical mapping:
 
-| Deliverable type | AAA artefact kind | Definition stage it evidences |
+| Deliverable type | Continuum artefact kind | Definition stage it evidences |
 |------------------|-------------------|-------------------|
 | Capability definition | Capability (`CAP-NNN`) | R1 Named |
 | Building block specification | ABB (`ABB-NNN`) | R2 Bounded |
@@ -92,15 +93,15 @@ says which stage it moves toward. A typical mapping:
 
 The register records the definition stage in its own `stage` column, using the stage identifiers of the
 workspace's ladder. The names of the deliverable types belong to the workspace; the artefact
-kinds and stages are AAA's. R5 and R6 are received from implementation, so their deliverables
+kinds and stages are the continuum's. R5 and R6 are received from implementation, so their deliverables
 are links, not documents architecture writes.
 
-### The ladder AAW reads
+### The ladder Delivery Planning reads
 
-AAW's quarter planning reads a ladder as a CSV with the columns `stage,name,description`. AAA
-ships one at `standards/capabilities/definition-ladder.csv`. A workspace that adopts the AAA
+`quarter-planning` in Delivery Planning reads a ladder as a CSV with the columns `stage,name,description`, bound as `ladder` under `[suite.quarter-planning]`. The continuum
+ships one at `standards/capabilities/definition-ladder.csv`. A workspace that adopts the continuum's
 ladder binds that file, or its own governed copy of it, as the planning skill's ladder, so
-both frameworks name the same stages.
+both bundles name the same stages. `stage-grid` can take its columns from the same file.
 
 ### Derived definition stages feed the framing
 
@@ -121,19 +122,20 @@ identifiers as `advances_criterion_ids` to say which measures a piece of work mo
 
 ## Vocabulary alignment (no drift)
 
-| Concept | AAW | AAA |
+| Concept | AAW and Delivery Planning | Architecture Continuum |
 |---------|-----|-----|
 | an architectural choice | a `decision` deliverable | Decision Record (`DR-NNN`) |
 | cross-cutting change | class `intervention` | Capability / ABB / SBB revision |
-| architecture project | `architecture-work` work item | the work that produces AAA artefacts |
+| architecture project | work item with `work_type: architecture` | the work that produces continuum artefacts |
 | baseline vs target | release / version | `lifecycle_state` on each artefact |
 | progress of architecture work | an epic's movement between definition stages, per flow | a definition stage, derived by `/architecture stage` |
 | what a product evidences | deliverable type and its `stage` | artefact kind |
 | a criterion work advances | `advances_criterion_ids` | an outcome measure id (`OC-NNN-M<n>`) |
 
-AAA owns the *architecture metamodel and artefacts*; AAW owns the *class definitions and the
-delivery lifecycle*. The seam is `decision → DR`, `cross-cutting intervention → building
+The continuum owns the architecture metamodel and artefacts; AAW owns the class definitions and the
+delivery lifecycle; Delivery Planning owns the period's budget, epics and framing. The seam is `decision → DR`, `cross-cutting intervention → building
 blocks`, and `deliverable type → artefact kind → definition stage`.
 
-See AAW's `docs/concepts/work-classification.md` for the full taxonomy,
-and AAA's `standard-metamodel.md` for the artefact definitions.
+See AAW's `docs/concepts/work-classification.md` for the full taxonomy, Delivery Planning's
+`docs/references/framing.md` for how an epic is framed against a ladder, and this bundle's
+`standard-metamodel.md` for the artefact definitions.
