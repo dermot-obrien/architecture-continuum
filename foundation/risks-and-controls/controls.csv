@@ -1,0 +1,56 @@
+id,statement,block,section,mitigates,nist_800_53,mapping
+C-001,"Administrative operations on the IAM platform itself (identity creation, role assignment, policy and federation changes) require least-privilege, just-in-time, and audited privileged access — the IAM ABB holds itself to the same controls it provides to others.",ABB-001,2.5 Identity & Access Management,,AC-6;AC-2;AU-12,proposed
+C-002,"No implicit trust is granted by network location; every request, including internal and administrative ones, is authenticated and authorised per session (Zero Trust).",ABB-001,2.5 Identity & Access Management,,AC-3;IA-2;IA-9,proposed
+C-003,Workload identities authenticate without stored secrets via workload identity federation; standing credentials are avoided in favour of short-lived tokens.,ABB-001,2.5 Identity & Access Management,,IA-5;IA-9,proposed
+C-004,"Emit authentication outcomes, token issuance/validation events, policy decisions, and identity lifecycle events as structured telemetry (interface I8).",ABB-001,2.6 Observability,,AU-2;AU-3;AU-12,proposed
+C-005,"Surface privilege-escalation, anomalous sign-in, and impossible-travel signals for security operations and continuous access evaluation.",ABB-001,2.6 Observability,,SI-4;AU-6,proposed
+C-006,"Provide dashboards for sign-in success/failure rates, MFA coverage, conditional-access decisions, and orphaned-identity counts.",ABB-001,2.6 Observability,,AU-6;CA-7,proposed
+C-007,"Enforce joiner/mover/leaver and non-human-identity lifecycle policy, including periodic access attestation and automated revocation of orphaned identities.",ABB-001,2.7 Governance & Policy Enforcement,,AC-2;PS-4;PS-5,proposed
+C-008,Enforce separation-of-duties and least-privilege constraints at role-assignment and policy-evaluation time.,ABB-001,2.7 Governance & Policy Enforcement,,AC-5;AC-6,proposed
+C-009,"Feed sign-in logs, conditional-access logs, and access-review evidence to the Governance ABB for regulatory reporting (interface I9).",ABB-001,2.7 Governance & Policy Enforcement,,AU-6;CA-7,proposed
+C-010,All API consumers and publishers authenticate using federated identities or workload identities.,ABB-004,2.5 Identity & Access Management,,IA-2;IA-8;IA-9,proposed
+C-011,Administrative operations on gateway policies require least-privilege role assignment and audited approvals.,ABB-004,2.5 Identity & Access Management,,AC-6;CM-5;AU-12,proposed
+C-012,Tokens and claims are validated at the gateway before backend dispatch.,ABB-004,2.5 Identity & Access Management,,AC-3;IA-9,proposed
+C-013,"Emit request traces, latency metrics, traffic distribution, and failure telemetry for each API route.",ABB-004,2.6 Observability,,AU-12;SI-4,proposed
+C-014,Record schema-validation and policy-enforcement outcomes for contract and security diagnostics.,ABB-004,2.6 Observability,,AU-2;SI-10,proposed
+C-015,Provide route-level and contract-version-level dashboards for operations teams.,ABB-004,2.6 Observability,,CA-7,proposed
+C-016,"Enforce API lifecycle policy gates for publish, deprecate, and retire actions.",ABB-004,2.7 Governance & Policy Enforcement,,CM-3;CM-4,proposed
+C-017,Enforce data-handling policy for sensitive fields at mediation boundaries.,ABB-004,2.7 Governance & Policy Enforcement,,AC-4;SI-15,proposed
+C-018,Govern contract version compatibility and exception workflows.,ABB-004,2.7 Governance & Policy Enforcement,,CM-3;SA-10,proposed
+C-019,Producer and consumer workloads authenticate using workload identities.,ABB-005,2.5 Identity & Access Management,,IA-2;IA-9,proposed
+C-020,"Access to topics, queues, and schema operations is controlled by least-privilege role assignment.",ABB-005,2.5 Identity & Access Management,,AC-3;AC-6,proposed
+C-021,Administrative messaging operations are audited and restricted to privileged roles.,ABB-005,2.5 Identity & Access Management,,AC-6;AU-12,proposed
+C-022,"Emit broker throughput, partition lag, publish/consume latency, and dead-letter metrics.",ABB-005,2.6 Observability,,AU-12;SI-4,proposed
+C-023,Capture correlation identifiers for event traceability across asynchronous boundaries.,ABB-005,2.6 Observability,,AU-3,proposed
+C-024,Surface consumer-health and backlog dashboards for proactive reliability management.,ABB-005,2.6 Observability,,CA-7;SI-4,proposed
+C-025,Enforce schema compatibility and event versioning policy.,ABB-005,2.7 Governance & Policy Enforcement,,CM-3;SI-10,proposed
+C-026,Apply data classification and retention rules to topics and payload classes.,ABB-005,2.7 Governance & Policy Enforcement,,RA-2;SI-12,proposed
+C-027,Govern replay and exception operations with controlled approval workflows.,ABB-005,2.7 Governance & Policy Enforcement,,CM-5;AC-6,proposed
+C-028,Workload identities are issued per runtime workload and scoped to least privilege.,ABB-006,2.5 Identity & Access Management,,AC-6;IA-9,proposed
+C-029,Administrative runtime operations require strong authentication and role-based authorisation.,ABB-006,2.5 Identity & Access Management,,AC-3;IA-2,proposed
+C-030,Runtime components authenticate to dependent services without stored secrets.,ABB-006,2.5 Identity & Access Management,,IA-5;IA-9,proposed
+C-031,"Emit workload health, scheduling decisions, scaling events, and deployment outcomes.",ABB-006,2.6 Observability,,AU-12;SI-4,proposed
+C-032,Provide runtime trace and metric signals for capacity and incident management.,ABB-006,2.6 Observability,,AU-6;SI-4,proposed
+C-033,Record control-plane actions for operational and compliance audit.,ABB-006,2.6 Observability,,AU-2;AU-12,proposed
+C-034,"Enforce admission controls for runtime configuration, image provenance, and policy compliance.",ABB-006,2.7 Governance & Policy Enforcement,,CM-7;CM-14;SI-7,proposed
+C-035,Govern rollout approvals and high-risk runtime changes through change-management controls.,ABB-006,2.7 Governance & Policy Enforcement,,CM-3;CM-4,proposed
+C-036,Apply runtime baseline policies for security hardening and network restrictions.,ABB-006,2.7 Governance & Policy Enforcement,,CM-2;CM-6;SC-7,proposed
+C-037,Access to storage resources is authenticated and authorised per workload identity and role.,ABB-007,2.5 Identity & Access Management,,AC-3;IA-9,proposed
+C-038,Administrative storage operations are restricted to least-privilege roles with audit traceability.,ABB-007,2.5 Identity & Access Management,,AC-6;AU-12,proposed
+C-039,Credential-less workload access patterns are preferred over stored static credentials.,ABB-007,2.5 Identity & Access Management,,IA-5,proposed
+C-040,"Emit storage latency, throughput, capacity growth, backup success, and restore telemetry.",ABB-007,2.6 Observability,,CP-9;SI-4,proposed
+C-041,Record lifecycle transitions and policy-evaluation outcomes for audit and operations.,ABB-007,2.6 Observability,,AU-2;AU-12,proposed
+C-042,Expose recovery and data-protection dashboards for resilience monitoring.,ABB-007,2.6 Observability,,CA-7;CP-9,proposed
+C-043,Enforce data classification and retention policy across storage classes.,ABB-007,2.7 Governance & Policy Enforcement,,RA-2;SI-12,proposed
+C-044,"Govern backup frequency, recovery objectives, and archival/deletion workflows.",ABB-007,2.7 Governance & Policy Enforcement,,CP-9;CP-10;MP-6,proposed
+C-045,Apply change governance to high-risk storage configuration changes.,ABB-007,2.7 Governance & Policy Enforcement,,CM-3,proposed
+C-046,Network configuration changes require strong authentication and role-based authorisation.,ABB-008,2.5 Identity & Access Management,,AC-3;CM-5;IA-2,proposed
+C-047,Service mesh identities are bound to workload identity from ABB-001.,ABB-008,2.5 Identity & Access Management,,IA-9;SC-8,proposed
+C-048,Private endpoint access is scoped by identity policy.,ABB-008,2.5 Identity & Access Management,,AC-3;SC-7,proposed
+C-049,"Emit network flow logs, DNS query metrics, load balancer health, and mesh traffic telemetry.",ABB-008,2.6 Observability,,AU-12;SI-4,proposed
+C-050,Record firewall rule evaluations and DDoS mitigation events.,ABB-008,2.6 Observability,,AU-12;SC-5,proposed
+C-051,Provide network latency and error signals for capacity management.,ABB-008,2.6 Observability,,SI-4,proposed
+C-052,Enforce network segmentation policies and firewall rules through policy-as-code.,ABB-008,2.7 Governance & Policy Enforcement,,CM-6;SC-7,proposed
+C-053,Govern private connectivity approvals and peering relationships.,ABB-008,2.7 Governance & Policy Enforcement,,CA-3;SC-7,proposed
+C-054,Apply TLS minimum version and cipher suite compliance controls.,ABB-008,2.7 Governance & Policy Enforcement,,SC-8;SC-13,proposed
+C-055,The service records the model identifier with the answer it returns.,ABB-009,Controls and Guardrails,R-001,AU-3,proposed
