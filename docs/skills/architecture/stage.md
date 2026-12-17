@@ -28,6 +28,8 @@ It needs Python 3.11 or later. PyYAML is used when installed and is not required
 | `decisionDir` | Decision records | A resolved consideration cannot be confirmed at R3 |
 | `considerationDir` | Considerations | R2 needs `open_questions: none` |
 | `patternDir` | Patterns | R3 and above cannot be evidenced |
+| `platformDir` | Platforms, for the platforms a flow crosses and the layer of each | Crossings are reported from the blocks and contexts that are loaded |
+| `contextDir` | Bounded contexts, for the relationship at each crossing | A block's `part_of` is still read when the block is loaded |
 | `localPattern` | Regex for a local box id in a pattern's Building Blocks table | `[model] local_pattern`, then `[0-9]{1,3}` |
 | `capabilityIdPattern` | Regex a capability id matches in full, such as `'^CP-\d{3}$'`. A page with no `id` takes it from its folder name, then its title | `^CAP-\d{3}$` |
 
@@ -65,8 +67,10 @@ CAP-100     (all flows)  R2 Bounded            no pattern realises CAP-100 for f
 - Blocking the next stage is the first check that fails, with `(+N more)` when there are others;
   `-v` shows them all. [Troubleshooting](../../troubleshooting.md#stage-blockers) lists every
   blocker and the skill that fixes it.
-- `note` lines report latent evidence, which counts once the stages below hold, and capabilities
-  named elsewhere with no document. `unbound` lines name kinds with no folder.
+- `note` lines report latent evidence, which counts once the stages below hold, the contexts and
+  platforms a flow crosses, and capabilities named elsewhere with no document. A flow that depends
+  on a higher platform layer is a `warn` line, as is a control whose evidence is `none yet`.
+  `unbound` lines name kinds with no folder.
 
 When the agent reports a stage, it quotes the blocker exactly and names the skill that authors
 the missing artefact. It never states a stage the tool did not derive.

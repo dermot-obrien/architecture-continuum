@@ -65,13 +65,13 @@ Both kinds have the same sections in the same order, so each section of an SBB a
 
 The template's section headings are unnumbered. Internals, when useful, follows Integration Points; omit it and its model and deck tags when it is not needed. Delivery follows Scenarios, or Internals when the block has no scenarios. Risks, when present, comes after Delivery and immediately before Controls and Guardrails.
 
-The front matter field `delivers` lists the capability increments, held by Delivery Planning, that move this block. The Delivery table lists the same increments: the increment id, the capability it moves, and what it moves. Where the block has none, `delivers` is empty or omitted and the table says `none yet`. An increment is not invented to fill the table.
+The front matter field `delivers` lists the capability increments, held by Delivery Planning, that move this block. The Delivery table lists the same increments: the increment id, the capability it moves, and what it moves. Where the block has none, `delivers` is empty or omitted and the table says `none yet`. An increment is not invented to fill the table. A pattern scenario step does not store the increment or the period it is live. Both are read from Delivery Planning for the block that step needs.
 
 ### 2.1 Risks and controls
 
 Controls say what is done and how it is evidenced, but not why. Risks say why: a block leads with the risks its controls exist to mitigate.
 
-- **An ABB states inherent risks.** Each row names the risk, where it arises (the parts, integration points or connections that expose it, `P02, 04 Tools`; none named means the whole block) and its catalogued source: an OWASP Agentic AI threat, an OWASP LLM Top 10 entry or a risk register id. Risk ids are local to the document, `LR-01`.
+- **An ABB states inherent risks.** Each row names the risk, where it arises (the parts, integration points or connections that expose it, `P02, 04 Tools`; none named means the whole block) and its catalogued source: an OWASP Agentic AI threat, an OWASP LLM Top 10 entry, a catalogued risk `R-NNN`, or a risk register id. A risk stated only on this page keeps the local id `LR-01`. A catalogued control is `C-NNN`. See the [Risk and Control Identifiers](../standard-risk-control.md).
 - **A realisation assesses them.** An SBB, a reference or solution architecture, or an agent instance states each risk's likelihood, consequence and materiality, and the evidence that its controls work. The ABB says none of these.
 - **Materiality is the stopping rule.** A realisation may scope out the controls of a risk it assesses as not material, giving the reason. That keeps control overhead proportionate.
 - **A realisation evidences every control.** The Controls and Guardrails table of an SBB, a reference architecture and a solution architecture has an Evidence column: the finding, test, record or assessment id that shows the control is met where it is enforced, or `none yet`, which is then a gap named in the Risks or the points of note. An ABB and an architecture pattern design their controls and carry no Evidence column: there is nothing built to evidence. A control the realisation scopes out as not material says so in Evidence, with the reason.
@@ -264,10 +264,12 @@ The document is the source of truth. Where the diagram and the tables disagree, 
 |---|---|---|---|---|---|
 | ABB | Composite structure (`model.kind: composite-structure`): one block's parts in one plain boundary | Internals, local ids `01 Name` | Internal Connections | Integration points as numbered squares, offered dark and needed white | Structure, one per scenario, Risks, Controls, Delivery |
 | SBB | The same, on the concrete parts | Internals, with Technology and, when built, Code | Internal Connections | The ABB's integration point ids, kept; added ones numbered after the ABB's highest | Structure, one per scenario, Risks, Controls, Delivery |
-| Architecture pattern | Box and line: building blocks coloured by Group, drawn dashed while logical | Building Blocks: ABBs, APs and local roles | Connections, each from the consumer's integration point to the provider's | None; lines end on the building blocks' integration points | Structure, Participating patterns when Patterns Applied is not empty, one per scenario, Risks, Controls, Delivery |
+| Architecture pattern | Box and line: building blocks coloured by Group, drawn dashed while logical | Building Blocks: ABBs, APs and local roles | Connections, each from the consumer's integration point to the provider's | None; lines end on the building blocks' integration points | Structure, Participating patterns when Patterns Applied is not empty, one per scenario, Risks, Controls, and Delivery when the table names an increment |
 | Reference or solution architecture | The same, drawn solid once physical | Building Blocks: SBBs, RAs and local roles | Connections | None | The same as an architecture pattern; the Controls table carries Evidence (section 2.1) |
 
 Every row of those tables has one shape or line carrying its id, and every shape or line that carries an id has a row. A box with no catalogue entry carries a local id. The capability a block realises and the bounded context that holds it are relations in front matter (`realises_capabilities`, `part_of`), not boxes on its diagram.
+
+A Delivery layer is generated at architecture pattern, reference architecture and solution architecture level, and on a building block, from the Delivery table: one mark per increment, labelled with the increment id. Where the table says `none yet`, there is no Delivery layer, and the table still says `none yet`. The layer is generated only by the tool that already generates the diagram from the tables. This repository describes the layer and does not emit diagrams, so a foundation picture is not redrawn for it.
 
 ### 8.3 What the folder holds
 

@@ -14,8 +14,8 @@
 
         "category": { "type": "string", "minLength": 1 },
 
-        "part_of":              { "$ref": "envelope.schema.json#/$defs/bcId" },
-        "realises_capabilities":{ "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "minItems": 1, "uniqueItems": true },
+        "part_of":              { "$ref": "envelope.schema.json#/$defs/bcId", "description": "Stored. The bounded context this block belongs to. The context's contains list is the derived reading of the same fact." },
+        "realises_capabilities":{ "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "minItems": 1, "uniqueItems": true, "description": "Stored. The capabilities this block realises. realised_by_abbs on the capability is the derived reading of the same fact." },
         "realised_by":          { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/sbbId" }, "uniqueItems": true },
         "composed_by":          { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/collaborationId" } ] }, "uniqueItems": true, "description": "The patterns that name this ABB among their boxes: an architecture pattern or a collaboration. The inverse of composes on that pattern. An ABB is atomic and composes nothing." },
 

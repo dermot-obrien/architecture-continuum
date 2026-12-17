@@ -15,7 +15,7 @@
         "layers": {
           "type": "array",
           "minItems": 1,
-          "description": "The layers, from L0 at the bottom upwards.",
+          "description": "The layers, from LY-0 at the bottom upwards. A layer id is LY-n so it is not read as a capability level.",
           "items": {
             "type": "object",
             "required": ["id", "name"],

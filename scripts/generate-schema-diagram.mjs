@@ -92,7 +92,7 @@ function relationFields() {
 // Boxes sit where docs/continuum.drawio puts the same thing (`continuum` names its cell).
 // kind: a kind of the schemas. concept: on the continuum but recorded as a field, not a kind.
 const BOXES = {
-  landscape: { kind: 'landscape', title: 'Platform landscape', series: 'LS-NNN', text: 'layers: L0 upwards, each holding platforms', x: 480, y: 68, w: 400, h: 48, continuum: '6' },
+  landscape: { kind: 'landscape', title: 'Platform landscape', series: 'LS-NNN', text: 'layers: LY-0 upwards, each holding platforms', x: 480, y: 68, w: 400, h: 48, continuum: '6' },
   platform: { kind: 'platform', title: 'Platform', series: 'PL-NNN', text: 'strategic_owner, slos, self_service_interfaces', self: 'consumes, through landscape dependencies', x: 480, y: 149, w: 400, h: 52, continuum: '7' },
   capability: { kind: 'capability', title: 'Capability', series: 'CAP-NNN', text: 'level, components, maturity, flows', self: 'parent', x: 480, y: 224, w: 400, h: 52, continuum: '8' },
   'bounded-context': { kind: 'bounded-context', title: 'Bounded context', series: 'BC-NNN', text: 'ubiquitous_language, subdomain_kind', self: 'relationships.with', x: 480, y: 336, w: 400, h: 52, continuum: '9' },

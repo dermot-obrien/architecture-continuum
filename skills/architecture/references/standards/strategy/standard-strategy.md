@@ -80,6 +80,7 @@ A Use Case describes a specific operational scenario where actors interact with 
 | **Use Case ID** | `UC-NNN` | Unique ID (e.g., `UC-001`). |
 | **Primary Actor**| Actor Name | The person or system initiating the case. |
 | **Parent Outcome**| `OC-NNN` | The strategic goal this use case supports. |
+| **Value stream** | `VS-NNN` | Optional. The value stream the use case sits on, and `value_stream_stage` the stage on it. No value stream page is required. |
 
 ### 3.2 Use Case Format
 Every Use Case must include:

@@ -44,7 +44,8 @@ Always load these standards before creating or modifying artefacts.
 - `standards/building-blocks/solution-building-blocks/standard-sbb-diagram.md`
 - `standards/runtime/standard-service.md`
 - `standards/standard-traceability.md`
-- `standards/standard-release-evidence.md` *(the evidence a release shows for its design-stage controls, or `none yet` as a named gap)*
+- `standards/standard-release-evidence.md` *(the evidence a release shows for its design-stage controls, or `none yet` as a named gap, and the shape of a record that cites `C-NNN`)*
+- `standards/standard-risk-control.md` *(risk id `R-NNN` and control id `C-NNN`; no foundation catalogue of either)*
 - `standards/standard-frontmatter.md` *(v1.1.0)*
 
 For **agent-native** workspaces (AI-majority engineering), also load:
