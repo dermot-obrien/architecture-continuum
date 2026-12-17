@@ -800,6 +800,8 @@ serves: [UC-001]                           # optional; the use cases this soluti
 
 A solution architecture may list the use cases it serves in `serves`. The field is optional. Where it serves none yet, the field is omitted.
 
+A solution architecture stores no list of the lower-layer blocks it depends on. They are derived: `realises_ras` gives its reference architectures, their `composes` its solution building blocks, each block's `realises` its architecture building blocks, and their `requires` the blocks below, followed to the end of the chain. Each dependency's context, platform and layer are read through `part_of` and `layer` as for a pattern step, the platforms it consumes from the landscape's `dependencies`, and the increments that make it available from `delivers`. A `needed` integration point that no connection in the reference architectures satisfies is outside the catalogue. The architecture skill's `dependencies` command reports this, and warns where a dependency sits in a higher layer or on a platform the landscape does not record the solution's platform as consuming.
+
 **Schema:** [`schemas/v1.1.0/pattern.schema.json`](./schemas/v1.1.0/pattern.schema.json).
 
 ### 6.18 Product (`PRD-NNN`)
