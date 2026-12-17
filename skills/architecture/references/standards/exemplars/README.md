@@ -2,7 +2,7 @@
 sidebar_label: "Exemplars"
 status: Draft
 version: "0.1"
-last_modified: 2026-12-13
+last_modified: 2026-12-17
 author: "Example Author"
 provenance:
   origin: ai-generated
@@ -18,6 +18,10 @@ Four pages from one invented catalogue, a task dispatcher, written to the curren
 | [SBB-951 Branch activity lease](sbb/SBB-951/index.md) | SBB | The same form for the SBB that realises ABB-952: it keeps ABB-952's integration point ids, names the code behind each part, and traces each integration point back to the ABB |
 | [AP-951 Dispatch](patterns/AP-951-dispatch/index.md) | Architecture pattern | Composition, building blocks with their kind (logical ABB or physical SBB) and group (Runtime or Shared control), connections that name the integration point at each end, scenarios, local risks and controls, and a diagram with risks, controls and scenario layers |
 | [RA-951 Components in use](patterns/RA-951-components-in-use/index.md) | Reference architecture | The pattern form at system scope, with evidence for each control |
+
+## Solution stacks
+
+[solutions/](solutions/README.md) holds three pictures of one solution, read from a business outcome down to the technology: from a business outcome to the inference pattern, the call to the foundation model, and place an order. They are illustrative. They are not the page form in the table above, and the identifiers on the orders picture are not the foundation catalogue's.
 
 ## What each folder holds
 
