@@ -1,0 +1,125 @@
+<mxfile host="draw.io" agent="draw.io" version="32.8.8" type="device" compressed="false">
+  <diagram id="inference-service-delivery" name="Call the foundation model">
+    <mxGraphModel dx="1680" dy="1160" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1160" background="#F8FAFC" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" value="Structure" parent="0"/>
+        <mxCell id="title" value="Call the foundation model" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1F2A3D;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="420" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-usecase" value="Use case&#10;a service calls the foundation model" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F3;strokeColor=#C5D4C4;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="56" width="1180" height="168" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-s1" value="S1&#10;A client calls the API endpoint" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="280" y="104" width="420" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-s2" value="S2&#10;An agent calls the MCP tool" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="740" y="104" width="420" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-service" value="ABB-009 Generic AI service&#10;one container that uses a foundation model" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A7AEB8;strokeWidth=1.5;dashed=1;dashPattern=8 6;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="244" width="1180" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" value="Client&#10;outside caller" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="56" y="310" width="180" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="API endpoint&#10;provided port" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="310" y="310" width="200" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="impl" value="Service implementation&#10;component" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="720" y="310" width="240" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="agent" value="AI agent&#10;outside caller" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="56" y="400" width="180" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp" value="MCP endpoint&#10;provided port" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="310" y="400" width="200" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-foundation" value="Foundation&#10;the model is reached from here" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C5D0DC;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="514" width="1180" height="168" as="geometry"/>
+        </mxCell>
+        <mxCell id="sbb-020" value="Health&#10;/health, liveness and readiness" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="568" width="280" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="port" value="Model inference&#10;required port of ABB-009" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="720" y="568" width="240" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="bedrock" value="Amazon Bedrock&#10;foundation LLM" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="568" width="240" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-ai" value="Spring Boot with GA AI extensions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F5F2;strokeColor=#D4CBBF;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="702" width="1180" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="spring-ai" value="SBB-004&#10;Spring AI 2.1.0 GA on Spring Boot 4.2&#10;realises ABB-009, ChatClient, Bedrock provider" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=middle;fillColor=#E4E9EF;strokeColor=#55606E;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="220" y="738" width="640" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="layer-base" value="Standard Spring Boot&#10;the base, already in service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#C8CDD4;strokeWidth=1.5;dashed=1;dashPattern=8 6;fontSize=13;fontStyle=1;fontColor=#1F2A3D;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="862" width="1180" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="sbb-001" value="Spring Boot service template&#10;build, security, configuration, observability" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fontStyle=1;align=center;verticalAlign=middle;fillColor=#FCFCFD;strokeColor=#8A939F;fontColor=#1F2A3D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="280" y="896" width="480" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="runs-on" value="runs on" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layer-usecase" target="layer-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="builds-1" value="builds on" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.22;exitY=1;exitDx=0;exitDy=0;entryX=0.22;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layer-service" target="layer-foundation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="builds-2" value="builds on" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.22;exitY=1;exitDx=0;exitDy=0;entryX=0.22;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layer-foundation" target="layer-ai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="builds-3" value="builds on" style="html=1;strokeColor=#8A939F;strokeWidth=1.5;endArrow=open;endFill=0;fontSize=12;fontColor=#5A5A5A;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.22;exitY=1;exitDx=0;exitDy=0;entryX=0.22;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layer-ai" target="layer-base">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-api" value="call" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="client" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-api-impl" value="lands on the implementation" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="impl">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-mcp" value="call" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="agent" target="mcp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-mcp-impl" value="invoke" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="impl">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28" y="6" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-port" value="call the model" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="impl" target="port">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="36" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-bedrock" value="via Bedrock" style="html=1;strokeColor=#2F3B4C;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334155;labelBackgroundColor=#F8FAFC;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="port" target="bedrock">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-panel" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DEDEDE;" vertex="1" parent="1">
+          <mxGeometry x="32" y="1022" width="1488" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-title" value="KEY" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#202A36;" vertex="1" parent="1">
+          <mxGeometry x="48" y="1034" width="40" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-runtime" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E4E9EF;strokeColor=#55606E;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1038" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-runtime-label" value="Runtime" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+          <mxGeometry x="142" y="1034" width="70" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-outside" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;fillColor=#FCFCFD;strokeColor=#8A939F;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1038" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-outside-label" value="Outside, or the base already in service" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+          <mxGeometry x="272" y="1034" width="270" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-line" value="" style="shape=line;html=1;strokeWidth=2;strokeColor=#2F3B4C;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1038" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-line-label" value="Connection" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#5A5A5A;" vertex="1" parent="1">
+          <mxGeometry x="602" y="1034" width="90" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="key-note" value="ABB-009 is the only new architecture block. SBB-004 realises it. Ports and the implementation are not blocks. Bedrock is outside. Numbers are the next free on the foundation catalogue. The catalogue page waits on a capability and a context." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#1F2A3D;" vertex="1" parent="1">
+          <mxGeometry x="48" y="1068" width="1440" height="48" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
