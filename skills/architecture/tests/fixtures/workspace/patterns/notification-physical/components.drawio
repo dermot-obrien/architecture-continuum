@@ -1,0 +1,15 @@
+<mxfile host="architecture-continuum" compressed="false">
+  <diagram id="components" name="Structure">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="SBB-003" label="SBB-003 Notification Dispatcher" component_id="SBB-003">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="80" width="180" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
