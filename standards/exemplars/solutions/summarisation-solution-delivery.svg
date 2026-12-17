@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1582" height="1416" viewBox="0 0 1582 1416" font-family="Helvetica, Arial, sans-serif" style="background:#F8FAFC">
+<defs><marker id="block" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="1582" height="1416" fill="#F8FAFC"/>
+<text x="36.0" y="39.0" font-size="20" font-weight="bold" text-anchor="start" fill="#1F2A3D">Summarise a document or an email</text>
+<rect x="32.0" y="60.0" width="1518.0" height="180.0" rx="27.0" fill="#F4F7F3" stroke="#C5D4C4" stroke-width="1.5"/>
+<text x="46.0" y="81.0" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2A3D">Use case</text><text x="46.0" y="97.9" font-size="13" font-weight="normal" text-anchor="start" fill="#1F2A3D">UC-201 Summarise a document or an email</text>
+<rect x="300.0" y="108.0" width="480.0" height="96.0" rx="14.4" fill="#FFFFFF" stroke="#55606E" stroke-width="1.0"/>
+<text x="540.0" y="142.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">S1</text><text x="540.0" y="160.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">A client asks for a summary</text><text x="540.0" y="179.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">through the OpenAPI endpoint</text>
+<rect x="820.0" y="108.0" width="480.0" height="96.0" rx="14.4" fill="#FFFFFF" stroke="#55606E" stroke-width="1.0"/>
+<text x="1060.0" y="142.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">S2</text><text x="1060.0" y="160.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">An agent asks for a summary</text><text x="1060.0" y="179.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">through an MCP tool</text>
+<rect x="32.0" y="260.0" width="1220.0" height="430.0" rx="64.5" fill="none" stroke="#A7AEB8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="46.0" y="281.0" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2A3D">Summarisation</text><text x="46.0" y="297.9" font-size="13" font-weight="normal" text-anchor="start" fill="#1F2A3D">this solution</text>
+<rect x="56.0" y="330.0" width="180.0" height="76.0" rx="11.4" fill="#FCFCFD" stroke="#8A939F" stroke-width="1.0" stroke-dasharray="8 6"/>
+<text x="146.0" y="363.8" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">Client</text><text x="146.0" y="382.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">outside caller</text>
+<rect x="310.0" y="330.0" width="210.0" height="76.0" rx="11.4" fill="#E4E9EF" stroke="#55606E" stroke-width="1.0"/>
+<text x="415.0" y="363.8" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">OpenAPI endpoint</text><text x="415.0" y="382.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">exposed</text>
+<rect x="600.0" y="330.0" width="210.0" height="76.0" rx="11.4" fill="#E4E9EF" stroke="#55606E" stroke-width="1.0"/>
+<text x="705.0" y="354.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">SBB-201</text><text x="705.0" y="372.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">Summarise tool</text><text x="705.0" y="391.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">document or email</text>
+<rect x="890.0" y="330.0" width="200.0" height="76.0" rx="11.4" fill="#E4E9EF" stroke="#55606E" stroke-width="1.0"/>
+<text x="990.0" y="354.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">SBB-202</text><text x="990.0" y="372.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">Summary service</text><text x="990.0" y="391.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">prompts and limits</text>
+<rect x="56.0" y="480.0" width="180.0" height="76.0" rx="11.4" fill="#FCFCFD" stroke="#8A939F" stroke-width="1.0" stroke-dasharray="8 6"/>
+<text x="146.0" y="513.8" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">AI agent</text><text x="146.0" y="532.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">outside caller</text>
+<rect x="310.0" y="480.0" width="210.0" height="76.0" rx="11.4" fill="#FCFCFD" stroke="#55606E" stroke-width="1.0"/>
+<text x="415.0" y="504.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">SBB-021</text><text x="415.0" y="522.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">MCP endpoint</text><text x="415.0" y="541.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">from the API platform</text>
+<rect x="310.0" y="590.0" width="210.0" height="76.0" rx="11.4" fill="#FCFCFD" stroke="#55606E" stroke-width="1.0"/>
+<text x="415.0" y="614.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">SBB-022</text><text x="415.0" y="632.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">Tool authorisation</text><text x="415.0" y="651.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">from the API platform</text>
+<rect x="32.0" y="710.0" width="1518.0" height="160.0" rx="24.0" fill="#F4F7FB" stroke="#C5D0DC" stroke-width="1.5"/>
+<text x="46.0" y="731.0" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2A3D">API platform</text><text x="46.0" y="747.9" font-size="13" font-weight="normal" text-anchor="start" fill="#1F2A3D">a dependency: the solution uses it and does not own it</text>
+<rect x="310.0" y="758.0" width="280.0" height="84.0" rx="12.6" fill="#FCFCFD" stroke="#8A939F" stroke-width="1.0"/>
+<text x="450.0" y="786.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">SBB-020</text><text x="450.0" y="804.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">Health</text><text x="450.0" y="823.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">/health, liveness and readiness</text>
+<rect x="680.0" y="758.0" width="320.0" height="84.0" rx="12.6" fill="#E4E9EF" stroke="#55606E" stroke-width="1.0"/>
+<text x="840.0" y="786.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">SBB-004</text><text x="840.0" y="804.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">Generic AI service</text><text x="840.0" y="823.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">ChatClient calls the model</text>
+<rect x="1100.0" y="758.0" width="300.0" height="84.0" rx="12.6" fill="#FCFCFD" stroke="#8A939F" stroke-width="1.0" stroke-dasharray="8 6"/>
+<text x="1250.0" y="795.8" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">Amazon Bedrock</text><text x="1250.0" y="814.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">foundation model, outside</text>
+<rect x="32.0" y="890.0" width="1518.0" height="150.0" rx="22.5" fill="#F7F5F2" stroke="#D4CBBF" stroke-width="1.5"/>
+<text x="46.0" y="911.0" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2A3D">Spring Boot with GA AI extensions</text><text x="46.0" y="927.9" font-size="13" font-weight="normal" text-anchor="start" fill="#1F2A3D">a dependency</text>
+<rect x="310.0" y="930.0" width="420.0" height="84.0" rx="12.6" fill="#E4E9EF" stroke="#55606E" stroke-width="1.0"/>
+<text x="520.0" y="958.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">Spring AI 2.1.0 GA</text><text x="520.0" y="976.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">on Spring Boot 4.2</text><text x="520.0" y="995.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">MCP starters, ChatClient, advisors</text>
+<rect x="32.0" y="1060.0" width="1518.0" height="150.0" rx="22.5" fill="#F3F4F6" stroke="#C8CDD4" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="46.0" y="1081.0" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2A3D">Standard Spring Boot</text><text x="46.0" y="1097.9" font-size="13" font-weight="normal" text-anchor="start" fill="#1F2A3D">the base, already in service</text>
+<rect x="310.0" y="1100.0" width="460.0" height="84.0" rx="12.6" fill="#FCFCFD" stroke="#8A939F" stroke-width="1.0" stroke-dasharray="8 6"/>
+<text x="540.0" y="1128.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2A3D">SBB-001</text><text x="540.0" y="1146.9" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">Spring Boot service template</text><text x="540.0" y="1165.1" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2A3D">build, security, configuration, observability</text>
+<rect x="32.0" y="1236.0" width="1518.0" height="148.0" rx="22.2" fill="#FFFFFF" stroke="#DEDEDE" stroke-width="1.0"/>
+<text x="52.0" y="1264.5" font-size="13" font-weight="bold" text-anchor="start" fill="#202A36">KEY</text>
+<rect x="100.0" y="1252.0" width="34.0" height="18.0" rx="2.7" fill="#E4E9EF" stroke="#55606E" stroke-width="1.0"/>
+<text x="146.0" y="1264.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">Runtime</text>
+<rect x="220.0" y="1252.0" width="34.0" height="18.0" rx="2.7" fill="#FCFCFD" stroke="#8A939F" stroke-width="1.0"/>
+<text x="266.0" y="1264.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">From a platform</text>
+<rect x="410.0" y="1252.0" width="34.0" height="18.0" rx="2.7" fill="#FCFCFD" stroke="#8A939F" stroke-width="1.0" stroke-dasharray="8 6"/>
+<text x="456.0" y="1264.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">Outside, or the base already in service</text>
+<line x1="720.0" y1="1261.0" x2="754.0" y2="1261.0" stroke="#2F3B4C" stroke-width="2.0"/>
+<text x="766.0" y="1264.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">Connection</text>
+<line x1="870.0" y1="1261.0" x2="904.0" y2="1261.0" stroke="#8A939F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="916.0" y="1264.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">Trace to health</text>
+<polyline points="699.9,240.0 699.9,250.0 703.0,250.0 703.0,260.0" fill="none" stroke="#8A939F" stroke-width="1.5" marker-end="url(#open)"/>
+<polyline points="215.0,690.0 215.0,700.0 259.7,700.0 259.7,710.0" fill="none" stroke="#8A939F" stroke-width="1.5" marker-end="url(#open)"/>
+<polyline points="259.7,870.0 259.7,880.0 259.7,880.0 259.7,890.0" fill="none" stroke="#8A939F" stroke-width="1.5" marker-end="url(#open)"/>
+<polyline points="259.7,1040.0 259.7,1050.0 259.7,1050.0 259.7,1060.0" fill="none" stroke="#8A939F" stroke-width="1.5" marker-end="url(#open)"/>
+<polyline points="236.0,368.0 273.0,368.0 273.0,368.0 310.0,368.0" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="520.0,356.6 560.0,356.6 560.0,356.6 600.0,356.6" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="236.0,518.0 273.0,518.0 273.0,518.0 310.0,518.0" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="373.0,556.0 373.0,573.0 373.0,573.0 373.0,590.0" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="520.0,499.0 560.0,499.0 560.0,387.0 600.0,387.0" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="810.0,368.0 850.0,368.0 850.0,368.0 890.0,368.0" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="990.0,406.0 990.0,582.0 904.0,582.0 904.0,758.0" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="1000.0,800.0 1050.0,800.0 1050.0,800.0 1100.0,800.0" fill="none" stroke="#2F3B4C" stroke-width="2.0" marker-end="url(#block)"/>
+<polyline points="705.0,406.0 705.0,582.0 450.0,582.0 450.0,758.0" fill="none" stroke="#8A939F" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="674.4" y="239.2" width="54.2" height="16.8" fill="#F8FAFC"/><text x="701.5" y="253.6" font-size="12" text-anchor="middle" fill="#5A5A5A">runs on</text>
+<rect x="203.6" y="689.2" width="67.4" height="16.8" fill="#F8FAFC"/><text x="237.3" y="703.6" font-size="12" text-anchor="middle" fill="#5A5A5A">builds on</text>
+<rect x="226.0" y="869.2" width="67.4" height="16.8" fill="#F8FAFC"/><text x="259.7" y="883.6" font-size="12" text-anchor="middle" fill="#5A5A5A">builds on</text>
+<rect x="226.0" y="1039.2" width="67.4" height="16.8" fill="#F8FAFC"/><text x="259.7" y="1053.6" font-size="12" text-anchor="middle" fill="#5A5A5A">builds on</text>
+<rect x="212.9" y="357.2" width="120.2" height="16.8" fill="#F8FAFC"/><text x="273.0" y="371.6" font-size="12" text-anchor="middle" fill="#334155">ask for a summary</text>
+<rect x="499.9" y="345.8" width="120.2" height="16.8" fill="#F8FAFC"/><text x="560.0" y="360.2" font-size="12" text-anchor="middle" fill="#334155">lands on the tool</text>
+<rect x="222.8" y="507.2" width="100.4" height="16.8" fill="#F8FAFC"/><text x="273.0" y="521.6" font-size="12" text-anchor="middle" fill="#334155">call summarise</text>
+<rect x="332.7" y="562.2" width="80.6" height="16.8" fill="#F8FAFC"/><text x="373.0" y="576.6" font-size="12" text-anchor="middle" fill="#334155">check scope</text>
+<rect x="519.7" y="432.2" width="80.6" height="16.8" fill="#F8FAFC"/><text x="560.0" y="446.6" font-size="12" text-anchor="middle" fill="#334155">invoke tool</text>
+<rect x="793.2" y="357.2" width="113.6" height="16.8" fill="#F8FAFC"/><text x="850.0" y="371.6" font-size="12" text-anchor="middle" fill="#334155">build the prompt</text>
+<rect x="913.3" y="571.2" width="67.4" height="16.8" fill="#F8FAFC"/><text x="947.0" y="585.6" font-size="12" text-anchor="middle" fill="#334155">summarise</text>
+<rect x="996.5" y="789.2" width="107.0" height="16.8" fill="#F8FAFC"/><text x="1050.0" y="803.6" font-size="12" text-anchor="middle" fill="#334155">model inference</text>
+<ellipse cx="111.0" cy="1303.0" rx="11.0" ry="11.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="111.0" y="1307.2" font-size="12" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1</text>
+<text x="134.0" y="1306.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">Agent scenario step</text>
+<ellipse cx="303.0" cy="1303.0" rx="13.0" ry="13.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="303.0" y="1306.8" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">S1</text>
+<text x="328.0" y="1306.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">OpenAPI scenario step</text>
+<rect x="510.0" y="1292.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="542.0" y="1306.8" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-311</text>
+<text x="588.0" y="1306.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5A5A5A">Increment that puts the box in service</text>
+<text x="104.0" y="1348.5" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2A3D">Health at the end of 2027-Q2. Summarisation at the end of 2027-Q3.</text>
+<ellipse cx="262.0" cy="318.0" rx="14.0" ry="14.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="262.0" y="321.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">S1</text>
+<ellipse cx="550.0" cy="318.0" rx="14.0" ry="14.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="550.0" y="321.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">S1</text>
+<ellipse cx="261.0" cy="467.0" rx="13.0" ry="13.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="261.0" y="471.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1</text>
+<ellipse cx="353.0" cy="579.0" rx="13.0" ry="13.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="353.0" y="583.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text>
+<ellipse cx="561.0" cy="443.0" rx="13.0" ry="13.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="561.0" y="447.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3</text>
+<ellipse cx="839.0" cy="317.0" rx="13.0" ry="13.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="839.0" y="321.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4</text>
+<ellipse cx="1013.0" cy="573.0" rx="13.0" ry="13.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="1013.0" y="577.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">5</text>
+<ellipse cx="1043.0" cy="773.0" rx="13.0" ry="13.0" fill="#C25B54" stroke="none" stroke-width="1.0"/>
+<text x="1043.0" y="777.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">6</text>
+<rect x="446.0" y="312.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="478.0" y="326.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-311</text>
+<rect x="736.0" y="312.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="768.0" y="326.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-311</text>
+<rect x="1016.0" y="312.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="1048.0" y="326.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-311</text>
+<rect x="446.0" y="462.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="478.0" y="476.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-312</text>
+<rect x="446.0" y="572.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="478.0" y="586.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-312</text>
+<rect x="516.0" y="740.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="548.0" y="754.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-211</text>
+<rect x="926.0" y="740.0" width="64.0" height="22.0" rx="11.0" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.0"/>
+<text x="958.0" y="754.9" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">CI-212</text>
+</svg>
