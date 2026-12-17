@@ -50,7 +50,7 @@ description = """A folder of the continuum's front matter schemas (envelope.sche
 type = "dir"
 flows = ["platform", "capability", "context", "stage"]
 required_by = ["platform", "capability", "context"]
-description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability and context flows for the parent link, and read by the stage flow for the platforms a flow crosses and the layer of each. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
+description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability and context flows for the parent link, and read by the stage flow for the platforms a flow crosses and the layer of each, and by the dependencies command, with the platform landscape kept beside them, for a solution architecture's lower layers. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
 
 [inputs.options.outcomeDir]
 type = "dir"
