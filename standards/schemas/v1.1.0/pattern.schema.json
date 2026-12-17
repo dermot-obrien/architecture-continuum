@@ -131,6 +131,19 @@
           "uniqueItems": true,
           "description": "The use cases whose scenarios this document's scenarios walk."
         },
+        "scenarios": {
+          "type": "array",
+          "description": "The scenarios of this pattern. Each entry's follows names the use case scenario it realises, as UC-NNN/<scenario id>. This is the same field a use case uses to name the capability flow it follows.",
+          "items": {
+            "type": "object",
+            "required": ["id", "follows"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "Kebab-case identifier, unique within the pattern." },
+              "follows": { "type": "string", "pattern": "^UC-\\d{3}/[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "The use case scenario this pattern scenario realises." }
+            }
+          }
+        },
         "author": {
           "type": "string"
         },

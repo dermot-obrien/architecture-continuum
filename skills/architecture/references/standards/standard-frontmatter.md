@@ -368,13 +368,14 @@ volume: "≥ 10k decisions/sec"
 
 supports_outcome: OC-001             # required
 requires_capabilities: [CAP-004]     # the capabilities that make it possible
+follows: CAP-004/ask                 # optional; the capability flow this use case follows
 realised_by: [AP-001]                # the architecture patterns that realise it (and reference architectures that make them concrete)
 fulfilled_by_features: [FE-003]      # the product features that fulfil it
 ```
 
 A use case whose `portfolio.state` is `placeholder` (§2.9) need not yet carry `primary_actor`, `supports_outcome` or `success_criteria`.
 
-On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`.
+On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `follows` names the capability flow the use case follows, as `CAP-NNN/<flow id>`. The same field on a pattern scenario names the use case scenario that scenario realises, as `UC-NNN/<scenario id>`. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`.
 
 **Schema:** [`schemas/v1.1.0/use-case.schema.json`](./schemas/v1.1.0/use-case.schema.json).
 
@@ -761,6 +762,9 @@ implements: [AP-001]                      # legacy; no longer required (an RA re
 composes: [SBB-004, SBB-007]              # catalogued boxes: SBBs or RAs here; ABBs or APs in an architecture pattern
 realises: [CAP-002, CAP-003]              # optional; read by /architecture stage
 serves: [UC-001, UC-002]                  # optional; the use cases its scenarios walk
+scenarios:                            # optional; each follows the use case scenario it realises
+  - id: main
+    follows: UC-001/main
 model:
   diagram: components.drawio              # the diagram the model skill keeps in step
 ```
