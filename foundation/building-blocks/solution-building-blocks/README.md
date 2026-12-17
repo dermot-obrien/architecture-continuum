@@ -1,5 +1,5 @@
 # Foundation SBBs
 
-This folder is reserved for baseline Solution Building Blocks.
+This folder holds baseline Solution Building Blocks.
 
-No SBB seeds are included yet.
+- `SBB-004` Generic AI Service (Spring AI) realises ABB-009.

@@ -43,3 +43,4 @@ CAP-041,Deployment Orchestration,L3,CAP-039,Platform Foundations,capabilities/CA
 CAP-042,Artifact Management,L3,CAP-039,Platform Foundations,capabilities/CAP-042/index.md,DRAFT,1,3
 CAP-043,Environment Lifecycle Management,L3,CAP-015,Platform Foundations,capabilities/CAP-043/index.md,DRAFT,1,3
 CAP-044,Service Mesh & Connectivity,L3,CAP-009,Platform Foundations,capabilities/CAP-044/index.md,DRAFT,1,3
+CAP-045,Use a Foundation Model,L3,CAP-008,Platform Foundations,capabilities/CAP-045/index.md,DRAFT,1,3
