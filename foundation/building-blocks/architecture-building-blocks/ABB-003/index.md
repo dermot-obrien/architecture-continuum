@@ -13,7 +13,7 @@ governance_zone: foundation
 category: Compliance
 short_name: Gov
 realises_capabilities:
-  - CAP-005
+  - CAP-007
 part_of: BC-003
 domains:
   - application
@@ -93,7 +93,7 @@ A connection runs from the integration point to the part it delegates to, or fro
 | **ABB Name** | Governance & Policy Enforcement | Human-readable name. |
 | **Short Name** | Gov | Used in diagrams. |
 | **Bounded Context**| [Governance & Policy](../../../contexts/BC-003/) | Owning technical boundary. |
-| **Realises Capability**| [CAP-005 Policy-Based Access Control](../../../capabilities/CAP-005/) | Primary business ability. |
+| **Realises Capability**| [CAP-007 Compliance Evidence & Reporting](../../../capabilities/CAP-007/) | Primary business ability. |
 | **Version** | `1.0.0` | Semantic versioning. |
 | **Status** | `draft`| Current lifecycle status. |
 | **Category** | `Compliance` | Logical grouping. |
