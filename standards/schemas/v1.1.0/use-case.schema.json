@@ -16,6 +16,20 @@
         "secondary_actors": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
         "scenario":         { "type": "string", "minLength": 1 },
         "follows":          { "type": "string", "pattern": "^CAP-\\d{3}/[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "The capability flow this use case follows, as CAP-NNN/<flow id>. The same field on a pattern scenario names the use case scenario that scenario realises." },
+        "steps": {
+          "type": "array",
+          "description": "Each entry is one step of one scenario and names the architecture building block that step needs. Context, platform, layer and solution building block are read from that block and are not stored on the step.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["scenario", "step", "needs"],
+            "properties": {
+              "scenario": { "type": "string", "pattern": "^S[0-9]+$", "description": "S1 is the main success scenario." },
+              "step":     { "type": "string", "pattern": "^[1-9][0-9]*$" },
+              "needs":    { "type": "string", "pattern": "^ABB-\\d{3}$" }
+            }
+          }
+        },
         "preconditions":    { "type": "array", "items": { "type": "string" } },
         "success_criteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "frequency":        { "type": "string", "enum": ["low", "medium", "high"] },
