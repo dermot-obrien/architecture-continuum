@@ -27,7 +27,7 @@ BINDINGS = os.path.join(FIXTURE, "skill-bindings.toml")
 
 def derived(bindings_path=BINDINGS):
     b = bindings.load(bindings_path)
-    ws = derive.Workspace(b.paths, b.local_pattern, b.capability_id_pattern)
+    ws = derive.Workspace(b.paths, b.local_pattern, b.capability_id_pattern, b.decision_id_pattern)
     report = derive.derive_all(ws)
     return {c["id"]: c for c in report["capabilities"]}, ws, report
 
@@ -427,6 +427,53 @@ class CapabilityIdPattern(unittest.TestCase):
             with self.assertRaises(bindings.BindingError) as cm:
                 bindings.load(p)
             self.assertIn("capabilityIdPattern '^CP-(' is not a valid regex", str(cm.exception))
+
+
+class DecisionIdPattern(unittest.TestCase):
+    """A repository that numbers its decision records ADR-NNN, with status Accepted, binds decisionIdPattern."""
+
+    def workspace(self, tmp, pattern=None):
+        root = os.path.join(tmp, "workspace")
+        shutil.copytree(FIXTURE, root)
+        # CAP-003 is R3 in the fixture because CN-001 is resolved by DR-001. Renumber that record
+        # ADR-001, with its status capitalised as such repositories write it.
+        old = os.path.join(root, "decisions", "DR-001", "index.md")
+        with open(old, encoding="utf-8") as fh:
+            record = fh.read().replace("DR-001", "ADR-001").replace("status: accepted", "status: Accepted")
+        shutil.rmtree(os.path.dirname(old))
+        os.makedirs(os.path.join(root, "decisions", "ADR-001"))
+        with open(os.path.join(root, "decisions", "ADR-001", "index.md"), "w", encoding="utf-8") as fh:
+            fh.write(record)
+        cn = os.path.join(root, "considerations", "CN-001", "index.md")
+        with open(cn, encoding="utf-8") as fh:
+            consideration = fh.read().replace("resolved_by: DR-001", "resolved_by: ADR-001")
+        with open(cn, "w", encoding="utf-8") as fh:
+            fh.write(consideration)
+        p = os.path.join(root, "skill-bindings.toml")
+        if pattern:
+            with open(p, "a", encoding="utf-8") as fh:
+                fh.write(f"decisionIdPattern = '{pattern}'\n")
+        return p
+
+    def test_bound_pattern_derives_r3_from_an_accepted_adr(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            caps, ws, _ = derived(self.workspace(tmp, r"^ADR-\d{3}$"))
+            self.assertEqual(set(ws.decisions), {"ADR-001"})
+            self.assertEqual(caps["CAP-003"]["stage"], "R3", caps["CAP-003"]["blockers"])
+            self.assertEqual(caps["CAP-003"]["checks"]["R3"], [])
+
+    def test_unset_pattern_does_not_read_the_adr(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            caps, ws, _ = derived(self.workspace(tmp))
+            self.assertNotIn("ADR-001", ws.decisions)
+            self.assertEqual(caps["CAP-003"]["stage"], "R2")
+            self.assertIn("CN-001 is resolved by ADR-001, which has no document under decisionDir",
+                          caps["CAP-003"]["blockers"])
+
+    def test_default_is_reported(self):
+        b = bindings.load(BINDINGS)
+        self.assertEqual(b.decision_id_pattern, derive.DEFAULT_DECISION_ID)
+        self.assertEqual(b.to_dict()["decisionIdPattern"], r"^DR-\d{3}$")
 
 
 class NestedCapabilityBlock(unittest.TestCase):
