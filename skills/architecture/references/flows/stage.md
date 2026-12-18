@@ -23,13 +23,14 @@ Every directory is optional. A repository that does not keep a kind of artefact 
 | `capabilityDir` | Capability documents (`CAP-NNN`, or ids matching `capabilityIdPattern`) |
 | `abbDir` | Architecture Building Blocks (`ABB-NNN`) |
 | `sbbDir` | Solution Building Blocks (`SBB-NNN`) |
-| `decisionDir` | Decision records (`DR-NNN`) |
+| `decisionDir` | Decision records (`DR-NNN`, or ids matching `decisionIdPattern`) |
 | `considerationDir` | Considerations (`CN-NNN`) |
 | `patternDir` | Patterns, with `realises: [CAP-NNN]` in their front matter |
 | `platformDir` | Platforms, read for the platforms a flow crosses and the layer of each. Unset, crossings are reported from the blocks and contexts that are loaded |
 | `contextDir` | Bounded contexts, read for the relationship at each crossing. Unset, a block's `part_of` is still read when the block is loaded |
 | `localPattern` | The regex for a local box id such as `07`. Falls back to `[model] local_pattern`, then `[0-9]{1,3}` |
 | `capabilityIdPattern` | The regex a capability id matches in full, default `^CAP-\d{3}$`. A capability page with no `id` takes it from its folder name, then the first word of its title or H1 |
+| `decisionIdPattern` | The regex a decision record id matches in full, default `^DR-\d{3}$`, such as `^ADR-\d{3}$` for a repository that numbers its decision records `ADR-NNN`. A decision record or SBB status counts as accepted or active in any case |
 
 The contract is in the skill's `inputs.toml`. The repository answers it in `[suite.architecture]` of its `.agents/skill-bindings.toml`, and paths resolve against that file's directory. Every directory is searched recursively for Markdown with front matter.
 
