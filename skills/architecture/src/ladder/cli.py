@@ -67,9 +67,11 @@ def main(argv=None) -> int:
                 print(f"  {k:<17} (not bound)")
             print(f"  localPattern      {b.local_pattern}")
             print(f"  capabilityIdPattern {b.capability_id_pattern}")
+            print(f"  decisionIdPattern {b.decision_id_pattern}")
         return 0
 
-    ws = Workspace(b.paths, b.local_pattern, b.capability_id_pattern)
+    ws = Workspace(b.paths, b.local_pattern, b.capability_id_pattern,
+                   b.decision_id_pattern)
     report = derive_all(ws, a.capabilities or None)
     report = {"result": "ok", "bindings": b.to_dict(), **report}
 

@@ -43,7 +43,8 @@ def main(argv=None) -> int:
             for line in str(ex).split("\n"):
                 print(f"    {line}", file=sys.stderr)
         return 2
-    ws = Workspace(b.paths, b.local_pattern, b.capability_id_pattern)
+    ws = Workspace(b.paths, b.local_pattern, b.capability_id_pattern,
+                   b.decision_id_pattern)
     cat = Catalogue(ws)
     wanted = a.solutions or solutions(cat)
     out = [derive_solution(ws, sa, cat) for sa in wanted]
