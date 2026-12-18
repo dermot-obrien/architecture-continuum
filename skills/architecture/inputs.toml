@@ -119,6 +119,11 @@ type = "str"
 flows = ["capability", "context", "abb", "stage"]
 description = '''Regex a capability identifier must match in full, for a repository that numbers its capabilities other than CAP-NNN, such as '^CP-\d{3}$'. A capability page without an id in its front matter takes it from its folder name (CP-102-agent-orchestration/index.md), then the first word of its title or H1. Default: '^CAP-\d{3}$'.'''
 
+[inputs.options.decisionIdPattern]
+type = "str"
+flows = ["stage"]
+description = '''Regex a decision record identifier must match in full, for a repository that numbers its decision records other than DR-NNN, such as '^ADR-\d{3}$'. A consideration's resolved_by names a decision record by this identifier, and its status counts as accepted or active in any case. Default: '^DR-\d{3}$'.'''
+
 [inputs.options.agentProfileSchema]
 type = "file"
 flows = ["runtime-agent"]

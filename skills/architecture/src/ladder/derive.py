@@ -27,6 +27,7 @@ STAGES = (
     ("R6", "In service"),
 )
 STAGE_NAMES = dict(STAGES)
+# Statuses that count as live, compared in lower case, so Accepted is accepted.
 LIVE = ("accepted", "active")
 
 # A capability's identifier, unless [suite.architecture] capabilityIdPattern binds another.
@@ -630,7 +631,7 @@ def _r3_questions(ws, considerations) -> list:
         d = ws.decisions.get(dr)
         if d is None:
             out.append(f"{c.id} is resolved by {dr}, which has no document under decisionDir")
-        elif text(d.get("status")) not in LIVE:
+        elif text(d.get("status")).lower() not in LIVE:
             out.append(f"{c.id} is resolved by {dr}, whose status is "
                        f"{text(d.get('status')) or 'unset'}, not accepted or active")
     return out
@@ -648,7 +649,7 @@ def _r4_sbbs(ws, abb_ids) -> list:
     out = []
     for a in abb_ids:
         sbbs = ws.sbbs_realising(a)
-        live = [s for s in sbbs if text(s.get("status")) in LIVE]
+        live = [s for s in sbbs if text(s.get("status")).lower() in LIVE]
         if live:
             continue
         if sbbs:

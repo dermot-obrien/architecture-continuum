@@ -48,6 +48,7 @@ Rules that apply to every key below:
 | `patternDir` | dir | | stage, brief | Patterns, read for `realises`, `flows`, `references` and their Building Blocks tables, and by the brief for `composed_by` |
 | `localPattern` | str | | stage | Regex for a model-local box id, such as `07` in `07 Gateway` |
 | `capabilityIdPattern` | str | | capability, context, abb, stage | Regex a capability id matches in full. Default `^CAP-\d{3}$` |
+| `decisionIdPattern` | str | | stage | Regex a decision record id matches in full, such as `^ADR-\d{3}$`. Default `^DR-\d{3}$` |
 | `agentProfileSchema` | file | | runtime-agent | The JSON Schema an agent profile is validated against |
 | `ontologyValidator` | file | | runtime-agent | The validator run over each record the runtime-agent flow writes |
 
@@ -92,6 +93,7 @@ Every key the stage flow reads is optional. A folder left unset means the worksp
 | `patternDir` | dir | Patterns, read for `realises`, `flows`, `references` and their Building Blocks tables | R3 and above cannot be evidenced |
 | `localPattern` | str | Regex for a model-local box id leading a Building Blocks cell, such as `07` in `07 Gateway` | Falls back as below |
 | `capabilityIdPattern` | str | Regex a capability id matches in full, for a workspace that numbers its capabilities other than `CAP-NNN` | `^CAP-\d{3}$` |
+| `decisionIdPattern` | str | Regex a decision record id matches in full, for a workspace that numbers its decision records other than `DR-NNN`, such as `^ADR-\d{3}$`. A status of `Accepted` or `Active` counts in any case | `^DR-\d{3}$` |
 
 `localPattern` precedence: `[suite.architecture] localPattern`, then `[model] local_pattern` in the
 same file, then `[0-9]{1,3}`. Write a regex in a single-quoted TOML string so backslashes are
