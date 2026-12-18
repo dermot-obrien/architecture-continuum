@@ -31,6 +31,8 @@ LIVE = ("accepted", "active")
 
 # A capability's identifier, unless [suite.architecture] capabilityIdPattern binds another.
 DEFAULT_CAPABILITY_ID = r"^CAP-\d{3}$"
+# A decision record's identifier, unless [suite.architecture] decisionIdPattern binds another.
+DEFAULT_DECISION_ID = r"^DR-\d{3}$"
 INDEX_NAMES = ("index.md", "index.mdx", "readme.md", "readme.mdx")
 # The directories a repository may bind, each optional, and what leaving one unbound costs.
 DIR_KEYS = {
@@ -201,7 +203,8 @@ class Workspace:
     """Every artefact the ladder reads, indexed by identifier."""
 
     def __init__(self, paths: dict, local_pattern: str = "[0-9]{1,3}",
-                 capability_id_pattern: str = DEFAULT_CAPABILITY_ID):
+                 capability_id_pattern: str = DEFAULT_CAPABILITY_ID,
+                 decision_id_pattern: str = DEFAULT_DECISION_ID):
         self.paths = paths
         self.warnings = []
         # A directory left unbound means the repository does not keep that kind: it is read
@@ -213,7 +216,7 @@ class Workspace:
                                         self._capability_ident)
         self.abbs = self._index(paths.get("abbDir"), "abb", r"^ABB-\d{3}$")
         self.sbbs = self._index(paths.get("sbbDir"), "sbb", r"^SBB-\d{3}(\.\d+){0,2}$")
-        self.decisions = self._index(paths.get("decisionDir"), "decision-record", r"^DR-\d{3}$")
+        self.decisions = self._index(paths.get("decisionDir"), "decision-record", decision_id_pattern)
         self.considerations = self._index(paths.get("considerationDir"), "consideration", r"^CN-\d{3}$")
         self.contexts = self._index(paths.get("contextDir"), "bounded-context", r"^BC-\d{3}$")
         self.platforms = self._index(paths.get("platformDir"), "platform", r"^PL-\d{3}$")
