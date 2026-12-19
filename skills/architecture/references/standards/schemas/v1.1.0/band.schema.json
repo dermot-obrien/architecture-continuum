@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "band.schema.json",
+  "title": "Band Artefact (v1.1.0)",
+  "description": "A stratum of an enterprise's platforms, ordered from 0 at the bottom. A platform depends only on platforms in its own band or a lower one, and only through their contracts. The names are the business's own. Platforms name their band; dependencies between platforms are read from the context map and checked against band order. See docs/structuring-ontology.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind":    { "const": "band" },
+        "id":      { "$ref": "envelope.schema.json#/$defs/bandId" },
+        "part_of": { "$ref": "envelope.schema.json#/$defs/enterpriseId", "description": "Stored. The enterprise the band belongs to." },
+        "order":   { "type": "integer", "minimum": 0, "description": "The band's place in its enterprise, 0 at the bottom." },
+        "adapts":  { "type": "string", "description": "Optional. The reference band this one adapts, by name, so a business can rename or split a reference band without losing the link." }
+      },
+      "required": ["part_of", "order"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "organisation-unit.schema.json",
+  "title": "Organisation Unit Artefact (v1.1.0)",
+  "description": "How the business is managed, kept apart from how its platforms are layered: TOGAF's organisation unit. Optional. A unit is part of the enterprise, may be part of another unit, and groups platforms by membership only, so units can be redrawn as the business grows or splits without renaming or moving any other artefact. See docs/structuring-ontology.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind":      { "const": "organisation-unit" },
+        "id":        { "$ref": "envelope.schema.json#/$defs/organisationUnitId" },
+        "part_of":   { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/enterpriseId" }, { "$ref": "envelope.schema.json#/$defs/organisationUnitId" } ], "description": "Stored. The enterprise, or the unit this one is part of." },
+        "unit_type": { "type": "string", "description": "A label for the kind of unit, such as division, segment or team of teams. Not a type the schema checks." },
+        "platforms": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/platformId" }, "uniqueItems": true, "description": "Stored. The platforms this unit groups. Membership only." }
+      },
+      "required": ["part_of"]
+    }
+  ]
+}
