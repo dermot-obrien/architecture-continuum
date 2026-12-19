@@ -82,6 +82,7 @@ pre-commit hook. For example, in a workspace `package.json`:
 ## The architecture layer
 
 `ontology/architecture.schema.json` is a separate, additive module: the architecture layer of
-the layered ontology AI-Assisted Work defines. It extends the work layer's work item and
-deliverable with the architecture artefacts they produce, and names the base ontology's
-architecture concepts by reference. See [ontology/README.md](../ontology/README.md).
+the layered ontology. It extends the delivery layer of Delivery Planning, and through it the
+work layer of AI-Assisted Work, with the architecture artefacts work produces and the links
+from epics, activities and capability increments to what they change, and names the base
+ontology's architecture concepts by reference. See [ontology/README.md](../ontology/README.md).

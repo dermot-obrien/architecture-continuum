@@ -124,7 +124,7 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 
 ## Where the bundle stands
 
-The schemas follow this page. Until they do, these parts are recorded only here: the enterprise, band and organisation unit kinds, which take the place of the landscape kind and its `layers` and `dependencies`; the layer inside a platform and the ABB's `layer`; the team, its links and the derived team dependency; the continuum's ontology extending Delivery Planning's rather than AAW's; and the neutral terms in Delivery Planning that the continuum types.
+The ontology module, `ontology/architecture.schema.json`, follows this page: it extends Delivery Planning's delivery ontology, which passes AAW's work types on, and holds the links from epics, activities and capability increments to architecture elements, the team as Delivery Planning defines it, and the derived team dependency. The front matter schemas follow it too, and until they do, these parts are recorded only here: the enterprise, band and organisation unit kinds, which take the place of the landscape kind and its `layers` and `dependencies`; the layer inside a platform and the ABB's `layer`; and a capability's and a deployable unit's links to their team.
 
 ## Sources
 
