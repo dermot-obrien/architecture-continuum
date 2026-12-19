@@ -3,6 +3,7 @@
   "skills": {
     "architecture": [
       "standards/aaw-work-seam.md",
+      "standards/delivery-planning-seam.md",
       "standards/agent-native/agent-specification.md",
       "standards/agent-native/agent-types.md",
       "standards/agent-native/operating-model.md",
