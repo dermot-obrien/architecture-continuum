@@ -95,8 +95,25 @@
         },
         "cross_cutting": { "type": "boolean", "default": false }
       },
-      "required": ["category", "part_of", "realises_capabilities", "domains", "mandatory_subabbs"],
+      "required": ["category", "part_of", "realises_capabilities", "domains"],
       "anyOf": [{ "required": ["ports"] }, { "required": ["interfaces"] }]
+    },
+    {
+      "$comment": "Authoritative (non-proxy) ABBs MUST declare mandatory_subabbs; federated proxy ABBs defer internal controls to the owning master catalogue.",
+      "if": {
+        "not": {
+          "properties": {
+            "federation": {
+              "properties": { "role": { "const": "proxy" } },
+              "required": ["role"]
+            }
+          },
+          "required": ["federation"]
+        }
+      },
+      "then": {
+        "required": ["mandatory_subabbs"]
+      }
     }
   ]
 }

@@ -48,6 +48,11 @@ jobs:
       - name: The schema picture matches the schemas and the continuum picture
         run: node scripts/generate-schema-diagram.mjs --check
 
+      # docs/structuring-ontology.svg is drawn from docs/structuring-ontology.drawio, its only
+      # source. This fails when the SVG is stale or the draw.io file uses a shape it cannot draw.
+      - name: The structuring ontology picture matches its draw.io source
+        run: node scripts/generate-structuring-ontology.mjs --check
+
       # Each skill ships its own copy of the check, so it is complete on its own.
       - name: The skills' post-install checks are one file
         run: |

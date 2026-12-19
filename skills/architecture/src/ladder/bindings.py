@@ -17,7 +17,7 @@ from __future__ import annotations
 import os
 import re
 
-from .derive import DEFAULT_CAPABILITY_ID
+from .derive import DEFAULT_CAPABILITY_ID, DEFAULT_DECISION_ID
 
 try:
     import tomllib
@@ -59,13 +59,15 @@ def contract(skill_dir: str = SKILL_DIR) -> dict:
 
 class Bindings:
     def __init__(self, path: str, paths: dict, local_pattern: str, unbound: list | None = None,
-                 warnings: list | None = None, capability_id_pattern: str = DEFAULT_CAPABILITY_ID):
+                 warnings: list | None = None, capability_id_pattern: str = DEFAULT_CAPABILITY_ID,
+                 decision_id_pattern: str = DEFAULT_DECISION_ID):
         self.path = path
         self.warnings = list(warnings or [])
         self.root = os.path.dirname(os.path.abspath(path))
         self.paths = paths
         self.local_pattern = local_pattern
         self.capability_id_pattern = capability_id_pattern
+        self.decision_id_pattern = decision_id_pattern
         self.unbound = list(unbound or [])
 
     def __getitem__(self, key):
@@ -75,6 +77,7 @@ class Bindings:
         return {"bindingFile": self.path, "resolved": dict(self.paths),
                 "unbound": list(self.unbound), "localPattern": self.local_pattern,
                 "capabilityIdPattern": self.capability_id_pattern,
+                "decisionIdPattern": self.decision_id_pattern,
                 "warnings": list(self.warnings)}
 
 
@@ -142,4 +145,9 @@ def load(path: str | None = None, start: str | None = None) -> Bindings:
         re.compile(cap)
     except re.error as ex:
         raise BindingError(f"capabilityIdPattern {cap!r} is not a valid regex: {ex}")
-    return Bindings(os.path.abspath(path), resolved, local, unbound, warnings, cap)
+    dec = str(section.get("decisionIdPattern") or DEFAULT_DECISION_ID)
+    try:
+        re.compile(dec)
+    except re.error as ex:
+        raise BindingError(f"decisionIdPattern {dec!r} is not a valid regex: {ex}")
+    return Bindings(os.path.abspath(path), resolved, local, unbound, warnings, cap, dec)

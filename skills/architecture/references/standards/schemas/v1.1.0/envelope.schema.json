@@ -448,6 +448,48 @@
       },
       "additionalProperties": false
     },
+    "federation": {
+      "type": "object",
+      "description": "How an artefact relates to an authoritative artefact in another catalogue (cited by W3C CURIE `ns:ID`): a thin proxy carrying a summary and the boundary ports local designs assume while the master does not yet declare formal ports, or an extension that specifies in full what this catalogue adds on top of the master.",
+      "required": ["role", "authoritative"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["proxy", "extends"],
+          "description": "proxy: local boundary facade pointing to an authoritative master in another catalogue; it omits what the master holds. extends: a full local specification of what this catalogue adds on top of the master; it keeps every required field."
+        },
+        "authoritative": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]{1,5}:[A-Za-z][A-Za-z0-9.-]*$",
+          "description": "W3C CURIE naming the authoritative master artefact in another catalogue (e.g. `ext:ABB-007` or `ops:SBB-001`)."
+        },
+        "authoritative_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owning_domain": { "type": "string" },
+        "owning_architect": { "type": "string" },
+        "enterprise_domain": { "type": "string" },
+        "enterprise_ea": { "type": "string" },
+        "master_has_ports": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the owning master catalogue publishes formal integration points / ports."
+        },
+        "port_alignment": {
+          "type": "string",
+          "enum": ["assumed", "in-discussion", "agreed", "adopted-in-master"],
+          "default": "assumed",
+          "description": "Agreement state of the assumed boundary ports with the master artefact's owner."
+        },
+        "redirect_on_publish": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true and the foreign namespace publishes a base_url, site generators redirect this identifier straight to the master."
+        }
+      }
+    },
     "banner": {
       "type": "object",
       "description": "A notice a site shows at the top of the page, such as the warning on an AI-generated draft.",
@@ -644,6 +686,9 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$",
       "description": "Site presentation: the deck's identifier, the folder it publishes to."
+    },
+    "federation": {
+      "$ref": "#/$defs/federation"
     },
     "banner": {
       "$ref": "#/$defs/banner"

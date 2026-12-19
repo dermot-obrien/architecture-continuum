@@ -129,12 +129,12 @@ It holds only two things:
 ```markdown
 ## Summary
 
-The Kong MCP Gateway is the BNZ-operated MCP entry point on the Kong control plane. It
-realises ABB-018 MCP Gateway and partially ABB-026 Policy Enforcement Engine: it validates
-the caller, checks per-agent and per-tool allow-lists, obtains the server-audienced token
-by RFC 8693 exchange and routes the call, recording every decision.
+The managed MCP gateway is the organisation's single MCP entry point, run on its API
+gateway platform. It realises ABB-018 MCP Gateway and partially ABB-026 Policy Enforcement
+Engine: it validates the caller, checks per-agent and per-tool allow-lists, obtains the
+server-audienced token by RFC 8693 exchange and routes the call, recording every decision.
 
-- Whether the Kong control plane also issues the canonical token is open in ADR-0004.
+- Whether the gateway's control plane also issues the canonical token is open in ADR-0004.
 - It covers allow-list, default-deny and rate-limit decisions only; fine-grained and HITL-deferral decisions stay with ABB-026.
 ```
 
