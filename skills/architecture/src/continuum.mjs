@@ -87,6 +87,7 @@ export const RELATION_FIELDS = new Set([
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
   "implemented_by", "composes", "composed_by", "run_by", "stores", "owned_by", "hosted_on", "hosts",
   "hosts_stores", "read_by", "written_by", "landscape", "dependencies", "primary_ra", "realises_ras",
+  "federation.authoritative",
 ]);
 /** Fields whose values name services, which are listed by slug rather than by identifier. */
 const SERVICE_FIELDS = new Set(["realised_by_services", "runs", "implemented_by", "hosts", "owned_by", "read_by", "written_by"]);
@@ -727,8 +728,8 @@ export function check(config, modules) {
     }
   }
 
-  // --- calibration: a block in use is realised, so the ladder can reach R4
-  for (const a of pages.filter((p) => p.kind === "abb" && !/^(retired|superseded|deprecated)$/.test(p.fm.status ?? ""))) {
+  // --- calibration: a block in use is realised, so the ladder can reach R4 (proxy ABBs defer realisation to the master catalogue)
+  for (const a of pages.filter((p) => p.kind === "abb" && !/^(retired|superseded|deprecated)$/.test(p.fm.status ?? "") && p.fm.federation?.role !== "proxy")) {
     if (!targetsOf(a.fm, "realised_by").length) R.warn("CAL-001", a.file, `no SBB realises ${a.id}: the capability it serves cannot pass R4 until one does`);
   }
 

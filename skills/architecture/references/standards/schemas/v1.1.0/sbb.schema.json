@@ -172,7 +172,25 @@
           }
         }
       },
-      "required": ["realises", "technologies", "product_mapping"]
+      "required": ["realises"]
+    },
+
+    {
+      "$comment": "Authoritative (non-proxy) SBBs MUST declare technologies and product_mapping; federated proxy SBBs defer product internals to the owning master catalogue.",
+      "if": {
+        "not": {
+          "properties": {
+            "federation": {
+              "properties": { "role": { "const": "proxy" } },
+              "required": ["role"]
+            }
+          },
+          "required": ["federation"]
+        }
+      },
+      "then": {
+        "required": ["technologies", "product_mapping"]
+      }
     },
 
     {
