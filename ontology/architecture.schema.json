@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@2.0.0",
+  "$id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@3.0.0",
   "title": "Architecture ontology",
-  "description": "The architecture layer of the layered ontology in DD-11 of AI-Assisted Work. It builds on the work layer, pkg:generic/dermot-obrien/ai-assisted-work/work-ontology, by $ref and allOf, and names the architecture concepts of this bundle's base ontology (standards/ontology/ontology-schema.json) by $ref, so they have one definition. Additive: the base ontology is unchanged, and a repository that validates against it validates exactly as before. The seam with work management is standards/aaw-work-seam.md: a decision deliverable becomes a Decision Record, a cross-cutting intervention creates or revises capabilities and building blocks, and a deliverable evidences a definition stage through the kind of artefact it produces.",
-  "$comment": "The base ontology's Initiative, Programme, InitiativePhase, Milestone, Criterion, Commitment, DeliveryGate, ScheduleConstraint, DeliveryStatus, Slip, Stakeholder, ExternalReference and Notes are deliberately not named here: DD-11 places them in the work and delivery layers, and they move there with the base ontology's next major version.",
+  "description": "The architecture layer of the layered ontology: it builds on the delivery layer, pkg:generic/dermot-obrien/delivery-planning/delivery-ontology, by $ref and allOf, and reaches the work layer of AI-Assisted Work only through it (docs/structuring-ontology.md: each framework depends only on the one directly below it). It holds every link from work and delivery elements to architecture elements, as profiles of the delivery layer's types under the field names the work layer once defined: an epic's platform, bounded contexts and controls; an activity's capability, building blocks, controls and deployable units; an increment's lane, platform and elements. It names the architecture concepts of this bundle's base ontology (standards/ontology/ontology-schema.json) by $ref, so they have one definition, and the delivery layer's Team, which the continuum links to capabilities and deployable units. The seam with delivery and work is standards/aaw-work-seam.md: a decision deliverable becomes a Decision Record, a cross-cutting intervention creates or revises capabilities and building blocks, and a deliverable evidences a definition stage through the kind of artefact it produces.",
+  "$comment": "The base ontology's Initiative, Programme, InitiativePhase, Milestone, Criterion, Commitment, DeliveryGate, ScheduleConstraint, DeliveryStatus, Slip, Stakeholder, ExternalReference and Notes are deliberately not named here: they belong to the work and delivery layers, and they move there with the base ontology's next major version.",
   "$defs": {
     "ArtefactKind": {
       "description": "The kind of an architecture artefact, as its front matter's kind names it (standards/schemas/v1.1.0/envelope.schema.json).",
@@ -40,62 +40,340 @@
       "type": "string",
       "pattern": "^OC-[0-9]+-M[0-9]+$"
     },
-
+    "PlatformId": {
+      "description": "A platform id, PL-NNN.",
+      "type": "string",
+      "pattern": "^PL-[0-9]+$"
+    },
+    "CapabilityId": {
+      "description": "A capability id, CAP-NNN, at any level.",
+      "type": "string",
+      "pattern": "^CAP-[0-9]+$"
+    },
+    "ArchitectureBuildingBlockId": {
+      "description": "An architecture building block id, ABB-NNN.",
+      "type": "string",
+      "pattern": "^ABB-[0-9]+$"
+    },
+    "SolutionBuildingBlockId": {
+      "description": "A solution building block id, SBB-NNN.",
+      "type": "string",
+      "pattern": "^SBB-[0-9]+$"
+    },
+    "ControlId": {
+      "description": "A control id, C-NNN, in the risk and control register.",
+      "type": "string",
+      "pattern": "^C-[0-9]+$"
+    },
+    "ContextShortId": {
+      "description": "A bounded context's short id: a letter, then up to 31 letters, digits or hyphens, or BC-NNN.",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9-]{0,31}$"
+    },
+    "DeployableUnitId": {
+      "description": "A deployable unit (kind service): its kebab-case slug or SV-NNN.",
+      "type": "string",
+      "pattern": "^SV-[0-9]+$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "DefinitionStage": {
+      "description": "A stage of the continuum's definition ladder, R0 Unrecognised to R6 In service (standards/capabilities/definition-ladder.csv). The continuum's typing of the delivery layer's Stage.",
+      "type": "string",
+      "pattern": "^R[0-6]$"
+    },
     "ArchitectureDeliverable": {
       "description": "A work item's deliverable that produces or revises architecture artefacts. The kind it produces decides the definition stage it evidences on the ladder.",
       "allOf": [
-        { "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Deliverable" },
+        {
+          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/Deliverable"
+        },
         {
           "type": "object",
           "properties": {
-            "artefact_kind": { "$ref": "#/$defs/ArtefactKind" },
+            "artefact_kind": {
+              "$ref": "#/$defs/ArtefactKind"
+            },
             "artefact_ids": {
               "description": "The artefacts it produced or revised, such as the Decision Record a decision deliverable became.",
               "type": "array",
-              "items": { "$ref": "#/$defs/ArtefactId" }
+              "items": {
+                "$ref": "#/$defs/ArtefactId"
+              }
             }
           }
         }
       ]
     },
     "ArchitectureWork": {
-      "description": "A work item whose products are architecture artefacts: the architecture-work of the seam, planned and executed through the work layer's lifecycle.",
+      "description": "A work item whose products are architecture artefacts, or an epic that changes architecture: the architecture work of the seam, planned through the delivery layer and executed through the work layer's lifecycle. It carries the epic's architecture fields, which the work layer deprecated in work-ontology 1.4.0 under the same names.",
       "allOf": [
-        { "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem" },
+        {
+          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/WorkItem"
+        },
         {
           "type": "object",
           "properties": {
             "advances_criterion_ids": {
               "description": "The outcome measures this work moves.",
               "type": "array",
-              "items": { "$ref": "#/$defs/CriterionId" }
+              "items": {
+                "$ref": "#/$defs/CriterionId"
+              }
             },
-            "deliverables": { "type": "array", "items": { "$ref": "#/$defs/ArchitectureDeliverable" } }
+            "deliverables": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArchitectureDeliverable"
+              }
+            },
+            "platform": {
+              "description": "The platform this epic changes, for reporting.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PlatformId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context_ids": {
+              "description": "The bounded contexts this epic's flows change.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContextShortId"
+              }
+            },
+            "changes_published_language": {
+              "description": "True when this epic changes a language another team has published.",
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_control_ids": {
+              "description": "The controls this epic must evidence.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ControlId"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArchitectureActivity"
+              }
+            }
           }
         }
       ]
     },
-
-    "Platform": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Platform" },
-    "Capability": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Capability" },
-    "IndustryReferenceDomain": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IndustryReferenceDomain" },
-    "Component": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Component" },
-    "Interface": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Interface" },
-    "Integration": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Integration" },
-    "IntegrationDependencyDomain": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IntegrationDependencyDomain" },
-    "IntegrationDependencyLink": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IntegrationDependencyLink" },
-    "Change": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Change" },
-    "Driver": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Driver" },
-    "Theme": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Theme" },
-    "Transition": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Transition" },
-    "UseCase": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/UseCase" },
-    "Decision": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Decision" },
-    "Pattern": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Pattern" },
-    "Standard": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Standard" },
-    "QualityAttribute": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/QualityAttribute" },
-    "Risk": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Risk" },
-    "Control": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Control" },
-    "Viewpoint": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Viewpoint" },
-    "View": { "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/View" }
+    "ArchitectureActivity": {
+      "description": "An activity that changes architecture: the delivery layer's Activity with the links to what it changes. The fields the work layer deprecated in work-ontology 1.4.0 keep their names here.",
+      "allOf": [
+        {
+          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/Activity"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "capability": {
+              "description": "The capability this activity carries, at any level.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CapabilityId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "architecture_building_block": {
+              "description": "The architecture building block this activity carries.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ArchitectureBuildingBlockId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "solution_building_block": {
+              "description": "The solution building block this activity carries.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SolutionBuildingBlockId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deployable_unit_ids": {
+              "description": "The deployable units this activity changes, built, deployed and run.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DeployableUnitId"
+              }
+            },
+            "enforcement_control_ids": {
+              "description": "The controls of the enforcement point this activity builds.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ControlId"
+              }
+            },
+            "control_ids": {
+              "description": "The controls this activity changes.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ControlId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ArchitectureIncrement": {
+      "description": "The delivery layer's CapabilityIncrement as the continuum reads it: its lane is a capability, its stages are the definition ladder's, its platform is a platform and its elements are artefacts. It is overlaid on the architecture views; plateaus and the platform roadmap are read from it, never stored.",
+      "allOf": [
+        {
+          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/CapabilityIncrement"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "lane": {
+              "description": "The capability or capability area the increment moves: a capability id, or the area's name where the area has no page yet.",
+              "type": "string",
+              "minLength": 1
+            },
+            "platform": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PlatformId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "element_ids": {
+              "description": "The building blocks, deployable units and contexts this increment changes, beyond the lane's primary ABB.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArtefactId"
+              }
+            },
+            "depends_on": {
+              "description": "Platforms or increments it depends on.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArtefactId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Team": {
+      "description": "A team, as the delivery layer defines it. The continuum links it to the capabilities whose people, process and policy it owns and to the deployable units it operates, and derives the dependencies between teams from the context map.",
+      "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/Team"
+    },
+    "TeamDependency": {
+      "description": "A dependency of one team on another, derived and never stored as a link: it exists where a deployable unit one team operates sits in a bounded context that depends upstream on a context whose units the other team operates (the reverse Conway manoeuvre, docs/structuring-ontology.md). Only its intended interaction mode is recorded.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "description": "The intended interaction mode, from Team Topologies.",
+          "enum": [
+            "x-as-a-service",
+            "collaboration",
+            "facilitating",
+            null
+          ]
+        }
+      }
+    },
+    "Platform": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Platform"
+    },
+    "Capability": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Capability"
+    },
+    "IndustryReferenceDomain": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IndustryReferenceDomain"
+    },
+    "Component": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Component"
+    },
+    "Interface": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Interface"
+    },
+    "Integration": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Integration"
+    },
+    "IntegrationDependencyDomain": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IntegrationDependencyDomain"
+    },
+    "IntegrationDependencyLink": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IntegrationDependencyLink"
+    },
+    "Change": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Change"
+    },
+    "Driver": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Driver"
+    },
+    "Theme": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Theme"
+    },
+    "Transition": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Transition"
+    },
+    "UseCase": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/UseCase"
+    },
+    "Decision": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Decision"
+    },
+    "Pattern": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Pattern"
+    },
+    "Standard": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Standard"
+    },
+    "QualityAttribute": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/QualityAttribute"
+    },
+    "Risk": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Risk"
+    },
+    "Control": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Control"
+    },
+    "Viewpoint": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Viewpoint"
+    },
+    "View": {
+      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/View"
+    }
   }
 }
