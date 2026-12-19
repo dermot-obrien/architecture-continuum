@@ -20,6 +20,7 @@ Each level takes its definition from the practice that owns it, and the handover
 | Read | For |
 |---|---|
 | [The playbook](docs/playbook.md) | The workflow entry point: which agent does the work, in what order, and the architect and builder procedures |
+| [The structuring ontology](docs/structuring-ontology.md) | The concepts that place every architecture element in a business, from enterprise and band to deployable unit and team, and the change that moves them, from capability increment to task; which framework defines each, and why. It leads the continuum. Source [`structuring-ontology.drawio`](docs/structuring-ontology.drawio), picture generated from it |
 | [The continuum](docs/continuum.md) | Every level defined, the relationships in one table, what is standard, practice or this bundle's choice, each contemporary framework placed on the continuum, the open decisions, and the references |
 | [The schema on the continuum](docs/schema.md) | The front matter schemas drawn in the continuum's layout, generated from the schemas and checked against the continuum picture, with every relationship field listed |
 | [Views of the continuum](docs/continuum-views.md) | The same continuum in seven traditions' words: C4, TOGAF, domain-driven design, ArchiMate, platform engineering, Team Topologies and the Well-Architected frameworks, each with what it defines, what it nearly defines and what it lacks, with references |
