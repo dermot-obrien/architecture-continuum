@@ -222,6 +222,6 @@ These configure this repository, not a workspace.
 
 | File | What it sets |
 |---|---|
-| `bundle.json` | Each skill's `version`, `purl` and post-install `check`, and the ontology module with the work layer range it extends. Validated by `scripts/validate-bundle.mjs` |
+| `bundle.json` | Each skill's `version`, `purl` and post-install `check`, and the ontology module with the delivery layer range it extends. Validated by `scripts/validate-bundle.mjs` |
 | `skill-standards.json` | Which standards each skill carries a copy of under `references/standards/`, written by `scripts/sync-skill-standards.mjs` |
 | `skills/<name>/inputs.toml` | A skill's binding contract: `[inputs.options.<key>]` with `type`, `description`, and either `required` or the `flows` that read it and the flows it is `required_by`; `[inputs]` may set `requires_any`, `flows` and `legacy_suites` |

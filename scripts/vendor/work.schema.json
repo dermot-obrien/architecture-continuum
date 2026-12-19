@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology@1.0.0",
+  "$id": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology@1.4.0",
   "title": "Work ontology",
   "description": "The work layer of the layered ontology in DD-11: WorkItem, Activity, Task, Initiative, Deliverable, Stakeholder and the shared primitives, as they are written on disk (progress.yaml, snake_case). The source of truth for these concepts. Higher layers reference these definitions by $ref, using the module's identifier without its version (pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem), and extend them with allOf, never copy them. Objects are open, so a layer adds fields without redefining a type. A Deliverable is what a work item produces; a registered product that consumers use and raise feature requests against belongs to the delivery layer, not to this one.",
   "$comment": "packages/protocol/src/schema.ts is checked against this file by scripts/check-protocol-schema.mjs. The progress.yaml templates are tested against it by scripts/test-work-schema.mjs.",
@@ -26,14 +26,19 @@
       "pattern": "^[A-Z][A-Z0-9]*-[0-9]+-A[0-9]+-T[0-9]+$"
     },
     "DeliverableId": {
-      "description": "{work_item_id}-D{N}, such as WI-001-D1.",
+      "description": "Either an epic-scoped identifier ({work_item_id}-D{N}, such as WI-001-D1) or a backlog-scoped identifier (D{N} or D-{N}, such as D001, D058 or D-058) that stays stable when a deliverable moves across epics or quarters.",
       "type": "string",
-      "pattern": "^[A-Z][A-Z0-9]*-[0-9]+-D[0-9]+$"
+      "pattern": "^(?:[A-Z][A-Z0-9]*-[0-9]+-D[0-9]+|D-?[0-9]+)$"
     },
     "BlockerId": {
       "description": "{work_item_id}-B{N}, such as WI-001-B1.",
       "type": "string",
       "pattern": "^[A-Z][A-Z0-9]*-[0-9]+-B[0-9]+$"
+    },
+    "EscalationId": {
+      "description": "{work_item_id}-E{N}, such as WI-001-E1.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*-[0-9]+-E[0-9]+$"
     },
     "Timestamp": {
       "description": "An ISO-8601 timestamp, or null where not yet set.",
@@ -45,6 +50,51 @@
     },
     "NullableString": {
       "type": ["string", "null"]
+    },
+    "PlatformId": {
+      "description": "Deprecated with the architecture fields that use it (work-ontology 1.4.0). A platform id, PL-NNN, recorded for reporting. A catalogue need not exist.",
+      "deprecated": true,
+      "type": "string",
+      "pattern": "^PL-[0-9]+$"
+    },
+    "ControlId": {
+      "description": "Deprecated with the architecture fields that use it (work-ontology 1.4.0). A control id, C-NNN. A catalogue need not exist.",
+      "deprecated": true,
+      "type": "string",
+      "pattern": "^C-[0-9]+$"
+    },
+    "OutcomeMeasureId": {
+      "description": "An outcome measure id, OC-NNN-Mn. A catalogue need not exist.",
+      "type": "string",
+      "pattern": "^OC-[0-9]+-M[0-9]+$"
+    },
+    "CapabilityId": {
+      "description": "Deprecated with the architecture fields that use it (work-ontology 1.4.0). A capability id, CAP-NNN. A catalogue need not exist.",
+      "deprecated": true,
+      "type": "string",
+      "pattern": "^CAP-[0-9]+$"
+    },
+    "ArchitectureBuildingBlockId": {
+      "description": "Deprecated with the architecture fields that use it (work-ontology 1.4.0). An architecture building block id, ABB-NNN. A catalogue need not exist.",
+      "deprecated": true,
+      "type": "string",
+      "pattern": "^ABB-[0-9]+$"
+    },
+    "SolutionBuildingBlockId": {
+      "description": "Deprecated with the architecture fields that use it (work-ontology 1.4.0). A solution building block id, SBB-NNN. A catalogue need not exist.",
+      "deprecated": true,
+      "type": "string",
+      "pattern": "^SBB-[0-9]+$"
+    },
+    "ShortId": {
+      "description": "A short id: a letter, then up to 31 letters, digits or hyphens. A catalogue need not exist.",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9-]{0,31}$"
+    },
+    "CadenceId": {
+      "description": "A cadence id, such as SP-001.",
+      "type": "string",
+      "pattern": "^SP-[0-9]+$"
     },
     "ExternalReference": {
       "description": "A reference to a record held in another system, such as a tracker key. The system is named, never assumed.",
@@ -81,17 +131,17 @@
       ]
     },
     "WorkItemLevel": {
-      "description": "workstream: a durable strand of work inside an Initiative, decomposed into epics. epic: a bounded slice sized to land inside one planning period, decomposed into activities.",
+      "description": "workstream: a durable strand of work inside an Initiative, decomposed into epics. epic: a bounded bet on an outcome, decomposed into activities; it may span planning periods, and each period commits a slice of it sized to land in that period.",
       "enum": ["workstream", "epic"]
     },
     "WorkItemStatus": {
-      "enum": ["scoping", "discovery", "planning", "in_progress", "blocked", "review", "abandoned", "done"]
+      "enum": ["scoping", "discovery", "planning", "in_progress", "idle", "blocked", "review", "abandoned", "done"]
     },
     "ActivityStatus": {
-      "enum": ["pending", "in_progress", "awaiting_human", "completed", "blocked", "skipped", "abandoned"]
+      "enum": ["pending", "in_progress", "awaiting_human", "completed", "blocked", "escalated", "skipped", "abandoned"]
     },
     "TaskStatus": {
-      "enum": ["pending", "in_progress", "completed", "blocked", "skipped", "awaiting_human", "abandoned"]
+      "enum": ["pending", "in_progress", "completed", "blocked", "escalated", "skipped", "awaiting_human", "abandoned"]
     },
     "InitiativeStatus": {
       "enum": ["proposed", "active", "on_hold", "completed", "done", "cancelled"]
@@ -106,6 +156,23 @@
     },
     "Actor": {
       "enum": ["agent", "human", "any"]
+    },
+    "CapabilityTier": {
+      "description": "How much judgement work needs, named by capability, never by model: high plans and judges, medium specifies and analyses, low follows a written spec and checks it mechanically. Which model fills a tier is configuration (capability_tiers in .aaw-config.yaml).",
+      "enum": ["high", "medium", "low"]
+    },
+    "DoneWhen": {
+      "description": "A mechanical check that a task is done: a command to run from the repository root and what it must give. No judgement.",
+      "type": "object",
+      "required": ["run", "expect"],
+      "properties": {
+        "run": { "type": "string", "minLength": 1 },
+        "expect": {
+          "description": "exit <n>, stdout empty, stdout equals <text> or stdout contains <text>.",
+          "type": "string",
+          "pattern": "^(exit [0-9]+|stdout empty|stdout (equals|contains) .+)$"
+        }
+      }
     },
     "FileChangeAction": {
       "enum": ["created", "modified", "deleted"]
@@ -136,9 +203,13 @@
           "$ref": "#/$defs/NullableString"
         },
         "name": { "type": "string", "minLength": 1 },
+        "element_ref": {
+          "description": "The building block, service or context this deliverable changes, named with that element's own identifier. Optional string.",
+          "$ref": "#/$defs/NullableString"
+        },
         "why_needed": { "$ref": "#/$defs/NullableString" },
         "depends_on": {
-          "description": "Deliverables on the same work item that must exist first: the product flow.",
+          "description": "Deliverables that must exist first (on the same work item, or across epics when using backlog-scoped IDs): the product flow.",
           "type": "array",
           "items": { "$ref": "#/$defs/DeliverableId" }
         },
@@ -179,6 +250,38 @@
           "description": "Deliverable ids this task contributes to.",
           "type": "array",
           "items": { "type": "string" }
+        },
+        "capability_tier": {
+          "description": "The tier that does this task. Optional: a task without one is untiered.",
+          "$ref": "#/$defs/CapabilityTier"
+        },
+        "escalated_to": {
+          "description": "With status escalated: the tier the task was handed up to.",
+          "anyOf": [{ "$ref": "#/$defs/CapabilityTier" }, { "type": "null" }]
+        },
+        "reads": {
+          "description": "Paths or globs the task reads. Required at low tier.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "writes": {
+          "description": "The only paths the task may change. Required at low tier.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "steps": {
+          "description": "Numbered steps with no judgement in them. Required at low tier.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "stop_if": {
+          "description": "Conditions on which the worker stops and escalates rather than guess.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "done_when": {
+          "description": "The check, or checks, that say the task is done. All must hold. Required at low tier.",
+          "anyOf": [{ "$ref": "#/$defs/DoneWhen" }, { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/DoneWhen" } }]
         }
       }
     },
@@ -198,6 +301,49 @@
         "depends_on": { "type": "array", "items": { "$ref": "#/$defs/ActivityId" } },
         "completed_by": { "$ref": "#/$defs/NullableString" },
         "completed_at": { "$ref": "#/$defs/Timestamp" },
+        "issue": {
+          "description": "With coordination through GitHub: the activity's sub-issue URL.",
+          "$ref": "#/$defs/NullableString"
+        },
+        "pr": {
+          "description": "With coordination through GitHub: the activity's pull request URL. Its claim branch is always wi/<activity id>.",
+          "$ref": "#/$defs/NullableString"
+        },
+        "capability": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The capability, CAP-NNN, this activity carries. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "anyOf": [{ "$ref": "#/$defs/CapabilityId" }, { "type": "null" }]
+        },
+        "architecture_building_block": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The architecture building block, ABB-NNN, this activity carries. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "anyOf": [{ "$ref": "#/$defs/ArchitectureBuildingBlockId" }, { "type": "null" }]
+        },
+        "solution_building_block": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The solution building block, SBB-NNN, this activity carries. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "anyOf": [{ "$ref": "#/$defs/SolutionBuildingBlockId" }, { "type": "null" }]
+        },
+        "enforcement_control_ids": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The control ids, C-NNN, of the enforcement point this activity builds. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "type": "array",
+          "items": { "$ref": "#/$defs/ControlId" }
+        },
+        "control_ids": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The control ids, C-NNN, this activity changes. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "type": "array",
+          "items": { "$ref": "#/$defs/ControlId" }
+        },
+        "capability_tier": {
+          "description": "The tier the activity waits for next. It moves down when a pass hands the activity down, and up when it is escalated. Optional.",
+          "$ref": "#/$defs/CapabilityTier"
+        },
+        "escalated_to": {
+          "description": "With status escalated: the tier the activity was handed up to.",
+          "anyOf": [{ "$ref": "#/$defs/CapabilityTier" }, { "type": "null" }]
+        },
         "tasks": { "type": "array", "items": { "$ref": "#/$defs/Task" } }
       }
     },
@@ -215,20 +361,68 @@
         "resolution": { "$ref": "#/$defs/NullableString" }
       }
     },
+    "Escalation": {
+      "description": "Work handed up a tier because it needs more judgement than the tier holding it. The worker raises it as soon as it sees the need, rather than guess.",
+      "type": "object",
+      "required": ["id", "activity_id", "from_tier", "to_tier", "question"],
+      "properties": {
+        "id": { "$ref": "#/$defs/EscalationId" },
+        "activity_id": { "$ref": "#/$defs/ActivityId" },
+        "task_id": { "anyOf": [{ "$ref": "#/$defs/TaskId" }, { "type": "null" }] },
+        "from_tier": { "$ref": "#/$defs/CapabilityTier" },
+        "to_tier": { "$ref": "#/$defs/CapabilityTier" },
+        "trigger": { "enum": ["judgement", "missing_input", "check_failed", "out_of_scope", "conflict"] },
+        "question": { "description": "What the higher tier must decide.", "type": "string", "minLength": 1 },
+        "raised_at": { "$ref": "#/$defs/Timestamp" },
+        "raised_by": { "$ref": "#/$defs/NullableString" },
+        "resolved_at": { "$ref": "#/$defs/Timestamp" },
+        "resolved_by": { "$ref": "#/$defs/NullableString" },
+        "resolution": {
+          "description": "respecified: written down again for the lower tier. done_at_tier: done by the higher tier. escalated: handed up again.",
+          "anyOf": [{ "enum": ["respecified", "done_at_tier", "escalated"] }, { "type": "null" }]
+        }
+      }
+    },
     "WorkItemArtifacts": {
       "description": "The supporting documents around a work item, by path relative to its folder.",
       "type": "object",
       "properties": {
         "scope": { "$ref": "#/$defs/NullableString" },
         "plan": { "$ref": "#/$defs/NullableString" },
-        "scope_ai": { "$ref": "#/$defs/NullableString" },
+        "discovery": {
+          "description": "Distilled findings from inputs/ and workspace/web discovery (schema_version 4+; replaces legacy research).",
+          "$ref": "#/$defs/NullableString"
+        },
+        "inputs": {
+          "description": "Optional folder holding raw external files dropped in for intake/discovery, e.g. ./inputs/.",
+          "$ref": "#/$defs/NullableString"
+        },
+        "history": {
+          "description": "Optional archive of compacted completed activities for long-lived ongoing work items, e.g. ./history.yaml.",
+          "$ref": "#/$defs/NullableString"
+        },
+        "scope_ai": {
+          "description": "Legacy pre-v4 agent scope addendum; folded into scope.md from schema_version 4.",
+          "$ref": "#/$defs/NullableString"
+        },
         "changes": { "$ref": "#/$defs/NullableString" },
-        "research": { "$ref": "#/$defs/NullableString" },
+        "research": {
+          "description": "Legacy pre-v4 name for discovery.md.",
+          "$ref": "#/$defs/NullableString"
+        },
         "decisions": { "$ref": "#/$defs/NullableString" },
         "notes": { "$ref": "#/$defs/NullableString" },
         "jira": { "$ref": "#/$defs/NullableString" },
         "branch": { "$ref": "#/$defs/NullableString" },
         "pr": { "$ref": "#/$defs/NullableString" },
+        "issue": {
+          "description": "With coordination through GitHub: the work item's tracking issue URL.",
+          "$ref": "#/$defs/NullableString"
+        },
+        "base": {
+          "description": "With coordination through GitHub: the branch activity pull requests merge into. Null means the workspace's base_branch.",
+          "$ref": "#/$defs/NullableString"
+        },
         "diagrams": { "type": "array", "items": { "type": "string" } },
         "deliverables": {
           "description": "Schema versions 1 and 2 only.",
@@ -243,7 +437,7 @@
       "required": ["work_item_id", "title", "status"],
       "properties": {
         "schema_version": {
-          "description": "1: no actor. 2: the actor model. 3: work_item_level and product-based deliverables.",
+          "description": "1: no actor. 2: actor model. 3: work_item_level and product-based deliverables. 4: single living scope.md, inputs/, discovery.md, optional plan.md, ongoing epics and idle status.",
           "type": "integer",
           "minimum": 1
         },
@@ -259,6 +453,10 @@
         "type": { "$ref": "#/$defs/WorkType" },
         "status": { "$ref": "#/$defs/WorkItemStatus" },
         "work_item_level": { "$ref": "#/$defs/WorkItemLevel" },
+        "ongoing": {
+          "description": "True for an ongoing epic with a beginning and no fixed end; rests in idle between increments rather than closing at done.",
+          "type": "boolean"
+        },
         "parent_work_item_id": {
           "description": "For an epic, the workstream it belongs to. A workstream never sets it.",
           "anyOf": [{ "$ref": "#/$defs/WorkItemId" }, { "type": "null" }]
@@ -273,6 +471,28 @@
           "type": "array",
           "items": { "type": "string" }
         },
+        "platform": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: An epic may record its platform as PL-NNN, for reporting. Optional. Work items are otherwise unchanged. A catalogue need not exist.",
+          "deprecated": true,
+          "anyOf": [{ "$ref": "#/$defs/PlatformId" }, { "type": "null" }]
+        },
+        "context_ids": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The short ids of the bounded contexts this epic's flows change. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "type": "array",
+          "items": { "$ref": "#/$defs/ShortId" }
+        },
+        "changes_published_language": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: True when this epic changes a language another team has published. Optional.",
+          "deprecated": true,
+          "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+        },
+        "evidence_control_ids": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The control ids, C-NNN, this epic must evidence. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "type": "array",
+          "items": { "$ref": "#/$defs/ControlId" }
+        },
         "created": { "$ref": "#/$defs/Timestamp" },
         "updated": { "$ref": "#/$defs/Timestamp" },
         "deliverables": {
@@ -282,6 +502,7 @@
         },
         "activities": { "type": "array", "items": { "$ref": "#/$defs/Activity" } },
         "blockers": { "type": "array", "items": { "$ref": "#/$defs/Blocker" } },
+        "escalations": { "type": "array", "items": { "$ref": "#/$defs/Escalation" } },
         "artifacts": { "$ref": "#/$defs/WorkItemArtifacts" }
       },
       "if": {
@@ -320,6 +541,14 @@
       "properties": {
         "initiative_id": { "$ref": "#/$defs/InitiativeId" },
         "title": { "type": "string", "minLength": 1 },
+        "vision": {
+          "description": "The future state this initiative is working towards. Optional.",
+          "$ref": "#/$defs/NullableString"
+        },
+        "priority": {
+          "description": "Where this initiative stands against other work, in the organisation's own words. Optional.",
+          "$ref": "#/$defs/NullableString"
+        },
         "status": { "$ref": "#/$defs/InitiativeStatus" },
         "owner": { "$ref": "#/$defs/NullableString" },
         "created": { "$ref": "#/$defs/Timestamp" },
@@ -348,6 +577,10 @@
         "baseline": {},
         "target": {},
         "current": {},
+        "measure_ref": {
+          "$ref": "#/$defs/NullableString",
+          "description": "The id of the outcome measure this key result reads, in the system that owns the measures (for example an architecture continuum outcome measure, OC-NNN-Mn). When set, baseline, target and current come from that measure, and the key result adds the period and the owner."
+        },
         "milestone_ids": { "type": "array", "items": { "type": "string" } }
       }
     },
@@ -363,6 +596,43 @@
         "status": { "$ref": "#/$defs/ObjectiveStatus" },
         "key_results": { "type": "array", "items": { "$ref": "#/$defs/KeyResult" } },
         "advanced_by_work_item_ids": { "type": "array", "items": { "type": "string" } },
+        "notes": { "$ref": "#/$defs/Notes" }
+      }
+    },
+    "Cadence": {
+      "description": "An optional time-box, SP-NNN, such as a sprint. It carries a goal. The fields added here stay optional, and a catalogue need not exist.",
+      "type": "object",
+      "required": ["cadence_id"],
+      "properties": {
+        "cadence_id": { "$ref": "#/$defs/CadenceId" },
+        "kind": {
+          "description": "The shape of the time-box.",
+          "enum": ["week", "sprint", "iteration", "pi"]
+        },
+        "start": { "$ref": "#/$defs/NullableString" },
+        "end": { "$ref": "#/$defs/NullableString" },
+        "goal": { "type": "string" },
+        "measure_ids": {
+          "description": "Outcome measure ids, OC-NNN-Mn, this cadence's goal may cite. Optional. A catalogue need not exist.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/OutcomeMeasureId" }
+        },
+        "advances_kr_ids": { "type": "array", "items": { "type": "string" } },
+        "pulls_activity_ids": { "type": "array", "items": { "type": "string" } },
+        "evidence_due": {
+          "description": "Deprecated in work-ontology 1.4.0, to be removed in 2.0.0: an architecture field, which a framework above this one defines. A workspace that records it composes that framework's profile, which keeps the field's name and form. Was: The evidence due this cadence, as control ids, C-NNN. Optional. A catalogue need not exist.",
+          "deprecated": true,
+          "type": "array",
+          "items": { "$ref": "#/$defs/ControlId" }
+        },
+        "capacity_held_back": {
+          "description": "Capacity held back this cadence, in the organisation's own words. Optional. A budget check belongs in delivery-planning.",
+          "$ref": "#/$defs/NullableString"
+        },
+        "status": { "enum": ["planned", "active", "done"] },
+        "outcome": {
+          "anyOf": [{ "enum": ["achieved", "partial", "no"] }, { "type": "null" }]
+        },
         "notes": { "$ref": "#/$defs/Notes" }
       }
     }

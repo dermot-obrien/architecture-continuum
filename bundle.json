@@ -38,12 +38,12 @@
     }
   ],
   "ontology": {
-    "id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@2.0.0",
+    "id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@3.0.0",
     "path": "ontology/architecture.schema.json",
     "extends": [
       {
-        "purl": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology",
-        "range": "^1.0.0"
+        "purl": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology",
+        "range": "^1.7.0"
       }
     ]
   }
