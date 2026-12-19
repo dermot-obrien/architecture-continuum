@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.7.0",
+  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.7.1",
   "title": "Delivery ontology",
   "description": "The delivery layer of the layered ontology in DD-11 of AI-Assisted Work: epics and stories as profiles of the work layer's WorkItem and Activity, the typed and sized deliverable, the quarterly work plan, the capability increment and its steps on the workspace's ladder (the stage grid), capacity, resourcing and teams, deliverable types, products and feature requests, as the quarter-planning skill reads them (skills/quarter-planning/references/data-contract.md). It builds on the work layer, pkg:generic/dermot-obrien/ai-assisted-work/work-ontology, by $ref and allOf and redefines nothing in it. A product, registered so consumers can use it and raise feature requests against it, belongs here; what a work item produces is the work layer's Deliverable. Rows of a CSV register are described with every value as it may be read: text, or a number where the column is numeric. This layer names nothing of a framework above it: a lane, a stage, a platform and an element are referred to by id in the workspace's own form, and a framework above this one, such as an architecture profile, types them by extending these definitions. A layer above this one reaches the work layer only through it: WorkItem, Activity, Deliverable and Initiative are passed on here unchanged.",
-  "$comment": "Additive: the programme, milestone, gate, commitment and slip types DD-11 places in this layer are still defined in AI-Assisted Architecture's base ontology, and move here with its next major version.",
+  "$comment": "Additive: the programme, milestone, gate, commitment and slip types DD-11 places in this layer are still defined in a higher layer's base ontology, and move here when that ontology next takes a major version.",
   "$defs": {
     "Approval": {
       "description": "An approval stage. The stages are the workspace's approvalStages, least advanced first; the default is draft, sized, validated, approved, and the last is commitment.",
