@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "landscape.schema.json",
   "title": "Platform Landscape Artefact (v1.1.0)",
-  "description": "The whole set of platforms an enterprise runs, arranged in layers so that a platform consumes only the platforms in the layers below it, and only through their contracts. Records the layers, the platforms each holds and the dependencies between platforms.",
+  "description": "Deprecated: an enterprise and its ordered bands take the landscape's place, and platform dependencies are read from the context map (docs/structuring-ontology.md). Still read, so existing landscapes stay valid. The whole set of platforms an enterprise runs, arranged in layers so that a platform consumes only the platforms in the layers below it, and only through their contracts. Records the layers, the platforms each holds and the dependencies between platforms.",
   "type": "object",
 
   "allOf": [

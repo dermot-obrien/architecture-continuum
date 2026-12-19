@@ -10,7 +10,7 @@ It uses the stage flow's bindings. Resolve them and use only the paths printed:
 python <skills>/architecture/bin/stage.py --doctor
 ```
 
-It reads `patternDir`, `abbDir`, `sbbDir`, `contextDir` and `platformDir`. The platform landscape (`kind: landscape`, `LS-NNN`) is read from `platformDir` too. An unbound directory is read as empty, and what it costs shows as a warning: with no `contextDir` or `platformDir`, a dependency has no platform or layer.
+It reads `patternDir`, `abbDir`, `sbbDir`, `contextDir` and `platformDir`. The platform landscape (`kind: landscape`, `LS-NNN`) is read from `platformDir` too. The landscape is deprecated in favour of an enterprise and its bands, with platform dependencies read from the context map ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)); this flow still reads a landscape and a platform's `layer`, and does not yet read `band` and `order`. An unbound directory is read as empty, and what it costs shows as a warning: with no `contextDir` or `platformDir`, a dependency has no platform or layer.
 
 ## Derive
 

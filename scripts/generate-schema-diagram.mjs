@@ -194,11 +194,26 @@ for (const line of LINES) for (const f of line.fields) {
   if (drawn.has(f)) problems.push(`${f} is drawn twice`);
   drawn.set(f, line);
 }
+// The structuring kinds and their links are drawn in docs/structuring-ontology.drawio, the page
+// that leads the continuum, rather than here: each is named by its cell there, and the cell must exist.
+const STRUCTURING_SRC = path.join(ROOT, 'docs', 'structuring-ontology.drawio');
+const STRUCTURING = {
+  kinds: { enterprise: 'enterprise', band: 'band', 'organisation-unit': 'orgunit' },
+  fields: {
+    'enterprise.bands': 'e-has-bands', 'band.part_of': 'e-has-bands', 'organisation-unit.part_of': 'e-ou-part-of',
+    'organisation-unit.platforms': 'e-groups', 'platform.band': 'e-holds',
+  },
+};
+const structuringCells = new Set([...fs.readFileSync(STRUCTURING_SRC, 'utf8').matchAll(/<mxCell\b[^>]*?\bid="([^"]*)"/g)].map((m) => m[1]));
+for (const [k, c] of [...Object.entries(STRUCTURING.kinds), ...Object.entries(STRUCTURING.fields)]) {
+  if (!structuringCells.has(c)) problems.push(`${k} is said to be drawn as ${c} in docs/structuring-ontology.drawio, which has no such cell`);
+}
+for (const f of Object.keys(STRUCTURING.fields)) if (!fields.has(f)) problems.push(`${f} is listed as drawn in the structuring ontology, but no schema has it`);
 for (const f of Object.keys(IN_A_BOX)) if (!fields.has(f)) problems.push(`${f} is listed as drawn in a box, but no schema has it`);
-for (const f of fields.keys()) if (!drawn.has(f) && !IN_A_BOX[f]) problems.push(`${f} has no line: add one to LINES or list it in IN_A_BOX`);
+for (const f of fields.keys()) if (!drawn.has(f) && !IN_A_BOX[f] && !STRUCTURING.fields[f]) problems.push(`${f} has no line: add one to LINES, list it in IN_A_BOX or in STRUCTURING`);
 // Placeholder kinds with no relationship fields yet, so nothing to draw.
 const NO_BOX = { view: 'placeholder', event: 'placeholder', candidate: 'not an artefact: a possible pattern, noted until it is promoted' };
-for (const k of KINDS) if (!NO_BOX[k] && !Object.values(BOXES).some((b) => b.kind === k)) problems.push(`kind ${k} has no box`);
+for (const k of KINDS) if (!NO_BOX[k] && !STRUCTURING.kinds[k] && !Object.values(BOXES).some((b) => b.kind === k)) problems.push(`kind ${k} has no box`);
 
 const edges = [...fs.readFileSync(CONTINUUM, 'utf8').matchAll(/<mxCell\b[^>]*?\bedge="1"[^>]*>/g)].map((m) => {
   const a = (n) => (new RegExp(`\\b${n}="([^"]*)"`).exec(m[0]) || [])[1];
@@ -315,6 +330,8 @@ const tables = [
   ...[...new Set(kindRows)],
   '',
   `Not drawn: ${Object.keys(NO_BOX).filter((k) => NO_BOX[k] === 'placeholder').map((k) => `\`${k}\``).join(' and ')}, placeholders with no relationship fields yet${Object.entries(NO_BOX).filter(([, v]) => v !== 'placeholder').map(([k, v]) => `; \`${k}\`, ${v}`).join('')}. Two fields name artefacts of any kind and are not drawn as lines: ${Object.entries(IN_A_BOX).filter(([, v]) => v === 'any kind').map(([f]) => `\`${f}\``).join(' and ')}.`,
+  '',
+  `The structuring kinds, ${Object.keys(STRUCTURING.kinds).map((k) => `\`${k}\``).join(', ')}, and their fields, ${Object.keys(STRUCTURING.fields).map((f) => `\`${f}\``).join(', ')}, are drawn in [the structuring ontology](structuring-ontology.md), which leads the continuum, and are checked against its draw.io source rather than drawn here.`,
   '',
   '## The lines',
   '',
