@@ -93,7 +93,8 @@
           "uniqueItems": true,
           "default": ["iam", "observability", "governance"]
         },
-        "cross_cutting": { "type": "boolean", "default": false }
+        "cross_cutting": { "type": "boolean", "default": false },
+        "layer": { "type": "string", "minLength": 1, "description": "The layer of its platform this block sits in, by the name the platform's layers give it. A block uses only blocks in lower layers of its platform." }
       },
       "required": ["category", "part_of", "realises_capabilities", "domains"],
       "anyOf": [{ "required": ["ports"] }, { "required": ["interfaces"] }]

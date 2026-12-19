@@ -14,8 +14,11 @@
 
         "strategic_owner": { "type": "string", "minLength": 1 },
 
-        "landscape": { "$ref": "envelope.schema.json#/$defs/landscapeId", "description": "The platform landscape the platform belongs to." },
-        "layer":     { "$ref": "envelope.schema.json#/$defs/layerId", "description": "The landscape layer that holds the platform, as declared in the landscape's layers. A platform consumes only platforms in lower layers, through their contracts." },
+        "band":      { "$ref": "envelope.schema.json#/$defs/bandId", "description": "The band that holds the platform. A platform depends only on platforms in its own band or a lower one, through their contracts; dependencies are read from the context map." },
+        "order":     { "type": "integer", "minimum": 0, "description": "The platform's place within its band, 0 first." },
+        "layers":    { "type": "array", "description": "The layers inside this platform, bottom first, such as infrastructure, data, domain, application and experience. Names are the platform's own; an ABB names the layer it sits in.", "items": { "type": "object", "required": ["name"], "additionalProperties": false, "properties": { "name": { "type": "string", "minLength": 1 }, "order": { "type": "integer", "minimum": 0 }, "description": { "type": "string" } } } },
+        "landscape": { "$ref": "envelope.schema.json#/$defs/landscapeId", "deprecated": true, "description": "Deprecated: use band. The platform landscape the platform belongs to." },
+        "layer":     { "$ref": "envelope.schema.json#/$defs/layerId", "deprecated": true, "description": "Deprecated: use band and order. The landscape layer that holds the platform, as declared in the landscape's layers." },
 
         "owns_outcomes":              { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
         "provides_capabilities":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "uniqueItems": true, "minItems": 1 },

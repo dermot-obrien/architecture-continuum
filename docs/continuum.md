@@ -28,6 +28,8 @@ Each level below gives the definition the bundle adopts, the practice it is take
 
 ### Platform landscape
 
+The platform landscape is deprecated. In [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md) an enterprise (`EN-NNN`) holds ordered bands (`BD-NNN`), a platform names its `band` and its `order` within it, optional organisation units (`OU-NNN`) group platforms for management, and platform dependencies are read from the context map. The schemas carry those kinds; `landscape`, a platform's `landscape` and `layer`, and `LY-n` are still read, so existing repositories stay valid. The rest of this section describes the landscape as it was.
+
 The landscape is the whole set of platforms an enterprise runs, arranged in layers so that a platform consumes only the platforms in the layers below it, and only through their contracts. It answers: what platforms exist, and which depends on which.
 
 In practice this is TOGAF's Enterprise Continuum applied to an organisation's own estate, and the platform-of-platforms shape that platform engineering describes: higher platforms are customers of lower ones, consumption is self-service and contract-mediated, and a platform with no consumers is retired rather than maintained. The layering the author uses puts foundation and infrastructure at the bottom, shared services above it, data and domain platforms above those, and products and experiences at the top. The same shape, with a layer holding platforms and a platform holding building blocks, connections and waves, is what the author's enterprise landscape model records for enterprise-scale work.

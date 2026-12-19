@@ -50,6 +50,8 @@ The layout (where each box sits and how each line is routed) is declared in the 
 
 Not drawn: `view` and `event`, placeholders with no relationship fields yet; `candidate`, not an artefact: a possible pattern, noted until it is promoted. Two fields name artefacts of any kind and are not drawn as lines: `decision-record.affects_artefacts` and `technical-debt.affects`.
 
+The structuring kinds, `enterprise`, `band`, `organisation-unit`, and their fields, `enterprise.bands`, `band.part_of`, `organisation-unit.part_of`, `organisation-unit.platforms`, `platform.band`, are drawn in [the structuring ontology](structuring-ontology.md), which leads the continuum, and are checked against its draw.io source rather than drawn here.
+
 ## The lines
 
 Each line, read from subject to object as the continuum reads it, with every field it stands for and whether the continuum picture draws it.

@@ -80,13 +80,16 @@
         "landscape",
         "feature",
         "store",
-        "candidate"
+        "candidate",
+        "enterprise",
+        "band",
+        "organisation-unit"
       ]
     },
     "anyId": {
-      "description": "Any valid artefact ID. Per-kind ID patterns: OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
+      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
       "type": "string",
-      "pattern": "^(OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "platformId": {
       "type": "string",
@@ -104,15 +107,30 @@
       "type": "string",
       "pattern": "^UC-\\d{3}$"
     },
+    "enterpriseId": {
+      "type": "string",
+      "pattern": "^EN-\\d{3}$",
+      "description": "An enterprise: EN-NNN, one business, which holds the bands."
+    },
+    "bandId": {
+      "type": "string",
+      "pattern": "^BD-\\d{3}$",
+      "description": "A band: BD-NNN, a stratum of an enterprise's platforms, ordered from 0 at the bottom."
+    },
+    "organisationUnitId": {
+      "type": "string",
+      "pattern": "^OU-\\d{3}$",
+      "description": "An organisation unit: OU-NNN, a redrawable grouping of platforms for management."
+    },
     "landscapeId": {
       "type": "string",
       "pattern": "^LS-\\d{3}$",
-      "description": "A platform landscape: LS-NNN, the layers of platforms an enterprise runs and the dependencies between them."
+      "description": "Deprecated: an enterprise (EN-NNN) and its bands (BD-NNN) take the landscape's place, and platform dependencies are read from the context map. A platform landscape: LS-NNN, the layers of platforms an enterprise runs and the dependencies between them."
     },
     "layerId": {
       "type": "string",
       "pattern": "^LY-\\d+$",
-      "description": "A layer of a platform landscape: LY-0 at the bottom, numbered upwards. The prefix is LY so a layer is not read as a capability level L1, L2 or L3. Declared on the landscape, not a kind of its own."
+      "description": "Deprecated with the landscape: a band (BD-NNN) takes its place. A layer of a platform landscape: LY-0 at the bottom, numbered upwards. The prefix is LY so a layer is not read as a capability level L1, L2 or L3. Declared on the landscape, not a kind of its own."
     },
     "valueStreamId": {
       "type": "string",
