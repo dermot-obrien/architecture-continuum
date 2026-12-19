@@ -1,0 +1,1402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.7.0",
+  "title": "Delivery ontology",
+  "description": "The delivery layer of the layered ontology in DD-11 of AI-Assisted Work: epics and stories as profiles of the work layer's WorkItem and Activity, the typed and sized deliverable, the quarterly work plan, the capability increment and its steps on the workspace's ladder (the stage grid), capacity, resourcing and teams, deliverable types, products and feature requests, as the quarter-planning skill reads them (skills/quarter-planning/references/data-contract.md). It builds on the work layer, pkg:generic/dermot-obrien/ai-assisted-work/work-ontology, by $ref and allOf and redefines nothing in it. A product, registered so consumers can use it and raise feature requests against it, belongs here; what a work item produces is the work layer's Deliverable. Rows of a CSV register are described with every value as it may be read: text, or a number where the column is numeric. This layer names nothing of a framework above it: a lane, a stage, a platform and an element are referred to by id in the workspace's own form, and a framework above this one, such as an architecture profile, types them by extending these definitions. A layer above this one reaches the work layer only through it: WorkItem, Activity, Deliverable and Initiative are passed on here unchanged.",
+  "$comment": "Additive: the programme, milestone, gate, commitment and slip types DD-11 places in this layer are still defined in AI-Assisted Architecture's base ontology, and move here with its next major version.",
+  "$defs": {
+    "Approval": {
+      "description": "An approval stage. The stages are the workspace's approvalStages, least advanced first; the default is draft, sized, validated, approved, and the last is commitment.",
+      "type": "string",
+      "minLength": 1
+    },
+    "Stage": {
+      "description": "A stage of the workspace's ladder, such as R2: one step a lane climbs, least defined first. A framework above this layer may give the ladder its meaning. Called a rung before 1.1.0.",
+      "type": "string",
+      "minLength": 1
+    },
+    "Rung": {
+      "description": "Deprecated: the old name of Stage. Read, never written.",
+      "deprecated": true,
+      "$ref": "#/$defs/Stage"
+    },
+    "Points": {
+      "description": "Story points, unrounded.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "NumberLike": {
+      "description": "A number, or its text as a CSV cell holds it.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        }
+      ]
+    },
+    "Flow": {
+      "description": "The movement an epic commits to for one flow of its lane, from one stage to another.",
+      "type": "object",
+      "required": [
+        "flow"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "stage_from",
+            "stage_to"
+          ]
+        },
+        {
+          "required": [
+            "rung_from",
+            "rung_to"
+          ]
+        }
+      ],
+      "properties": {
+        "flow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage_from": {
+          "$ref": "#/$defs/Stage"
+        },
+        "stage_to": {
+          "$ref": "#/$defs/Stage"
+        },
+        "stage_reached": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rung_from": {
+          "deprecated": true,
+          "$ref": "#/$defs/Stage"
+        },
+        "rung_to": {
+          "deprecated": true,
+          "$ref": "#/$defs/Stage"
+        },
+        "rung_reached": {
+          "deprecated": true,
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "EpicPlanning": {
+      "description": "The planning fields an epic carries, whichever store holds it.",
+      "type": "object",
+      "properties": {
+        "budget_points": {
+          "description": "Capacity the epic may spend, derived from the quarter's resourcing. Set by planning, never estimated.",
+          "$ref": "#/$defs/Points"
+        },
+        "planned_points": {
+          "description": "The sum of its deliverables' sizes. Compared with the budget, never reconciled to it.",
+          "$ref": "#/$defs/Points"
+        },
+        "lane": {
+          "description": "What the epic advances: the lane it plans in, one per epic, usually a capability. When the epic cites use cases and those use cases name lanes, the lanes can be read from that mapping instead. The mapping is not copied here, and when it is absent this lane stays as recorded.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "platform": {
+          "description": "A reference to the platform this epic names, when it names one, in the workspace's own form. Optional. A framework above this layer may constrain the form.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "use_case_ids": {
+          "description": "Use cases this epic cites. Optional. Lanes are read from those use cases when the use cases are present and name lanes. The use-case mapping is not stored here.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Flow"
+          }
+        },
+        "home": {
+          "description": "The epic's hand-written folder, by name, under the epicsDir binding.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "site_route": {
+          "description": "The route of the epic's own page on the published site, relative to its root.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval": {
+          "$ref": "#/$defs/Approval"
+        },
+        "external_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/ExternalReference"
+          }
+        }
+      }
+    },
+    "SizedDeliverable": {
+      "description": "A work item's deliverable, typed from the deliverable register and sized in points. Extends the work layer's Deliverable.",
+      "allOf": [
+        {
+          "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Deliverable"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "points": {
+              "description": "Overrides the type's base points. Omitted means the register's base_story_points.",
+              "$ref": "#/$defs/Points"
+            },
+            "points_override_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "actual_points": {
+              "description": "What it took, recorded at quarter close to recalibrate the register.",
+              "$ref": "#/$defs/Points"
+            },
+            "approval": {
+              "$ref": "#/$defs/Approval"
+            },
+            "stage": {
+              "description": "The one stage this deliverable is for. A type can be produced at many stages; a planned deliverable names the one it moves its lane towards. Omitted, its type's stage is used when the type has only one. This places it in a cell of the stage grid.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Stage"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "stage_reason": {
+              "description": "Why it is for this stage, where that is a judgement worth recording.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "WorkItem": {
+      "description": "The work layer's WorkItem, passed on unchanged, so a layer above this one reaches the work layer only through this one. Use Epic for an epic with its planning fields.",
+      "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem"
+    },
+    "Activity": {
+      "description": "The work layer's Activity, passed on unchanged for the layers above this one. Use Story for an epic's activity with its story fields.",
+      "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Activity"
+    },
+    "Deliverable": {
+      "description": "The work layer's Deliverable, passed on unchanged for the layers above this one. Use SizedDeliverable for a typed and sized one.",
+      "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Deliverable"
+    },
+    "Initiative": {
+      "description": "The work layer's Initiative, passed on unchanged for the layers above this one.",
+      "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Initiative"
+    },
+    "Epic": {
+      "description": "An epic in a work-item folder's progress.yaml: a WorkItem whose work_item_level is epic, with the planning fields added. planning_period is the label of the quarter its current slice is committed to; an epic may span quarters, one committed slice per quarter.",
+      "allOf": [
+        {
+          "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem"
+        },
+        {
+          "$ref": "#/$defs/EpicPlanning"
+        },
+        {
+          "type": "object",
+          "required": [
+            "work_item_level"
+          ],
+          "properties": {
+            "work_item_level": {
+              "const": "epic"
+            },
+            "deliverables": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SizedDeliverable"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Story"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Story": {
+      "description": "A story: an Activity of an epic, with the route of its page and the feature requests it builds part of.",
+      "allOf": [
+        {
+          "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Activity"
+        },
+        {
+          "$ref": "#/$defs/StoryFields"
+        }
+      ]
+    },
+    "StoryFields": {
+      "type": "object",
+      "properties": {
+        "site_route": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "request_ids": {
+          "description": "The feature requests this story builds part of. A request is assigned to its epic in the request register; stories cite it here, separately.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "RegisteredDeliverable": {
+      "description": "A deliverable of an epic record in work_item.yaml: the work layer's Deliverable, typed by deliverable_id and owned by a stakeholder.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/SizedDeliverable"
+        },
+        {
+          "type": "object",
+          "required": [
+            "deliverable_id"
+          ],
+          "properties": {
+            "deliverable_id": {
+              "description": "The deliverable type, an id in the deliverable register.",
+              "type": "string",
+              "minLength": 1
+            },
+            "owner_stakeholder_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "EpicRecord": {
+      "description": "An epic as the planning model's work_item.yaml holds it, under the top-level work_item list. Where the same epic is also a work-item folder, this record wins.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/EpicPlanning"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "quarter"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quarter": {
+              "description": "The quarter label it is planned in, as quarterLabel builds it.",
+              "type": "string",
+              "minLength": 1
+            },
+            "deliverables": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RegisteredDeliverable"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "StoryRecord": {
+      "description": "A story as the planning model's activity.yaml holds it, under the top-level activity list.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/StoryFields"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "work_item_id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "work_item_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "WorkPlan": {
+      "description": "A plan committing a period's work, under work_plan.yaml's top-level work_plan list.",
+      "type": "object",
+      "required": [
+        "id",
+        "plan_type",
+        "quarter",
+        "work_item_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plan_type": {
+          "type": "string",
+          "examples": [
+            "quarterly"
+          ]
+        },
+        "quarter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planned_start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "planned_end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval": {
+          "$ref": "#/$defs/Approval"
+        },
+        "work_item_ids": {
+          "description": "The epics and other work the plan commits to.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "WorkItemFile": {
+      "description": "work_item.yaml.",
+      "type": "object",
+      "required": [
+        "work_item"
+      ],
+      "properties": {
+        "work_item": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EpicRecord"
+          }
+        }
+      }
+    },
+    "ActivityFile": {
+      "description": "activity.yaml.",
+      "type": "object",
+      "required": [
+        "activity"
+      ],
+      "properties": {
+        "activity": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StoryRecord"
+          }
+        }
+      }
+    },
+    "WorkPlanFile": {
+      "description": "work_plan.yaml.",
+      "type": "object",
+      "required": [
+        "work_plan"
+      ],
+      "properties": {
+        "work_plan": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkPlan"
+          }
+        }
+      }
+    },
+    "DeliverableType": {
+      "description": "A row of the deliverable register: a kind of product an epic can name, with its base size.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "base_story_points"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "base_story_points": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "used": {
+          "type": [
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stages": {
+          "description": "Every stage this type can be produced at: a deliverable type is one to many with stages. A list, or one text with stages separated by semicolons. Empty means any stage.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Stage"
+              }
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rung": {
+          "description": "Deprecated: the one stage a type evidenced before 1.1.0. Read as stages.",
+          "deprecated": true,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "Product": {
+      "description": "A row of the product register: something registered so consumers can use it and raise feature requests against it, offered by a platform and owned by a team.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "description": "A reference to the platform that offers this product, in the workspace's own form, when one is named. Optional.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "team": {
+          "description": "The team that owns this product: a Team's id, or its name where no team is registered.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "description": "Read where there is no team.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "WsjfFactor": {
+      "description": "A WSJF factor on the scale 1, 2, 3, 5, 8, 13, 20, or empty where not yet scored.",
+      "enum": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        20,
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13",
+        "20",
+        "",
+        null
+      ]
+    },
+    "FeatureRequest": {
+      "description": "A row of the feature-request register: a request raised against one product, ranked by WSJF, and taken on by at most one epic.",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "product",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "product": {
+          "description": "The product's id in the product register.",
+          "type": "string",
+          "minLength": 1
+        },
+        "epic": {
+          "description": "The epic taking it on, empty until one does.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "One of the workspace's requestStatuses; the default is analyzing, backlog, implementing, validating, releasing, done, rejected.",
+          "type": "string",
+          "minLength": 1
+        },
+        "requested_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/WsjfFactor"
+        },
+        "time_criticality": {
+          "$ref": "#/$defs/WsjfFactor"
+        },
+        "risk_reduction": {
+          "$ref": "#/$defs/WsjfFactor"
+        },
+        "job_size": {
+          "$ref": "#/$defs/WsjfFactor"
+        }
+      }
+    },
+    "CalendarPeriod": {
+      "description": "A row of the quarter's calendar.",
+      "type": "object",
+      "required": [
+        "period_id",
+        "start",
+        "end",
+        "working_days"
+      ],
+      "properties": {
+        "period_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "working_days": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "budget_share": {
+          "description": "A sprint's share of the quarter's budget. Optional. Empty when the sprint names no share. The sprint check compares the named shares with the quarter's recorded budget, and is silent when no budget is recorded.",
+          "$ref": "#/$defs/NumberLike"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "PlanningAssumption": {
+      "description": "A row of the planning basis: one assumption, its value and the reasoning behind it.",
+      "type": "object",
+      "required": [
+        "parameter",
+        "value"
+      ],
+      "properties": {
+        "parameter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "Allocation": {
+      "description": "A row of the resourcing register: one person's share of their allocation given to one piece of work.",
+      "type": "object",
+      "required": [
+        "stakeholder_id",
+        "work_item_id",
+        "share_of_allocation_pct"
+      ],
+      "properties": {
+        "stakeholder_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allocation_pct": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "gross_capacity_points": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "leave_working_days": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "adjustment_points": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "capacity_points": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "work_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "share_of_allocation_pct": {
+          "$ref": "#/$defs/NumberLike"
+        },
+        "counts_against_enabler_capacity": {
+          "type": [
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "adjustment_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "team": {
+          "description": "The team this share is given in: a Team's id. Optional.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "Team": {
+      "description": "A team that plans, builds and runs work: the unit capacity is given to and work is owned by. Its type follows Team Topologies (Skelton and Pais, 2019). A framework above this layer links teams to what they own and operate, and reads the dependencies between teams from its own; this layer stores only the team.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "The team's type, from Team Topologies. Optional.",
+          "enum": [
+            "stream-aligned",
+            "platform",
+            "enabling",
+            "complicated-subsystem",
+            null
+          ]
+        },
+        "member_ids": {
+          "description": "The stakeholders in the team, by id. Optional; a team's capacity is read from its members' allocations.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "CapabilityIncrement": {
+      "description": "One lane's planned movement in one period: a row of the stage grid. The lane is what the workspace plans by, usually a capability, the columns are the ladder's stages, and the increment is what the period's epics in that lane will move and how far. It is planned once per lane per period and joins the means (the initiatives and epics that carry it) to the ends (the criteria that say what must become true). A framework above this layer overlays it on its own views. A plateau, what is in service at the end of a period, is read from the increments and is not stored beside them. The platforms a period touches are read the same way, from a platform named on the increment or on its work item, and are not stored as a roadmap.",
+      "type": "object",
+      "required": [
+        "id",
+        "lane",
+        "period"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lane": {
+          "description": "What the increment moves: the lane, by id or name, usually a capability. A framework above this layer may type it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "description": "The planning period's label, as epics record it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "flows": {
+          "description": "The movement committed for each flow of the lane in scope this period.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Flow"
+          }
+        },
+        "epic_ids": {
+          "description": "The epics that carry the increment.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "initiative_ids": {
+          "description": "The initiatives that carry the increment, by id. Optional. An initiative is the work layer's; the link is held here, on the increment, because the work layer names nothing above it.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "criterion_ids": {
+          "description": "What must be true for the increment to be done.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "element_ids": {
+          "description": "The other elements this increment changes, by id, beyond the lane itself. Optional. A framework above this layer says what they are.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "platform": {
+          "description": "A reference to the platform this increment names, when it names one, in the workspace's own form. Optional. A period's platforms are read from its increments and their work items, and are not stored as a roadmap.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "depends_on": {
+          "description": "Platforms or increments this increment depends on, by id. Optional. A work item's own dependency list is read from the work item, not copied here.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outcomes": {
+          "description": "What others deliver that the increment counts on, such as a capability put into service by a product team.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IncrementOutcome"
+          }
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "IncrementOutcome": {
+      "description": "Something an increment counts on that the planning team does not deliver itself, such as a build put into service by a product team, with the stage it shows the capability at.",
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "description": "Such as already delivered, or delivered this period.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product": {
+          "description": "The product it is offered as, when there is one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "IncrementStep": {
+      "description": "One cell of the stage grid: what one capability increment delivers towards one stage. Derived, never stored: its deliverables are those of the increment's epics that are for this stage. It answers 'what are we doing this period to move this capability to this stage'.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "increment",
+        "stage"
+      ],
+      "properties": {
+        "increment": {
+          "description": "The capability increment's id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        },
+        "deliverable_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IncrementOutcome"
+          }
+        }
+      }
+    },
+    "PlateauCapability": {
+      "description": "One capability on a plateau, derived from its increment for that period and never stored. The stage is the stage the increment has reached. What is in service is the lane and the increment's element_ids when the increment has put them into service, and is empty until then.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "capability",
+        "increment"
+      ],
+      "properties": {
+        "capability": {
+          "description": "The increment's lane.",
+          "type": "string",
+          "minLength": 1
+        },
+        "increment": {
+          "description": "The capability increment's id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "description": "The stage reached, when every flow of the increment names the same one. Null when the flows name more than one, in which case flows lists each.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "stage"
+            ],
+            "properties": {
+              "flow": {
+                "type": "string"
+              },
+              "stage": {
+                "$ref": "#/$defs/Stage"
+              }
+            }
+          }
+        },
+        "in_service": {
+          "description": "The lane and the increment's element_ids, when the increment has put them into service.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "Plateau": {
+      "description": "What is in service at the end of one period, read from the capability increments of that period. Derived, never stored. Each capability that has an increment in the period is listed with the stage that increment has reached, and with what that increment has put into service. The reading is in docs/references/roadmap-overlay.md.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "period"
+      ],
+      "properties": {
+        "period": {
+          "description": "The planning period's label, as the increments record it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlateauCapability"
+          }
+        }
+      }
+    },
+    "PlatformTouch": {
+      "description": "One platform touched by a period's capability increments. Derived, never stored. The increments are those that name the platform, or whose work item names it.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "platform"
+      ],
+      "properties": {
+        "platform": {
+          "description": "The platform's id, in the workspace's own form.",
+          "type": "string",
+          "minLength": 1
+        },
+        "increments": {
+          "description": "The capability increments that touch this platform in the period.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "PlatformRoadmap": {
+      "description": "The platforms touched by one period's capability increments. Derived, never stored. A period with no named platform is omitted, and the whole reading is empty when no platform is named. The reading is in docs/references/platform-roadmap.md.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "period"
+      ],
+      "properties": {
+        "period": {
+          "description": "The planning period's label, as the increments record it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlatformTouch"
+          }
+        }
+      }
+    },
+    "EpicLanes": {
+      "description": "An epic's lanes read from the use cases it cites, when those use cases name lanes. Derived, never stored. When that mapping is absent, this reading is not produced and the epic's own lane stays as recorded. The reading is in docs/references/epic-lanes.md.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "epic",
+        "lanes"
+      ],
+      "properties": {
+        "epic": {
+          "description": "The epic's id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "lanes": {
+          "description": "The lanes named by the use cases the epic cites.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "LadderStage": {
+      "description": "A row of the workspace's ladder: one stage, least defined first. Called LadderRung before 1.1.0.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        },
+        "rung": {
+          "deprecated": true,
+          "$ref": "#/$defs/Stage"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "builds": {
+          "description": "What is built to reach this stage, as a list or as one text with items separated by semicolons. Shown on the stage grid's column.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "band": {
+          "description": "The phase this stage belongs to, such as Define, Design, Build or In service. Consecutive stages in the same band and with the same mover are drawn as one band under the stage grid's columns.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "moved_by": {
+          "description": "Who moves a lane to this stage, such as architecture, delivery or run. The planning team's limit, drawn as a line on the stage grid, is the last stage it moves.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "consumable": {
+          "description": "Whether a lane at this stage can be consumed. The first consumable stage is flagged on the stage grid.",
+          "type": [
+            "string",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "stage"
+          ]
+        },
+        {
+          "required": [
+            "rung"
+          ]
+        }
+      ]
+    },
+    "LadderRung": {
+      "description": "Deprecated: the old name of LadderStage.",
+      "deprecated": true,
+      "$ref": "#/$defs/LadderStage"
+    },
+    "TeamMemberCapacity": {
+      "description": "One team member's inputs for a quarter's capacity sanity check (no derived columns).",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allocation_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "leave_days": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "QuarterCapacity": {
+      "description": "Lightweight, inputs-only quarterly capacity file (capacity.yaml, schema_version 2). Holds assumptions and team availability; all point totals are derived on the fly.",
+      "type": "object",
+      "required": [
+        "quarter",
+        "working_days",
+        "team"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quarter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "working_days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "usable_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "person_days_per_point": {
+          "type": "number",
+          "minimum": 0.01
+        },
+        "expected_absence_days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ad_hoc_reserve_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "team": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TeamMemberCapacity"
+          }
+        }
+      }
+    },
+    "BacklogDeliverable": {
+      "description": "One deliverable in a context-scoped, quarter-independent deliverables backlog (deliverables.yaml). Keeps an immortal backlog id (e.g. D001, D058) while epic_id and planning_period can move freely.",
+      "allOf": [
+        {
+          "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Deliverable"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "epic_id": {
+              "description": "Optional work item / epic currently carrying this deliverable (null while unassigned in backlog).",
+              "anyOf": [
+                {
+                  "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItemId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "planning_period": {
+              "description": "Optional quarter or increment label (e.g. Q2-FY27); null while unscheduled in the backlog.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "points": {
+              "$ref": "#/$defs/Points"
+            },
+            "approval": {
+              "$ref": "#/$defs/Approval"
+            }
+          }
+        }
+      ]
+    },
+    "DeliverablesBacklog": {
+      "description": "A persistent, quarter-independent deliverables backlog (deliverables.yaml) scoped to a delivery context such as a team, practice or programme.",
+      "type": "object",
+      "required": [
+        "deliverables"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context": {
+          "description": "The delivery context (team, squad, practice or programme) that owns this deliverables backlog.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BacklogDeliverable"
+          }
+        }
+      }
+    }
+  }
+}
