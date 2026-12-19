@@ -352,3 +352,81 @@ test("an omitted derived side is not a disagreement, and a present one that diff
     assert.ok(r.findings.some((f) => f.code === "REL-002" && f.file.endsWith("BC-001-answering/index.md") && f.message.includes("ABB-002")), r.findings.map((f) => `${f.code} ${f.message}`).join("\n"));
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
+
+test("federated proxy ABBs and SBBs validate without duplicated internals and check their master namespace", () => {
+  const { ws, root } = workspace();
+  try {
+    // Register an external catalogue namespace.
+    const nsFile = path.join(root, "registers/identifier-namespaces.csv");
+    writeFileSync(nsFile, readFileSync(nsFile, "utf8") + "ent,Enterprise Catalogue,no,https://ent.example.org/,,id/index.json,EA,Authoritative enterprise blocks\n");
+
+    // Proxy ABB: carries assumed ports and federation.authoritative, omits mandatory_subabbs and realised_by (no CAL-001).
+    const abbDir = path.join(root, "solution/abbs/ABB-002-api-gateway");
+    mkdirSync(abbDir, { recursive: true });
+    writeFileSync(path.join(abbDir, "index.md"), `---
+kind: abb
+id: ABB-002
+title: "ABB-002 API Gateway"
+${common()}category: "Integration"
+part_of: BC-001
+realises_capabilities: [CAP-001]
+domains: [application, technology]
+ports:
+  - { id: "P01", name: "API ingress", direction: "provided", type: "request", contract: "HTTPS REST" }
+federation:
+  role: proxy
+  authoritative: "ent:ABB-EII-001"
+  authoritative_name: "API Gateway"
+  owning_domain: "Enterprise Integration"
+  owning_architect: "Lead EA"
+  master_has_ports: false
+  port_alignment: assumed
+  redirect_on_publish: false
+---
+
+# ABB-002 API Gateway
+`);
+    writeFileSync(path.join(root, "solution/abbs.csv"), readFileSync(path.join(root, "solution/abbs.csv"), "utf8") + "ABB-002,API Gateway,APIGW,active,Integration,BC-001,CAP-001,,,,abbs/ABB-002-api-gateway/index.md\n");
+
+    // Proxy SBB: carries assumed ports and federation.authoritative, omits technologies and product_mapping.
+    const sbbDir = path.join(root, "solution/sbbs/SBB-002-vault");
+    mkdirSync(sbbDir, { recursive: true });
+    writeFileSync(path.join(sbbDir, "index.md"), `---
+kind: sbb
+id: SBB-002
+title: "SBB-002 HashiCorp Vault"
+${common()}realises: [ABB-002]
+ports:
+  - { id: "P01", name: "Secret read", direction: "provided", type: "query", protocol: "HTTPS", contract: "KV v2" }
+federation:
+  role: proxy
+  authoritative: "ent:SBB-AIP-002"
+  authoritative_name: "HashiCorp Vault"
+  master_has_ports: false
+  port_alignment: assumed
+  redirect_on_publish: true
+---
+
+# SBB-002 HashiCorp Vault
+`);
+    writeFileSync(path.join(root, "solution/sbbs.csv"), readFileSync(path.join(root, "solution/sbbs.csv"), "utf8") + "SBB-002,HashiCorp Vault,active,ABB-002,,,,,sbbs/SBB-002-vault/index.md\n");
+
+    let r = run(ws);
+    assert.deepEqual(r.findings.filter((f) => f.level === "error"), [], JSON.stringify(r.findings, null, 1));
+    assert.ok(!r.findings.some((f) => f.code === "CAL-001" && f.file.includes("ABB-002")), "proxy ABB does not trigger CAL-001");
+
+    // An extension keeps the full specification: role extends without technologies is an error.
+    const sbbPath = path.join(sbbDir, "index.md");
+    const proxySbb = readFileSync(sbbPath, "utf8");
+    writeFileSync(sbbPath, proxySbb.replace("role: proxy", "role: extends"));
+    r = run(ws);
+    assert.ok(r.findings.some((f) => f.level === "error" && f.file.includes("SBB-002")), JSON.stringify(r.findings.filter((f) => f.file.includes("SBB-002")), null, 1));
+    writeFileSync(sbbPath, proxySbb);
+
+    // An unregistered namespace in federation.authoritative is caught as REL-003.
+    const badPath = path.join(sbbDir, "index.md");
+    writeFileSync(badPath, readFileSync(badPath, "utf8").replace("ent:SBB-AIP-002", "nope:SBB-AIP-002"));
+    r = run(ws);
+    assert.ok(r.findings.some((f) => f.code === "REL-003" && f.file.includes("SBB-002")), JSON.stringify(r.findings, null, 1));
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
