@@ -32,7 +32,7 @@ The tool applies this rule as written:
 ```yaml
 - for_each: scenarios
   where:
-    .:
+    '.':
       matches: >-
         eras|delet|subject access|export|rectif|right to be forgotten|data
         subject
