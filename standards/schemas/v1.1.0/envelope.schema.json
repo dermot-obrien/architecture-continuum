@@ -462,7 +462,7 @@
         "authoritative": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9]{1,5}:[A-Za-z][A-Za-z0-9.-]*$",
-          "description": "W3C CURIE naming the authoritative master artefact in another catalogue (e.g. `ent:ABB-EII-001` or `ops:SBB-001`)."
+          "description": "W3C CURIE naming the authoritative master artefact in another catalogue (e.g. `ext:ABB-007` or `ops:SBB-001`)."
         },
         "authoritative_name": {
           "type": "string",

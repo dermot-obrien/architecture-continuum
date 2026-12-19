@@ -358,7 +358,7 @@ test("federated proxy ABBs and SBBs validate without duplicated internals and ch
   try {
     // Register an external catalogue namespace.
     const nsFile = path.join(root, "registers/identifier-namespaces.csv");
-    writeFileSync(nsFile, readFileSync(nsFile, "utf8") + "ent,Enterprise Catalogue,no,https://ent.example.org/,,id/index.json,EA,Authoritative enterprise blocks\n");
+    writeFileSync(nsFile, readFileSync(nsFile, "utf8") + "ext,Enterprise Catalogue,no,https://ext.example.org/,,id/index.json,EA,Authoritative enterprise blocks\n");
 
     // Proxy ABB: carries assumed ports and federation.authoritative, omits mandatory_subabbs and realised_by (no CAL-001).
     const abbDir = path.join(root, "solution/abbs/ABB-002-api-gateway");
@@ -375,7 +375,7 @@ ports:
   - { id: "P01", name: "API ingress", direction: "provided", type: "request", contract: "HTTPS REST" }
 federation:
   role: proxy
-  authoritative: "ent:ABB-EII-001"
+  authoritative: "ext:ABB-INT-001"
   authoritative_name: "API Gateway"
   owning_domain: "Enterprise Integration"
   owning_architect: "Lead EA"
@@ -400,7 +400,7 @@ ports:
   - { id: "P01", name: "Secret read", direction: "provided", type: "query", protocol: "HTTPS", contract: "KV v2" }
 federation:
   role: proxy
-  authoritative: "ent:SBB-AIP-002"
+  authoritative: "ext:SBB-SEC-002"
   authoritative_name: "HashiCorp Vault"
   master_has_ports: false
   port_alignment: assumed
@@ -425,7 +425,7 @@ federation:
 
     // An unregistered namespace in federation.authoritative is caught as REL-003.
     const badPath = path.join(sbbDir, "index.md");
-    writeFileSync(badPath, readFileSync(badPath, "utf8").replace("ent:SBB-AIP-002", "nope:SBB-AIP-002"));
+    writeFileSync(badPath, readFileSync(badPath, "utf8").replace("ext:SBB-SEC-002", "nope:SBB-SEC-002"));
     r = run(ws);
     assert.ok(r.findings.some((f) => f.code === "REL-003" && f.file.includes("SBB-002")), JSON.stringify(r.findings, null, 1));
   } finally { rmSync(ws, { recursive: true, force: true }); }
