@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.23.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.22.1...v0.23.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ontology:** build on the delivery layer, not the work layer ([#156](https://github.com/dermot-obrien/architecture-continuum/issues/156))
+
+### Added
+
+* **layering:** check the ontology chain, and redraw the bundle landscape ([#159](https://github.com/dermot-obrien/architecture-continuum/issues/159)) ([7062e6f](https://github.com/dermot-obrien/architecture-continuum/commit/7062e6f53197fda76ce83840386ad69694ffddc0))
+* **ontology:** build on the delivery layer, not the work layer ([#156](https://github.com/dermot-obrien/architecture-continuum/issues/156)) ([cf21348](https://github.com/dermot-obrien/architecture-continuum/commit/cf213482919e4749bd7b4d59734735aa79a29e18))
+* **schemas:** enterprise, band and organisation unit kinds, layers and team links ([#157](https://github.com/dermot-obrien/architecture-continuum/issues/157)) ([b1e2630](https://github.com/dermot-obrien/architecture-continuum/commit/b1e263035ea5ada173f7343f70e77130f62bec2d))
+
+
+### Documentation
+
+* add the structuring ontology, with a draw.io source and a generated picture ([#154](https://github.com/dermot-obrien/architecture-continuum/issues/154)) ([a572125](https://github.com/dermot-obrien/architecture-continuum/commit/a5721250439b045a9faeb89d95e43a141aa203d9))
+* **standards:** the Delivery Planning seam, moved from delivery-planning ([#158](https://github.com/dermot-obrien/architecture-continuum/issues/158)) ([14c5907](https://github.com/dermot-obrien/architecture-continuum/commit/14c5907ce95cd9cd011d75b696471e1971cc8319))
+
 ## [0.22.1](https://github.com/dermot-obrien/architecture-continuum/compare/v0.22.0...v0.22.1) (2026-12-19)
 
 
