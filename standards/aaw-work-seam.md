@@ -1,6 +1,6 @@
 # AAW Work Seam: decisions, interventions and planning
 
-This document defines how Architecture Continuum (formerly AI-Assisted Architecture, AAA) connects to two neighbouring bundles: the [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW) work-classification standard (`docs/concepts/work-classification.md`), which classifies and runs the work, and [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), whose `quarter-planning` and `stage-grid` skills plan a period of that work. It lets architecture artefacts, work items and plans share one vocabulary without drift. The abbreviation AAA is kept below only where an identifier or another bundle still uses it.
+This document defines how Architecture Continuum (formerly AI-Assisted Architecture, AAA) meets the work that changes architecture: the [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW) work-classification standard (`docs/concepts/work-classification.md`), which classifies and runs the work, and [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), whose `quarter-planning` and `stage-grid` skills plan a period of it. This bundle depends on Delivery Planning, which depends on AAW, and reaches AAW only through Delivery Planning; neither names anything of the continuum ([the structuring ontology](../docs/structuring-ontology.md)). This document covers the decision and intervention seams and the vocabulary; how the continuum reads Delivery Planning's lanes, stages, platforms, increments and teams is in [the Delivery Planning seam](delivery-planning-seam.md). The abbreviation AAA is kept below only where an identifier or another bundle still uses it.
 
 ## The seam in one line
 
@@ -124,15 +124,17 @@ identifiers as `advances_criterion_ids` to say which measures a piece of work mo
 
 These fields are optional. A page that omits them stays valid. The continuum does not copy them onto its own artefacts, except `delivers` on a building block, which names the increments that move that block.
 
-AI-Assisted Work, work skill 3.7.0:
+AI-Assisted Work, work skill 3.12.0:
 
 - An initiative may carry `vision` and `priority`. The vision and its priority live on the initiative. They are not a continuum artefact above the outcome.
 - A key result may carry `measure_ref`, an outcome measure identifier `OC-NNN-M<n>`. Planning cites the same identifiers as `advances_criterion_ids`.
 - A deliverable may carry `element_ref`, the building block, service or context that deliverable changes.
+- The epic and activity fields that name architecture elements (`platform`, `context_ids`, `capability`, `architecture_building_block` and the rest) are deprecated in AAW's work schema since work-ontology 1.4.0. This bundle's ontology module holds them under the same names; see [the Delivery Planning seam](delivery-planning-seam.md#what-the-continuum-types).
 
-Delivery Planning, delivery ontology 1.4.0:
+Delivery Planning, delivery ontology 1.7.0:
 
-- A capability increment may carry `element_ids`, the building blocks, services and contexts it changes beyond its lane's primary architecture building block. The knowledge graph reads a period's plateaus, and `deliveredBy` and `inPlateau`, from the increment when the graph is built. Those readings are not stored on the architecture side. The draw.io overlay is one layer per period, specified in Delivery Planning's roadmap overlay reference. This repository does not generate that layer.
+- A capability increment may carry `element_ids`, the other elements it changes, and `initiative_ids`, the initiatives that carry it. The continuum reads the elements as building blocks, deployable units and contexts beyond its lane's primary architecture building block. The knowledge graph reads a period's plateaus, and `deliveredBy` and `inPlateau`, from the increment when the graph is built. Those readings are not stored on the architecture side. The draw.io overlay is one layer per period, specified in Delivery Planning's roadmap overlay reference. This repository does not generate that layer.
+- A team, with its Team Topologies type, is Delivery Planning's. A capability's `team` and a deployable unit's `operated_by` name it.
 
 On a continuum building block, `delivers` and the Delivery table name the capability increments that move the block. Where the block has none, the table says none yet.
 
@@ -152,9 +154,10 @@ On a continuum building block, `delivers` and the Delivery table name the capabi
 | the element a deliverable changes | deliverable `element_ref` | a building block, service or context id |
 | the elements an increment changes | capability increment `element_ids` | the same ids, beyond the lane's primary architecture building block |
 | which increments move a block | | building block `delivers`, and its Delivery table |
+| who owns a capability's people, process and policy, and runs a deployable unit | Delivery Planning's team | capability `team`, service `operated_by` |
 
 The continuum owns the architecture metamodel and artefacts; AAW owns the class definitions and the
-delivery lifecycle; Delivery Planning owns the period's budget, epics and framing. The seam is `decision → DR`, `cross-cutting intervention → building
+delivery lifecycle; Delivery Planning owns the period's budget, epics, framing and teams. The seam is `decision → DR`, `cross-cutting intervention → building
 blocks`, and `deliverable type → artefact kind → definition stage`.
 
 See AAW's `docs/concepts/work-classification.md` for the full taxonomy, Delivery Planning's
