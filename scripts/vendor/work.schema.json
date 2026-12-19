@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology@1.4.0",
+  "$id": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology@1.5.0",
   "title": "Work ontology",
   "description": "The work layer of the layered ontology in DD-11: WorkItem, Activity, Task, Initiative, Deliverable, Stakeholder and the shared primitives, as they are written on disk (progress.yaml, snake_case). The source of truth for these concepts. Higher layers reference these definitions by $ref, using the module's identifier without its version (pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem), and extend them with allOf, never copy them. Objects are open, so a layer adds fields without redefining a type. A Deliverable is what a work item produces; a registered product that consumers use and raise feature requests against belongs to the delivery layer, not to this one.",
   "$comment": "packages/protocol/src/schema.ts is checked against this file by scripts/check-protocol-schema.mjs. The progress.yaml templates are tested against it by scripts/test-work-schema.mjs.",
@@ -64,9 +64,9 @@
       "pattern": "^C-[0-9]+$"
     },
     "OutcomeMeasureId": {
-      "description": "An outcome measure id, OC-NNN-Mn. A catalogue need not exist.",
+      "description": "An outcome measure id, in the form the system that owns the measures gives it. A catalogue need not exist.",
       "type": "string",
-      "pattern": "^OC-[0-9]+-M[0-9]+$"
+      "minLength": 1
     },
     "CapabilityId": {
       "description": "Deprecated with the architecture fields that use it (work-ontology 1.4.0). A capability id, CAP-NNN. A catalogue need not exist.",
@@ -204,7 +204,7 @@
         },
         "name": { "type": "string", "minLength": 1 },
         "element_ref": {
-          "description": "The building block, service or context this deliverable changes, named with that element's own identifier. Optional string.",
+          "description": "The element this deliverable changes, such as a component, service or context, named with that element's own identifier. Optional string.",
           "$ref": "#/$defs/NullableString"
         },
         "why_needed": { "$ref": "#/$defs/NullableString" },
@@ -579,7 +579,7 @@
         "current": {},
         "measure_ref": {
           "$ref": "#/$defs/NullableString",
-          "description": "The id of the outcome measure this key result reads, in the system that owns the measures (for example an architecture continuum outcome measure, OC-NNN-Mn). When set, baseline, target and current come from that measure, and the key result adds the period and the owner."
+          "description": "The id of the outcome measure this key result reads, in the system that owns the measures. When set, baseline, target and current come from that measure, and the key result adds the period and the owner."
         },
         "milestone_ids": { "type": "array", "items": { "type": "string" } }
       }
@@ -613,7 +613,7 @@
         "end": { "$ref": "#/$defs/NullableString" },
         "goal": { "type": "string" },
         "measure_ids": {
-          "description": "Outcome measure ids, OC-NNN-Mn, this cadence's goal may cite. Optional. A catalogue need not exist.",
+          "description": "Outcome measure ids this cadence's goal may cite. Optional. A catalogue need not exist.",
           "type": "array",
           "items": { "$ref": "#/$defs/OutcomeMeasureId" }
         },
@@ -626,7 +626,7 @@
           "items": { "$ref": "#/$defs/ControlId" }
         },
         "capacity_held_back": {
-          "description": "Capacity held back this cadence, in the organisation's own words. Optional. A budget check belongs in delivery-planning.",
+          "description": "Capacity held back this cadence, in the organisation's own words. Optional. A budget check belongs to a planning layer above this one.",
           "$ref": "#/$defs/NullableString"
         },
         "status": { "enum": ["planned", "active", "done"] },
