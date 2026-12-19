@@ -40,7 +40,8 @@
         "deployed_to": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/dnId" }, "uniqueItems": true },
 
         "run_by": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/productId" }, "uniqueItems": true, "description": "The products that run the service. The inverse of runs on the product." },
-        "stores": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/storeId" }, "uniqueItems": true, "description": "The stores the service owns: resources of the service, each owned by one bounded context. The inverse of owned_by on the store." }
+        "stores": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/storeId" }, "uniqueItems": true, "description": "The stores the service owns: resources of the service, each owned by one bounded context. The inverse of owned_by on the store." },
+        "operated_by": { "type": "string", "minLength": 1, "description": "The team that operates this deployable unit: runs it and resources running it. A team as Delivery Planning defines it, by id or name. Team dependencies are read from the context map between the contexts of the units each team operates." }
       },
       "required": ["realises", "part_of", "runtime_type"]
     }

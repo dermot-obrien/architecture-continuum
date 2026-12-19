@@ -27,7 +27,10 @@
         "technical-debt",
         "landscape",
         "feature",
-        "store"
+        "store",
+        "enterprise",
+        "band",
+        "organisation-unit"
       ]
     },
     "ArtefactId": {
