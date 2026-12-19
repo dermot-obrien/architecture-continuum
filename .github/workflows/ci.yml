@@ -29,8 +29,13 @@ jobs:
       - name: Validate bundle.json against the bundle schema and the skills
         run: node scripts/validate-bundle.mjs --schemas standards/ontology .
 
-      - name: The architecture ontology module builds on the work layer and the base
+      - name: The architecture ontology module builds on the delivery layer and the base
         run: node scripts/test-architecture-ontology.mjs
+
+      # The continuum extends Delivery Planning only, and the vendored lower ontologies
+      # name nothing of the continuum (docs/structuring-ontology.md).
+      - name: The ontology chain holds in this repository
+        run: node scripts/check-layering.mjs
 
       # The foundation's risk and control register is harvested from the building blocks;
       # this fails when a row drifts from its block or a page cites an id the register lacks.
@@ -209,3 +214,28 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: fsfe/reuse-action@v6
+
+  layering:
+    name: The lower bundles name nothing of the higher ones
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: dermot-obrien/delivery-planning
+          path: .layering/delivery-planning
+
+      - uses: actions/checkout@v7
+        with:
+          repository: dermot-obrien/ai-assisted-work
+          path: .layering/ai-assisted-work
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      # Fails when delivery-planning or ai-assisted-work adds a use of a higher framework's
+      # terms beyond scripts/layering-baseline.json, which says why each accepted use stays.
+      - name: Check the two lower bundles against the baseline
+        run: node scripts/check-layering.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work
