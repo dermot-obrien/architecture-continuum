@@ -4,11 +4,11 @@
 
 /**
  * Test ontology/architecture.schema.json: the base ontology's worked example still
- * validates through it, entity by entity, and its work-layer types accept a work item
- * that produces architecture artefacts and refuse what they should.
+ * validates through it, entity by entity, and its profiles of the delivery layer accept a
+ * work item, activity and increment that change architecture and refuse what they should.
  *
  * Zero dependencies: it uses scripts/validate-bundle.mjs, which resolves the work layer
- * from scripts/vendor/ and the base ontology from standards/ontology/.
+ * and the delivery layer from scripts/vendor/ and the base ontology from standards/ontology/.
  *
  * Usage: node scripts/test-architecture-ontology.mjs
  */
@@ -98,6 +98,33 @@ expect("the work layer still applies: a schema version 3 activity must name what
 x = clone();
 x.deliverables[1].state = "done";
 expect("the work layer still applies: a product state it does not know is refused", x, ARCH, false);
+
+// The architecture fields the work layer deprecated, held here as profiles of the delivery layer.
+x = clone();
+x.platform = "PL-003";
+x.context_ids = ["orders", "BC-001"];
+x.evidence_control_ids = ["C-12"];
+x.activities[1].capability = "CAP-021";
+x.activities[1].architecture_building_block = "ABB-012";
+x.activities[1].solution_building_block = "SBB-004";
+x.activities[1].deployable_unit_ids = ["identity-broker", "SV-002"];
+x.activities[1].control_ids = ["C-3"];
+expect("an epic and activity carrying their architecture fields are ArchitectureWork", x, ARCH, true);
+x.platform = "Identity";
+expect("an epic's platform that is not PL-NNN is refused", x, ARCH, false);
+x = clone();
+x.activities[1].capability = "identity";
+expect("an activity's capability that is not CAP-NNN is refused", x, ARCH, false);
+x = clone();
+x.activities[1].deployable_unit_ids = ["Identity Broker"];
+expect("a deployable unit that is neither a slug nor SV-NNN is refused", x, ARCH, false);
+const INC = `${MODULE}#/$defs/ArchitectureIncrement`;
+const increment = { id: "CI-2027-Q1-1", lane: "CAP-021", period: "2027-Q1", platform: "PL-003", epic_ids: ["WI-010"], initiative_ids: ["IN-002"], element_ids: ["ABB-012", "identity-broker"] };
+expect("an increment with a capability lane, a platform and elements is an ArchitectureIncrement", increment, INC, true);
+expect("an increment's platform that is not PL-NNN is refused", { ...increment, platform: "Identity" }, INC, false);
+expect("the delivery layer still applies: an increment needs a period", (({ period, ...rest }) => rest)(increment), INC, false);
+expect("a team, as the delivery layer defines it", { id: "TM-1", name: "Identity", type: "platform" }, `${MODULE}#/$defs/Team`, true);
+expect("a team type outside Team Topologies is refused", { id: "TM-1", name: "Identity", type: "tribe" }, `${MODULE}#/$defs/Team`, false);
 
 console.log(failed ? `\n${failed} failure(s).` : "\narchitecture.schema.json: all cases pass.");
 process.exit(failed ? 1 : 0);
