@@ -8,6 +8,8 @@ This folder provides reusable baseline capabilities and building blocks that can
 2. Treat the workspace copy as canonical.
 3. Keep this folder, in a clone of Architecture Continuum, as read-only reference.
 
+The seed is generic, so it leaves out what only the adopting business can say: its platforms name no band, its capabilities name no team and no policy, and its contexts record no relationships. Add them in the workspace copy, starting from the reference bands in the platform standard.
+
 ## Seed Scope
 
 - `capabilities/`: Baseline capability taxonomy, mappings, and capability documents.

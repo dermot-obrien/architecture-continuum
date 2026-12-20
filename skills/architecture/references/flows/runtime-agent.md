@@ -41,7 +41,10 @@ declared means the step that needs it is reported as not done, never quietly ski
 
 1. **Capability**: which Capability (`cap_P###_...`) does this agent operate? If missing,
    suggest creating it via `/architecture capability`.
-2. **Host**: which deployable Component or service hosts it, or is it standalone?
+2. **Host**: which deployable Component or service hosts it, or is it standalone? On the
+   continuum a runtime agent is a deployable unit like any service: it is part of one bounded
+   context and operated by one team, so ask for both and record them (`part_of`, `operated_by`)
+   on the service that hosts it.
 3. **Contracts**: what does it consume and produce? Each becomes an Interface.
 4. **Actions in the world**: enumerate every real-world action it can take, such as write,
    send, order, spend. These determine its guardrails and capability scope.

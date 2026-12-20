@@ -36,7 +36,7 @@ The style changes where the files are, not what they are. In either, the archite
 
 1. The rename inside this repository: one `architecture` skill with flows, the bundle named `architecture-continuum`, lineage kept.
 2. The continuum promoted to a standard every flow carries.
-3. The product, node and band flows, with Patternode's runtime register and its missing platform and context pages as the first consumers.
+3. The product and node flows, and flows that write the enterprise, its bands and its organisation units (the platform flow already offers to create the bands), with Patternode's runtime register and its missing platform and context pages as the first consumers.
 4. `scaffold-architecture`, built against patternode-architecture and published, then run against knowledge-store in style B.
 5. `scaffold-implementation` and `reconcile`, once the catalogue has the constructs they read.
 6. The next solution, scaffolded from the house profile in whichever style fits it.

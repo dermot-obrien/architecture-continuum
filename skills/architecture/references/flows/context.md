@@ -24,7 +24,7 @@ when `status` is `error`. Do not proceed on an error and do not guess a path.
 | Binding | Used for |
 |---|---|
 | `contextDir` | Where a new Bounded Context folder is created |
-| `platformDir` | Searched for the Platform the context realises |
+| `platformDir` | Searched for the Platform the context is part of |
 | `capabilityDir` (optional) | The Capabilities the context realises |
 | `capabilityIdPattern` (optional) | The capability identifier series, `CAP-NNN` by default |
 
@@ -34,7 +34,7 @@ declared means the step that needs it is reported as not done, never quietly ski
 
 ## Phase 1: Discovery
 
-1. **Platform**: which Platform (`PL-NNN`) does this context realise? Search `<platformDir>`. If
+1. **Platform**: which Platform (`PL-NNN`) is this context part of? Search `<platformDir>`. If
    none exists, offer `/architecture platform` first.
 2. **Context name**: the technical boundary, for example "Claims Management".
 3. **Owner**: which team owns the model and the implementation.

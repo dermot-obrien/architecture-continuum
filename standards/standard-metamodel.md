@@ -35,7 +35,7 @@ The framework's metamodel is partitioned into groupings — each is a top-level 
 | 2 | Organisation / Platform (Enterprise, Band, Organisation Unit, Platform and its Layers) | `platforms/` | Pending | TOGAF (enterprise, organisation unit), Team Topologies, CNCF Platforms WP, BIZBOK |
 | 3 | Capability | `capabilities/` | Pending | TOGAF G189, BIZBOK |
 | 4 | Building Blocks (Logical / Physical) | `building-blocks/` | Pending | TOGAF Architecture Content (ABB/SBB) |
-| 5 | Solution Boundary (Bounded Context, optional) | `contexts/` | Pending | DDD strategic design |
+| 5 | Solution Boundary (Bounded Context: every platform holds at least one, and every ABB is part of one) | `contexts/` | Pending | DDD strategic design |
 | 6 | Runtime / Code (optional) | `runtime/` | Pending | C4 Container/Component, framework v1.0.0 |
 | 7 | Demand | `demand/` | Pending | Value Stream + Use Case (BIZBOK / TOGAF) |
 | 8 | Guidance (Architecture pattern and Reference architecture, at any scope; Profile) | `guidance/` | Pending | TOGAF Architecture Continuum, pattern catalogues |

@@ -1135,7 +1135,7 @@ maturity:
 # Relations
 provided_by_platform: PL-001
 required_by_outcomes: [OC-001, OC-002]
-realised_by_abbs: [ABB-001, ABB-003]
+realised_by_abbs: [ABB-001]            # an L3 capability names the one ABB that realises its technology
 applies_to: []
 references:
   - { type: doc, url: "https://www.opengroup.org/togaf-series-guide-business-capabilities" }

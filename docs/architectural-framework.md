@@ -31,7 +31,7 @@ Architectural decisions must be justified by **Outcomes** (e.g., "Reduce operati
 
 ### 2.2 Platforms (The "Who Owns and Provides It")
 
-A **Platform** is the primary organisational and architectural unit in this framework. It is a team-owned, boundary-defined, self-service unit of capability.
+A **Platform** is the primary unit of ownership and architecture in this framework, grouped by membership into organisation units and placed in a band. It is a team-owned, boundary-defined, self-service unit of capability.
 
 > "A digital platform is a foundation of self-service APIs, tools, services, knowledge and support which are arranged as a compelling internal product. Autonomous delivery teams can make use of the platform to deliver product features at a higher pace, with reduced coordination."
 > — Evan Bottcher, Thoughtworks
@@ -141,11 +141,11 @@ The critical design decisions in this framework are:
 
 1. **ABBs inside Bounded Contexts.** Traditional Enterprise Architecture often creates "Enterprise-wide ABBs" (e.g., a single "Customer" ABB). This leads to complexity and tight coupling. By following DDD principles, each Bounded Context defines its own logical components.
 
-2. **Platforms as the organisational unit.** Rather than maintaining separate Domain and Bounded Context hierarchies, the Platform unifies ownership, capability grouping, and model boundaries into a single concept that teams and executives both understand.
+2. **Platforms as the unit of ownership.** Rather than maintaining separate Domain and Bounded Context hierarchies, the Platform unifies ownership, capability grouping, and model boundaries into a single concept that teams and executives both understand.
 
 3. **Cross-Cutting Platforms.** Some platforms (like Identity & Access, Observability, Governance) provide shared infrastructure consumed by other platforms through standardised interfaces rather than shared internal models. These are **Cross-Cutting Platforms** — they follow the same standard but their ABBs are consumed via an "Enforcement Adapter" pattern.
 
-4. **Self-service by default.** If two platforms need to interact, they do so via the consuming platform's self-service interfaces (APIs, events, SDKs). There are no back-channel integrations or shared databases.
+4. **Self-service by default.** If two platforms need to interact, the consuming platform uses the providing platform's self-service interfaces and contracts (APIs, events, SDKs). There are no back-channel integrations or shared databases.
 
 
 ## 4. Trade-offs and Considerations

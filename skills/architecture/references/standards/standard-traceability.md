@@ -36,8 +36,10 @@ All artefacts must be linked according to the following downward and upward trac
 | **Bounded Context**| ABB | Bounded Context *contains* the logical model (ABB). |
 | **Bounded Context**| Bounded Context | Bounded Context *relates to* others on the context map (`relationships`); Platform and Team dependencies are derived from it. |
 | **Capability** | Team | Capability's people, process and policy *are owned by* a Team (`team`), defined by Delivery Planning. |
+| **ABB** | Capability | ABB *realises* the Capability's technology (`realises_capabilities`). |
 | **ABB** | SBB | SBB *is a concrete realisation* of the ABB. |
 | **SBB** | Service | Service *is the runtime manifestation* of the SBB. |
+| **Service** | Bounded Context | Service *is part of* exactly one Bounded Context (`part_of`). |
 | **Service** | Team | Service *is operated by* a Team (`operated_by`). |
 | **Consideration** | Capability / ABB / SBB / Pattern | Consideration *affects* the artefacts whose definition waits on its question. |
 | **Consideration** | Decision Record | Consideration *is resolved by* one Decision Record. |
