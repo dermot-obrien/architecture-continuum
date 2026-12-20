@@ -40,11 +40,13 @@ Gather from the user:
 4. **Purpose**: the primary business mission.
 5. **Outcomes**: which Strategic Outcomes (`OC-NNN`) this platform owns.
 6. **Band**: which of the enterprise's bands (`BD-NNN`) holds the platform, and its `order` within the band. A platform may depend only on platforms in its own band or a lower one.
-7. **Layers**: the platform's own layers, bottom first, if it has more than one; its architecture building blocks each name one.
+7. **Capabilities**: the capabilities (`CAP-NNN`) the platform provides, at least one. The schema requires `provides_capabilities`.
+8. **Bounded contexts**: the bounded contexts (`BC-NNN`) the platform contains, at least one. The schema requires `contains_bounded_contexts`. A context that does not exist yet is proposed and created only with the user's agreement, by the context flow.
+9. **Layers**: the platform's own layers, bottom first, always at least one. A platform with one layer names it. Each of its architecture building blocks sits in one of them.
 
 Its dependencies on other platforms are not asked for: they are read from the context map of its bounded contexts ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
 
-If the named platform sounds like a product or a system rather than a business area, say so.
+If the named platform sounds like a technology or a system rather than a business area, say so.
 A platform called "Kafka" is a building block that has been mislabelled.
 
 ## Phase 2: Load standards
@@ -57,7 +59,7 @@ Load the platform, traceability and frontmatter standards.
 
 Create the Platform folder and `index.md`, using the next available identifier. Link to the
 parent Strategic Outcome folders using folder-relative paths with no `/index.md` suffix. Set
-`band`, `order` and, when there is more than one, `layers`.
+`band`, `order`, `layers`, `provides_capabilities` and `contains_bounded_contexts`.
 
 ### Step 2: the enterprise and its bands, when there are none
 

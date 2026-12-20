@@ -59,7 +59,7 @@ An assessment reads two kinds of file and writes a third.
 
 The specification is the data of a design document, not a second design. Where a design already has a Markdown document (an architecture pattern or a reference architecture written by the `pattern` skill), the specification names it in `design.source` and the two are kept in step; where the design is new, the specification can come first and the document be generated from it. In both cases the specification is what a tool reads, which is the agent-native rule that the catalogued artefact is the source of truth and machine-checkable beats human-readable.
 
-The specification, with the document `design.source` names, is the design's architecture description. It records stakeholders and their concerns as ISO/IEC/IEEE 42010 asks, but not viewpoints, views and correspondences, so conformance to 42010 is not claimed.
+A solution design (`SD-NNN`) is the assessment's record of a design under review; it describes a solution architecture (`SA-NNN`), or part of one. The specification, with the document `design.source` names, is the design's architecture description. It records stakeholders and their concerns as ISO/IEC/IEEE 42010 asks, but not viewpoints, views and correspondences, so conformance to 42010 is not claimed.
 
 ### 2.1 Elements are continuum kinds
 

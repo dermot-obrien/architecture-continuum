@@ -43,7 +43,7 @@ Every Bounded Context must define its **Ubiquitous Language**:
 
 ## 4. Structural Rules
 - **Containment**: All **ABBs** must belong to exactly one Bounded Context.
-- **Independence**: A Bounded Context should be deployable and testable independently of others.
+- **Independence**: A bounded context is a boundary of meaning and ownership, not a deployment, and it is not independently deployable. Its deployable units (services) are what is built, deployed and tested independently of others.
 - **Interfaces**: Interactions between contexts MUST occur via standardised interfaces (APIs, Events) defined in the ABBs.
 
 

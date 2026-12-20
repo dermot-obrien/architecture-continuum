@@ -22,6 +22,7 @@
     { "repo": "continuum", "path": "{standards,skills/architecture/references/standards}/assessment/examples/**", "why": "recorded assessment runs, kept as the skill produced them against core lens 0.6.0" },
     { "repo": "continuum", "path": "skills/architecture/tests/test_dependencies.py", "why": "tests that the deprecated landscape form is still read" },
     { "repo": "continuum", "path": "{skills/architecture/src/continuum.mjs,scripts/validate-frontmatter.mjs}", "terms": ["landscape-field"], "why": "maps the deprecated landscape kind to its schema so it still validates" },
-    { "repo": "continuum", "path": "docs/landscape.{drawio,svg}", "terms": ["continuum-extends-work"], "why": "the edge from delivery-planning to ai-assisted-work: Delivery Planning's ontology does extend the work ontology" }
+    { "repo": "continuum", "path": "docs/landscape.{drawio,svg}", "terms": ["continuum-extends-work"], "why": "the edge from delivery-planning to ai-assisted-work: Delivery Planning's ontology does extend the work ontology" },
+    { "repo": "delivery", "path": "skills/knowledge-graph/{scripts/lib/build.mjs,tests/graph.test.mjs}", "terms": ["layers-of-platforms"], "why": "reads, and tests reading, the deprecated platformLayers name when platformOrder is absent" }
   ]
 }

@@ -31,33 +31,35 @@ A Platform is a team-owned, boundary-defined, self-service unit of capability. I
 > "An integrated collection of capabilities defined and presented according to the needs of the platform's users. It is a cross-cutting layer that ensures a consistent experience for acquiring and integrating typical capabilities and services."
 > — CNCF Platforms White Paper
 
-A Platform replaces the need for separate "Domain" and "Bounded Context" concepts at the grouping level. It carries everything: strategic ownership, outcomes, capabilities, model boundaries, building blocks, and consumption interfaces.
+A platform is the unit of ownership. It contains one or more bounded contexts and provides capabilities to its consumers. It does not replace the domain or the bounded context. The domain and its subdomains stay as demand-space subject matter, the business area a platform's contexts serve, and a bounded context stays a boundary of meaning and ownership inside exactly one platform ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
 
 ### 1.1 Why Platform?
 
-Traditional enterprise architecture separates **Domain** (demand space ownership, DDD's demand space), **Bounded Context** (solution space model boundary), and **Platform** (consumption model) into three distinct concepts. In practice, these three boundaries converge on the same thing — a coherent unit of capability owned by one team, with an explicit boundary. Maintaining them as separate entities creates unnecessary indirection.
+Enterprise architecture often names three concepts: the domain (DDD's problem space, the subject matter), the bounded context (the solution-space boundary of one model) and the platform (a consumption model). This framework keeps all three and gives each its own job. The domain and subdomain describe demand-space subject matter. The bounded context is the boundary of meaning and ownership within which one model and one language hold. The platform is the unit of ownership that groups one or more bounded contexts under one team, places them in a band and offers them to consumers.
 
-This framework uses **Platform** as the unifying concept because:
+This framework uses Platform as the unit of ownership because:
 
-1. **Industry alignment.** It is the term used by Gartner, CNCF, Team Topologies, and the broader platform engineering community.
-2. **Audience clarity.** "Platform" is understood by executives, engineers, and architects alike. "Bounded Context" is DDD jargon; "Domain" is overloaded.
-3. **Completeness.** A platform naturally carries ownership, strategy, model boundaries, building blocks, and consumption interfaces — no gaps, no redundancy.
+1. Industry alignment. It is the term used by Gartner, CNCF, Team Topologies and the wider platform engineering community.
+2. Audience clarity. Executives, engineers and architects all understand "platform", so it is the name used for ownership; the bounded context keeps its DDD meaning inside it.
+3. Completeness. A platform holds ownership, strategy, its bounded contexts, building blocks and consumption interfaces in one place.
 
 
 ### 1.2 Platforms as Products
 
-A platform is not a passive grouping label. It is an **internal product**. The self-service interfaces, documentation, SLOs, and consumption model are not optional extras — they are inherent to what makes a platform function. A bounded context that nobody can consume is not complete.
+A platform is not a passive grouping label. It is run as an internal product. The self-service interfaces, documentation, SLOs and consumption model are not optional extras; they are what make a platform work. A bounded context that nobody can consume is not complete.
 
-Every platform has products — the consumable offerings it provides to other teams:
+A platform is not itself the product. It is the unit of ownership that offers products (`PRD-NNN`), the consumable offerings other teams use. Each product has features (`FE-NNN`), and the platform provides capabilities:
 
 | Platform Concept | Meta-Model Element | Description |
 | :--- | :--- | :--- |
-| The product itself | **Platform** (`PL-NNN`) | The team-owned unit with its boundary, ownership, and consumption model. |
-| What it offers | **Capabilities** (`CAP-NNN`) | The business abilities the platform provides — its product features. |
-| How it's structured | **ABBs** (`ABB-NNN`) | The logical building blocks that deliver the capabilities. |
-| What it's built with | **SBBs** (`SBB-NNN`) | The concrete technology choices that realise the building blocks. |
-| How it's consumed | **Self-Service Interfaces** | APIs, CLIs, SDKs, portals, documentation — the product surface. |
-| What it promises | **SLOs** | Availability, latency, and quality commitments to consumers. |
+| Who owns and offers it | Platform (`PL-NNN`) | The team-owned unit of ownership, with its bounded contexts, band and consumption model. |
+| What it offers | Products (`PRD-NNN`) | The consumable offerings of the platform, each with its own team and the services it runs. |
+| What each product does | Features (`FE-NNN`) | Something a product does that its users value, small enough for one story. |
+| What it provides | Capabilities (`CAP-NNN`) | The business abilities the platform provides; its products require them. |
+| How it's structured | ABBs (`ABB-NNN`) | The logical building blocks that deliver the capabilities. |
+| What it's built with | SBBs (`SBB-NNN`) | The technology choices that realise the building blocks. |
+| How it's consumed | Self-Service Interfaces | APIs, CLIs, SDKs, portals and documentation: the product surface. |
+| What it promises | SLOs | Availability, latency and quality commitments to consumers. |
 
 
 ### 1.3 Platform Positioning
@@ -92,7 +94,7 @@ A platform sits between **capability providers** (internal teams, cloud vendors,
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-*Adapted from the CNCF Platforms White Paper (2024).*
+*Adapted from the CNCF Platforms White Paper (2023).*
 
 The platform team's role is not necessarily to build every underlying service. It is to **manage the interfaces and experiences** — the portals, APIs, documentation, templates, and CLI tools — that make the underlying capabilities consumable and consistent.
 
@@ -195,7 +197,7 @@ platforms/
 | **Owner Team** | Team Name | The team that owns and operates the platform, as Delivery Planning defines a team. |
 | **Band** | `BD-NNN` | The band that holds the platform, with its **order** within the band. |
 | **Layers** | Names, bottom first | The layers inside the platform that its ABBs sit in. |
-| **Status** | `DRAFT` / `APPROVED` / `DEPRECATED` | Lifecycle status. |
+| **Status** | `draft` / `proposed` / `accepted` / `active` / `deprecated` / `superseded` / `retired` | Lifecycle status, one of the envelope's values. |
 
 
 ## 4. Platform Definition
@@ -231,7 +233,7 @@ Every Platform must be documented with:
 ## 6. References
 
 - **Team Topologies** (Matthew Skelton & Manuel Pais, 2019) — Platform teams, cognitive load, Thinnest Viable Platform, team interaction modes. The primary reference for how platform teams relate to consuming teams.
-- **CNCF Platforms White Paper** (TAG App Delivery, 2024) — [tag-app-delivery.cncf.io/whitepapers/platforms/](https://tag-app-delivery.cncf.io/whitepapers/platforms/) — Platform definition, attributes, capability domains, maturity model, and success metrics.
+- **CNCF Platforms White Paper** (TAG App Delivery, 2023), [tag-app-delivery.cncf.io/whitepapers/platforms/](https://tag-app-delivery.cncf.io/whitepapers/platforms/): platform definition, attributes, capability domains, maturity model and success metrics.
 - **Gartner Platform Engineering** (2024–2026) — Platform as a product, self-service, paved roads. Positions platform engineering as a top strategic technology trend.
 - **Evan Bottcher / Martin Fowler** (Thoughtworks) — The canonical definition of a digital platform as "a foundation of self-service APIs, tools, services, knowledge and support arranged as a compelling internal product."
 - **TOGAF Standard, 10th Edition** — Enterprise Architecture framework providing definitions for ABBs, SBBs, and Capabilities.

@@ -18,7 +18,7 @@ Each row is one moment in the flow from outcome to running code, and each column
 | Moment | Business | Delivery (the join) | Platform |
 |---|---|---|---|
 | Outcome | Business outcome: value for customers | Outcome measures `OC-NNN-Mn`, the one shared scorecard; each AAW key result cites one | Enabler outcome: the capacity to deliver |
-| Structure | Value stream: use cases by stage | The mapping: each use case step names the capability it needs, shown on the use case lean canvas | Platforms and their capabilities, each L3 capability's technology realised by one primary ABB |
+| Structure | Value stream: use cases by stage | The mapping: each use case names the capabilities it requires, and each step names the ABB it needs (`steps[].needs`), shown on the use case lean canvas | Platforms and their capabilities, each L3 capability's technology realised by one primary ABB |
 | Design | Scenarios: how a use case runs | Patterns and flows, with the risks declared on them and the controls that mitigate them | Building blocks: ABBs realised by SBBs, in bounded contexts |
 | Plan | Business epics: outcome bets that may span periods | The period plan: each period commits one slice of an epic, sized to fit | Enabler epics on the platform roadmap |
 | Roadmap | Plateaus: what is in service at each period's end, and which measures start to read | Capability increments per period, carried by the epics' slices | The Delivery overlay on the component view: each element's increment and its stage from and to |

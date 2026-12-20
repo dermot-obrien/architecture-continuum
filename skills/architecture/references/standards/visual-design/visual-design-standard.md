@@ -30,6 +30,7 @@ tags:
   - presentations
   - colours
   - typography
+---
 
 # Visual Design Standards for AI Agents
 

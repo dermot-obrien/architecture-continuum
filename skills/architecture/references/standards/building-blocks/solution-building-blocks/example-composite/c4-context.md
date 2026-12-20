@@ -45,7 +45,7 @@ provenance:
 
 The Patternode trading system is a small, fully AI-operated algorithmic trading platform. At the context altitude it is **one boundary** with two kinds of neighbour: the **people who run it** and the **external systems it depends on**. The internal systems shown here are the top-level building blocks of the platform; one of them, the **Strategy Engine**, is realised by the [SBB-301 composite](./index.md), so this diagram is the natural entry point before zooming into that wiring.
 
-In continuum terms the boundary is the **Patternode trading platform Capability**; the internal nodes are the **ABBs** that compose it (the Strategy Engine being [ABB-009](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/architecture-building-blocks/ABB-009/)); the external nodes are either ABB `requires`-style dependencies or out-of-scope third parties; and the two persons have **no continuum artefact** — they exist only on this view, which is exactly C4's unique contribution.
+In continuum terms the boundary is the Patternode trading platform Capability; the internal nodes are the ABBs that compose it (the Strategy Engine being ABB-009, illustrative, with no page in this repository); the external nodes are either ABB `requires`-style dependencies or out-of-scope third parties; and the two persons have no continuum artefact: they exist only on this view, which is exactly C4's unique contribution.
 
 ## 2  Context diagram
 
@@ -58,7 +58,7 @@ flowchart LR
     %% --- Platform boundary (centre) ---
     subgraph boundary["Patternode Trading Platform"]
         direction TB
-        engine["Strategy Engine<br/>[Software System]<br/>GIFS signals, bar<br/>processing, execution"]:::system
+        engine["Strategy Engine<br/>[Software System]<br/>Trading signals, bar<br/>processing, execution"]:::system
         orders["Order &amp; Portfolio Service<br/>[Software System]<br/>Order routing, virtual<br/>portfolio management"]:::system
         dashboard["Trading Dashboard<br/>[Software System]<br/>Performance monitoring,<br/>strategy comparison"]:::system
         recon["Reconciliation Service<br/>[Software System]<br/>Daily verification<br/>and audit"]:::system
@@ -118,7 +118,7 @@ Neither actor is a continuum artefact. They appear only on this context view; th
 
 | System | Type | Responsibility | Continuum home |
 |--------|------|----------------|----------|
-| **Strategy Engine** | Software System | GIFS signal generation, bar processing, order execution. | [ABB-009](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/architecture-building-blocks/ABB-009/), realised by [SBB-301](./index.md) (composite). |
+| **Strategy Engine** | Software System | Trading signal generation, bar processing, order execution. | ABB-009 (illustrative), realised by [SBB-301](./index.md) (composite). |
 | **Order & Portfolio Service** | Software System | Order routing and virtual portfolio management across the paper accounts. | ABB (catalogue pending). |
 | **Trading Dashboard** | Software System | Performance monitoring and strategy comparison. | ABB (catalogue pending). |
 | **Reconciliation Service** | Software System | Daily verification and audit of trades against broker and price data. | ABB (catalogue pending). |
@@ -128,7 +128,7 @@ Neither actor is a continuum artefact. They appear only on this context view; th
 
 | External system | Why it is here | Reconciles with (zoom-in) |
 |-----------------|----------------|---------------------------|
-| **Alpaca** (3 paper accounts) | Order execution, fills, and account data. | The Strategy Engine's downstream **Execution Gateway** external node and `orders-out` flow in [SBB-301 §2.1](./index.md#21-component-diagram). |
+| **Alpaca** (3 paper accounts) | Order execution, fills, and account data. | The Strategy Engine's downstream Execution Gateway external node and `orders-out` flow in [SBB-301 §2.1](./index.md#21--component-diagram). |
 | **EODHD** | Daily bar data and price verification. | The composite's `market-data-feed` **required** boundary port (the "Market Data Provider" external node). |
 | **Google Cloud Platform** | Compute, storage, Pub/Sub, Firestore — the runtime substrate. | The deployment substrate of every part Service; not drawn inside the composite (it is the platform, not a part). |
 | **Firebase** | Dashboard hosting. | Hosts the Trading Dashboard system; out of scope for SBB-301. |

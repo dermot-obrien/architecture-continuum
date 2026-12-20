@@ -78,7 +78,7 @@ A copy does not track this repository: it stays at the version you copied until 
 
 ### Checks before a pull request
 
-CI runs these on every pull request. Run them from the repository root first:
+CI runs these on every pull request, as `.github/workflows/ci.yml` lists them. Run them from the repository root first:
 
 ```bash
 node scripts/validate-skills.mjs skills
@@ -86,12 +86,21 @@ node scripts/validate-bundle.mjs --schemas standards/ontology .
 node scripts/test-architecture-ontology.mjs
 node scripts/check-layering.mjs
 node scripts/check-terms.mjs
+node scripts/check-risk-control-register.mjs
 node scripts/sync-skill-standards.mjs --check
 node scripts/generate-schema-diagram.mjs --check
 node scripts/generate-structuring-ontology.mjs --check
-node scripts/generate-criteria-pages.mjs --check
+for f in skills/*/bin/check.mjs; do cmp skills/architecture/bin/check.mjs "$f"; done
 python -m unittest discover -s skills/architecture/tests
+STAGE_PURE_YAML=1 python -m unittest discover -s skills/architecture/tests
+npm ci
+node scripts/validate-frontmatter.mjs --quiet
+node scripts/generate-criteria-pages.mjs --check
+node --test skills/architecture/tests/*.test.mjs
+node --test skills/workspace/tests/*.test.mjs
 ```
+
+CI also validates each skill with the specification's reference validator, `skills-ref`; installs the skills into a scratch workspace with AI-Assisted Work's installer and runs each flow's post-install check there; scaffolds a continuum and runs `continuum.mjs check --strict` on it; checks REUSE compliance; and, with clones of delivery-planning and ai-assisted-work, runs `check-layering.mjs` and `check-terms.mjs` against them.
 
 Each skill carries its own copy of the standards it reads in `references/standards/`. After
 changing a file under `standards/`, or the list in `skill-standards.json`, run
@@ -177,7 +186,7 @@ If you create a derivative or fork:
 This repository is dual-licensed:
 
 - **Content** (Markdown, YAML, CSV, Draw.io, agent specs, foundation seeds): [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
-- **Code** (`scripts/*.py`, `scripts/*.ps1`): [Apache-2.0](LICENSES/Apache-2.0.txt)
+- **Code** (`scripts/**/*.py`, `scripts/**/*.mjs`, `scripts/**/*.cjs`, `scripts/**/*.js`, and any file with an Apache-2.0 SPDX header, such as the skills' `bin/` and `src/` code and `scripts/*.ps1` and `scripts/*.sh`): [Apache-2.0](LICENSES/Apache-2.0.txt)
 
 By submitting a contribution (pull request, patch, issue with code), you agree that your contribution is licensed under the same terms as the file you are modifying. New code files must include an SPDX header:
 

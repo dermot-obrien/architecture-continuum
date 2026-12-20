@@ -18,7 +18,7 @@ sidebar_position: 4
 
 ## 1.  Purpose
 
-This solution building block (SBB) realises the Human-in-the-Loop ABB ([ABB-004](../../architecture-building-blocks/ABB-004/)) using Microsoft Teams as the human-facing channel and AWS as the agent compute platform. The human interacts with the Teams client (desktop / mobile / web), which routes messages through the Teams backend service to Azure AI Bot Service. The Bot Service relays activities to the agent running on AWS (EKS or Agent Core). The agent uses Graph or Strands for orchestration, Amazon Bedrock for inference, and Entra Agent ID for its non-human identity.
+This solution building block (SBB) realises the Human-in-the-Loop ABB ([ABB-004](../../architecture-building-blocks/example/), the example ABB beside this one) using Microsoft Teams as the human-facing channel and AWS as the agent compute platform. The human interacts with the Teams client (desktop / mobile / web), which routes messages through the Teams backend service to Azure AI Bot Service. The Bot Service relays activities to the agent running on AWS (EKS or Agent Core). The agent uses Graph or Strands for orchestration, Amazon Bedrock for inference, and Entra Agent ID for its non-human identity.
 
 This SBB is the Teams channel variant; the Outlook variant is Human-in-the-Loop via Microsoft Outlook. Both share identical agent runtime, IAM, and observability layers; only the channel abstraction differs.
 

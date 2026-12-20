@@ -5,8 +5,8 @@ Every command this repository ships, with its options as its `--help` prints the
 On macOS and Linux type `python3` where this page says `python`.
 
 - [Installing](#installing): `update-skills`, `skills.mjs`, the seeder
-- [Skill tools](#skill-tools): `stage.py`, `dependencies.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
-- [Validation](#validation): skills, bundle, front matter
+- [Skill tools](#skill-tools): `stage.py`, `dependencies.py`, `evidence.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
+- [Validation](#validation): skills, bundle, front matter, the risk and control register
 - [Ontology tools](#ontology-tools): validate, consolidate, namespace-divergent
 - [Maintainer scripts](#maintainer-scripts)
 - [Exporting diagrams](#exporting-diagrams)
@@ -106,6 +106,27 @@ python .agents/skills/architecture/bin/dependencies.py [SA-NNN ...] [--bindings 
 
 What a solution architecture depends on below it, read from the catalogue: its own blocks, the blocks they require to the end of the chain, the platform and band of each, platform dependencies from the context map, what is outside the catalogue and when each dependency becomes available. With no id it reports every solution architecture. Exit 0 done, 1 a named solution architecture has no pattern document, 2 the bindings do not resolve. [The flow](skills/architecture/dependencies.md) explains the warnings.
 
+### evidence.py
+
+```text
+python .agents/skills/architecture/bin/evidence.py --release <release> [--evidence C-NNN=ID ...] [--evidence-file <file.json>] [--register <controls.csv>] [--out <file>] [--json] [--require-evidence] [--version] PAGE ...
+```
+
+Writes a release's evidence record from the pages it releases: each catalogued control `C-NNN` in the pages' Controls and Guardrails tables, with the evidence a pipeline found, the page's Evidence cell, or `none yet`. It needs no bindings. `/architecture evidence` runs it.
+
+| Option | Effect |
+|---|---|
+| `PAGE ...` | The pages the release releases: SBB, reference architecture or solution architecture documents. Required |
+| `--release` | The release the record belongs to. Required |
+| `--evidence C-NNN=ID` | The evidence a pipeline step found for one control. Repeatable, and wins over `--evidence-file` |
+| `--evidence-file` | A JSON object of control id to evidence id |
+| `--register` | The `controls.csv` of a risk and control register; every control in the record must be in it |
+| `--out` | Write the record to this file instead of stdout |
+| `--json` | Print the record with its notes, errors, gaps and the pages that named each control |
+| `--require-evidence` | Exit 3 when a control is left at `none yet` |
+
+Exit codes: 0 written, 1 a page could not be read, evidence was given for a control no page names, or a control is not in the register, 3 a gap remains and `--require-evidence` was given.
+
 ### brief.py
 
 ```text
@@ -197,6 +218,8 @@ node .agents/skills/architecture/bin/check.mjs --json --flow <flow>
 
 Run it from the workspace root. It prints one JSON object: `skill`, `flow`, `status` (`ok` or `error`), `bindingsFile`, `bindings` with each key of the skill's `inputs.toml` as an absolute path (`null` when not declared), and `problems` and `warnings`. It exits non-zero when `status` is `error`, and the flow stops. No other skill is needed. The stage flow resolves its own bindings with `stage.py --doctor`, and the check flow with `continuum.mjs doctor`.
 
+## Validation
+
 ### validate-skills.mjs
 
 ```text
@@ -249,6 +272,14 @@ To validate your own workspace, point it at a folder of artefacts:
 node <continuum>/scripts/validate-frontmatter.mjs --root capabilities
 ```
 
+### check-risk-control-register.mjs
+
+```text
+node scripts/check-risk-control-register.mjs [--root <dir>]
+```
+
+Checks the foundation's risk and control register, `<root>/risks-and-controls/`, against the building blocks it is harvested from. It fails when an id is malformed or repeated, when a row names a block that is not in the foundation, when a statement is not on its block's page word for word, when a NIST SP 800-53 id is malformed, when a risk and a control do not name each other, or when a foundation page cites a `C-NNN` or `R-NNN` the register does not hold. Default root `foundation`. It prints the number of controls, risks and errors, and exits 1 on any error. CI runs it.
+
 ## Ontology tools
 
 A workspace runs the validator that `/architecture runtime-agent` carries, `.agents/skills/architecture/references/scripts/ontology/validate.cjs`, which needs `js-yaml`, `ajv` and `ajv-formats` in the workspace's `node_modules`. In this repository all three scripts are under `scripts/ontology/` and need `npm install` once. Full reference: [Ontology](ontology.md) and [standards/ontology/SCRIPTS.md](../standards/ontology/SCRIPTS.md).
@@ -285,6 +316,8 @@ For working on this repository. Run from its root.
 | `node scripts/generate-schema-diagram.mjs [--check]` | Draws the front matter schemas as `docs/schema.svg` in the layout of `docs/continuum.drawio`, and writes the tables of [docs/schema.md](schema.md); `--check` writes nothing and fails when either is stale, when a schema field has no line, or when the two pictures differ in a way the script does not explain. CI runs `--check` |
 | `node scripts/check-layering.mjs [--delivery <dir> --work <dir>] [--write-baseline]` | Checks the chain: this bundle extends only Delivery Planning, and neither lower bundle names more of a higher one than `scripts/layering-baseline.json` accepts |
 | `node scripts/check-terms.mjs [--delivery <dir> --work <dir>]` | Fails on a term the structuring ontology or a rename retired, outside `scripts/terms-allowlist.json` |
+| `node scripts/generate-structuring-ontology.mjs [--check]` | Draws `docs/structuring-ontology.svg` and `docs/landscape.svg` from their draw.io sources; `--check` writes nothing and fails when either SVG is stale, or when a draw.io file uses a shape it cannot draw. CI runs `--check` |
+| `python scripts/generate-continuum-views.py` | Writes `docs/views/continuum-*.svg`, one view of the continuum per tradition, from the table in the script. It takes no options; change the table and run it again |
 
 Each accepts `--help`. `gen-capability-csvs.mjs`, `sync-cap-abb-frontmatter.mjs` and `generate_sbb_diagrams.py` take no other options and write files.
 [CONTRIBUTING.md](../CONTRIBUTING.md#checks-before-a-pull-request) lists what to run before a

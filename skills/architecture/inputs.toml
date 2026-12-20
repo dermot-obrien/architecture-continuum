@@ -19,7 +19,8 @@ requires_any = true
 # The tables the ten skills this one replaced were answered in. A key missing from
 # [suite.architecture] is read from them for one release, with a warning.
 legacy_suites = ["aaa-create-platform", "aaa-create-strategy", "aaa-create-capability", "aaa-create-context", "aaa-create-abb", "aaa-create-sbb", "aaa-create-service", "aaa-create-runtime-agent", "aaa-rung", "aaa-continuum"]
-flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "stage", "check", "specify", "triage", "assess", "report", "brief"]
+# evidence reads no binding: the pipeline names the pages it releases.
+flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "stage", "dependencies", "brief", "check", "specify", "triage", "assess", "report", "evidence"]
 
 # A flow's former name, which still selects it.
 [inputs.flow_aliases]
@@ -48,7 +49,7 @@ description = """A folder of the continuum's front matter schemas (envelope.sche
 
 [inputs.options.platformDir]
 type = "dir"
-flows = ["platform", "capability", "context", "stage"]
+flows = ["platform", "capability", "context", "stage", "dependencies"]
 required_by = ["platform", "capability", "context"]
 description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability and context flows for the parent link, and read by the stage flow for the platforms a flow crosses and the band of each, and by the dependencies command for what a solution architecture depends on. The enterprise's bands (kind band, BD-NNN) are kept beside the platforms, and so is any deprecated landscape. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
 
@@ -72,19 +73,19 @@ description = """Where capability folders are created, one per CAP-NNN (or capab
 
 [inputs.options.contextDir]
 type = "dir"
-flows = ["context", "abb", "service", "stage"]
+flows = ["context", "abb", "service", "stage", "dependencies"]
 required_by = ["context"]
 description = """Where bounded context folders are created, one per BC-NNN; read by the ABB and service flows for the parent link, and by the stage flow for the contexts a flow crosses and the relationship at each crossing. Unset, the stage flow still reads a block's part_of when the block is loaded."""
 
 [inputs.options.abbDir]
 type = "dir"
-flows = ["abb", "sbb", "stage", "brief"]
+flows = ["abb", "sbb", "stage", "dependencies", "brief"]
 required_by = ["abb"]
 description = """Where ABB folders are created, one per ABB-NNN; read by the SBB flow for the ABB it realises, by the stage flow, and by the brief flow for the parent pages."""
 
 [inputs.options.sbbDir]
 type = "dir"
-flows = ["sbb", "service", "stage", "brief"]
+flows = ["sbb", "service", "stage", "dependencies", "brief"]
 required_by = ["sbb", "brief"]
 description = """Where SBB folders are created, one per SBB-NNN; read by the service flow for the SBB it implements, by the stage flow, and by the brief flow, which cannot run without it."""
 
@@ -106,8 +107,8 @@ description = """Considerations (CN-NNN), searched recursively by the stage flow
 
 [inputs.options.patternDir]
 type = "dir"
-flows = ["stage", "brief"]
-description = """Architecture patterns and reference architectures, with realises: [CAP-NNN] (or ids matching capabilityIdPattern) in their front matter, searched recursively by the stage flow and by the brief flow for the patterns a solution building block names in composed_by."""
+flows = ["stage", "dependencies", "brief"]
+description = """Architecture patterns and reference architectures, with realises: [CAP-NNN] (or ids matching capabilityIdPattern) in their front matter, searched recursively by the stage flow, by the dependencies flow for the solution architectures and the reference architectures they realise, and by the brief flow for the patterns a solution building block names in composed_by."""
 
 [inputs.options.localPattern]
 type = "str"

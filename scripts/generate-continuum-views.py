@@ -48,7 +48,7 @@ VIEWS={
   ("","a team owns a context (Conway); the platform is Team Topologies' word",'none'),
   ("Product taxonomy","Tune (2024); not in Evans",'partial'),
   ("","a feature usually spans contexts; DDD reasons inside them",'none'),
-  ("Domain; Subdomain: core, supporting, generic","the demand space",'full'),
+  ("Domain; Subdomain: core, supporting, generic","the problem space, which the continuum calls the demand space",'full'),
   ("","DDD reasons in subdomains, not capabilities",'none'),
   ("Bounded Context; Ubiquitous Language; Context Map","the solution-space boundary and the relationships between contexts",'full'),
   ("","no logical building block; the model inside a context is tactical",'none'),
