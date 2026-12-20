@@ -65,7 +65,7 @@ majority. A change that survives refutation is promoted to `review_state: ai-ver
 otherwise it returns to the author with the refutation.
 
 ### Reconcile stage
-On merge, the [reconciliation](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/agent-native/reconciliation.md) loops confirm the live system still
+On merge, the [reconciliation](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/agent-native/reconciliation.md) loops confirm the live system still
 matches the model and open drift work if not.
 
 ## Guardrail tiers (blast radius — P3)

@@ -1,5 +1,5 @@
 ---
-title: "CORE-STR-07: Do platform dependencies run down the landscape and through contracts only?"
+title: "CORE-STR-07: Do platform dependencies run down the bands, as the context map records them, and through contracts only?"
 sidebar_label: "CORE-STR-07"
 ---
 
@@ -7,15 +7,15 @@ sidebar_label: "CORE-STR-07"
 
 # CORE-STR-07
 
-**Do platform dependencies run down the landscape and through contracts only?**
+**Do platform dependencies run down the bands, as the context map records them, and through contracts only?**
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | STR: Structure |
 | Default severity | major |
 | Decided by | A reviewer |
-| Reads | `connectors`, `context.landscape` |
+| Reads | `connectors`, `context.band` |
 
 ## Sources
 

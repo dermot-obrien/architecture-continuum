@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 20
 
-      # AAA ships no node_modules; the validator is zero-dependency on purpose.
+      # The continuum ships no node_modules; the validator is zero-dependency on purpose.
       - name: Validate skills against the agentskills.io spec
         run: node scripts/validate-skills.mjs skills
 
@@ -36,6 +36,11 @@ jobs:
       # name nothing of the continuum (docs/structuring-ontology.md).
       - name: The ontology chain holds in this repository
         run: node scripts/check-layering.mjs
+
+      # No page, diagram, schema or skill still uses a term the structuring ontology or a
+      # rename retired, outside what scripts/terms-allowlist.json keeps and says why.
+      - name: No retired terms in use
+        run: node scripts/check-terms.mjs
 
       # The foundation's risk and control register is harvested from the building blocks;
       # this fails when a row drifts from its block or a page cites an id the register lacks.
@@ -170,7 +175,7 @@ jobs:
           # Each skill resolves its own bindings, with no other skill installed.
           node .agents/skills/architecture/bin/check.mjs --json --flow abb | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.status !== "ok" || !r.bindings.abbDir.endsWith("/arch/abbs")) { console.error(r); process.exit(1); }'
           # Every flow's check passes with the one table bound.
-          for f in platform strategy capability context abb sbb service runtime-agent stage check; do node .agents/skills/architecture/bin/check.mjs --flow "$f" > /dev/null || { echo "::error::the $f flow's check fails"; exit 1; }; done
+          for f in platform strategy capability context abb sbb service runtime-agent stage dependencies check evidence; do node .agents/skills/architecture/bin/check.mjs --flow "$f" > /dev/null || { echo "::error::the $f flow's check fails"; exit 1; }; done
           # rung, the stage flow's former name, still selects it.
           node .agents/skills/architecture/bin/check.mjs --json --flow rung | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.status !== "ok" || r.flow !== "stage") { console.error(r); process.exit(1); }'
 
@@ -239,3 +244,6 @@ jobs:
       # terms beyond scripts/layering-baseline.json, which says why each accepted use stays.
       - name: Check the two lower bundles against the baseline
         run: node scripts/check-layering.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work
+
+      - name: Check all three bundles for retired terms
+        run: node scripts/check-terms.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work

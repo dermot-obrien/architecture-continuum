@@ -28,13 +28,13 @@ texts are in `LICENSES/`.
 
 - **Attribute the original.** Both CC BY 4.0 and Apache-2.0 require attribution
   to the original author. Keep author and copyright notices intact, and link
-  back to https://github.com/dermot-obrien/ai-assisted-architecture when
+  back to https://github.com/dermot-obrien/architecture-continuum when
   reasonable.
 - **Indicate changes.** If you modify the work, mark what you changed.
 
 ## Trademark notice
 
-"AI-Assisted Architecture" and any associated logos are trademarks of
+"Architecture Continuum", "AI-Assisted Architecture" and any associated logos are trademarks of
 Dermot O'Brien. The licences above grant rights to the **content and code**
 only; they do **not** grant rights to use these marks.
 
@@ -42,7 +42,7 @@ You may:
 
 - Refer to the framework by name when describing it, comparing it, or
   citing it (nominative use).
-- State that your work is "based on AI-Assisted Architecture by Dermot O'Brien."
+- State that your work is "based on Architecture Continuum by Dermot O'Brien."
 
 You may not:
 

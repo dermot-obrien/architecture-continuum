@@ -8,7 +8,7 @@ created: 2026-05-08
 last_modified: 2026-10-18
 owner: "Architecture Team"
 triggers:
-  - "Creating any catalog artefact (Outcome, Use Case, Platform, Capability, Bounded Context, ABB, SBB, API, Service, View, Decision Record, Event, Deployment Node, Consideration, Technical Debt)"
+  - "Creating any catalog artefact (Enterprise, Band, Organisation Unit, Outcome, Use Case, Platform, Capability, Bounded Context, ABB, SBB, API, Service, View, Decision Record, Event, Deployment Node, Consideration, Technical Debt)"
   - "Validating workspace artefacts in CI"
   - "Migrating v1.0.0 artefacts to v1.1.0"
   - "Querying the catalog by relations or status"
@@ -22,9 +22,9 @@ This standard is the prose form. The machine-validatable form lives at [`schemas
 
 > **Cross-references:**
 > - [Traceability & Hierarchy Standard](./standard-traceability.md) — the relationship semantics this standard implements.
-> - [Architectural Framework](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/architectural-framework.md) — the conceptual hierarchy this standard formalises.
+> - [Architectural Framework](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/architectural-framework.md) — the conceptual hierarchy this standard formalises.
 > - [`schemas/v1.1.0/`](./schemas/v1.1.0/) — JSON Schemas (machine validators).
-> - [`standards/standards-index.md`](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/standards-index.md) — discovery and precedence.
+> - [`standards/standards-index.md`](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/standards-index.md) — discovery and precedence.
 
 ---
 
@@ -33,7 +33,7 @@ This standard is the prose form. The machine-validatable form lives at [`schemas
 Two distinct frontmatter shapes coexist:
 
 - **Standards documents** (the `standards/.../*.md` files themselves) keep their existing shape: `document_type: standards`, `title`, `classification`, `version`, `status`, `created`, `last_modified`, `owner`, `triggers`. **This file follows that convention.**
-- **Catalog artefacts** (every `index.md` under `outcomes/`, `use-cases/`, `platforms/`, `capabilities/`, `contexts/`, `building-blocks/architecture-building-blocks/`, `building-blocks/solution-building-blocks/`, `apis/`, `events/`, `views/`, `decisions/`, `considerations/`, `runtime/services/`, `deployment-nodes/`, and the pages of landscapes, products, features, stores and technical debt where a repository keeps them) **adopt the envelope defined below**.
+- **Catalog artefacts** (every `index.md` under `outcomes/`, `use-cases/`, `platforms/`, `capabilities/`, `contexts/`, `building-blocks/architecture-building-blocks/`, `building-blocks/solution-building-blocks/`, `apis/`, `events/`, `views/`, `decisions/`, `considerations/`, `runtime/services/`, `deployment-nodes/`, and the pages of enterprises, bands, organisation units, products, features, stores, technical debt and any deprecated landscape where a repository keeps them) **adopt the envelope defined below**.
 
 This standard concerns the *artefact* shape. Standards documents are unaffected.
 
@@ -48,7 +48,7 @@ Every catalog artefact's `index.md` begins with a YAML frontmatter block carryin
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `id` | string | * | Canonical ID. Format: `<TYPE>-NNN` (zero-padded 3 digits) for every kind except `service` (kebab-case slug). MUST match the folder name. Immutable. |
-| `kind` | enum | * | One of: `outcome`, `use-case`, `landscape`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `consideration`, `technical-debt`, and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
+| `kind` | enum | * | One of: `outcome`, `use-case`, `enterprise`, `band`, `organisation-unit`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `consideration`, `technical-debt`, `landscape` (deprecated, §6.21), and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
 | `title` | string | * | Human-readable title. Convention: `"<ID> <Name>"` for visual artefacts. |
 | `short_name` | string | recommended | Acronym used in diagrams (e.g. `"IAM"` for ABB-001). |
 | `description` | string | recommended | One- to two-sentence summary. Used by the agent retrieval index (`llms.txt`). |
@@ -317,6 +317,8 @@ relationships:
 
 **Roles:** `upstream`, `downstream`, `peer`, `customer`, `supplier`.
 
+These relationships are the context map, the one place dependencies are recorded. A context whose `role` is `downstream` or `customer` depends on the context it names in `with`; `upstream` or `supplier` is the reverse; `peer` records no dependency. Platform and team dependencies are derived from it and are not stored.
+
 ### 5.3 Per-kind specialised relations
 
 Defined within each per-kind section in §6.
@@ -379,7 +381,7 @@ fulfilled_by_features: [FE-003]      # the product features that fulfil it
 
 A use case whose `portfolio.state` is `placeholder` (§2.9) need not yet carry `primary_actor`, `supports_outcome` or `success_criteria`.
 
-On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `follows` names the capability flow the use case follows, as `CAP-NNN/<flow id>`. The same field on a pattern scenario names the use case scenario that scenario realises, as `UC-NNN/<scenario id>`. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`. `steps` is optional. Each entry is one step of one scenario and `needs` names the architecture building block that step needs, as `ABB-NNN`. The step does not store a context, a platform, a layer or a solution building block. Those are read from the catalogue: the context is that block's `part_of`, the platform is that context's `part_of`, the layer is that platform's `layer`, and the solution building blocks are those whose `realises` lists the block. Where a step has no block yet, the entry is omitted. A use case also reaches its building blocks through `steps[].needs` where a step names one. `value_stream` is optional and names a value stream as `VS-NNN`, with `value_stream_stage` the stage on it. The bundle keeps that id rule and does not require a value stream page. Where a use case names neither, both fields are omitted.
+On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `follows` names the capability flow the use case follows, as `CAP-NNN/<flow id>`. The same field on a pattern scenario names the use case scenario that scenario realises, as `UC-NNN/<scenario id>`. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`. `steps` is optional. Each entry is one step of one scenario and `needs` names the architecture building block that step needs, as `ABB-NNN`. The step does not store a context, a platform, a layer or a solution building block. Those are read from the catalogue: the context is that block's `part_of`, the platform is that context's `part_of`, the layer is the block's own `layer` (one of its platform's `layers`), the band is the platform's `band`, and the solution building blocks are those whose `realises` lists the block. Where a step has no block yet, the entry is omitted. A use case also reaches its building blocks through `steps[].needs` where a step names one. `value_stream` is optional and names a value stream as `VS-NNN`, with `value_stream_stage` the stage on it. The bundle keeps that id rule and does not require a value stream page. Where a use case names neither, both fields are omitted.
 
 **Schema:** [`schemas/v1.1.0/use-case.schema.json`](./schemas/v1.1.0/use-case.schema.json).
 
@@ -391,8 +393,13 @@ id: PL-001
 title: "Identity & Access Platform"
 strategic_owner: "CISO"              # required for Platform
 owner: "Identity Platform Team"
-landscape: LS-001                    # the platform landscape it belongs to
-layer: LY-1                          # the landscape layer that holds it; LY-0 at the bottom, not a capability level
+band: BD-002                         # the band that holds it (6.25); it depends only on its own band or lower
+order: 0                             # its place within the band, 0 first
+layers:                              # the layers inside this platform, bottom first; an ABB names the one it sits in
+  - { name: infrastructure }
+  - { name: data }
+  - { name: domain }
+  - { name: experience }
 
 owns_outcomes: [OC-001, OC-002]
 provides_capabilities: [CAP-004, CAP-005]   # required, ≥1
@@ -417,11 +424,13 @@ title: "CAP-004 Identity Lifecycle Management"
 level: L1 | L2 | L3                  # required: capability area, capability group, capability
 parent: CAP-003 | null               # required for L2/L3; null for L1
 
-components:                          # TOGAF G189 four-component definition
+components:                          # TOGAF G189's organisation, people, processes and technology, with policy
   organisation: "Identity Governance Steering Committee"
   people: ["IAM engineers", "Compliance analysts"]
-  processes: ["Provisioning workflow", "Credential rotation policy"]
-  technology: "Identity directory, token issuance, policy evaluation"
+  processes: ["Provisioning workflow", "Credential rotation"]
+  policy: ["Joiner, mover and leaver policy"]   # with people and processes, owned by the capability's team
+  technology: "Identity directory, token issuance, policy evaluation"   # realised by its ABB
+team: "Identity Platform Team"       # the team that owns its people, process and policy, as Delivery Planning defines a team
 maturity:
   current: 3                         # 0-5: None / Initial / Developing / Defined / Managed / Optimising
   target: 5
@@ -496,6 +505,7 @@ short_name: "IAM"
 category: "Security"
 
 part_of: BC-001                      # required: parent BC. Stored. The context's contains is derived from this.
+layer: domain                        # the layer of its platform it sits in, by the name the platform's layers give; it uses only lower layers
 realises_capabilities: [CAP-004]     # required, ≥1. Stored. The capability's realised_by_abbs is derived from this.
 realised_by: [SBB-001]                # multi: SBBs
 composed_by: [AP-001]                 # an architecture pattern or a collaboration that names it among its boxes
@@ -630,6 +640,7 @@ title: "Identity Lifecycle Service"
 realises: [SBB-001]                   # required, ≥1
 part_of: BC-001                      # required: parent BC
 runtime_type: container | serverless | jvm | native | managed-service   # required
+operated_by: "Identity Platform Team"   # the team that runs it and resources running it, as Delivery Planning defines a team
 
 provides_apis: [API-001]             # multi
 consumes_apis: [API-005]
@@ -660,24 +671,24 @@ The identifier series is `DR-NNN`. A repository that already keeps its decisions
 ```yaml
 kind: decision-record
 id: DR-001
-title: "DR-001 Adopt Platform-replaces-Domain"
+title: "DR-001 Publish order events on a shared event bus"
 status: accepted
 
-y_statement: "In the context of EA-IT alignment, facing the gap between DDD/TOGAF/Platform Engineering vocabularies, we decided for unifying Domain + BC + Platform into a single Platform concept and against keeping them distinct, to achieve audience clarity and industry alignment, accepting some loss of strict DDD orthogonality."
+y_statement: "In the context of order fulfilment, facing several consumers polling the order service for changes, we decided for publishing order events on a shared event bus and against point-to-point callbacks, to achieve loose coupling and replayable history, accepting eventual consistency for consumers."
 
-decision_drivers: ["Industry alignment", "Audience clarity", "Completeness"]
+decision_drivers: ["Loose coupling between consumers", "Replayable order history", "Fewer calls on the order service"]
 considered_options:
-  - "Keep TOGAF Domain + BC + Platform separate"
-  - "Unify under Platform"
-  - "Unify under DDD Domain"
-decision_outcome: "Option 2 (unify under Platform)"
+  - "Publish order events on a shared event bus"
+  - "Point-to-point callbacks to each consumer"
+  - "Consumers keep polling the order service"
+decision_outcome: "Option 1 (publish order events on a shared event bus)"
 consequences:
-  positive: ["Single vocabulary for execs and engineers", "Aligns with Team Topologies"]
-  negative: ["Loss of strict DDD problem/solution-space distinction at top level"]
+  positive: ["Consumers subscribe without changing the order service", "Events can be replayed to rebuild a consumer"]
+  negative: ["Consumers see order changes eventually, not at once"]
   technical_debt: [TD-003]           # the technical debt that is a consequence of the decision
 
-change_type: introduce | modify | retire | replace | principle   # required
-affects_artefacts: [PL-NNN, BC-NNN]    # required unless change_type=principle
+change_type: introduce               # required: introduce, modify, retire, replace or principle
+affects_artefacts: [PL-001, BC-001]  # required unless change_type=principle
 repays_debt: []                      # technical debt the decision repays; the inverse of repaid_by
 
 applies_to: []                       # universal relation
@@ -800,7 +811,7 @@ serves: [UC-001]                           # optional; the use cases this soluti
 
 A solution architecture may list the use cases it serves in `serves`. The field is optional. Where it serves none yet, the field is omitted.
 
-A solution architecture stores no list of the lower-layer blocks it depends on. They are derived: `realises_ras` gives its reference architectures, their `composes` its solution building blocks, each block's `realises` its architecture building blocks, and their `requires` the blocks below, followed to the end of the chain. Each dependency's context, platform and layer are read through `part_of` and `layer` as for a pattern step, the platforms it consumes from the landscape's `dependencies`, and the increments that make it available from `delivers`. A `needed` integration point that no connection in the reference architectures satisfies is outside the catalogue. The architecture skill's `dependencies` command reports this, and warns where a dependency sits in a higher layer or on a platform the landscape does not record the solution's platform as consuming.
+A solution architecture stores no list of the blocks it depends on. They are derived: `realises_ras` gives its reference architectures, their `composes` its solution building blocks, each block's `realises` its architecture building blocks, and their `requires` the blocks below, followed to the end of the chain. Each dependency's context, platform and band are read through `part_of` and the platform's `band` as for a pattern step, the platforms it consumes from the context map (a context whose relationship role is downstream or customer depends on the context it names), and the increments that make it available from `delivers`. A `needed` integration point that no connection in the reference architectures satisfies is outside the catalogue. The architecture skill's `dependencies` command reports this, and warns where a dependency sits in a higher band or on a platform the context map records no dependency on.
 
 **Schema:** [`schemas/v1.1.0/pattern.schema.json`](./schemas/v1.1.0/pattern.schema.json).
 
@@ -857,18 +868,17 @@ written_by: []                       # another writer is a finding against the o
 
 **Schema:** [`schemas/v1.1.0/store.schema.json`](./schemas/v1.1.0/store.schema.json).
 
-### 6.21 Platform landscape (`LS-NNN`)
+### 6.21 Platform landscape (`LS-NNN`), deprecated
 
-The whole set of platforms an enterprise runs, in layers, so that a platform consumes only the platforms in the layers below it, and only through their contracts. A layer is declared on the landscape (`LY-0` at the bottom) and named by `layer` on each platform. The id is `LY-n`, not `L1`, `L2` or `L3`, so a landscape layer is not read as a capability level. It is not a kind of its own. Relationships between platforms follow that layer order: the provider is in a lower layer than the consumer.
+Deprecated in favour of an enterprise and its bands (6.24, 6.25), with platform dependencies read from the context map ([the structuring ontology](../docs/structuring-ontology.md)). The kind still validates so that existing catalogues keep working, and leaves the schema in a later major version. Do not write a new one: give each platform its `band` and `order` instead of `landscape` and `layer`.
 
 ```yaml
-kind: landscape
+kind: landscape                      # deprecated
 id: LS-001
 title: "LS-001 Platform of platforms"
-layers:                              # required, ≥1
+layers:
   - { id: LY-0, name: "Foundation and infrastructure", platforms: [PL-001] }
-  - { id: LY-1, name: "Shared services", platforms: [PL-002, PL-003] }
-dependencies:                        # the provider is in a lower layer than the consumer
+dependencies:
   - { consumer: PL-002, provider: PL-001, through: [API-004] }
 ```
 
@@ -921,7 +931,50 @@ portfolio: { priority: medium, target_quarter: "2027-Q2" }
 
 **Schema:** [`schemas/v1.1.0/candidate.schema.json`](./schemas/v1.1.0/candidate.schema.json).
 
-The kinds and their relationships are drawn, generated from these schemas, in [the schema picture](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md).
+The kinds and their relationships are drawn, generated from these schemas, in [the schema picture](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md).
+
+### 6.24 Enterprise (`EN-NNN`)
+
+One business, in TOGAF's sense: any collection of organisations with a common set of goals. It owns the identifier space and the bands. A repository holds as many enterprises as the business chooses, usually one.
+
+```yaml
+kind: enterprise
+id: EN-001
+title: "EN-001 Example Group"
+bands: [BD-001, BD-002, BD-003]      # derived from each band's part_of; recorded only as a convenience
+```
+
+**Schema:** [`schemas/v1.1.0/enterprise.schema.json`](./schemas/v1.1.0/enterprise.schema.json).
+
+### 6.25 Band (`BD-NNN`)
+
+A stratum of an enterprise's platforms, ordered from 0 at the bottom. A platform depends only on platforms in its own band or a lower one, and only through their contracts. The names are the business's own; `adapts` keeps the link to a reference band the business renamed or split.
+
+```yaml
+kind: band
+id: BD-002
+title: "BD-002 Shared services"
+part_of: EN-001                      # required: the enterprise
+order: 1                             # required: 0 at the bottom
+adapts: "Shared services"            # optional: the reference band this one adapts
+```
+
+**Schema:** [`schemas/v1.1.0/band.schema.json`](./schemas/v1.1.0/band.schema.json).
+
+### 6.26 Organisation unit (`OU-NNN`)
+
+How the business is managed, kept apart from how its platforms are banded. A unit is part of the enterprise or of another unit, and groups platforms by membership only, so a reorganisation moves platforms between units without renaming or moving any other element.
+
+```yaml
+kind: organisation-unit
+id: OU-001
+title: "OU-001 Retail division"
+part_of: EN-001                      # required: the enterprise, or a parent unit
+unit_type: division                  # a label, not a type the schema checks
+platforms: [PL-001, PL-002]          # membership only
+```
+
+**Schema:** [`schemas/v1.1.0/organisation-unit.schema.json`](./schemas/v1.1.0/organisation-unit.schema.json).
 
 ## 7. Backward Compatibility with v1.0.0
 
@@ -936,7 +989,7 @@ For v1.1.0:
 
 ### 7.2 Migration script behaviour
 
-The migration is performed by [`scripts/migrate-frontmatter.mjs`](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/scripts/migrate-frontmatter.mjs) (Node, zero runtime dependencies beyond `js-yaml`). For each artefact `index.md` under the target root it:
+The migration is performed by [`scripts/migrate-frontmatter.mjs`](https://github.com/dermot-obrien/architecture-continuum/blob/main/scripts/migrate-frontmatter.mjs) (Node, zero runtime dependencies beyond `js-yaml`). For each artefact `index.md` under the target root it:
 
 1. Infers `kind` from the directory path and `id` from the folder name.
 2. Parses the existing frontmatter (preserved verbatim — no existing key is ever overwritten, so the migration is idempotent).
@@ -945,7 +998,7 @@ The migration is performed by [`scripts/migrate-frontmatter.mjs`](https://github
 5. Leaves the body in place (humans still read it).
 6. Reports, per file, exactly which fields were added and any heuristic/defaulted values for review.
 
-After migrating, validate the result with [`scripts/validate-frontmatter.mjs`](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/scripts/validate-frontmatter.mjs), which checks every artefact's frontmatter against its per-kind schema (the universal envelope composed in via `$ref`). The foundation seed shipped with the framework validates clean.
+After migrating, validate the result with [`scripts/validate-frontmatter.mjs`](https://github.com/dermot-obrien/architecture-continuum/blob/main/scripts/validate-frontmatter.mjs), which checks every artefact's frontmatter against its per-kind schema (the universal envelope composed in via `$ref`). The foundation seed shipped with the framework validates clean.
 
 ### 7.3 Standards documents are unchanged
 
@@ -955,7 +1008,7 @@ The `standards/.../*.md` files keep their existing frontmatter (`document_type: 
 
 ## 8. Schema Diagrams
 
-### 8.1 Composition (envelope + 20 kinds)
+### 8.1 Composition (envelope + 23 kinds)
 
 ```mermaid
 classDiagram
@@ -979,8 +1032,11 @@ classDiagram
 
     class Outcome { OC-NNN }
     class UseCase { UC-NNN }
+    class Enterprise { EN-NNN }
+    class Band { BD-NNN }
+    class OrganisationUnit { OU-NNN }
     class Platform { PL-NNN }
-    class Landscape { LS-NNN }
+    class Landscape { LS-NNN, deprecated }
     class Product { PRD-NNN }
     class Feature { FE-NNN }
     class Store { ST-NNN }
@@ -1001,6 +1057,9 @@ classDiagram
     Envelope <|-- Outcome
     Envelope <|-- UseCase
     Envelope <|-- Platform
+    Envelope <|-- Enterprise
+    Envelope <|-- Band
+    Envelope <|-- OrganisationUnit
     Envelope <|-- Landscape
     Envelope <|-- Product
     Envelope <|-- Feature
@@ -1022,9 +1081,9 @@ classDiagram
 
 ### 8.2 Relations and Golden Thread
 
-![The kinds of the schemas and the identifier fields between them, laid out where the continuum puts them: demand space, solution space and runtime](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.svg)
+![The kinds of the schemas and the identifier fields between them, laid out where the continuum puts them: demand space, solution space and runtime](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.svg)
 
-The picture is generated from the schemas by `scripts/generate-schema-diagram.mjs`, which fails in CI when a schema field has no line or the picture and the continuum's own diagram differ in a way it does not explain. [The schema page](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md) lists every line with its fields and every difference from the continuum picture.
+The picture is generated from the schemas by `scripts/generate-schema-diagram.mjs`, which fails in CI when a schema field has no line or the picture and the continuum's own diagram differ in a way it does not explain. [The schema page](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) lists every line with its fields and every difference from the continuum picture.
 
 ### 8.3 Lifecycle
 
@@ -1064,7 +1123,9 @@ components:
   organisation: "Identity Governance Steering Committee"
   people: ["IAM engineers", "Compliance analysts"]
   processes: ["Provisioning workflow", "Credential rotation"]
+  policy: ["Joiner, mover and leaver policy"]
   technology: "Identity directory, token issuance, policy evaluation"
+team: "Identity Platform Team"
 maturity:
   current: 3
   target: 5
@@ -1074,7 +1135,7 @@ maturity:
 # Relations
 provided_by_platform: PL-001
 required_by_outcomes: [OC-001, OC-002]
-realised_by_abbs: [ABB-001, ABB-003]
+realised_by_abbs: [ABB-001]            # an L3 capability names the one ABB that realises its technology
 applies_to: []
 references:
   - { type: doc, url: "https://www.opengroup.org/togaf-series-guide-business-capabilities" }

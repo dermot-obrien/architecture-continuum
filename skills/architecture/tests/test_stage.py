@@ -622,15 +622,17 @@ part_of: PL-002
 kind: platform
 id: PL-001
 title: "PL-001"
-layer: LY-1
+band: BD-001
 ---
 # PL-001
 """)
+        for bd, order in (("BD-001", 1), ("BD-002", 2)):
+            _page(os.path.join(root, "platforms"), bd, f"---\nkind: band\nid: {bd}\ntitle: \"{bd}\"\npart_of: EN-001\norder: {order}\n---\n# {bd}\n")
         _page(os.path.join(root, "platforms"), "PL-002", """---
 kind: platform
 id: PL-002
 title: "PL-002"
-layer: LY-2
+band: BD-002
 ---
 # PL-002
 """)
@@ -684,7 +686,7 @@ scenarios:
         }
         return tmp, derive.Workspace(paths)
 
-    def test_a_flow_names_the_contexts_and_warns_on_a_higher_layer(self):
+    def test_a_flow_names_the_contexts_and_warns_on_a_higher_band(self):
         tmp, ws = self.workspace("none yet")
         try:
             cap = derive.derive_capability(ws, "CAP-001")
@@ -694,7 +696,7 @@ scenarios:
             self.assertEqual(flow["crossings"], [
                 {"from": "BC-001", "to": "BC-002", "relationship": "customer-supplier"}])
             self.assertEqual(flow["platforms"], ["PL-001", "PL-002"])
-            self.assertTrue(any("higher layer" in w for w in cap["warnings"]), cap["warnings"])
+            self.assertTrue(any("higher band" in w for w in cap["warnings"]), cap["warnings"])
             self.assertTrue(any("provided_by_platform PL-009" in w for w in cap["warnings"]), cap["warnings"])
             self.assertTrue(any("none yet" in w for w in cap["warnings"]), cap["warnings"])
             text = cli.render({"capabilities": [cap], "unbound": [], "warnings": []})

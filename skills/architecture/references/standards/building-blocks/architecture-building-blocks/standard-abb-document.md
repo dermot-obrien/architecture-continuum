@@ -94,6 +94,7 @@ A metadata table immediately after the heading:
 | **Version** | `MAJOR.MINOR.PATCH` | Semantic versioning. |
 | **Status** | `draft`| Current lifecycle status. |
 | **Category** | Category name | Logical grouping (e.g. `Messaging & Integration`, `Security`, `Compute`). |
+| **Layer** | Layer name | The layer of its platform the block sits in (`layer` in the front matter), when the platform has layers. A block uses only blocks in its own layer or a lower one. |
 
 ### Description
 

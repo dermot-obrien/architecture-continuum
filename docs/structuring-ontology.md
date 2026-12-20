@@ -38,7 +38,7 @@ Every bundle also uses AAW's bundle format and installer: `bundle.json`, its sch
 
 An enterprise is one business: in TOGAF's sense, any collection of organisations that has a common set of goals. It owns the identifier space and the bands. A repository holds as many enterprises as the business chooses, usually one.
 
-A band is a stratum of the enterprise's platforms, ordered from 0 at the bottom. A platform depends only on platforms in its own band or a lower one, and only through their contracts. The band is where the platform-of-platforms shape lives: foundation and shared services low, data and domain platforms above them, products and experience at the top. The names are the business's own, and a business may adapt a reference set of bands that the continuum offers.
+A band is a stratum of the enterprise's platforms, ordered from 0 at the bottom. A platform depends only on platforms in its own band or a lower one, and only through their contracts. The band is where the platform-of-platforms shape lives: foundation and shared services low, data and domain platforms above them, products and experience at the top. The names are the business's own, and a business may adapt the [reference set of bands](../standards/platforms/platform-standard.md#17-bands-order-and-layers) that the continuum offers.
 
 An organisation unit is how the business is managed, kept apart from how its platforms are layered. A unit is part of the enterprise, may be part of another unit, and groups platforms. It only lists membership, so a business can start with no units, or one unit holding everything, and later split into autonomous divisions by adding units and moving platforms between them, without renaming or moving any other element. Its kind (division, segment, team of teams) is a label, not a type.
 
@@ -52,7 +52,7 @@ A platform is a team-owned, self-service unit that provides capabilities to its 
 
 A capability is what the business must be able to do, in business terms. Capabilities have three levels: a capability area (L1), a capability group (L2) and a capability (L3), each linked to its parent. A platform provides it.
 
-A capability has four facets: people, process, policy and technology. They split across the picture. Its technology goes left: an ABB realises it, usually at L3 and allowed at any level, as the capability's technology arm. Its people, process and policy go right, to the team that owns them. The team owns the process, so people and process sit within the team, and the capability's technology sits with its ABB.
+A capability has four facets: people, process, policy and technology. Its `components` record them (`people`, `processes`, `policy` and `technology`), with `organisation`, after TOGAF, naming who governs it. They split across the picture. Its technology goes left: an ABB realises it, usually at L3 and allowed at any level, as the capability's technology arm. Its people, process and policy go right, to the team that owns them. The team owns the process, so people and process sit within the team, and the capability's technology sits with its ABB.
 
 ### Team
 
@@ -114,7 +114,7 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 | Store | continuum | owned by 1 deployable unit; hosted on 0..1 node | Data has one owner; any other writer goes through its contract |
 | Team | Delivery Planning | type; owns people, process and policy of 0..* capabilities; operates 0..* deployable units | Linked to capabilities and units by the continuum |
 | Team dependency (derived) | continuum | from 1 team to 1 team; intended interaction mode | Read from the context map and the operates link; only the mode is stored |
-| Capability increment | Delivery Planning | moves 1 lane in 1 period; lists elements and outcome measures; carried by 1..* initiatives and by epics | The continuum types the lane as a capability |
+| Capability increment | Delivery Planning | moves 1 lane in 1 period; lists elements and criteria, read as outcome measures; carried by 0..* initiatives and by epics | The continuum types the lane as a capability |
 | Initiative | AAW | groups 0..* work items | |
 | Work item, as an epic | AAW, profiled by Delivery Planning | part of 0..1 initiative; lane, flows, stages; platform; bounded contexts | The continuum types the platform and context links |
 | Activity | AAW, profiled by Delivery Planning | part of 1 work item; produces 1 deliverable; capability, ABB, SBB, deployable units | The continuum holds the architecture links |
@@ -126,7 +126,7 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 
 The ontology module, `ontology/architecture.schema.json`, extends Delivery Planning's delivery ontology, which passes AAW's work types on, and holds the links from epics, activities and capability increments to architecture elements, the team as Delivery Planning defines it, and the derived team dependency.
 
-The front matter schemas in `standards/schemas/v1.1.0/` carry the kinds `enterprise` (`EN-NNN`), `band` (`BD-NNN`) and `organisation-unit` (`OU-NNN`); a platform's `band`, `order` and `layers`; an ABB's `layer`; a capability's `team` and its `policy` component; and a deployable unit's `operated_by`. The landscape kind, a platform's `landscape` and `layer`, and `LY-n` are deprecated and still read, so existing repositories stay valid. The dependencies and stage flows still read the landscape and a platform's `layer`; reading bands and deriving platform and team dependencies from the context map is the next step for them.
+The front matter schemas in `standards/schemas/v1.1.0/` carry the kinds `enterprise` (`EN-NNN`), `band` (`BD-NNN`) and `organisation-unit` (`OU-NNN`); a platform's `band`, `order` and `layers`; an ABB's `layer`; a capability's `team` and its `policy` component; and a deployable unit's `operated_by`. The landscape kind, a platform's `landscape` and `layer`, and `LY-n` are deprecated and still read, so existing repositories stay valid. The stage and dependencies flows rank platforms by their band's `order` and read platform dependencies from the context map, falling back to a deprecated `layer` for a platform that names no band. The [platform standard](../standards/platforms/platform-standard.md) offers the reference bands a business adapts. Team dependencies are defined as derived, from the context map and each unit's `operated_by`; no command prints them yet.
 
 ## Sources
 

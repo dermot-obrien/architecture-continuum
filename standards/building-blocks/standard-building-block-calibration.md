@@ -47,7 +47,7 @@ C4 also has three supplementary views: the system landscape (many systems), the 
 
 ## 2. The alignment
 
-| C4 element | AAA construct | Rule |
+| C4 element | Continuum construct | Rule |
 |---|---|---|
 | Person | None | Persons appear on the context diagram only. No artefact is created for a person ([C4 Context Standard](./standard-c4-context-diagram.md)). |
 | Software System | A Capability (L3), with its Bounded Context as the boundary | A system is a capability realised by a set of ABBs, never one ABB. The context diagram belongs to the capability. There is no top-level ABB. |
@@ -57,7 +57,7 @@ C4 also has three supplementary views: the system landscape (many systems), the 
 | Deployment node | Infrastructure, recorded on a deployment view or as a Deployment Node (`DN-NNN`) where the workspace keeps them | Infrastructure that containers run on is not a container and is not drawn as a box in a container-grain pattern. |
 | Relationship at context level | A capability-to-capability or actor-to-capability interaction | A verb label, no protocol. Not an `P<NN>` interface. |
 | Relationship at container level | An ABB interface (`P<NN>`), realised by an SBB port or connector with its protocol | The ABB owns the contract; the SBB owns the protocol and product wiring. |
-| Container diagram | An architecture pattern or a reference architecture | The container diagram of a capability at one of three abstractions: an architecture pattern at conceptual (local roles) or logical (ABBs), a reference architecture at physical (SBBs). The abstraction is derived from the boxes ([Definition Ladder Standard, section 2.1](../capabilities/standard-definition-ladder.md#21-a-patterns-abstraction)). |
+| Container diagram | An architecture pattern or a reference architecture | The container diagram of a capability at one of three abstractions: an architecture pattern at conceptual (local roles) or logical (ABBs), a reference architecture at physical (SBBs). The abstraction is derived from the boxes ([Definition Ladder Standard, section 2.1](../capabilities/standard-definition-ladder.md#21-the-abstraction-of-an-architecture-pattern-or-a-reference-architecture)). |
 | Component diagram | The ABB's component diagram (section 2.1 of its document) | One container opened up. The boxes inside are components, never ABBs. |
 | System landscape | A Platform (`PL-NNN`) and the capabilities it provides | The platform diagram standard covers it. |
 | Dynamic view | The scenarios of an architecture pattern or a reference architecture, stepping between its boxes over its interfaces | Unchanged. |
@@ -130,7 +130,7 @@ The three cross-cutting concerns every ABB and SBB addresses (identity and acces
 
 ## 7. Persons and external systems
 
-A person has no artefact. An external system a container depends on is either an ABB the workspace declares in `requires` or an external node with no artefact, exactly as the [C4 Context Standard](./standard-c4-context-diagram.md#how-c4-context-maps-onto-aaa-constructs) says. An external system is never given an ABB or SBB merely so that it can be drawn.
+A person has no artefact. An external system a container depends on is either an ABB the workspace declares in `requires` or an external node with no artefact, exactly as the [C4 Context Standard](./standard-c4-context-diagram.md#how-c4-context-maps-onto-continuum-constructs) says. An external system is never given an ABB or SBB merely so that it can be drawn.
 
 ## 8. Calibrating a catalogue, an architecture pattern or a reference architecture
 

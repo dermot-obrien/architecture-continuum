@@ -11,7 +11,7 @@ sidebar_label: "CORE-EVO-01"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | EVO: Evolvability |
 | Default severity | major |
 | Decided by | A tool checks presence; a reviewer judges |

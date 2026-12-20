@@ -39,7 +39,7 @@ declared means the step that needs it is reported as not done, never quietly ski
    should live in the 'Identity & Access' Bounded Context".
 3. **The proposal**: "To ensure runtime integrity, I suggest we create the parent SBB and
    Context first. Should I generate this implementation slice for you?"
-4. **Details**: the kebab-case name and the runtime environment.
+4. **Details**: the kebab-case name, the runtime environment, and the team that runs it (`operated_by`).
 
 If this service is an autonomous agent doing domain work rather than a conventional service,
 stop and use `/architecture runtime-agent` instead: it needs guardrails, capability scope and

@@ -22,7 +22,8 @@ Standards it loads: service (`standard-service.md`), traceability and front matt
 1. The SBB (`SBB-NNN`) it implements. If missing, it suggests one from the service name.
 2. The bounded context, if missing.
 3. Whether to create them first.
-4. The service's kebab-case name and runtime environment.
+4. The service's kebab-case name, its runtime environment and the team that runs it
+   (`operated_by`).
 
 If the service is an autonomous agent doing domain work, the skill stops and hands over to
 [/architecture runtime-agent](runtime-agent.md), which authors the guardrails, scope and

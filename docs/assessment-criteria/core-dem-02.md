@@ -11,7 +11,7 @@ sidebar_label: "CORE-DEM-02"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | DEM: Demand and drivers |
 | Default severity | major |
 | Decided by | A tool checks presence; a reviewer judges |

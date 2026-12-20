@@ -11,7 +11,7 @@ sidebar_label: "CORE-TGT-05"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | TGT: Target state |
 | Default severity | blocker |
 | Decided by | A tool, by its rule |

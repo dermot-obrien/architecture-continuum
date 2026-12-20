@@ -16,7 +16,7 @@ triggers:
 
 # Risk and Control Identifiers
 
-A catalogued risk is `R-NNN` and a catalogued control is `C-NNN`, three digits, allocated by the catalogue that holds them. This standard gives the identifiers and what a citation may say. The foundation catalogues its risks and controls as a register in [foundation/risks-and-controls](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/foundation/risks-and-controls/README.md), one row per id, each harvested word for word from the building block that states it. It does not add risk or control pages.
+A catalogued risk is `R-NNN` and a catalogued control is `C-NNN`, three digits, allocated by the catalogue that holds them. This standard gives the identifiers and what a citation may say. The foundation catalogues its risks and controls as a register in [foundation/risks-and-controls](https://github.com/dermot-obrien/architecture-continuum/blob/main/foundation/risks-and-controls/README.md), one row per id, each harvested word for word from the building block that states it. It does not add risk or control pages.
 
 A risk stated only on one page keeps the local identifier `LR-NN` from the building block document. When that risk is catalogued, the page may cite `R-NNN` as its source. A control on a page may use `C-NNN` when it is catalogued.
 

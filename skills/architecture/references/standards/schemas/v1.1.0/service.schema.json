@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "service.schema.json",
   "title": "Service Artefact (v1.1.0)",
-  "description": "A runtime unit of execution, the deployable: realises SBBs, lives in one bounded context, is run by a product, owns its stores and is deployed to nodes. The 'last mile' before code. Source-code linkage frontmatter is finalised by WI-003 (E4); this schema includes the v1.0.0 baseline plus reserved fields.",
+  "description": "A runtime unit of execution, the deployable: realises SBBs, lives in one bounded context, is run by a product, owns its stores and is deployed to nodes. The 'last mile' before code. operated_by is optional so existing records stay valid, but each unit should name the team that operates it.",
   "type": "object",
 
   "allOf": [

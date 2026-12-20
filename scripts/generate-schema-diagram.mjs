@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-FileCopyrightText: 2026 Dermot O'Brien
 // SPDX-License-Identifier: Apache-2.0
-// Part of the ai-assisted-architecture framework: https://github.com/dermot-obrien/ai-assisted-architecture
+// Part of the architecture-continuum framework: https://github.com/dermot-obrien/architecture-continuum
 //
 // generate-schema-diagram.mjs — draw the front matter schemas as one picture, docs/schema.svg,
 // laid out where docs/continuum.drawio puts the same things, check the two agree, and write the
@@ -92,13 +92,13 @@ function relationFields() {
 // Boxes sit where docs/continuum.drawio puts the same thing (`continuum` names its cell).
 // kind: a kind of the schemas. concept: on the continuum but recorded as a field, not a kind.
 const BOXES = {
-  landscape: { kind: 'landscape', title: 'Platform landscape', series: 'LS-NNN', text: 'layers: LY-0 upwards, each holding platforms', x: 480, y: 68, w: 400, h: 48, continuum: '6' },
-  platform: { kind: 'platform', title: 'Platform', series: 'PL-NNN', text: 'strategic_owner, slos, self_service_interfaces', self: 'consumes, through landscape dependencies', x: 480, y: 149, w: 400, h: 52, continuum: '7' },
-  capability: { kind: 'capability', title: 'Capability', series: 'CAP-NNN', text: 'level, components, maturity, flows', self: 'parent', x: 480, y: 224, w: 400, h: 52, continuum: '8' },
+  band: { kind: 'band', title: 'Enterprise and band', series: 'EN-NNN, BD-NNN', text: 'bands ordered from 0 at the bottom', x: 480, y: 68, w: 400, h: 48, continuum: '6' },
+  platform: { kind: 'platform', title: 'Platform', series: 'PL-NNN', text: 'strategic_owner, order, layers, slos', self: 'depends on, read from the context map', x: 480, y: 149, w: 400, h: 52, continuum: '7' },
+  capability: { kind: 'capability', title: 'Capability', series: 'CAP-NNN', text: 'level, components, team, maturity, flows', self: 'parent', x: 480, y: 224, w: 400, h: 52, continuum: '8' },
   'bounded-context': { kind: 'bounded-context', title: 'Bounded context', series: 'BC-NNN', text: 'ubiquitous_language, subdomain_kind', self: 'relationships.with', x: 480, y: 336, w: 400, h: 52, continuum: '9' },
-  abb: { kind: 'abb', title: 'Architecture building block', series: 'ABB-NNN', text: 'interfaces, domains, mandatory_subabbs', self: 'requires.abb', x: 480, y: 408, w: 400, h: 52, continuum: '10' },
+  abb: { kind: 'abb', title: 'Architecture building block', series: 'ABB-NNN', text: 'layer, interfaces, domains, mandatory_subabbs', self: 'requires.abb', x: 480, y: 408, w: 400, h: 52, continuum: '10' },
   sbb: { kind: 'sbb', title: 'Solution building block', series: 'SBB-NNN', text: 'technologies, product_mapping, ports, connectors', self: 'parts.sbb', x: 480, y: 480, w: 400, h: 52, continuum: '11' },
-  service: { kind: 'service', title: 'Service', series: 'slug, SV-NNN', text: 'runtime_type, repo, module_path, packages', x: 480, y: 592, w: 400, h: 52, continuum: '12' },
+  service: { kind: 'service', title: 'Service', series: 'slug, SV-NNN', text: 'runtime_type, operated_by, repo, module_path', x: 480, y: 592, w: 400, h: 52, continuum: '12' },
   'deployment-node': { kind: 'deployment-node', title: 'Deployment node', series: 'DN-NNN', text: 'account, region, runtime, scaling_model, run_as', self: 'parent', x: 480, y: 674, w: 400, h: 52, continuum: '13' },
   outcome: { kind: 'outcome', title: 'Outcome', series: 'OC-NNN', text: 'kpi, kpi_target, measures', x: 70, y: 147, w: 340, h: 48, continuum: '21' },
   'use-case': { kind: 'use-case', title: 'Use case', series: 'UC-NNN', text: 'primary_actor, scenario, success_criteria', x: 70, y: 228, w: 340, h: 48, continuum: '22' },
@@ -121,7 +121,7 @@ const BOXES = {
 // subject's edge to the object's edge. `continuum` names the matching edges of continuum.drawio
 // as "source->target" cell ids.
 const LINES = [
-  { from: 'landscape', to: 'platform', label: 'holds, in layers', fields: ['landscape.layers.platforms', 'platform.layer', 'platform.landscape', 'landscape.dependencies.consumer', 'landscape.dependencies.provider'], route: [[680, 116], [680, 149]], at: [680, 133], continuum: ['6->7'] },
+  { from: 'band', to: 'platform', label: 'holds, in order', fields: ['platform.band'], route: [[680, 116], [680, 149]], at: [680, 133], continuum: ['6->7'] },
   { from: 'platform', to: 'capability', label: 'provides', fields: ['platform.provides_capabilities', 'capability.provided_by_platform'], route: [[680, 201], [680, 224]], at: [680, 212], continuum: ['7->8'] },
   { from: 'platform', to: 'bounded-context', label: 'contains', fields: ['platform.contains_bounded_contexts', 'bounded-context.part_of'], route: [[880, 190], [916, 190], [916, 350], [880, 350]], at: [916, 300], rotate: true },
   { from: 'capability', to: 'bounded-context', label: 'realised by', fields: ['bounded-context.realises_capabilities'], route: [[680, 276], [680, 336]], at: [680, 312], continuum: ['8->9'] },
@@ -167,6 +167,11 @@ const IN_A_BOX = {
   'pattern.primary_ra': 'reference architecture', 'pattern.realises_ras': 'reference architecture', 'pattern.composed_by': 'pattern',
 };
 
+// Fields of the deprecated platform landscape, still read so existing repositories stay valid,
+// and drawn nowhere: the enterprise and its bands replace them.
+const DEPRECATED = new Set(['landscape.layers.platforms', 'platform.layer', 'platform.landscape',
+  'landscape.dependencies.consumer', 'landscape.dependencies.provider']);
+
 // Lines of the continuum's picture that the schemas draw differently, and why.
 const CONTINUUM_ONLY = {
   '33->9': 'Contracts between contexts: the schemas record contracts on the services that provide and consume them (service to API), not on the bounded context.',
@@ -198,10 +203,10 @@ for (const line of LINES) for (const f of line.fields) {
 // that leads the continuum, rather than here: each is named by its cell there, and the cell must exist.
 const STRUCTURING_SRC = path.join(ROOT, 'docs', 'structuring-ontology.drawio');
 const STRUCTURING = {
-  kinds: { enterprise: 'enterprise', band: 'band', 'organisation-unit': 'orgunit' },
+  kinds: { enterprise: 'enterprise', 'organisation-unit': 'orgunit' },
   fields: {
     'enterprise.bands': 'e-has-bands', 'band.part_of': 'e-has-bands', 'organisation-unit.part_of': 'e-ou-part-of',
-    'organisation-unit.platforms': 'e-groups', 'platform.band': 'e-holds',
+    'organisation-unit.platforms': 'e-groups',
   },
 };
 const structuringCells = new Set([...fs.readFileSync(STRUCTURING_SRC, 'utf8').matchAll(/<mxCell\b[^>]*?\bid="([^"]*)"/g)].map((m) => m[1]));
@@ -210,9 +215,10 @@ for (const [k, c] of [...Object.entries(STRUCTURING.kinds), ...Object.entries(ST
 }
 for (const f of Object.keys(STRUCTURING.fields)) if (!fields.has(f)) problems.push(`${f} is listed as drawn in the structuring ontology, but no schema has it`);
 for (const f of Object.keys(IN_A_BOX)) if (!fields.has(f)) problems.push(`${f} is listed as drawn in a box, but no schema has it`);
-for (const f of fields.keys()) if (!drawn.has(f) && !IN_A_BOX[f] && !STRUCTURING.fields[f]) problems.push(`${f} has no line: add one to LINES, list it in IN_A_BOX or in STRUCTURING`);
+for (const f of DEPRECATED) if (!fields.has(f)) problems.push(`${f} is listed as deprecated, but no schema has it`);
+for (const f of fields.keys()) if (!drawn.has(f) && !IN_A_BOX[f] && !STRUCTURING.fields[f] && !DEPRECATED.has(f)) problems.push(`${f} has no line: add one to LINES, list it in IN_A_BOX or in STRUCTURING`);
 // Placeholder kinds with no relationship fields yet, so nothing to draw.
-const NO_BOX = { view: 'placeholder', event: 'placeholder', candidate: 'not an artefact: a possible pattern, noted until it is promoted' };
+const NO_BOX = { view: 'placeholder', event: 'placeholder', candidate: 'not an artefact: a possible pattern, noted until it is promoted', landscape: 'deprecated: replaced by the enterprise and its bands' };
 for (const k of KINDS) if (!NO_BOX[k] && !STRUCTURING.kinds[k] && !Object.values(BOXES).some((b) => b.kind === k)) problems.push(`kind ${k} has no box`);
 
 const edges = [...fs.readFileSync(CONTINUUM, 'utf8').matchAll(/<mxCell\b[^>]*?\bedge="1"[^>]*>/g)].map((m) => {
@@ -232,7 +238,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const textWidth = (s, size) => s.length * size * 0.56;
 
 function box(id, b) {
-  const cls = b.group ? 'group' : b.concept ? 'concept' : b.placeholder ? 'placeholder' : ['landscape', 'platform', 'capability', 'bounded-context', 'abb', 'sbb', 'service', 'deployment-node'].includes(id) ? 'spine' : 'side';
+  const cls = b.group ? 'group' : b.concept ? 'concept' : b.placeholder ? 'placeholder' : ['band', 'platform', 'capability', 'bounded-context', 'abb', 'sbb', 'service', 'deployment-node'].includes(id) ? 'spine' : 'side';
   const out = [`<g id="box-${id}">`, `<rect class="${cls}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="6"/>`];
   const tx = b.x + 10;
   const ty = b.y + (b.group ? 20 : 20);

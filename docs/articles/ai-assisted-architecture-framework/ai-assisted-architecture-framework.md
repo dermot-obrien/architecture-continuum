@@ -18,7 +18,7 @@ The root cause is the same either way: the standards live in people's heads, in 
 
 ## What the framework does
 
-[AI-Assisted Architecture](https://github.com/dermot-obrien/ai-assisted-architecture) is an open-source framework I built to solve this in my personal practice over the last year or so. It provides 14 explicit standards and 7 agent skills that together ensure every architecture artefact, whether produced by a human, an AI agent, or a combination, follows the same structure, visual language, and traceability rules.
+[AI-Assisted Architecture](https://github.com/dermot-obrien/architecture-continuum) is an open-source framework I built to solve this in my personal practice over the last year or so. It provides 14 explicit standards and 7 agent skills that together ensure every architecture artefact, whether produced by a human, an AI agent, or a combination, follows the same structure, visual language, and traceability rules.
 
 Its skills install into any workspace as standalone Agent Skills, each carrying the standards it reads, and work with Claude Code, Cursor, GitHub Copilot, Gemini, Cline, and Windsurf. The standards are plain markdown files. The agent skills are prompt specifications. There's no platform dependency and no vendor lock-in. However, some agents and tools work better than others. Claude Code and Opus 4.6 are my current go-to tool and model for best quality documents and diagrams (via Draw.io).
 
@@ -100,8 +100,8 @@ I also want to explore multi-agent workflows where different agents own differen
 
 But the immediate value is simpler than any of that. If you're using AI agents for architecture work today and the output is inconsistent, the fix isn't better prompts. It's better standards.
 
-The framework is at [github.com/dermot-obrien/ai-assisted-architecture](https://github.com/dermot-obrien/ai-assisted-architecture).
+The framework is at [github.com/dermot-obrien/architecture-continuum](https://github.com/dermot-obrien/architecture-continuum).
 
 ---
 
-*Dermot O'Brien is an enterprise architect with over 40 years in IT, including AI and machine learning research since the early 1990s. He builds open-source frameworks for AI-assisted architecture and writes about the intersection of enterprise architecture, AI agents, and practical ways of working. This is the second article in a series. The first, on cognitive load and WIP limits for architects, is [here](https://www.dermot-obrien.com/before-ai-can-help-you-fix-your-cognitive-load/). Connect on [LinkedIn](https://www.linkedin.com/in/dermot-obrien/) or explore the framework on [GitHub](https://github.com/dermot-obrien/ai-assisted-architecture).*
+*Dermot O'Brien is an enterprise architect with over 40 years in IT, including AI and machine learning research since the early 1990s. He builds open-source frameworks for AI-assisted architecture and writes about the intersection of enterprise architecture, AI agents, and practical ways of working. This is the second article in a series. The first, on cognitive load and WIP limits for architects, is [here](https://www.dermot-obrien.com/before-ai-can-help-you-fix-your-cognitive-load/). Connect on [LinkedIn](https://www.linkedin.com/in/dermot-obrien/) or explore the framework on [GitHub](https://github.com/dermot-obrien/architecture-continuum).*

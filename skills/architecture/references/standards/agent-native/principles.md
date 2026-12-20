@@ -37,7 +37,7 @@ verified against it on every change.
 
 - **Prevents:** drift where docs describe one behaviour and code does another and nobody
   can say which is correct.
-- **Enforced by:** [executable contracts](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/agent-native/executable-contracts.md) — a merge fails if the
+- **Enforced by:** [executable contracts](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/agent-native/executable-contracts.md) — a merge fails if the
   implementation violates its contract or an invariant.
 
 ## P2 — Verify, don't review (zero-trust + adversarial)
@@ -117,7 +117,7 @@ is **standing automated loops** that prove the catalog matches reality and open 
 it doesn't — not more careful writing.
 
 - **Prevents:** the model decaying into fiction faster than humans can re-sync it.
-- **Enforced by:** [continuous reconciliation](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/agent-native/reconciliation.md).
+- **Enforced by:** [continuous reconciliation](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/agent-native/reconciliation.md).
 
 ---
 

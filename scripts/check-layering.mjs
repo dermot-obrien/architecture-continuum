@@ -5,7 +5,7 @@
 /**
  * Check the layering of the three frameworks: Architecture Continuum depends only on
  * Delivery Planning, Delivery Planning only on AI-Assisted Work, and a lower framework
- * names nothing of a higher one (docs/structuring-ontology.md, "The frameworks it spans").
+ * names nothing of a higher one (docs/structuring-ontology.md, "Three frameworks, one direction of dependency").
  *
  * Always, from this repository alone:
  *   1. bundle.json extends only the delivery ontology, and the vendored copy in
@@ -22,7 +22,9 @@
  * reads their docs and skills for a higher framework's terms and compares what it finds
  * with scripts/layering-baseline.json, file by file. A file with more matches than its
  * baseline fails; one with fewer is reported, so the baseline can be lowered with
- * --write-baseline. The baseline lists what is accepted for now and why.
+ * --write-baseline. The baseline lists what is accepted for now and why. A line that
+ * records history or a deprecation is not a use; nor, in a .json file, is a line in an
+ * object marked "deprecated": true within three lines of it.
  *
  * Zero dependencies. Usage:
  *   node scripts/check-layering.mjs
@@ -48,6 +50,9 @@ export const CONTINUUM_TERMS = [
   /\bOC-(?:[0-9]+|NNN)\b/,
   /\bdefinition ladder\b/i,
   /\bbuilding blocks?\b/i,
+  /\b[AS]BBs?\b/,
+  /\bbounded contexts?\b/i,
+  /\barchitecture (?:catalogue|elements?)\b/i,
 ];
 
 /** Terms of Delivery Planning that AI-Assisted Work must not use. */
@@ -58,6 +63,8 @@ export const DELIVERY_TERMS = [
   /\bcapability increments?\b/i,
   /\b(?:budget|planned)_points\b/,
   /\bFRQ-(?:[0-9]+|NNN)\b/,
+  /\bdeliverables\.yaml\b/,
+  /\bcapacity\.yaml\b/,
 ];
 
 /** Lines that only record history or a deprecation are not a use of a term. */
@@ -161,6 +168,49 @@ function checkStructure() {
   }
 }
 
+const DEPRECATED_TRUE = /"deprecated"\s*:\s*true/;
+const NEAR = 3;
+
+/** Net change in brace depth across one line, ignoring braces inside JSON strings. */
+function braceDelta(line) {
+  let d = 0, inString = false;
+  for (let k = 0; k < line.length; k++) {
+    const ch = line[k];
+    if (inString) {
+      if (ch === "\\") k++;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === "{") d++;
+    else if (ch === "}") d--;
+  }
+  return d;
+}
+
+/**
+ * Whether line i of a JSON file sits in an object marked "deprecated": true on a line within
+ * NEAR lines of it, in the same object or an enclosing one. Simple on purpose: it reads brace
+ * depth line by line between the two, so the enclosing object must not close between them.
+ */
+export function inDeprecatedJsonObject(lines, i) {
+  for (let j = Math.max(0, i - NEAR); j <= Math.min(lines.length - 1, i + NEAR); j++) {
+    if (j === i || !DEPRECATED_TRUE.test(lines[j])) continue;
+    let depth = 0, same = true;
+    if (j < i) {
+      // From the marker down to line i: line i is inside the marked object unless it closes first.
+      const m = DEPRECATED_TRUE.exec(lines[j]);
+      depth = braceDelta(lines[j].slice(m.index + m[0].length));
+      if (depth < 0) same = false;
+      for (let k = j + 1; k < i && same; k++) { depth += braceDelta(lines[k]); if (depth < 0) same = false; }
+    } else {
+      // From line i down to the marker: the marker must be in line i's own object, not a child of it.
+      for (let k = i + 1; k < j && same; k++) { depth += braceDelta(lines[k]); if (depth < 0) same = false; }
+      if (depth !== 0) same = false;
+    }
+    if (same) return true;
+  }
+  return false;
+}
+
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = path.join(dir, name);
@@ -177,8 +227,11 @@ function scan(repo, label, terms) {
     const rel = path.relative(repo, file).split(path.sep).join("/");
     if (EXEMPT_PATH.test(rel)) continue;
     let n = 0;
-    for (const line of readFileSync(file, "utf8").split("\n")) {
+    const lines = readFileSync(file, "utf8").split("\n");
+    const isJson = rel.endsWith(".json");
+    for (const [i, line] of lines.entries()) {
       if (EXEMPT_LINE.test(line)) continue;
+      if (isJson && inDeprecatedJsonObject(lines, i)) continue;
       for (const t of terms) n += (line.match(new RegExp(t.source, t.flags.includes("g") ? t.flags : t.flags + "g")) || []).length;
     }
     if (n) counts[`${label}/${rel}`] = n;

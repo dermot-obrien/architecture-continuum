@@ -1,5 +1,5 @@
 version: 1.0.0
-foundation_source: https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/foundation
+foundation_source: https://github.com/dermot-obrien/architecture-continuum/tree/main/foundation
 
 imported_profiles:
 - core

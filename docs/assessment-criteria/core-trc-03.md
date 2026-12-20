@@ -11,7 +11,7 @@ sidebar_label: "CORE-TRC-03"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | TRC: Place on the continuum |
 | Default severity | minor |
 | Decided by | A tool, by its rule |

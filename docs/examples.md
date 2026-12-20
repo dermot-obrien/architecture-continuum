@@ -13,7 +13,7 @@ Each standard carries a worked example the skills compare their output against.
 | `standards/building-blocks/solution-building-blocks/example/` | A simple SBB mapping each ABB component to a product, with its diagrams | [/architecture sbb](skills/architecture/sbb.md) |
 | `standards/building-blocks/solution-building-blocks/example-composite/` | A composite SBB with parts, ports and connectors (`index.md`), and the C4 System Context view of the same system from outside (`c4-context.md`) | [/architecture sbb](skills/architecture/sbb.md) |
 | `standards/exemplars/` | Finished pages in the current form, each folder with its draw.io diagram, SVG, risks and controls views and scenario walkthrough: ABB-952 Activity lease, SBB-951 Branch activity lease (which realises it), AP-951 Dispatch and RA-951 Components in use, from an invented task dispatcher, with the bindings and the neutral palette they are drawn in | [/architecture abb](skills/architecture/abb.md), [/architecture sbb](skills/architecture/sbb.md) |
-| `standards/exemplars/solutions/` | Three layered pictures of one solution, from a notional business outcome down to the technology: the inference pattern, a generic AI service (ABB-009 and SBB-004), and a summarisation solution with its dependencies by layer. Illustrative, and not the building-block page form. The summarisation picture's identifiers, other than ABB-009 and SBB-004, are not the foundation catalogue's | this page |
+| `standards/exemplars/solutions/` | Three layered pictures of one solution, from a notional business outcome down to the technology: the inference pattern, a generic AI service (ABB-009 and SBB-004), and a summarisation solution with its dependencies, lowest band last. Illustrative, and not the building-block page form. The summarisation picture's identifiers, other than ABB-009 and SBB-004, are not the foundation catalogue's | this page |
 | `standards/ontology/example-identity-platform.json` | One platform described in the modernisation ontology: capabilities, components, changes and milestones | [Ontology](ontology.md) |
 
 ## The foundation seed
@@ -26,15 +26,15 @@ kind:
 |---|---|
 | `foundation/strategy/outcomes/`, `use-cases/` | 13 outcomes (`OC-NNN`) and 5 use cases (`UC-NNN`) |
 | `foundation/platforms/` | 12 platforms (`PL-NNN`) |
-| `foundation/capabilities/` | 44 capabilities across L1, L2 and L3, with `capability-model.md` and its two CSVs |
-| `foundation/contexts/` | 12 bounded contexts (`BC-NNN`) |
-| `foundation/building-blocks/` | 8 ABBs and 3 SBBs with full diagram sets |
+| `foundation/capabilities/` | 45 capabilities across L1, L2 and L3, with `capability-model.md` and its two CSVs |
+| `foundation/contexts/` | 13 bounded contexts (`BC-NNN`) |
+| `foundation/building-blocks/` | 11 ABBs and 4 SBBs, each with its components diagram |
 | `foundation/profiles/` | The `core`, `integration` and `infrastructure` profiles the seeder copies |
 
-To see what the profiles would copy into your workspace without writing anything, run this from the workspace root, with `<aaa>` a clone of this repository:
+To see what the profiles would copy into your workspace without writing anything, run this from the workspace root, with `<continuum>` a clone of this repository:
 
 ```bash
-node <aaa>/scripts/seed-foundation.mjs --profile all --dry-run
+node <continuum>/scripts/seed-foundation.mjs --profile all --dry-run
 ```
 
 ## A workspace at every stage

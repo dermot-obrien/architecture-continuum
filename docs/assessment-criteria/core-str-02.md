@@ -11,7 +11,7 @@ sidebar_label: "CORE-STR-02"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | STR: Structure |
 | Default severity | major |
 | Decided by | A tool, by its rule |

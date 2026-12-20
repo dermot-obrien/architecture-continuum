@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Dermot O'Brien
 // SPDX-License-Identifier: Apache-2.0
 //
-// Seeds the AAA foundation catalogue into a workspace, for a workspace that wants it:
+// Seeds the continuum foundation catalogue into a workspace, for a workspace that wants it:
 // reads the selected profile(s), copies the canonical capability registry, the selected
 // capability, ABB and SBB folders, and the workspace manifest. No skill needs it. Run it
 // from a clone of this repository:

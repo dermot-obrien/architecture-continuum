@@ -1,7 +1,7 @@
 # Concepts
 
-The ideas you need to use AI-Assisted Architecture, in the order you meet them. For the
-definition of each kind of artefact, from the enterprise landscape to a deployable unit, read
+The ideas you need to use Architecture Continuum, in the order you meet them. For the
+definition of each kind of artefact, from the enterprise to a deployable unit, read
 [The continuum](continuum.md); for the reasoning behind the hierarchy, with sources, read
 [Architectural Framework](architectural-framework.md).
 
@@ -12,7 +12,7 @@ Each workflow is an [Agent Skill](https://agentskills.io/specification): a folde
 that reads Agent Skills can use them, and the description lets the agent pick a skill when a
 request matches, not only when you type `/architecture abb`.
 
-There is one skill, `architecture`, with a flow per level. Eight flows author one kind of artefact each. The stage flow is read-only and reports how far each capability has been defined, and the check flow checks a whole repository against the continuum. See
+The `architecture` skill has seventeen flows. Eight author one kind of artefact each. Four are read-only: stage reports how far each capability has been defined, dependencies reads what a solution architecture depends on, brief compiles a packet for implementing one solution building block, and check tests a whole repository against the continuum. Specify, triage, assess and report take a design through its assessment, writing only their own records, and evidence writes a release's evidence record. A second skill, `workspace`, sets a repository up. See
 [Skills](skills/README.md).
 
 The skill carries the method. The standards it follows and the folders it writes to belong to
@@ -58,8 +58,8 @@ stops if one cannot be found. It looks in this order:
 
 The one standard you are expected to override is the visual design standard: copy
 `standards/visual-design/visual-design-standard.md` anywhere in your workspace and change the
-hex values, keeping the token numbering the diagram standards refer to. Each skill's
-`references/standards-discovery.md` lists what it loads.
+hex values, keeping the token numbering the diagram standards refer to. Each create flow's
+`references/discovery/<flow>.md` lists what it loads.
 
 [standards/standards-index.md](../standards/standards-index.md) lists every standard and the
 precedence rules. Apart from visual design, the standards are part of the method and are not
@@ -73,25 +73,28 @@ Every artefact links to the one above it, so any building block can be traced to
 outcome that justifies it.
 
 ```text
+Enterprise (EN) -> Band (BD) -> Platform (PL)
 Outcome (OC) -> Use Case (UC) -> Platform (PL) -> Capability (CAP) -> Bounded Context (BC)
     -> Architecture Building Block (ABB) -> Solution Building Block (SBB) -> Service
 ```
 
 | Artefact | Question it answers | Skill |
 |---|---|---|
+| Enterprise, `EN-NNN`, and its bands, `BD-NNN` | Which platforms may depend on which? | `/architecture platform` offers them |
+| Organisation unit, `OU-NNN` | Who manages and funds which platforms? | Written by hand for now |
 | Outcome, `OC-NNN` | Why? A measurable business result | `/architecture strategy` |
 | Use Case, `UC-NNN` | How is it used? A scenario with a named actor | `/architecture strategy` |
-| Platform, `PL-NNN` | Who owns and provides it? | `/architecture platform` |
+| Platform, `PL-NNN`, with its band and layers | Who owns and provides it, and where does it sit? | `/architecture platform` |
 | Capability, `CAP-NNN` | What must the organisation be able to do? | `/architecture capability` |
 | Bounded Context, `BC-NNN` | Where does one domain model and its language hold? | `/architecture context` |
-| ABB, `ABB-NNN` | How is it structured, independent of product? | `/architecture abb` |
-| SBB, `SBB-NNN` | Which products realise it? | `/architecture sbb` |
+| ABB, `ABB-NNN` | How is it structured, independent of technology? | `/architecture abb` |
+| SBB, `SBB-NNN` | Which technologies realise it? | `/architecture sbb` |
 | Service | How does it run? | `/architecture service` |
 
 You can start anywhere. A skill that finds a parent missing proposes it and asks before
 creating it, so asking for an SBB first will get you an offer to create its ABB and context.
-The rules are in `standards/standard-traceability.md`, and the kinds and their relationships in
-`standards/standard-metamodel.md`.
+The rules are in `standards/standard-traceability.md`, and the kinds and their fields in
+`standards/standard-frontmatter.md`, which the draft `standards/standard-metamodel.md` will supersede when it is accepted.
 
 Two more kinds sit beside the thread. A runtime agent (`/architecture runtime-agent`) is an
 autonomous agent catalogued with its guardrails and capability scope. A consideration
@@ -134,11 +137,11 @@ reads their `realises`, `flows` and `references` front matter.
 
 ## The foundation seed
 
-This repository ships a starter model under `foundation/`: 12 platforms, 44 capabilities, 12 bounded contexts, 8 ABBs, 3 SBBs, 13 outcomes and 5 use cases. No skill needs it. `node scripts/seed-foundation.mjs --workspace <dir>`, run from a clone, copies a profile of it into your workspace, and from then on the workspace copy is yours to change.
+This repository ships a starter model under `foundation/`: 12 platforms, 45 capabilities, 13 bounded contexts, 11 ABBs, 4 SBBs, 13 outcomes and 5 use cases. No skill needs it. `node scripts/seed-foundation.mjs --workspace <dir>`, run from a clone, copies a profile of it into your workspace, and from then on the workspace copy is yours to change.
 
 | Profile | Seeds |
 |---|---|
-| `core` (the default) | The capability model files, CAP-001 to CAP-007, ABB-001 to ABB-003 |
+| `core` (the default) | The capability model files, CAP-001 to CAP-007, ABB-001 to ABB-003 and ABB-010 |
 | `integration` | `core` plus CAP-008, CAP-010, CAP-011, ABB-004 and ABB-005 |
 | `infrastructure` | `core` plus CAP-009, CAP-012, CAP-013, ABB-006 and ABB-007 |
 | `all` or `foundation` | All three profiles |
@@ -152,9 +155,10 @@ cases, the SBBs and the remaining capabilities stay in `foundation/` as referenc
 Separately from the Markdown artefacts, the framework defines a modernisation ontology: a JSON
 Schema for platform, capability, component, change and risk data kept as YAML or JSON, with
 scripts to validate, consolidate and de-duplicate it. It is optional. See [Ontology](ontology.md).
-The architecture layer of the layered ontology, `ontology/architecture.schema.json`, links
-architecture artefacts to the work items that produce them; see [ontology/README.md](../ontology/README.md).
+The architecture layer of the layered ontology, `ontology/architecture.schema.json`, extends
+Delivery Planning's delivery ontology and links architecture artefacts to the work that
+produces them; see [ontology/README.md](../ontology/README.md).
 
 ## Where AI-Assisted Work fits
 
-The skills are installed with `skills.mjs` from [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), which also provides work-management skills. The seam between them, how a piece of work produces architecture artefacts and so moves a capability up the ladder, is described in [standards/aaw-work-seam.md](../standards/aaw-work-seam.md).
+The skills are installed with `skills.mjs` from [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), which also provides work-management skills; the installer and bundle format are a shared foundation, not a dependency between frameworks. The frameworks form a strict chain: this bundle builds on [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), which builds on AAW, and neither names anything of this one ([the structuring ontology](structuring-ontology.md)). How the continuum reads Delivery Planning's lanes, stages, increments and teams is in [standards/delivery-planning-seam.md](../standards/delivery-planning-seam.md); how a piece of work produces architecture artefacts and so moves a capability up the ladder is in [standards/aaw-work-seam.md](../standards/aaw-work-seam.md).

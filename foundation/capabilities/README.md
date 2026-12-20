@@ -15,10 +15,6 @@ This folder contains seed capability content that can be copied into a workspace
 - `diagrams/l1/`: One capability map per L1 domain.
 - `diagrams/traceability/`: Capability-to-ABB traceability views.
 
-## Archive
-
-- `archive/`: Historical/working diagram artefacts.
-
 ## Editing Rule
 
 When this seed is used in a workspace, edit the workspace copy, not the framework copy.

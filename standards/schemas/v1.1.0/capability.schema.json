@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "capability.schema.json",
   "title": "Capability Artefact (v1.1.0)",
-  "description": "A business capability — what the organisation must be able to do, expressed in business terms, technology-agnostic. Multi-dimensional per TOGAF G189: organisation, people, processes, technology.",
+  "description": "A business capability — what the organisation must be able to do, expressed in business terms, technology-agnostic. Multi-dimensional per TOGAF G189: organisation, people, processes, technology, with policy added; the team (team) owns the people, process and policy, and an ABB realises the technology.",
   "type": "object",
 
   "allOf": [
