@@ -38,7 +38,7 @@ The platform landscape (`LS-NNN`, with `LY-n` layers and a platform's `landscape
 
 ### Platform
 
-A platform is a team-owned, boundary-defined, self-service unit of capability: the organisational unit that owns outcomes, provides capabilities, contains one or more bounded contexts and offers products to consumers outside it. It answers: who owns and provides it.
+A platform is a team-owned, boundary-defined, self-service unit of capability: the unit of ownership that owns outcomes, provides capabilities, contains one or more bounded contexts and offers products to consumers outside it. It answers: who owns and provides it.
 
 The definition is platform engineering's. Evan Bottcher's digital platform is "a foundation of self-service APIs, tools, services, knowledge and support which are arranged as a compelling internal product"; Team Topologies (second edition, 2025) gives the platform team, the Thinnest Viable Platform and the interaction modes; the CNCF Platforms White Paper (2023) gives the attributes a platform should show and the CNCF Platform Engineering Maturity Model (2023 onward) measures a platform on investment, adoption, interfaces, operations and measurement; Gregor Hohpe's Platform Strategy (2024) argues that a platform drives innovation through harmonisation and warns that in-house platforms fail when they restrict rather than enable. The bundle keeps the executive owner and the owning team as required fields because ownership is the point of the level.
 
@@ -113,7 +113,7 @@ A solution architecture (`SA-NNN`, `pattern_type: solution-architecture`) is the
 
 ### Service, the deployable unit
 
-A service is the unit of execution: a runtime boundary around code that runs as its own process, separately built, versioned, released and deployed, that realises one or more solution building blocks and lives inside one bounded context. It is run by a product and deployed to one or more deployment nodes. It answers: how does it run.
+A service is the unit of execution: a runtime boundary around code that runs as its own process, separately built, versioned, released and deployed, that realises one or more solution building blocks and lives inside one bounded context. It is run by a product, operated by one team (`operated_by`) and deployed to one or more deployment nodes. It answers: how does it run.
 
 The definition is the C4 model's container, which Simon Brown describes as "a runtime boundary around some code that is being executed or some data that is being stored", with the examples he lists: a server-side web application, a serverless function, a console application, a mobile app, a database. He is explicit that JAR files, assemblies and modules organise code inside a container and are not containers, and that deployment is a separate concern from the container itself. Sam Newman's test for a microservice, that it is independently deployable, is the same test, and Richards and Ford's architecture quantum in Fundamentals of Software Architecture (second edition, 2025), an independently deployable artefact with high functional cohesion, is its formal statement. ArchiMate calls the logical thing an application component and the deployed thing an artifact on a node. Backstage, the catalogue most platform teams run, calls it a component of type service, with its APIs and the resources it depends on, and patternode-platform already describes one service that way in a `catalog-info.yaml`.
 

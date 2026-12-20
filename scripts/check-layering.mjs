@@ -48,6 +48,9 @@ export const CONTINUUM_TERMS = [
   /\bOC-(?:[0-9]+|NNN)\b/,
   /\bdefinition ladder\b/i,
   /\bbuilding blocks?\b/i,
+  /\b[AS]BBs?\b/,
+  /\bbounded contexts?\b/i,
+  /\barchitecture (?:catalogue|elements?)\b/i,
 ];
 
 /** Terms of Delivery Planning that AI-Assisted Work must not use. */
@@ -58,6 +61,8 @@ export const DELIVERY_TERMS = [
   /\bcapability increments?\b/i,
   /\b(?:budget|planned)_points\b/,
   /\bFRQ-(?:[0-9]+|NNN)\b/,
+  /\bdeliverables\.yaml\b/,
+  /\bcapacity\.yaml\b/,
 ];
 
 /** Lines that only record history or a deprecation are not a use of a term. */

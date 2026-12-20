@@ -15,7 +15,7 @@ triggers:
 
 # Platform Standard
 
-This standard defines the structure and metadata for **Platforms** — the primary organisational and architectural unit in the framework.
+This standard defines the structure and metadata for **Platforms** — the primary unit of ownership and architecture in the framework. Organisation units group platforms by membership, and bands order them.
 
 
 ## 1. What Is a Platform?

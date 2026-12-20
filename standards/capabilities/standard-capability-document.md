@@ -175,6 +175,16 @@ Describe the technology requirements in **technology-agnostic** terms. This sect
 - **<Technology Need>.** <What it must provide.>
 ```
 
+#### 2.5 Policy
+
+**Heading:** `### 2.5  Policy`
+
+List the policies the capability works under, which its team owns with its people and processes (`components.policy` in the front matter). Omit the section when none applies:
+
+```markdown
+- **<Policy Name>.** <What it requires of the capability.>
+```
+
 
 ### Section 3 — Maturity
 
@@ -418,7 +428,7 @@ Before finalising a capability document, verify:
 ## Quick Reference Sections
 
 1. **Purpose**: Why this capability is needed (business-driven).
-2. **Capability Definition**: Organisation + People + Processes + Technology.
+2. **Capability Definition**: Organisation + People + Processes + Technology, and Policy where one applies.
 3. **Maturity**: Current assessment, target, and roadmap, plus the definition stage per flow.
 4. **ABB Realisation**: Mapping table, relationship types, coverage, and gaps.
 5. **Sub-Capabilities**: Children (L1/L2 only).

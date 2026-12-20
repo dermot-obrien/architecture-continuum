@@ -80,9 +80,11 @@ Outcome (OC) -> Use Case (UC) -> Platform (PL) -> Capability (CAP) -> Bounded Co
 
 | Artefact | Question it answers | Skill |
 |---|---|---|
+| Enterprise, `EN-NNN`, and its bands, `BD-NNN` | Which platforms may depend on which? | `/architecture platform` offers them |
+| Organisation unit, `OU-NNN` | Who manages and funds which platforms? | Written by hand for now |
 | Outcome, `OC-NNN` | Why? A measurable business result | `/architecture strategy` |
 | Use Case, `UC-NNN` | How is it used? A scenario with a named actor | `/architecture strategy` |
-| Platform, `PL-NNN` | Who owns and provides it? | `/architecture platform` |
+| Platform, `PL-NNN`, with its band and layers | Who owns and provides it, and where does it sit? | `/architecture platform` |
 | Capability, `CAP-NNN` | What must the organisation be able to do? | `/architecture capability` |
 | Bounded Context, `BC-NNN` | Where does one domain model and its language hold? | `/architecture context` |
 | ABB, `ABB-NNN` | How is it structured, independent of product? | `/architecture abb` |

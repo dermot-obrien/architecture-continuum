@@ -19,7 +19,7 @@ This skill was ten skills, `aaa-create-platform` to `aaa-create-runtime-agent`, 
 
 | The user | Flow | Read |
 |---|---|---|
-| `/architecture platform`, "create a business platform", `PL-NNN` | A platform with its executive owner, mission, outcomes and capabilities | [references/flows/platform.md](references/flows/platform.md) |
+| `/architecture platform`, "create a business platform", `PL-NNN` | A platform with its executive owner, mission, outcomes and capabilities, its band and its layers | [references/flows/platform.md](references/flows/platform.md) |
 | `/architecture strategy`, "a business outcome", "a use case", `OC-NNN`, `UC-NNN` | An outcome with its measure, and the use case that supports it | [references/flows/strategy.md](references/flows/strategy.md) |
 | `/architecture capability`, "define a capability", `CAP-NNN` | A capability in the capability model, with its level and maturity | [references/flows/capability.md](references/flows/capability.md) |
 | `/architecture context`, "a bounded context", `BC-NNN` | A bounded context with its ubiquitous language | [references/flows/context.md](references/flows/context.md) |

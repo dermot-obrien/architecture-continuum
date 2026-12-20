@@ -8,7 +8,8 @@ Use it when you want to create, define or catalogue a runtime agent, an agent pr
 agent card, or to specify agent guardrails and capability scope.
 
 It sits outside the linear golden thread: it operates a capability rather than realising one
-level of it.
+level of it. On the continuum it is still a deployable unit, part of one bounded context and
+operated by one team (`part_of`, `operated_by`), and the skill asks for both.
 
 ## Before you start
 

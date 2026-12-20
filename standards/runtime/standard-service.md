@@ -11,6 +11,7 @@ triggers:
   - "Defining a deployable microservice"
   - "Mapping SBBs to execution units"
   - "Designing API or Event-based runtime components"
+---
 
 # Service Standard (Runtime)
 
@@ -44,3 +45,4 @@ This standard defines the rules for **Services** (the unit of execution). A Serv
 2. [ ] **Boundary**: Is the service contained within a single Bounded Context?
 3. [ ] **SBB Link**: Does the service metadata link to a specific SBB?
 4. [ ] **Observability**: Does the service implement the mandatory foundation observability patterns?
+5. [ ] **Operator**: Does the service name the team that runs it (`operated_by`)?

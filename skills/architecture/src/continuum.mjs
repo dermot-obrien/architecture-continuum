@@ -777,7 +777,7 @@ const REGISTERS = {
   "demand/use-cases.csv": "id,name,actor,outcome,requires_capabilities,realised_by,fulfilled_by_features,frequency,status,path",
   "demand/capabilities.csv": "id,name,level,parent,team,realised_by_abbs,maturity,status,path",
   "demand/features.csv": "id,name,what,fulfils,implemented_by,product",
-  "solution/contexts.csv": "id,name,subdomain_kind,realises_capabilities,contains,owner,stores_owned,status,path",
+  "solution/contexts.csv": "id,name,subdomain_kind,realises_capabilities,contains,owner,relationships,stores_owned,status,path",
   "solution/abbs.csv": "id,name,short_name,status,category,part_of,layer,realises_capabilities,realised_by,requires,folded_into,path",
   "solution/sbbs.csv": "id,name,status,realises,realised_by_services,technologies,cloud_provider,deployment_model,path",
   "solution/contracts.csv": "id,name,kind,provider,consumers,definition,versioning,notes",
