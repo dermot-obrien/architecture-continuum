@@ -11,6 +11,7 @@ triggers:
   - "Creating or modifying platform portfolio diagrams"
   - "Visualising the platform portfolio"
   - "Mapping platforms to outcomes, capabilities, and bounded contexts"
+---
 
 # Platform — Draw.io Diagram Standard
 
@@ -225,7 +226,7 @@ platforms/
 
 ## Reference Example
 
-See `foundation/platforms/diagrams/platform-portfolio.drawio` for a canonical implementation showing 9 foundation platforms in a 3x3 grid. The foundation's platforms name no band, because bands belong to an enterprise, so it uses the plain grid. A workspace that kept the earlier name, `platform-landscape.drawio`, keeps it valid; rename it when you next redraw it.
+See `foundation/platforms/diagrams/platform-portfolio.drawio` for a canonical implementation showing the 12 foundation platforms in a grid of three columns and four rows. The foundation's platforms name no band, because bands belong to an enterprise, so it uses the plain grid. A workspace that kept the earlier name, `platform-landscape.drawio`, keeps it valid; rename it when you next redraw it.
 
 
 ## AI Agent Self-Verification Checklist
@@ -237,9 +238,9 @@ Before finalising a platform portfolio diagram, verify:
 3. [ ] **Card Completeness**: Does every card show header, owner, outcomes, capabilities, and bounded context(s)?
 4. [ ] **Platform Colours**: Does each platform use a distinct colour from the secondary palette (cycling if >6)?
 5. [ ] **No Connectors**: Are there zero edges or arrows on the portfolio?
-7. [ ] **Bands**: When the platforms name bands, is each band a row, band 0 at the bottom, with cards in each platform's order?
-6. [ ] **ID Format**: Do all platforms use `PL-NNN` format?
-7. [ ] **Legend Present**: Does the legend show the card element types?
-8. [ ] **Title Bar**: Does the title bar include diagram name, version, and date?
-9. [ ] **Canvas Specs**: Is the canvas 1920 x 1080 with background `1.3` and grid 10px?
-10. [ ] **Consistency**: Does the diagram match the platform `index.md` files exactly?
+6. [ ] **Bands**: When the platforms name bands, is each band a row, band 0 at the bottom, with cards in each platform's order?
+7. [ ] **ID Format**: Do all platforms use `PL-NNN` format?
+8. [ ] **Legend Present**: Does the legend show the card element types?
+9. [ ] **Title Bar**: Does the title bar include diagram name, version, and date?
+10. [ ] **Canvas Specs**: Is the canvas 1920 x 1080 with background `1.3` and grid 10px?
+11. [ ] **Consistency**: Does the diagram match the platform `index.md` files exactly?

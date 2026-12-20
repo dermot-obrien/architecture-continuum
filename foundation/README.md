@@ -14,7 +14,7 @@ The seed is generic, so it leaves out what only the adopting business can say: i
 
 - `capabilities/`: Baseline capability taxonomy, mappings, and capability documents.
 - `building-blocks/architecture-building-blocks/`: Baseline core ABBs.
-- `building-blocks/solution-building-blocks/`: Optional baseline SBBs (none yet).
+- `building-blocks/solution-building-blocks/`: Optional baseline SBBs: SBB-001 to SBB-004, which no profile seeds yet.
 - `risks-and-controls/`: The register of catalogued risks `R-NNN` and controls `C-NNN`, harvested from the building blocks, with a proposed NIST SP 800-53 mapping.
 - `profiles/`: Installable profile definitions (`core`, `integration`, `infrastructure`).
 - `foundation-manifest.yaml`: Top-level foundation metadata.

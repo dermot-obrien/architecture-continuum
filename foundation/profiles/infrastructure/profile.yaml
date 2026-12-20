@@ -19,6 +19,7 @@ includes:
     - ABB-001
     - ABB-002
     - ABB-003
+    - ABB-010
     - ABB-006
     - ABB-007
   solution_building_blocks: []

@@ -1,6 +1,6 @@
 # Architecture Continuum
 
-[![Version](https://img.shields.io/badge/version-0.4.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.23.0-blue.svg)](CHANGELOG.md)
 [![Licence: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-blue.svg)](LICENSES/CC-BY-4.0.txt)
 [![Licence: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSES/Apache-2.0.txt)
 [![REUSE 3.3](https://img.shields.io/badge/REUSE-3.3-lightgrey.svg)](https://reuse.software/spec-3.3/)
@@ -49,7 +49,7 @@ Each level takes its definition from the practice that owns it, and the handover
 
 ## Skills
 
-Two skills. `architecture` has a flow per level: eight write one kind of artefact each, keeping the thread from outcome to service intact, one reads the model and reports how far each capability has been defined, one compiles a scoped brief for implementing a solution building block, and one checks a whole repository against the continuum. `workspace` sets a repository up for them.
+Two skills. `architecture` has seventeen flows. Eight write one kind of artefact each, keeping the thread from outcome to service intact. Stage reports how far each capability has been defined, dependencies reads what a solution architecture depends on, brief compiles a scoped packet for implementing a solution building block, and check tests a whole repository against the continuum. Specify, triage, assess and report take a design through its assessment, and evidence writes a release's evidence record. `workspace` sets a repository up for them.
 
 | Skill and flow | Does |
 |---|---|
@@ -65,10 +65,14 @@ Two skills. `architecture` has a flow per level: eight write one kind of artefac
 | [`/architecture dependencies`](docs/skills/architecture/dependencies.md) | Read-only. A solution architecture with what it depends on below it, by band, from the catalogue and the context map |
 | [`/architecture brief`](docs/skills/architecture/brief.md) | Read-only. A scoped packet for implementing one solution building block: the block, its parent architecture building blocks and the patterns that govern it |
 | [`/architecture check`](docs/skills/architecture/check.md) | Read-only. Every page and register of an architecture against the continuum's standards, with each disagreement named; scaffolds the layout for a new repository |
+| [`/architecture specify`](docs/skills/architecture/specify.md) | Writes only the specification. A design document turned into a design specification valid against the schema, with what the document does not say |
+| [`/architecture triage`](docs/skills/architecture/triage.md) | Writes only the triage record. The assessment type and risk tier, AT1 to AT4, and the plan they set |
+| [`/architecture assess`](docs/skills/architecture/assess.md) | Writes only the assessment record. A design specification against the lenses, at the depth its triage set, with findings, dispositions and a proposed outcome |
+| [`/architecture report`](docs/skills/architecture/report.md) | Writes only the report and readout. An assessment record turned into a plain-language report and a slide readout for the people who decide |
 | [`/architecture evidence`](docs/skills/architecture/evidence.md) | Writes only the record. A release's evidence record: each catalogued control of the pages it releases, with the evidence a pipeline found or `none yet` |
 | [`workspace`](docs/skills/workspace.md) | Initialises or reinitialises a repository for the skills: clears out what retired tooling left, installs the declared skills, and wires the build so it runs without them |
 
-The flows were ten skills, `aaa-create-strategy` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`. The `aaa-` prefix was a namespace, not a meaning, so they are now one skill, as `work` and `research` became in their bundles. The skill still answers to the old names, and for one release it reads the old `[suite.aaa-*]` binding tables with a warning; [Configuration](docs/configuration.md#architecture) says how to move to the one `[suite.architecture]` table.
+Ten of the flows were formerly skills of their own, `aaa-create-strategy` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`. The `aaa-` prefix was a namespace, not a meaning, so they are now one skill, as `work` and `research` became in their bundles. The skill still answers to the old names, and for one release it reads the old `[suite.aaa-*]` binding tables with a warning; [Configuration](docs/configuration.md#architecture) says how to move to the one `[suite.architecture]` table.
 
 Every skill follows the [Agent Skills specification](https://agentskills.io/specification). CI validates them on every pull request with the specification's reference validator, `skills-ref`, and with `scripts/validate-skills.mjs`, which also checks that relative links resolve and warns when a `SKILL.md` body passes the specification's 500-line or 5,000-token guidance.
 

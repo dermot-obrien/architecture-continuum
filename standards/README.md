@@ -15,10 +15,14 @@ This directory contains the canonical standards for all architectural layers in 
 | `ontology/` | **Model** | The modernisation ontology (entities, schema, CLI tooling). |
 | `agent-native/` | **Operating model** | How the framework operates when most engineers/architects are AI agents (builds on every layer above). |
 | `visual-design/` | **Visual** | Colour palette, typography, and diagram styling. |
+| `assessment/` | Assessment | The draft architecture assessment and triage standards, the lenses and their schemas, and worked examples. |
+| `exemplars/` | Exemplars | Worked pages (an ABB, an SBB, an architecture pattern and a reference architecture) and solution diagrams that show the standards applied in full. |
+| `schemas/` | Front matter | The JSON Schemas for every kind's front matter, by version. |
+| `workspace/` | Workspace | The `.aaa-config.yaml` template a workspace copies to its root. |
 
 ## Key Standards
 
-- **[Platform Standard](./platforms/platform-standard.md)**: The primary unit of ownership and architecture, with its band and layers.
+- **[Platform Standard](./platforms/platform-standard.md)**: The unit of ownership, which sits in one band, has its own layers and contains one or more bounded contexts.
 - **[Traceability & Hierarchy Standard](./standard-traceability.md)**: The "Golden Thread" linking all levels, from the enterprise and its bands down.
 - **[Building Block Calibration Standard](./building-blocks/standard-building-block-calibration.md)**: The grain of an ABB and an SBB, calibrated against the C4 model. A building block is one container: never a component or code, never a whole system.
 - **[Definition Ladder Standard](./capabilities/standard-definition-ladder.md)**: How far a capability has been defined, as a stage from R0 to R6 that is checked against the artefacts that exist.

@@ -26,15 +26,15 @@ kind:
 |---|---|
 | `foundation/strategy/outcomes/`, `use-cases/` | 13 outcomes (`OC-NNN`) and 5 use cases (`UC-NNN`) |
 | `foundation/platforms/` | 12 platforms (`PL-NNN`) |
-| `foundation/capabilities/` | 44 capabilities across L1, L2 and L3, with `capability-model.md` and its two CSVs |
-| `foundation/contexts/` | 12 bounded contexts (`BC-NNN`) |
-| `foundation/building-blocks/` | 8 ABBs and 3 SBBs with full diagram sets |
+| `foundation/capabilities/` | 45 capabilities across L1, L2 and L3, with `capability-model.md` and its two CSVs |
+| `foundation/contexts/` | 13 bounded contexts (`BC-NNN`) |
+| `foundation/building-blocks/` | 11 ABBs and 4 SBBs, each with its components diagram |
 | `foundation/profiles/` | The `core`, `integration` and `infrastructure` profiles the seeder copies |
 
-To see what the profiles would copy into your workspace without writing anything, run this from the workspace root, with `<aaa>` a clone of this repository:
+To see what the profiles would copy into your workspace without writing anything, run this from the workspace root, with `<continuum>` a clone of this repository:
 
 ```bash
-node <aaa>/scripts/seed-foundation.mjs --profile all --dry-run
+node <continuum>/scripts/seed-foundation.mjs --profile all --dry-run
 ```
 
 ## A workspace at every stage

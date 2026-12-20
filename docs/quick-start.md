@@ -50,12 +50,18 @@ git clone https://github.com/dermot-obrien/architecture-continuum ../architectur
 node ../ai-assisted-work/bin/skills.mjs install --bundle ../architecture-continuum
 ```
 
-It prints one line per skill:
+It prints one line per skill, then runs each skill's post-install check:
 
 ```text
-installed architecture 0.10.1 from bundle architecture-continuum (.claude/skills linked)
-installed workspace 0.1.2 from bundle architecture-continuum (.claude/skills linked)
+installed architecture 0.39.0 from bundle architecture-continuum (.claude/skills linked)
+installed workspace 0.2.2 from bundle architecture-continuum (.claude/skills linked)
+  warning: .aaa-config.yaml: not found in <workspace>, so no workspace ontology schema is set. ...
+  .agents/skill-bindings.toml: not found at or above <workspace>. Create it with [suite.architecture] declaring the folders the flows you use need.
+  warning: .aaa-config.yaml: not found in <workspace>, so no workspace ontology schema is set. ...
+  workspace: ok
 ```
+
+The architecture skill's check fails here, and the command exits non-zero, because nothing is bound yet. Step 5 binds the folders and step 6 runs the checks again. The version numbers are those of the release you cloned.
 
 You now have the two skills in `.agents/skills/` and a lock file, `.agents/skills.lock.json`, recording where they came from. The architecture skill is complete on its own: it carries the standards it reads and its own binding resolver. `(.claude/skills linked)` appears only when you created `.claude`.
 
@@ -70,10 +76,10 @@ node ../architecture-continuum/scripts/seed-foundation.mjs --workspace .
 It ends with:
 
 ```text
-  seed complete — capabilities: 7, ABBs: 3, SBBs: 0
+  seed complete — capabilities: 7, ABBs: 4, SBBs: 0
 ```
 
-You now have `capabilities/` with seven capabilities and the capability model files, and `building-blocks/` with three ABBs.
+You now have `capabilities/` with seven capabilities and the capability model files, and `building-blocks/` with four ABBs: ABB-001 to ABB-003, and ABB-010, the primary ABB of CAP-005.
 
 ## 5. Bind the skill to folders
 
@@ -161,7 +167,7 @@ CAP-001     -     R0 Unrecognised            CAP-001 names no demand: add requir
 CAP-002     -     R0 Unrecognised            CAP-002 names no demand: add required_by_outcomes, or record demand_assumption
 CAP-003     -     R0 Unrecognised            CAP-003 names no demand: add required_by_outcomes, or record demand_assumption
 CAP-004     -     R1 Named                   ABB-001 does not declare requires (an empty list is enough) (+3 more)
-CAP-005     -     R1 Named                   ABB-001 does not declare requires (an empty list is enough) (+3 more)
+CAP-005     -     R1 Named                   ABB-010 does not declare requires (an empty list is enough) (+4 more)
 CAP-006     -     R1 Named                   ABB-002 does not declare requires (an empty list is enough) (+3 more)
 CAP-007     -     R1 Named                   ABB-003 does not declare requires (an empty list is enough) (+3 more)
 ```
@@ -219,12 +225,14 @@ flows:
 EOF
 ```
 
-Derive it, with every blocker, then check the claim. The first command prints:
+Derive it, with every blocker, then check the claim:
 
 ```bash
 python .agents/skills/architecture/bin/stage.py CAP-100 -v
 python .agents/skills/architecture/bin/stage.py CAP-100 --check
 ```
+
+The first command prints every blocker:
 
 ```text
 Capability  Flow         Stage     Recorded    Blocking the next stage
@@ -234,6 +242,8 @@ CAP-100     (all flows)  R1 Named              CAP-100 names no ABB in realised_
             shipping     R1 Named  R2 claimed  CAP-100 names no ABB in realised_by_abbs
                                                no consideration affects CAP-100 or its ABBs, and it does not declare open_questions: none
 ```
+
+The second prints the same table with the first blocker of each row and a count of the rest (`(+1 more)`).
 
 The capability is R1 Named: it has a level, a purpose and a demand. The recorded R2 is marked
 `claimed` because the evidence does not back it, and `--check` exits with code 1, which is

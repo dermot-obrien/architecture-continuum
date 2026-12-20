@@ -175,7 +175,7 @@ jobs:
           # Each skill resolves its own bindings, with no other skill installed.
           node .agents/skills/architecture/bin/check.mjs --json --flow abb | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.status !== "ok" || !r.bindings.abbDir.endsWith("/arch/abbs")) { console.error(r); process.exit(1); }'
           # Every flow's check passes with the one table bound.
-          for f in platform strategy capability context abb sbb service runtime-agent stage check; do node .agents/skills/architecture/bin/check.mjs --flow "$f" > /dev/null || { echo "::error::the $f flow's check fails"; exit 1; }; done
+          for f in platform strategy capability context abb sbb service runtime-agent stage dependencies check evidence; do node .agents/skills/architecture/bin/check.mjs --flow "$f" > /dev/null || { echo "::error::the $f flow's check fails"; exit 1; }; done
           # rung, the stage flow's former name, still selects it.
           node .agents/skills/architecture/bin/check.mjs --json --flow rung | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.status !== "ok" || r.flow !== "stage") { console.error(r); process.exit(1); }'
 

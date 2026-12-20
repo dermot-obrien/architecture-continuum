@@ -16,6 +16,7 @@ includes:
     - ABB-001
     - ABB-002
     - ABB-003
+    - ABB-010
   solution_building_blocks: []
 
 paths:

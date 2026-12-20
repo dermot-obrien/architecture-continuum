@@ -17,7 +17,7 @@ Dependencies point down only. A bundle depends on bundles in the layers below it
 | L0 Foundations | AI-Assisted Work's installer and bundle format (`bin/skills.mjs`, the `bundle.json` schema, `skills.json` and its lock), which every bundle may depend on; `model` from diagram-model; `markdown-deck` | Exist. A workspace pins each bundle by release tag |
 | L1 Work | `work` from ai-assisted-work, with the work ontology, the bottom of the chain | Exists |
 | L2 Method | `pattern`, `use-case` and `cross-reference` from architecture-pattern; `quarter-planning`, `stage-grid` and the knowledge graph from delivery-planning, whose delivery ontology extends the work ontology; `research` and `literature-discovery` from ai-assisted-research; `thread` from threads; the landscape deck, a tool rather than a skill | Exist |
-| L3 Catalogue | This bundle: one `architecture` skill with a flow per construct (strategy, platform, capability, context, abb, sbb, service, runtime-agent, stage), which also carries the continuum, the standards each flow reads, the front matter schemas, the architecture ontology, which extends the delivery ontology, and the definition ladder | The flows exist; they were nine `aaa-*` skills, now folded into one. The product, node and band flows are needed |
+| L3 Catalogue | This bundle: one `architecture` skill with seventeen flows (platform, strategy, capability, context, abb, sbb, service, runtime-agent, stage, dependencies, brief, check, specify, triage, assess, report and evidence), which also carries the continuum, the standards each flow reads, the front matter schemas, the architecture ontology, which extends the delivery ontology, and the definition ladder | The flows exist; ten of them were formerly `aaa-*` skills, now folded into one. The product, node and band flows are needed |
 | L4 Scaffolding | `scaffold-architecture`, which scaffolds or validates a solution's architecture against the continuum, in either style below; `scaffold-implementation`, which builds a hexagonal skeleton from the catalogue's contexts and services; `reconcile`, which reports drift between the two and fails CI when a deployable has no catalogue entry | Needed. The first is built against patternode-architecture, then run against knowledge-store |
 | L5 Solutions | patternode-architecture and patternode-platform; knowledge-store; life-guide-internal; the next solution | The exemplar exists; the rest are brought to the continuum one at a time |
 
@@ -34,8 +34,8 @@ The style changes where the files are, not what they are. In either, the archite
 
 ## What is needed, in order
 
-1. The rename inside this repository: one `architecture` skill with flows, the bundle named `architecture-continuum`, lineage kept.
-2. The continuum promoted to a standard every flow carries.
+1. Done: the rename inside this repository, one `architecture` skill with flows, the bundle named `architecture-continuum`, lineage kept.
+2. Done: the continuum promoted to a standard every flow carries, as `references/continuum.md` in the skill.
 3. The product and node flows, and flows that write the enterprise, its bands and its organisation units (the platform flow already offers to create the bands), with Patternode's runtime register and its missing platform and context pages as the first consumers.
 4. `scaffold-architecture`, built against patternode-architecture and published, then run against knowledge-store in style B.
 5. `scaffold-implementation` and `reconcile`, once the catalogue has the constructs they read.

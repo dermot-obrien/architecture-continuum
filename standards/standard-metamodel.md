@@ -17,7 +17,7 @@ triggers:
 
 > **Status:** Iterative consolidation in progress.
 >
-> This file is the merged metamodel for the Architecture Continuum framework. It supersedes the earlier `standard-frontmatter.md` draft and a prior enterprise-architecture `governance/schema.json` schema.
+> This file is a working draft of the merged metamodel for the Architecture Continuum framework. When it is accepted it will supersede [the front matter standard](standard-frontmatter.md) and a prior enterprise-architecture `governance/schema.json` schema. Until then, `standard-frontmatter.md` and the schemas it describes are the authority for every field.
 >
 > The merge proceeds **grouping by grouping**. Each grouping draws on canonical external sources (TOGAF, ArchiMate, BMM, BIZBOK, DDD, C4) and is consolidated against actual usage. Groupings are listed in [§1 Groupings](#1-groupings); each has its own section once consolidated.
 >
@@ -125,7 +125,7 @@ motivation/
   drivers/<slug>/index.md           ← force motivating change
   assessments/<slug>/index.md       ← SWOT-style analysis of a driver
   goals/<slug>/index.md             ← high-level aim
-  outcomes/OUT-NNN/index.md         ← measurable result evidencing a goal
+  outcomes/OC-NNN/index.md         ← measurable result evidencing a goal
   principles/PRIN-NNN/index.md      ← qualitative architectural commitment
   requirements/REQ-NNN/index.md     ← quantitative need
   constraints/CON-NNN/index.md      ← limit on means or end
@@ -147,7 +147,7 @@ motivation/
   drivers/<slug>/index.md
   assessments/<slug>/index.md
   goals/<slug>/index.md
-  outcomes/OUT-NNN/index.md
+  outcomes/OC-NNN/index.md
   principles/PRIN-NNN/index.md
 ```
 
@@ -189,9 +189,9 @@ For an Outcome:
 
 ```yaml
 ---
-id: OUT-001
+id: OC-001
 title: "Reduce credential-related incidents to zero"
-status: Draft
+status: draft
 version: "0.1"
 last_modified: 2026-05-08
 author: "Architecture Team"
@@ -259,7 +259,7 @@ It belongs to the Governance grouping beside the ADR: a consideration is the que
 
 *Pending.*
 
-## 6. Solution Boundary (Bounded Context, optional)
+## 6. Solution Boundary (Bounded Context)
 
 *Pending.*
 
@@ -278,7 +278,7 @@ It belongs to the Governance grouping beside the ADR: a consideration is the que
 | | Commitment | Source / rationale |
 |---|---|---|
 | C1 | **Platform is first-class** — owns Capabilities. | User direction (this session). |
-| C2 | This file is the merged metamodel; supersedes earlier `standard-frontmatter.md` draft. | This session. |
+| C2 | This file is a draft of the merged metamodel. When accepted it will supersede `standard-frontmatter.md`; until then `standard-frontmatter.md` is the field authority. | This session. |
 | C3 | Universal envelope shape — TBD; will be finalised once 3+ groupings are consolidated. | — |
 | C4 | Status enum, ID conventions, lifecycle modelling — TBD. | — |
 | C5 | Source-of-truth (markdown + optional CSV bulk import) — TBD. | — |

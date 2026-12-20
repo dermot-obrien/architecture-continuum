@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "organisation-unit.schema.json",
   "title": "Organisation Unit Artefact (v1.1.0)",
-  "description": "How the business is managed, kept apart from how its platforms are layered: TOGAF's organisation unit. Optional. A unit is part of the enterprise, may be part of another unit, and groups platforms by membership only, so units can be redrawn as the business grows or splits without renaming or moving any other artefact. See docs/structuring-ontology.md.",
+  "description": "How the business is managed, kept apart from how its platforms are banded: TOGAF's organisation unit. Optional. A unit is part of the enterprise, may be part of another unit, and groups platforms by membership only, so units can be redrawn as the business grows or splits without renaming or moving any other artefact. See docs/structuring-ontology.md.",
   "type": "object",
 
   "allOf": [

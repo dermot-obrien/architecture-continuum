@@ -67,7 +67,7 @@ The template's default path is not in your workspace. Set `ontology.schema` to `
 
 #### `.agents/skill-bindings.toml: not found at or above <root>. Create it with [suite.<skill>] declaring <keys>.`
 
-No bindings file. Create one; the [quick start](quick-start.md#5-bind-the-skills-to-folders)
+No bindings file. Create one; the [quick start](quick-start.md#5-bind-the-skill-to-folders)
 has a complete example.
 
 #### `<file>: [suite.<skill>] does not declare <key>, which the <flow> flow needs. Name the folder; it has no default.`

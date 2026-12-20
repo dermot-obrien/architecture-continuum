@@ -13,7 +13,7 @@ The framework operates across several layers of abstraction, from business strat
 | **Strategy** | Strategy | — | *Why?* | **Business Outcome** |
 | **Operational**| Operational | — | *How is it used?* | **Use Case** |
 | **Platform** | Organisational | **Ownership** | *Who owns and provides it?* | **Platform** |
-| **Business** | Business | **Problem** | *What do we do?* | **Business Capability** |
+| **Business** | Business | **Demand** | *What do we do?* | **Business Capability** |
 | **Context** | Solution | **Solution** | *Where is the model boundary?* | **Bounded Context** |
 | **Logical** | Component | Solution | *How is it structured?*| **Architecture Building Block (ABB)** |
 | **Physical** | Realisation | Solution | *What did we buy/build?*| **Solution Building Block (SBB)** |
@@ -27,7 +27,7 @@ An **Enterprise** is one business. It holds ordered **Bands**, strata of its pla
 
 
 ### 2.1 Outcomes & Use Cases (Strategy)
-Architectural decisions must be justified by **Outcomes** (e.g., "Reduce operational risk by 20%"). Outcomes are realised through **Use Cases**, which provide the operational context for why specific technology is needed.
+Architectural decisions must be justified by outcomes (for example, "Reduce operational risk by 20%"). Each use case supports an outcome and provides the operational context for why specific technology is needed.
 
 ### 2.2 Platforms (The "Who Owns and Provides It")
 
@@ -42,19 +42,21 @@ A **Platform** is the primary unit of ownership and architecture in this framewo
 > "An integrated collection of capabilities defined and presented according to the needs of the platform's users."
 > — CNCF Platforms White Paper
 
-A Platform carries everything needed to deliver and consume capability: strategic ownership, business outcomes, capabilities, model boundaries (bounded contexts), building blocks, and self-service consumption interfaces.
+A platform is the unit of ownership: it sits in one band, contains one or more bounded contexts, provides capabilities and offers products to its consumers. It holds strategic ownership, business outcomes, its bounded contexts, building blocks and self-service consumption interfaces.
 
-#### 2.2.1 Why Platform Replaces Domain as the Unit of Ownership
+#### 2.2.1 Platform, Domain and Bounded Context
 
-Traditional enterprise architecture separates **Domain** (demand space ownership, DDD's demand space), **Bounded Context** (solution space model boundary), and **Platform** (consumption model) into three distinct concepts. In practice, these three boundaries converge on the same thing — a coherent unit of capability owned by one team, with an explicit boundary. Maintaining them as separate entities creates unnecessary indirection.
+Enterprise architecture often names three concepts: the domain (DDD's problem space, the subject matter), the bounded context (the solution-space boundary of one model) and the platform (a consumption model). This framework keeps all three, each with its own job. The platform does not replace the domain or the bounded context.
 
-This framework uses **Platform** as the unit of ownership and grouping because:
+- The domain and subdomain stay as demand-space subject matter, in their DDD sense: what a platform's contexts serve ([The continuum](continuum.md), Domain and subdomain).
+- The bounded context is a boundary of meaning and ownership, part of exactly one platform.
+- The platform is the unit of ownership that contains one or more bounded contexts.
 
-1. **Industry alignment.** It is the term used by Gartner, CNCF, Team Topologies, and the broader platform engineering community.
-2. **Audience clarity.** "Platform" is understood by executives, engineers, and architects alike. "Bounded Context" is DDD jargon; "Domain" is overloaded.
-3. **Completeness.** A platform naturally carries ownership, strategy, model boundaries, building blocks, and consumption interfaces — no gaps, no redundancy.
+Platform is the name used for ownership because:
 
-The continuum still keeps domain and subdomain in their DDD sense, as the demand space a platform's contexts serve ([The continuum](continuum.md), Domain and subdomain). What the platform replaces is the domain as the unit of ownership and grouping, not the word.
+1. Industry alignment. It is the term used by Gartner, CNCF, Team Topologies and the wider platform engineering community.
+2. Audience clarity. Executives, engineers and architects all understand "platform"; the bounded context keeps its DDD meaning inside it.
+3. Completeness. A platform holds ownership, strategy, its bounded contexts, building blocks and consumption interfaces in one place.
 
 #### 2.2.2 Platforms and Bounded Contexts
 
@@ -66,16 +68,18 @@ Most platforms have exactly one bounded context — the platform boundary and th
 
 A platform is not a passive grouping label. It is an internal product. The self-service interfaces, documentation, SLOs, and consumption model are not optional extras bolted on after the fact — they are inherent to what makes a platform function. A bounded context that nobody can consume is not complete.
 
-Every platform has **products** — the consumable offerings it provides to other teams. In meta-model terms:
+A platform is not itself the product. It is the unit of ownership that offers products (`PRD-NNN`), the consumable offerings other teams use. Each product has features (`FE-NNN`), and the platform provides capabilities. In meta-model terms:
 
 | Platform Concept | Meta-Model Element | Description |
 | :--- | :--- | :--- |
-| The product itself | **Platform** (`PL-NNN`) | The team-owned unit with its boundary, ownership, and consumption model. |
-| What it offers | **Capabilities** (`CAP-NNN`) | The business abilities the platform provides — its product features. |
-| How it's structured | **ABBs** (`ABB-NNN`) | The logical building blocks that deliver the capabilities. |
-| What it's built with | **SBBs** (`SBB-NNN`) | The concrete technology choices that realise the building blocks. |
-| How it's consumed | **Self-Service Interfaces** | APIs, CLIs, SDKs, portals, documentation — the product surface. |
-| What it promises | **SLOs** | Availability, latency, and quality commitments to consumers. |
+| Who owns and offers it | Platform (`PL-NNN`) | The team-owned unit of ownership, with its bounded contexts, band and consumption model. |
+| What it offers | Products (`PRD-NNN`) | The consumable offerings of the platform, each with its own team and the services it runs. |
+| What each product does | Features (`FE-NNN`) | Something a product does that its users value, small enough for one story. |
+| What it provides | Capabilities (`CAP-NNN`) | The business abilities the platform provides; its products require them. |
+| How it's structured | ABBs (`ABB-NNN`) | The logical building blocks that deliver the capabilities. |
+| What it's built with | SBBs (`SBB-NNN`) | The technology choices that realise the building blocks. |
+| How it's consumed | Self-Service Interfaces | APIs, CLIs, SDKs, portals and documentation: the product surface. |
+| What it promises | SLOs | Availability, latency and quality commitments to consumers. |
 
 **Example — AI Platform:**
 
@@ -106,10 +110,10 @@ A **Bounded Context** is a linguistic and structural boundary where a specific d
 
 *   **Containment:** All ABBs must belong to exactly one Bounded Context.
 *   **Ownership:** One team owns one Bounded Context (Conway's Law). The owning team is typically the platform team.
-*   **Independence:** A Bounded Context should be deployable and testable independently.
+*   **Independence:** A bounded context is a boundary of meaning and ownership, not a deployment. Its deployable units are what is built, deployed and tested independently.
 
 #### 2.4.1 The Mapping Rule
-*   **Realisation:** A **Bounded Context** (Solution Space) **realises** one or more **Capabilities** (Demand space).
+*   **Realisation:** The ABBs inside a bounded context (solution space) realise one or more capabilities (demand space).
 *   **Ownership:**
     *   **Strategic Owners** (executives) own the business outcomes and the platform's strategic direction.
     *   **Platform Teams** own the Bounded Context(s) within their platform.
@@ -126,7 +130,7 @@ A **Bounded Context** is a linguistic and structural boundary where a specific d
 
 ### 2.5 ABBs & SBBs (The "How")
 *   **Architecture Building Block (ABB):** A technology-agnostic logical component (e.g., "Policy Decision Point"). **ABBs live within Bounded Contexts.** This ensures that the logical model of a component is governed by the platform's ubiquitous language.
-*   **Solution Building Block (SBB):** A concrete realisation of an ABB using a specific product (e.g., "Open Policy Agent").
+*   **Solution Building Block (SBB):** A concrete realisation of an ABB using a specific technology (e.g., "Open Policy Agent").
 *   **Grain:** An ABB and its SBB are one C4 container, a separately deployable unit. Nothing smaller gets an identifier, and a whole system is a Capability. See the [Building Block Calibration Standard](../standards/building-blocks/standard-building-block-calibration.md).
 *   **Source:** TOGAF 10 Content Framework.
 
@@ -141,7 +145,7 @@ The critical design decisions in this framework are:
 
 1. **ABBs inside Bounded Contexts.** Traditional Enterprise Architecture often creates "Enterprise-wide ABBs" (e.g., a single "Customer" ABB). This leads to complexity and tight coupling. By following DDD principles, each Bounded Context defines its own logical components.
 
-2. **Platforms as the unit of ownership.** Rather than maintaining separate Domain and Bounded Context hierarchies, the Platform unifies ownership, capability grouping, and model boundaries into a single concept that teams and executives both understand.
+2. **Platforms as the unit of ownership.** The platform is the unit of ownership that teams and executives both understand. It contains one or more bounded contexts, each a boundary of meaning and ownership, and the domain stays as demand-space subject matter.
 
 3. **Cross-Cutting Platforms.** Some platforms (like Identity & Access, Observability, Governance) provide shared infrastructure consumed by other platforms through standardised interfaces rather than shared internal models. These are **Cross-Cutting Platforms** — they follow the same standard but their ABBs are consumed via an "Enforcement Adapter" pattern.
 
@@ -164,7 +168,7 @@ The **Thinnest Viable Platform** principle (Team Topologies) applies: start with
 ## 5. References
 
 *   **Team Topologies** (Matthew Skelton & Manuel Pais, 2019): The primary reference for platform teams, cognitive load, and the Thinnest Viable Platform. Defines the team interaction modes (collaboration, X-as-a-Service, facilitating) that govern how platforms relate to consuming teams.
-*   **CNCF Platforms White Paper** (2024): Defines platform capabilities, attributes, and composition for cloud-native environments. Establishes the platform maturity model.
+*   **CNCF Platforms White Paper** (TAG App Delivery, 2023): Defines platform capabilities, attributes, and composition for cloud-native environments. Establishes the platform maturity model.
 *   **Gartner Platform Engineering** (2024–2026): Positions platform engineering as a top strategic technology trend. Advocates for platform-as-a-product, self-service, and paved roads.
 *   **Evan Bottcher / Martin Fowler** (Thoughtworks): The canonical definition of a digital platform as "a foundation of self-service APIs, tools, services, knowledge and support arranged as a compelling internal product."
 *   **TOGAF Standard, 10th Edition:** The industry-standard framework for Enterprise Architecture, providing the definitions for ABBs, SBBs, and Capabilities.

@@ -671,24 +671,24 @@ The identifier series is `DR-NNN`. A repository that already keeps its decisions
 ```yaml
 kind: decision-record
 id: DR-001
-title: "DR-001 Adopt Platform-replaces-Domain"
+title: "DR-001 Publish order events on a shared event bus"
 status: accepted
 
-y_statement: "In the context of EA-IT alignment, facing the gap between DDD/TOGAF/Platform Engineering vocabularies, we decided for unifying Domain + BC + Platform into a single Platform concept and against keeping them distinct, to achieve audience clarity and industry alignment, accepting some loss of strict DDD orthogonality."
+y_statement: "In the context of order fulfilment, facing several consumers polling the order service for changes, we decided for publishing order events on a shared event bus and against point-to-point callbacks, to achieve loose coupling and replayable history, accepting eventual consistency for consumers."
 
-decision_drivers: ["Industry alignment", "Audience clarity", "Completeness"]
+decision_drivers: ["Loose coupling between consumers", "Replayable order history", "Fewer calls on the order service"]
 considered_options:
-  - "Keep TOGAF Domain + BC + Platform separate"
-  - "Unify under Platform"
-  - "Unify under DDD Domain"
-decision_outcome: "Option 2 (unify under Platform)"
+  - "Publish order events on a shared event bus"
+  - "Point-to-point callbacks to each consumer"
+  - "Consumers keep polling the order service"
+decision_outcome: "Option 1 (publish order events on a shared event bus)"
 consequences:
-  positive: ["Single vocabulary for execs and engineers", "Aligns with Team Topologies"]
-  negative: ["Loss of strict DDD problem/solution-space distinction at top level"]
+  positive: ["Consumers subscribe without changing the order service", "Events can be replayed to rebuild a consumer"]
+  negative: ["Consumers see order changes eventually, not at once"]
   technical_debt: [TD-003]           # the technical debt that is a consequence of the decision
 
-change_type: introduce | modify | retire | replace | principle   # required
-affects_artefacts: [PL-NNN, BC-NNN]    # required unless change_type=principle
+change_type: introduce               # required: introduce, modify, retire, replace or principle
+affects_artefacts: [PL-001, BC-001]  # required unless change_type=principle
 repays_debt: []                      # technical debt the decision repays; the inverse of repaid_by
 
 applies_to: []                       # universal relation
@@ -963,7 +963,7 @@ adapts: "Shared services"            # optional: the reference band this one ada
 
 ### 6.26 Organisation unit (`OU-NNN`)
 
-How the business is managed, kept apart from how its platforms are layered. A unit is part of the enterprise or of another unit, and groups platforms by membership only, so a reorganisation moves platforms between units without renaming or moving any other element.
+How the business is managed, kept apart from how its platforms are banded. A unit is part of the enterprise or of another unit, and groups platforms by membership only, so a reorganisation moves platforms between units without renaming or moving any other element.
 
 ```yaml
 kind: organisation-unit

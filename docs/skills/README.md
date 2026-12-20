@@ -1,8 +1,8 @@
 # Skills
 
-Two Agent Skills: `architecture`, with a page per flow, and `workspace`. Each skill's own `SKILL.md`, and for the architecture skill each flow's reference under `references/flows/`, is the definition the agent follows; these pages are for the person using it.
+Two Agent Skills: `architecture`, with seventeen flows and a page for each, and `workspace`. Each skill's own `SKILL.md`, and for the architecture skill each flow's reference under `references/flows/`, is the definition the agent follows; these pages are for the person using it.
 
-The architecture skill was ten skills, `aaa-create-strategy` to `aaa-continuum`, and still answers to their names.
+Ten of the architecture skill's flows were formerly skills of their own, `aaa-create-strategy` to `aaa-continuum`, and the skill still answers to their names.
 
 | Skill and flow | Does | Writes |
 |---|---|---|
@@ -11,13 +11,17 @@ The architecture skill was ten skills, `aaa-create-strategy` to `aaa-continuum`,
 | [/architecture capability](architecture/capability.md) | Creates a capability, with its team, and adds it to the capability model | `CAP-NNN/`, `capability-model.md` |
 | [/architecture context](architecture/context.md) | Creates a bounded context with its ubiquitous language and its relationships on the context map | `BC-NNN/` |
 | [/architecture abb](architecture/abb.md) | Creates a logical Architecture Building Block, in a layer of its platform, with its diagrams | `ABB-NNN/` |
-| [/architecture sbb](architecture/sbb.md) | Creates a Solution Building Block that maps an ABB to products, simple or composite | `SBB-NNN/` |
+| [/architecture sbb](architecture/sbb.md) | Creates a Solution Building Block that maps an ABB to technologies, simple or composite | `SBB-NNN/` |
 | [/architecture service](architecture/service.md) | Creates a runtime service that implements an SBB, with the team that operates it | `<name>.md` |
 | [/architecture runtime-agent](architecture/runtime-agent.md) | Specifies an autonomous runtime agent with guardrails, scope and provenance | Ontology records and an agent profile |
 | [/architecture stage](architecture/stage.md) | Derives each capability's stage on the definition ladder and what blocks the next | Nothing: read-only |
 | [/architecture dependencies](architecture/dependencies.md) | Reports a solution architecture with what it depends on below it, by band, from the catalogue and the context map | Nothing: read-only |
 | [/architecture brief](architecture/brief.md) | Compiles a scoped packet for implementing one solution building block | Nothing: prints a brief, or writes the file named by `--out` |
 | [/architecture check](architecture/check.md) | Checks every page and register of an architecture against the continuum's standards, and scaffolds the layout for a new repository | Nothing, or the empty layout |
+| [/architecture specify](architecture/specify.md) | Turns a design document into a design specification valid against the schema, with a list of what the document does not say | The specification, `<ID>-<slug>.design.yaml`, and its gaps |
+| [/architecture triage](architecture/triage.md) | Sets a subject's assessment type and risk tier, AT1 to AT4, and the plan they require | The triage record, `TR-NNN-<slug>.triage.yaml` |
+| [/architecture assess](architecture/assess.md) | Assesses a design specification against the lenses at the depth its triage set, with findings, dispositions and a proposed outcome | The assessment record, `AS-NNN-<slug>.assessment.yaml` |
+| [/architecture report](architecture/report.md) | Turns an assessment record into a plain-language report and, from AT3, a slide readout | The summary, or the report and readout |
 | [/architecture evidence](architecture/evidence.md) | Writes a release's evidence record from the pages it releases and the evidence a pipeline found | The record, to standard output or the file named by `--out` |
 | [workspace](workspace.md) | Clears out what retired tooling left in a repository, installs the declared skills, wires a build that runs without them, and builds the site | `scripts/architecture.mjs`, the installer, npm scripts and `.gitignore` lines |
 

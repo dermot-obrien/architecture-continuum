@@ -19,7 +19,7 @@ building_block:
   short_name: "<abbreviation>"
   category: "<domain category>"
 part_of: "<BC-NNN>"                       # ABB only: the bounded context it lives in
-layer: "<layer name>"                      # ABB only, when its platform has layers: one of the platform's layers
+layer: "<layer name>"                      # ABB only: one of its platform's layers; a platform with one layer names it
 realises_capabilities: ["<CAP-NNN>"]      # ABB only: the capabilities whose technology it realises
 realises: ["<ABB-NNN>"]                   # SBB only: coverage is in ABB Traceability
 delivers: []                              # capability increments that move this block; empty when Delivery says none yet

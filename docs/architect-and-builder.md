@@ -24,7 +24,7 @@ The Architect locks boundaries, ports and collaboration patterns into short spec
 |---|---|---|---|
 | Demand (`strategy`, `platform`, `capability`) | Architect | Frontier reasoning | Outcomes, platform ownership, the capability model |
 | Upper solution (`context`, `abb`, contracts, `patterns`) | Architect | Frontier reasoning | Bounded contexts, architecture building blocks, port interfaces, collaboration patterns |
-| Lower solution (`sbb`) | Handover | Architect specifies, Builder executes | The Architect defines the boundary and the technology (`/architecture sbb`). The Builder implements the modules |
+| Lower solution (`sbb`) | Handover | Architect specifies, Builder executes | The Architect owns the solution building block page: the boundary, the technology and the Parts table (`/architecture sbb`). The Builder implements the modules and records the modules, key classes and tests in the code repository, and the Architect adds those references to the page |
 | Runtime (`service`, deployment node, code and tests) | Builder | High-throughput coding | Deployable services, adapters, unit tests and contract tests |
 
 A model profile is a suggestion. `execution.recommended_tier` on a page may say `frontier`, `standard` or `budget`. The tier does not choose a vendor.

@@ -11,6 +11,7 @@ triggers:
   - "Linking between any architectural layers"
   - "Maintaining the unified hierarchy"
   - "Creating traceability matrices"
+---
 
 # Traceability & Hierarchy Standard
 

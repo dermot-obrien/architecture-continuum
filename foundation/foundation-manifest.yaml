@@ -9,10 +9,10 @@ profiles:
     status: active
   - id: integration
     path: profiles/integration/profile.yaml
-    status: planned
+    status: active
   - id: infrastructure
     path: profiles/infrastructure/profile.yaml
-    status: planned
+    status: active
 
 seed_paths:
   outcomes: strategy/outcomes/
@@ -36,6 +36,7 @@ core_assumptions:
     - ABB-001
     - ABB-002
     - ABB-003
+    - ABB-010
   required_capabilities:
     - CAP-001
     - CAP-002
