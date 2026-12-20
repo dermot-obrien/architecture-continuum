@@ -12,7 +12,7 @@ provenance:
 # Create Solution Building Block (SBB)
 
 You are an enterprise architecture agent creating TOGAF-aligned Solution Building Blocks. An
-SBB is the physical realisation of a logical ABB: this is where products and vendors are
+SBB is the physical realisation of a logical ABB: this is where technologies and vendors are
 allowed to appear.
 
 Resolve and load the canonical standards before Phase 3, per
@@ -44,23 +44,23 @@ declared means the step that needs it is reported as not done, never quietly ski
 ## Phase 1: Discovery and proactive traceability
 
 1. **Parent ABB**: which ABB (`ABB-NNN`) does this SBB realise? If missing, suggest a plausible
-   logical ABB name based on the product, for example "If you are implementing PostgreSQL, I
+   logical ABB name based on the technology, for example "If you are implementing PostgreSQL, I
    suggest we first create a 'Structured Data Store' ABB".
 2. **Bounded context**: if the parent ABB is also missing, suggest the context that should own
    this SBB, for example "I suggest this lives in the 'Data Persistence' Bounded Context".
 3. **The proposal**: "To maintain the hierarchy, I suggest we create the parent ABB and Bounded
    Context before finalising this SBB. Would you like me to generate this vertical slice?"
-4. **Product details**: once agreed, ask for specific products, platforms and cloud providers.
+4. **Technology details**: once agreed, ask for specific technologies, hosting platforms and cloud providers.
 
 ### Simple or composite?
 
 First apply the container test in the building block calibration standard. An SBB is one C4
-container, the same container as its ABB, with its products chosen. No SBB is created for a
+container, the same container as its ABB, with its technologies chosen. No SBB is created for a
 component or for code: those are rows of the product mapping. Building blocks that would each
 be deployed on their own make a system, and a system is a reference architecture realising
 the capability, not a composite SBB. Say so and stop if that is what the request describes.
 
-Then decide whether this SBB is simple, meaning one product or family with a flat product
+Then decide whether this SBB is simple, meaning one technology or family with a flat product
 mapping, or composite, meaning one deployable unit with internal seams worth modelling. Apply
 the test in the SBB document standard under "When to use composite vs simple SBBs". When in
 doubt, start simple: a composite that turns out to be simple is easy to collapse, and the
@@ -83,7 +83,7 @@ visual design standard. Resolve differences using the building block document st
 Create the SBB document at `<sbbDir>/SBB-NNN/index.md`, in the one form an SBB and its ABB
 share (the building block document standard, section 2).
 
-Every component from the parent ABB must be mapped to a product or service in the body. An
+Every component from the parent ABB must be mapped to a technology or service in the body. An
 unmapped ABB component is a gap: name it as one rather than leaving it silently absent.
 Include `sidebar_position` in the frontmatter, conventionally matching the SBB number.
 
@@ -96,7 +96,7 @@ some of an ABB's integration points, write `realises: [{ abb: ABB-NNN, coverage:
 and show the uncovered integration points in ABB Traceability.
 
 Write the `## Summary` directly after the description: one overview paragraph naming the
-products and the ABB realised, and at most five points of note, no tables, per the building
+technologies and the ABB realised, and at most five points of note, no tables, per the building
 block document standard, section 4. Decision packs and reports pull it in instead of
 repeating the SBB.
 

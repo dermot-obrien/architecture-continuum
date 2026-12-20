@@ -17,7 +17,7 @@ triggers:
 
 > **Status:** Iterative consolidation in progress.
 >
-> This file is the merged metamodel for the AI-Assisted Architecture framework. It supersedes the earlier `standard-frontmatter.md` draft and a prior enterprise-architecture `governance/schema.json` schema.
+> This file is a working draft of the merged metamodel for the Architecture Continuum framework. When it is accepted it will supersede [the front matter standard](standard-frontmatter.md) and a prior enterprise-architecture `governance/schema.json` schema. Until then, `standard-frontmatter.md` and the schemas it describes are the authority for every field.
 >
 > The merge proceeds **grouping by grouping**. Each grouping draws on canonical external sources (TOGAF, ArchiMate, BMM, BIZBOK, DDD, C4) and is consolidated against actual usage. Groupings are listed in [§1 Groupings](#1-groupings); each has its own section once consolidated.
 >
@@ -32,17 +32,17 @@ The framework's metamodel is partitioned into groupings — each is a top-level 
 | # | Grouping | Folder | Status | Sources of inspiration |
 |---|---|---|---|---|
 | 1 | **Strategy / Motivation** | `motivation/` | **In consolidation** (this iteration) | BMM (Ends/Means/Influencers/Assessments), TOGAF Phase A artefacts, ArchiMate Motivation Layer |
-| 2 | Organisation / Platform | `platforms/` | Pending | Team Topologies, CNCF Platforms WP, BIZBOK |
+| 2 | Organisation / Platform (Enterprise, Band, Organisation Unit, Platform and its Layers) | `platforms/` | Pending | TOGAF (enterprise, organisation unit), Team Topologies, CNCF Platforms WP, BIZBOK |
 | 3 | Capability | `capabilities/` | Pending | TOGAF G189, BIZBOK |
 | 4 | Building Blocks (Logical / Physical) | `building-blocks/` | Pending | TOGAF Architecture Content (ABB/SBB) |
-| 5 | Solution Boundary (Bounded Context, optional) | `contexts/` | Pending | DDD strategic design |
+| 5 | Solution Boundary (Bounded Context: every platform holds at least one, and every ABB is part of one) | `contexts/` | Pending | DDD strategic design |
 | 6 | Runtime / Code (optional) | `runtime/` | Pending | C4 Container/Component, framework v1.0.0 |
 | 7 | Demand | `demand/` | Pending | Value Stream + Use Case (BIZBOK / TOGAF) |
 | 8 | Guidance (Architecture pattern and Reference architecture, at any scope; Profile) | `guidance/` | Pending | TOGAF Architecture Continuum, pattern catalogues |
 | 9 | Governance (Principle, Standard, Consideration, ADR, Technical debt) | `governance/` | Pending | TOGAF Principles + MADR + framework v1.0.0 ADRs |
 | 10 | Roadmap | `roadmap/` | Pending | TOGAF Implementation & Migration roadmap |
 | 11 | Technology Tracking | `radar/` | Pending | ThoughtWorks Tech Radar |
-| 12 | Inter-platform Contracts | `dependencies/` | Pending | Team Topologies (platform dependencies) |
+| 12 | Inter-platform Contracts (the contracts only; platform dependencies are derived from the context map and not stored) | `dependencies/` | Pending | Team Topologies, DDD context mapping |
 | 13 | Lifecycle / Change | (cross-cutting) | Pending | Framework `lifecycle_state` on each artefact (baseline, in-flight, target, retired); no snapshot or transition kinds |
 
 Each grouping has: (a) external sources, (b) candidate entity inventory drawn from those sources, (c) a recommended subset, (d) entity field shapes, (e) relations to other groupings.
@@ -125,7 +125,7 @@ motivation/
   drivers/<slug>/index.md           ← force motivating change
   assessments/<slug>/index.md       ← SWOT-style analysis of a driver
   goals/<slug>/index.md             ← high-level aim
-  outcomes/OUT-NNN/index.md         ← measurable result evidencing a goal
+  outcomes/OC-NNN/index.md         ← measurable result evidencing a goal
   principles/PRIN-NNN/index.md      ← qualitative architectural commitment
   requirements/REQ-NNN/index.md     ← quantitative need
   constraints/CON-NNN/index.md      ← limit on means or end
@@ -147,7 +147,7 @@ motivation/
   drivers/<slug>/index.md
   assessments/<slug>/index.md
   goals/<slug>/index.md
-  outcomes/OUT-NNN/index.md
+  outcomes/OC-NNN/index.md
   principles/PRIN-NNN/index.md
 ```
 
@@ -189,9 +189,9 @@ For an Outcome:
 
 ```yaml
 ---
-id: OUT-001
+id: OC-001
 title: "Reduce credential-related incidents to zero"
-status: Draft
+status: draft
 version: "0.1"
 last_modified: 2026-05-08
 author: "Architecture Team"
@@ -259,7 +259,7 @@ It belongs to the Governance grouping beside the ADR: a consideration is the que
 
 *Pending.*
 
-## 6. Solution Boundary (Bounded Context, optional)
+## 6. Solution Boundary (Bounded Context)
 
 *Pending.*
 
@@ -278,7 +278,7 @@ It belongs to the Governance grouping beside the ADR: a consideration is the que
 | | Commitment | Source / rationale |
 |---|---|---|
 | C1 | **Platform is first-class** — owns Capabilities. | User direction (this session). |
-| C2 | This file is the merged metamodel; supersedes earlier `standard-frontmatter.md` draft. | This session. |
+| C2 | This file is a draft of the merged metamodel. When accepted it will supersede `standard-frontmatter.md`; until then `standard-frontmatter.md` is the field authority. | This session. |
 | C3 | Universal envelope shape — TBD; will be finalised once 3+ groupings are consolidated. | — |
 | C4 | Status enum, ID conventions, lifecycle modelling — TBD. | — |
 | C5 | Source-of-truth (markdown + optional CSV bulk import) — TBD. | — |

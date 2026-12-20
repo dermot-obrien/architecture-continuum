@@ -18,6 +18,9 @@ building_block:
   abstraction: "<abstract | concrete>"    # ABB: abstract. SBB: concrete
   short_name: "<abbreviation>"
   category: "<domain category>"
+part_of: "<BC-NNN>"                       # ABB only: the bounded context it lives in
+layer: "<layer name>"                      # ABB only: one of its platform's layers; a platform with one layer names it
+realises_capabilities: ["<CAP-NNN>"]      # ABB only: the capabilities whose technology it realises
 realises: ["<ABB-NNN>"]                   # SBB only: coverage is in ABB Traceability
 delivers: []                              # capability increments that move this block; empty when Delivery says none yet
 # SBB only, when its parts are code (Building Block Document Standard, section 7):

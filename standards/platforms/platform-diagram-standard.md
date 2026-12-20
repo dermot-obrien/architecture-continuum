@@ -8,15 +8,16 @@ created: 2026-03-08
 last_modified: 2026-03-08
 owner: "Architecture Team"
 triggers:
-  - "Creating or modifying platform landscape diagrams"
+  - "Creating or modifying platform portfolio diagrams"
   - "Visualising the platform portfolio"
   - "Mapping platforms to outcomes, capabilities, and bounded contexts"
+---
 
 # Platform — Draw.io Diagram Standard
 
-This standard defines the visual conventions, structure, and Draw.io XML format for platform landscape diagrams. All colours are referenced by their identifier from the [Visual Design Standards](../visual-design/visual-design-standard.md) — never by hex code.
+This standard defines the visual conventions, structure, and Draw.io XML format for platform portfolio diagrams. All colours are referenced by their identifier from the [Visual Design Standards](../visual-design/visual-design-standard.md) — never by hex code.
 
-Platform diagrams show the **portfolio of platforms** and their key relationships — outcomes, capabilities, bounded contexts, and ownership. They are the primary visual overview of the organisation's platform landscape.
+Platform diagrams show the **portfolio of platforms** and their key relationships — outcomes, capabilities, bounded contexts, and ownership. They are the primary visual overview of the organisation's platforms, in their bands.
 
 
 ## Diagram Types
@@ -25,12 +26,12 @@ This standard defines one diagram type:
 
 | Type | Filename | Canvas | Purpose |
 |------|----------|--------|---------|
-| **Platform Landscape** | `diagrams/platform-landscape.drawio` | 1920 x 1080 | Card-grid showing all platforms with ownership, outcomes, capabilities, and bounded contexts |
+| **Platform Portfolio** | `diagrams/platform-portfolio.drawio` | 1920 x 1080 | Card grid showing all platforms with ownership, outcomes, capabilities and bounded contexts, in rows by band |
 
 The diagram uses a **full-slide canvas** (1920 x 1080). The diagram IS the presentation artefact.
 
 
-## Diagram Type: Platform Landscape
+## Diagram Type: Platform Portfolio
 
 ### File Format
 
@@ -42,11 +43,11 @@ The diagram uses a **full-slide canvas** (1920 x 1080). The diagram IS the prese
 
 ### Layout Structure
 
-The platform landscape uses a **card grid** — each platform is a card showing its key metadata at a glance:
+The platform portfolio uses a **card grid** — each platform is a card showing its key metadata at a glance:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  Title: "Platform Landscape"                          Version | Date    │
+│  Title: "Platform Portfolio"                          Version | Date    │
 ├─────────────────────────────────────────────────────────────────────────┤
 │                                                                         │
 │  ┌─ PL-001 ─────────────┐  ┌─ PL-002 ─────────────┐  ┌─ PL-003 ────┐ │
@@ -69,9 +70,9 @@ The platform landscape uses a **card grid** — each platform is a card showing 
 
 ### Key Layout Rules
 
-1. **Cards arranged in a grid.** For up to 9 platforms, use a 3x3 grid. For 4-6, use a 2x3 or 3x2 grid. For 10+, use a 4-column grid or split across pages.
+1. **Cards arranged in rows by band.** When the platforms name bands, each band is a row, labelled with its name on the left, with band 0 at the bottom, and the cards in a row follow each platform's `order`. When they name none, use a plain grid: a 3x3 grid for up to 9 platforms, 2x3 or 3x2 for 4 to 6, and a 4-column grid or several pages for 10 or more. An organisation unit may be shown as a tag on each card; it never moves a card between rows.
 2. **Each card is a platform.** The card boundary is the platform boundary — it contains everything that belongs to that platform.
-3. **No connectors or edges.** Platform landscapes show the portfolio, not inter-platform relationships. Cross-platform dependencies are shown on bounded context maps or integration diagrams.
+3. **No connectors or edges.** The portfolio shows the platforms, not their relationships. Platform dependencies are read from the context map and shown on bounded context maps or integration diagrams.
 4. **Each platform has a unique colour** from the secondary palette (cycling if more than 6 platforms).
 5. **Title bar** at the top with diagram name, version, and date.
 6. **Legend** at the bottom showing card element types.
@@ -90,7 +91,7 @@ Each platform card contains, top to bottom:
 
 ### Colour Assignments
 
-Platform landscapes use **platform-based colouring** — each platform has a dedicated colour from the secondary palette.
+Platform portfolios use **platform-based colouring** — each platform has a dedicated colour from the secondary palette.
 
 #### Platform Colours (cycling through secondary palette)
 
@@ -197,13 +198,13 @@ Card positions (x, y):
 
 ## File Structure
 
-Platform landscape diagrams are views. In a workspace:
+Platform portfolio diagrams are views. In a workspace:
 
 ```
 platforms/
   diagrams/
-    platform-landscape.drawio          # The portfolio view
-    platform-landscape.png             # 300 DPI export
+    platform-portfolio.drawio          # The portfolio view
+    platform-portfolio.png             # 300 DPI export
 ```
 
 
@@ -214,7 +215,7 @@ platforms/
 - **Legend IDs:** Prefix with `leg-`
 
 
-## What Does NOT Appear on Platform Landscapes
+## What Does NOT Appear on a Platform Portfolio
 
 - No component descriptions (that detail is in the platform `index.md`).
 - No ABB or SBB identifiers (those appear on ABB diagrams and capability traceability).
@@ -225,20 +226,21 @@ platforms/
 
 ## Reference Example
 
-See `foundation/platforms/diagrams/platform-landscape.drawio` for a canonical implementation showing 9 foundation platforms in a 3x3 grid.
+See `foundation/platforms/diagrams/platform-portfolio.drawio` for a canonical implementation showing the 12 foundation platforms in a grid of three columns and four rows. The foundation's platforms name no band, because bands belong to an enterprise, so it uses the plain grid. A workspace that kept the earlier name, `platform-landscape.drawio`, keeps it valid; rename it when you next redraw it.
 
 
 ## AI Agent Self-Verification Checklist
 
-Before finalising a platform landscape diagram, verify:
+Before finalising a platform portfolio diagram, verify:
 
 1. [ ] **Token Resolution**: Did you resolve colour IDs using the Visual Design Standard?
 2. [ ] **Whimsy Applied**: Are all cards and boxes set to `arcSize=5` (cards) or `arcSize=8` (headers)?
 3. [ ] **Card Completeness**: Does every card show header, owner, outcomes, capabilities, and bounded context(s)?
 4. [ ] **Platform Colours**: Does each platform use a distinct colour from the secondary palette (cycling if >6)?
-5. [ ] **No Connectors**: Are there zero edges/arrows on the landscape?
-6. [ ] **ID Format**: Do all platforms use `PL-NNN` format?
-7. [ ] **Legend Present**: Does the legend show the card element types?
-8. [ ] **Title Bar**: Does the title bar include diagram name, version, and date?
-9. [ ] **Canvas Specs**: Is the canvas 1920 x 1080 with background `1.3` and grid 10px?
-10. [ ] **Consistency**: Does the diagram match the platform `index.md` files exactly?
+5. [ ] **No Connectors**: Are there zero edges or arrows on the portfolio?
+6. [ ] **Bands**: When the platforms name bands, is each band a row, band 0 at the bottom, with cards in each platform's order?
+7. [ ] **ID Format**: Do all platforms use `PL-NNN` format?
+8. [ ] **Legend Present**: Does the legend show the card element types?
+9. [ ] **Title Bar**: Does the title bar include diagram name, version, and date?
+10. [ ] **Canvas Specs**: Is the canvas 1920 x 1080 with background `1.3` and grid 10px?
+11. [ ] **Consistency**: Does the diagram match the platform `index.md` files exactly?

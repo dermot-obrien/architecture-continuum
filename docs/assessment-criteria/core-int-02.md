@@ -11,7 +11,7 @@ sidebar_label: "CORE-INT-02"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | INT: Interfaces and contracts |
 | Default severity | minor |
 | Decided by | A tool checks presence; a reviewer judges |

@@ -1,10 +1,10 @@
 <mxfile host="draw.io" modified="2026-03-08T00:00:00.000Z" agent="draw.io" version="24.0.0" type="device">
-  <diagram id="platform-landscape" name="Foundation Platform Landscape">
+  <diagram id="platform-portfolio" name="Foundation Platform Portfolio">
     <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="Foundation Platform Landscape" style="text;html=1;fontSize=20;fontStyle=1;fontFamily=Helvetica;fontColor=#1A1A2E;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="title" value="Foundation Platform Portfolio" style="text;html=1;fontSize=20;fontStyle=1;fontFamily=Helvetica;fontColor=#1A1A2E;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="560" y="10" width="500" height="36" as="geometry"/>
         </mxCell>
         <mxCell id="subtitle" value="v1.0 | 2026-03-08" style="text;html=1;fontSize=11;fontFamily=Helvetica;fontColor=#8D8D97;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">

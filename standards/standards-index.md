@@ -1,22 +1,32 @@
 # Agent Configuration
 
-This file defines top-level discovery and precedence rules for AI agents working with this framework. Paths are relative to the root of this repository. Each skill under `skills/<name>/` carries its own copy of the standards it reads in `references/standards/`, and its own resolution rules in `references/standards-discovery.md`; this file is the overview across them.
+This file defines top-level discovery and precedence rules for AI agents working with this framework. Paths are relative to the root of this repository. Each skill under `skills/<name>/` carries its own copy of the standards it reads in `references/standards/`, and its own resolution rules, one file per create flow, in `references/discovery/<flow>.md`; this file is the overview across them.
 
 ## Agent Skills
 
 Installed one by one, or all together from `bundle.json`, with AI-Assisted Work's `bin/skills.mjs` into `.agents/skills/`, with `.claude/skills/` linked at them when `.claude` exists.
 
-| Skill | Invoke | Description |
+The `architecture` skill has seventeen flows, and `workspace` sets a repository up for it. Ten of the flows were formerly skills of their own, named `aaa-*`.
+
+| Flow | Invoke | Description |
 |-------|--------|-------------|
-| Create Outcome/UC | `/architecture strategy` | Strategic and operational layer creation. |
-| Create Platform | `/architecture platform` | Defining business platforms and strategic ownership. |
-| Create Capability | `/architecture capability` | End-to-end capability creation and maturity mapping. |
-| Create Context | `/architecture context` | Defining Bounded Contexts and linguistic boundaries. |
-| Create ABB | `/architecture abb` | End-to-end ABB creation: logical structure and diagrams. |
-| Create SBB | `/architecture sbb` | End-to-end SBB creation: product mapping, realisation, composite structure. |
-| Create Service | `/architecture service` | Runtime unit of execution definition. |
-| Derive Stage | `/architecture stage` | Read-only. Derives each capability's stage on the definition ladder, per flow, and names the artefact blocking the next stage. See `standards/capabilities/standard-definition-ladder.md`. |
-| Create Runtime Agent | `/architecture runtime-agent` | (Builder skill) Author an autonomous **runtime agent** as a catalogued service with run-time guardrails, contracts, capability scope, and output provenance. See `standards/agent-native/agent-types.md`. |
+| Platform | `/architecture platform` | A business platform with its executive owner, band, layers, capabilities and bounded contexts. |
+| Outcome and use case | `/architecture strategy` | A business outcome with its measure, and the use case that supports it. |
+| Capability | `/architecture capability` | A capability in the capability model, with its level, maturity and team. |
+| Context | `/architecture context` | A bounded context with its ubiquitous language and its relationships on the context map. |
+| ABB | `/architecture abb` | A logical building block in a layer of its platform, with its diagrams. |
+| SBB | `/architecture sbb` | A solution building block mapped to technologies, simple or composite. |
+| Service | `/architecture service` | A deployable unit that realises an SBB inside one context, with the team that operates it. |
+| Runtime agent | `/architecture runtime-agent` | An autonomous runtime agent catalogued as a service with guardrails, contracts, capability scope and output provenance. See `standards/agent-native/agent-types.md`. |
+| Stage | `/architecture stage` | Read-only. Each capability's stage on the definition ladder, per flow, and the artefact blocking the next. See `standards/capabilities/standard-definition-ladder.md`. |
+| Dependencies | `/architecture dependencies` | Read-only. A solution architecture with what it depends on below it, by band. |
+| Brief | `/architecture brief` | Read-only. A scoped packet for implementing one solution building block. |
+| Check | `/architecture check` | Read-only. Every page and register against the continuum's standards; scaffolds a new root. |
+| Specify | `/architecture specify` | Writes only the specification. A design document as a design specification valid against the schema. |
+| Triage | `/architecture triage` | Writes only the triage record. The assessment type and risk tier, AT1 to AT4, and the plan they set. |
+| Assess | `/architecture assess` | Writes only the assessment record. A design specification against the lenses, with findings and a proposed outcome. |
+| Report | `/architecture report` | Writes only the report and readout. An assessment record in plain language for the people who decide. |
+| Evidence | `/architecture evidence` | Writes only the record. A release's evidence record for the catalogued controls of the pages it releases. |
 
 ## Scripts
 
@@ -28,7 +38,7 @@ Installed one by one, or all together from `bundle.json`, with AI-Assisted Work'
 
 Always load these standards before creating or modifying artefacts.
 
-> The skills resolve these by searching the workspace first and falling back to their own copy in `references/standards/`, so they keep working when an organisation governs its standards in its own tree (for example under `governance/standards/`). See any skill's `references/standards-discovery.md`.
+> The skills resolve these by searching the workspace first and falling back to their own copy in `references/standards/`, so they keep working when an organisation governs its standards in its own tree (for example under `governance/standards/`). Each create flow's list is in the skill's `references/discovery/<flow>.md`.
 
 - **Visual design standard** - search the workspace for a folder named `visual-design` containing `visual-design-standard.md`. If found, load it. If not found, fall back to `standards/visual-design/visual-design-standard.md` (in a skill, `references/standards/visual-design/visual-design-standard.md`).
 - `standards/strategy/standard-strategy.md`
@@ -54,7 +64,7 @@ For **agent-native** workspaces (AI-majority engineering), also load:
 - `standards/agent-native/operating-model.md`
 - `standards/agent-native/provenance.md`
 
-For reviewing a design (draft, not yet read by any skill):
+For reviewing a design (draft standards, read by the specify, triage, assess and report flows):
 - `standards/assessment/standard-architecture-assessment.md` *(depths, lenses, findings and verdict; the line with cybersecurity assessment)*
 - `standards/assessment/standard-assessment-triage.md` *(assessment types and risk tiers AT1 to AT4, chosen before an assessment starts; agent reach and agency; platform inheritance; component onboarding)*
 - `standards/assessment/schemas/` *(design specification, lens, triage and assessment record schemas)*
@@ -78,7 +88,7 @@ For reviewing a design (draft, not yet read by any skill):
 
 ## Enforcement Rules
 
-- Traceability requirements (**Outcome → Use Case → Platform → Capability → Context → ABB → SBB → Service**) must be applied to every new artefact.
+- Traceability requirements (**Enterprise → Band → Platform**, and **Outcome → Use Case → Platform → Capability → Context → ABB → SBB → Service**) must be applied to every new artefact.
 - A building block is one C4 container (`standard-building-block-calibration.md`): no ABB or SBB is created for a component or for code, and none stands for a whole system, which is a Capability.
 - Colour references must use identifiers (e.g., `1.1`) from the visual design standard.
 - Cross-references must use folder-relative paths and must not append `/index.md`.

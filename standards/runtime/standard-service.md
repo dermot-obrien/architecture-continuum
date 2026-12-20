@@ -11,6 +11,7 @@ triggers:
   - "Defining a deployable microservice"
   - "Mapping SBBs to execution units"
   - "Designing API or Event-based runtime components"
+---
 
 # Service Standard (Runtime)
 
@@ -24,6 +25,7 @@ This standard defines the rules for **Services** (the unit of execution). A Serv
 | **Parent Context** | Context Name | The Bounded Context this service resides in. |
 | **Runtime Type** | Container / Serverless | The execution environment. |
 | **SBB Realised** | `SBB-NNN` | The SBB this service implements. |
+| **Operated By** | Team name | The team that runs the deployable unit (`operated_by` in the front matter). |
 
 
 ## 2. Structural Rules
@@ -43,3 +45,4 @@ This standard defines the rules for **Services** (the unit of execution). A Serv
 2. [ ] **Boundary**: Is the service contained within a single Bounded Context?
 3. [ ] **SBB Link**: Does the service metadata link to a specific SBB?
 4. [ ] **Observability**: Does the service implement the mandatory foundation observability patterns?
+5. [ ] **Operator**: Does the service name the team that runs it (`operated_by`)?

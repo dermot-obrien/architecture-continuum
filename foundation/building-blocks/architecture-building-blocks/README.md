@@ -1,6 +1,6 @@
 # Foundation ABBs
 
-This folder contains baseline Architecture Building Blocks used by the `core` profile.
+This folder contains the foundation's baseline Architecture Building Blocks. The `core` profile seeds ABB-001, ABB-002, ABB-003 and ABB-010; the `integration` profile adds ABB-004 and ABB-005, and the `infrastructure` profile adds ABB-006 and ABB-007. The rest stay here as reference.
 
 Current seed ABBs:
 

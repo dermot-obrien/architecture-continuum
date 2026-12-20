@@ -35,22 +35,25 @@ Rules that apply to every key below:
 | `schemes` | file | | check | The schemes register. Default `<root>/registers/identifier-schemes.csv` |
 | `namespaces` | file | | check | The namespaces register. Default `<root>/registers/identifier-namespaces.csv` |
 | `schemas` | dir | | check | Front matter schemas to check against instead of the skill's v1.1.0 copy |
-| `platformDir` | dir | platform, capability, context | | `PL-NNN` documents |
+| `platformDir` | dir | platform, capability, context | stage, dependencies | `PL-NNN` documents, and the enterprise's band (`BD-NNN`) documents beside them |
 | `outcomeDir` | dir | strategy | platform | `OC-NNN` folders |
 | `useCaseDir` | dir | strategy | | `UC-NNN` folders. May be the same folder as `outcomeDir` |
 | `capabilityDir` | dir | capability | context, abb, stage | `CAP-NNN` folders (or `capabilityIdPattern`), with `capability-model.md` and its two CSVs |
-| `contextDir` | dir | context | abb, service | `BC-NNN` folders |
-| `abbDir` | dir | abb | sbb, stage, brief | `ABB-NNN` folders |
-| `sbbDir` | dir | sbb, brief | service, stage | `SBB-NNN` folders, composites included |
+| `contextDir` | dir | context | abb, service, stage, dependencies | `BC-NNN` folders |
+| `abbDir` | dir | abb | sbb, stage, dependencies, brief | `ABB-NNN` folders |
+| `sbbDir` | dir | sbb, brief | service, stage, dependencies | `SBB-NNN` folders, composites included |
 | `serviceDir` | dir | service | | Service definitions, one file per service |
 | `decisionDir` | dir | | stage | Decision records, `kind: decision-record` |
 | `considerationDir` | dir | | stage | Considerations, `kind: consideration` |
-| `patternDir` | dir | | stage, brief | Patterns, read for `realises`, `flows`, `references` and their Building Blocks tables, and by the brief for `composed_by` |
+| `patternDir` | dir | | stage, dependencies, brief | Patterns, read for `realises`, `flows`, `references` and their Building Blocks tables, by the dependencies flow for solution and reference architectures, and by the brief for `composed_by` |
 | `localPattern` | str | | stage | Regex for a model-local box id, such as `07` in `07 Gateway` |
 | `capabilityIdPattern` | str | | capability, context, abb, stage | Regex a capability id matches in full. Default `^CAP-\d{3}$` |
 | `decisionIdPattern` | str | | stage | Regex a decision record id matches in full, such as `^ADR-\d{3}$`. Default `^DR-\d{3}$` |
 | `agentProfileSchema` | file | | runtime-agent | The JSON Schema an agent profile is validated against |
 | `ontologyValidator` | file | | runtime-agent | The validator run over each record the runtime-agent flow writes |
+| `assessment` | dir | | triage, assess, report | An organisation's assessment criteria: a folder with `assessment.yaml` and its lenses. Unset, the shipped lenses apply |
+| `criteriaUrl` | str | | triage, report | The URL prefix where the criteria are published, one page per criterion, so criterion ids become links |
+| `catalogueUrl` | str | | triage, report | The URL prefix of the catalogue, so catalogue ids in a report or readout become links |
 
 ```toml
 [suite.architecture]
@@ -196,6 +199,10 @@ either no `kind` or the right one.
 | capability | `status` | R6 needs `active` |
 | capability, pattern | `references[]` with `type` `cost-model`, `evidence` or `runbook` | R4, R5, R6 |
 | abb | `requires` | R2. An empty list is enough |
+| abb | `part_of` | The context a flow step's block sits in, for the crossings |
+| bounded-context | `part_of`, `relationships` | The platform of each crossing, and the relationship at it |
+| platform | `band` | The band of each platform a flow crosses; a dependency on a higher band warns |
+| band | `order` | Which band is higher |
 | sbb | `realises`, `status` | R4. Status `accepted` or `active` |
 | consideration | `affects`, `consideration_status`, `resolved_by` | R2 and R3 |
 | decision-record | `status` | R3. `accepted` or `active` |

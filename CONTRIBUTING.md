@@ -1,4 +1,4 @@
-# Contributing to AI-Assisted Architecture
+# Contributing to Architecture Continuum
 
 Thank you for your interest in contributing! This document provides guidelines for contributing to the project.
 
@@ -33,7 +33,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 These skills are open source: documentation under CC BY 4.0 and code under Apache-2.0 (see `LICENSE`). You may use, copy and adapt them, inside an organisation or out, on the terms of those licences.
 
-If you improve a skill and the improvement would be useful to others beyond you or your organisation, please give it back to the source repository, [ai-assisted-architecture](https://github.com/dermot-obrien/ai-assisted-architecture): open an [issue](https://github.com/dermot-obrien/ai-assisted-architecture/issues) describing the improvement, or a pull request with the change. An issue is enough when the change is specific to your setup, or when you cannot share the code.
+If you improve a skill and the improvement would be useful to others beyond you or your organisation, please give it back to the source repository, [architecture-continuum](https://github.com/dermot-obrien/architecture-continuum): open an [issue](https://github.com/dermot-obrien/architecture-continuum/issues) describing the improvement, or a pull request with the change. An issue is enough when the change is specific to your setup, or when you cannot share the code.
 
 This repository is the original source of its skills. Its `LICENSE`, `LICENSES/` and the licence headers in its files record that. Some skills first published here now live in repositories of their own, architecture-pattern (the pattern skill): each of those names this repository as its origin in its `NOTICE`, with the path and commit it came from, and that notice travels with every copy.
 
@@ -50,7 +50,7 @@ A copy does not track this repository: it stays at the version you copied until 
 
 ### You cloned or forked the repository and keep it in step
 
-1. Keep this repository as a remote so you can take its releases: `git remote add upstream https://github.com/dermot-obrien/ai-assisted-architecture.git`, then `git fetch upstream` and merge or rebase onto its `main` or a release tag.
+1. Keep this repository as a remote so you can take its releases: `git remote add upstream https://github.com/dermot-obrien/architecture-continuum.git`, then `git fetch upstream` and merge or rebase onto its `main` or a release tag.
 2. Make your changes on a branch in your fork, and open a pull request against this repository's `main` for anything useful to others. Keep organisation-specific configuration out of the skills: it belongs in your workspace's bindings, which this repository never needs to see.
 3. If you publish your fork, it is a derivative work: follow Derivative Works below.
 
@@ -78,25 +78,35 @@ A copy does not track this repository: it stays at the version you copied until 
 
 ### Checks before a pull request
 
-CI runs these on every pull request. Run them from the repository root first:
+CI runs these on every pull request, as `.github/workflows/ci.yml` lists them. Run them from the repository root first:
 
 ```bash
 node scripts/validate-skills.mjs skills
 node scripts/validate-bundle.mjs --schemas standards/ontology .
 node scripts/test-architecture-ontology.mjs
 node scripts/check-layering.mjs
+node scripts/check-terms.mjs
+node scripts/check-risk-control-register.mjs
 node scripts/sync-skill-standards.mjs --check
 node scripts/generate-schema-diagram.mjs --check
 node scripts/generate-structuring-ontology.mjs --check
-node scripts/generate-criteria-pages.mjs --check
+for f in skills/*/bin/check.mjs; do cmp skills/architecture/bin/check.mjs "$f"; done
 python -m unittest discover -s skills/architecture/tests
+STAGE_PURE_YAML=1 python -m unittest discover -s skills/architecture/tests
+npm ci
+node scripts/validate-frontmatter.mjs --quiet
+node scripts/generate-criteria-pages.mjs --check
+node --test skills/architecture/tests/*.test.mjs
+node --test skills/workspace/tests/*.test.mjs
 ```
+
+CI also validates each skill with the specification's reference validator, `skills-ref`; installs the skills into a scratch workspace with AI-Assisted Work's installer and runs each flow's post-install check there; scaffolds a continuum and runs `continuum.mjs check --strict` on it; checks REUSE compliance; and, with clones of delivery-planning and ai-assisted-work, runs `check-layering.mjs` and `check-terms.mjs` against them.
 
 Each skill carries its own copy of the standards it reads in `references/standards/`. After
 changing a file under `standards/`, or the list in `skill-standards.json`, run
 `node scripts/sync-skill-standards.mjs` to rewrite the copies, and commit them with the change.
 After changing a lens under `standards/assessment/lenses/`, run `node scripts/generate-criteria-pages.mjs` to regenerate `docs/assessment-criteria/`, the published page of each criterion, and commit them with the change. After changing a schema or `docs/continuum.drawio`, run `node scripts/generate-schema-diagram.mjs`
-to redraw `docs/schema.svg` and its page, and commit them with the change. After changing `docs/structuring-ontology.drawio` or `docs/landscape.drawio`, run `node scripts/generate-structuring-ontology.mjs` to redraw its SVG, and commit both. With clones of delivery-planning and ai-assisted-work beside this one, `node scripts/check-layering.mjs --delivery ../delivery-planning --work ../ai-assisted-work` checks that neither names more of a higher framework than `scripts/layering-baseline.json` accepts; CI runs it against both repositories' main branches. When a use goes, lower the baseline with `--write-baseline` and keep each reason.
+to redraw `docs/schema.svg` and its page, and commit them with the change. After changing `docs/structuring-ontology.drawio` or `docs/landscape.drawio`, run `node scripts/generate-structuring-ontology.mjs` to redraw its SVG, and commit both. With clones of delivery-planning and ai-assisted-work beside this one, `node scripts/check-layering.mjs --delivery ../delivery-planning --work ../ai-assisted-work` checks that neither names more of a higher framework than `scripts/layering-baseline.json` accepts; CI runs it against both repositories' main branches. When a use goes, lower the baseline with `--write-baseline` and keep each reason. `node scripts/check-terms.mjs` fails on a term the structuring ontology or a rename retired (the platform landscape, `LS-NNN` and `LY-n` as current, layers of platforms, the old product name and repository), anywhere in the repository; with the same two clones it checks them too. A line that says it is about the past (deprecated, superseded, formerly, retired) passes, and anything else that stays goes in `scripts/terms-allowlist.json` with its reason. When you retire a term, add it to the check's list in the same change.
 
 With `npm install` done, also run `node scripts/validate-frontmatter.mjs --quiet` when you change a schema or the foundation. CI also runs the `skills-ref` reference validator, installs the bundle into a scratch workspace with AI-Assisted Work's `bin/skills.mjs` and runs each skill's check there, and checks REUSE compliance; [Commands](docs/commands.md) describes each tool.
 
@@ -152,7 +162,7 @@ When contributing agents:
 
 ### Acknowledging the Original
 
-AI-Assisted Architecture was created by **Dermot O'Brien**. When you:
+Architecture Continuum (formerly AI-Assisted Architecture) was created by **Dermot O'Brien**. When you:
 
 - **Write** about the framework (blog posts, articles)
 - **Present** the framework (talks, demos)
@@ -167,16 +177,16 @@ If you create a derivative or fork:
 
 1. Keep the original `LICENSE`, `LICENSES/`, and `REUSE.toml` files intact.
 2. Preserve `SPDX-FileCopyrightText` and `SPDX-License-Identifier` headers in the files you carry over.
-3. Mention "Based on AI-Assisted Architecture by Dermot O'Brien" in your README, and link to the original repository.
+3. Mention "Based on Architecture Continuum by Dermot O'Brien" in your README, and link to the original repository.
 4. Indicate any changes you have made (required by both CC BY 4.0 and Apache-2.0).
-5. Choose a different name for forks distributed as a distinct product — "AI-Assisted Architecture" is a trademark.
+5. Choose a different name for forks distributed as a distinct product — "Architecture Continuum" and "AI-Assisted Architecture" are trademarks.
 
 ## Licensing of Contributions
 
 This repository is dual-licensed:
 
 - **Content** (Markdown, YAML, CSV, Draw.io, agent specs, foundation seeds): [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
-- **Code** (`scripts/*.py`, `scripts/*.ps1`): [Apache-2.0](LICENSES/Apache-2.0.txt)
+- **Code** (`scripts/**/*.py`, `scripts/**/*.mjs`, `scripts/**/*.cjs`, `scripts/**/*.js`, and any file with an Apache-2.0 SPDX header, such as the skills' `bin/` and `src/` code and `scripts/*.ps1` and `scripts/*.sh`): [Apache-2.0](LICENSES/Apache-2.0.txt)
 
 By submitting a contribution (pull request, patch, issue with code), you agree that your contribution is licensed under the same terms as the file you are modifying. New code files must include an SPDX header:
 
@@ -202,9 +212,9 @@ Contributors are recognised in:
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/dermot-obrien/ai-assisted-architecture/discussions)
-- Create an [Issue](https://github.com/dermot-obrien/ai-assisted-architecture/issues)
+- Open a [Discussion](https://github.com/dermot-obrien/architecture-continuum/discussions)
+- Create an [Issue](https://github.com/dermot-obrien/architecture-continuum/issues)
 
 ---
 
-Thank you for helping improve AI-Assisted Architecture!
+Thank you for helping improve Architecture Continuum!

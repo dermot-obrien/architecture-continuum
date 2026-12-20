@@ -1,5 +1,5 @@
 {
-  "$comment": "SPDX-FileCopyrightText: 2026 Dermot O'Brien\nSPDX-License-Identifier: CC-BY-4.0\nPart of the ai-assisted-architecture framework: https://github.com/dermot-obrien/ai-assisted-architecture",
+  "$comment": "SPDX-FileCopyrightText: 2026 Dermot O'Brien\nSPDX-License-Identifier: CC-BY-4.0\nPart of the architecture-continuum framework: https://github.com/dermot-obrien/architecture-continuum",
   "version": "2.0.0",
   "ontology_id": "modernisation-ontology",
   "platform": [

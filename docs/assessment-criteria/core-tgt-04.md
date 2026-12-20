@@ -11,7 +11,7 @@ sidebar_label: "CORE-TGT-04"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | TGT: Target state |
 | Default severity | minor |
 | Decided by | A reviewer |

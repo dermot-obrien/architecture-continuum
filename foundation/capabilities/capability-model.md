@@ -84,12 +84,12 @@ This table is the authoritative source for hierarchy and maturity. Parent-child 
 1. Capability depth is capped at three levels: L1 -> L2 -> L3.
 2. `CAP-NNN` identifiers are stable and non-semantic. They do not encode hierarchy.
 3. Re-parenting a capability updates `Parent ID` and links only; it does not require renumbering.
-4. Only L3 capabilities map directly to ABBs.
+4. An ABB realises a capability usually at L3, and may realise one at any level. Each L3 capability has one primary ABB, or is recorded as a gap until it has one.
 
 
 ## Capability-to-ABB Traceability Matrix
 
-This matrix shows the many-to-many relationship between L3 capabilities and Architecture Building Blocks. Only L3 capabilities map directly to ABBs.
+This matrix shows the many-to-many relationship between L3 capabilities and Architecture Building Blocks. An ABB realises a capability usually at L3 and is allowed at any level; each L3 capability has one primary ABB.
 
 | Capability | ABB-001 IAM | ABB-002 Observability | ABB-003 Governance | ABB-004 API Gateway | ABB-005 Event Messaging | ABB-006 Compute Platform | ABB-007 Storage Platform | ABB-008 Network Platform | ABB-009 AI | ABB-010 Policy | ABB-011 Mesh |
 |------------|------------|----------------------|-------------------|--------------------|------------------------|-------------------------|-------------------------|--------------------------|----------------|-----------------|----------------|

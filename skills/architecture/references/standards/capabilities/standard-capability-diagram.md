@@ -11,6 +11,7 @@ triggers:
   - "Creating or modifying capability map diagrams"
   - "Visualising capability hierarchy and maturity"
   - "Mapping capabilities to Architecture Building Blocks"
+---
 
 # Capability — Draw.io Diagram Standard
 

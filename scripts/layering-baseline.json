@@ -1,19 +1,11 @@
 {
   "about": "Uses of a higher framework's terms that scripts/check-layering.mjs accepts for now, per file, with the reason. Lower a count with --write-baseline as uses go; a new use fails the check.",
   "files": {
-    "ai-assisted-work/CONTRIBUTING.md": {
-      "count": 2,
-      "why": "Provenance and navigation: names the sibling repositories its skills moved to or that compose with it, and takes none of their concepts as its own."
-    },
     "ai-assisted-work/DEPLOYMENT.md": {
-      "count": 3,
+      "count": 1,
       "why": "Provenance and navigation: names the sibling repositories its skills moved to or that compose with it, and takes none of their concepts as its own."
     },
     "ai-assisted-work/README.md": {
-      "count": 3,
-      "why": "Provenance and navigation: names the sibling repositories its skills moved to or that compose with it, and takes none of their concepts as its own."
-    },
-    "ai-assisted-work/docs/about/index.md": {
       "count": 1,
       "why": "Provenance and navigation: names the sibling repositories its skills moved to or that compose with it, and takes none of their concepts as its own."
     },
@@ -26,59 +18,23 @@
       "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
     },
     "ai-assisted-work/docs/concepts/architecture-work.md": {
-      "count": 2,
-      "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
-    "ai-assisted-work/docs/concepts/capability-tiers.md": {
-      "count": 3,
-      "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
-    "ai-assisted-work/docs/concepts/development-work.md": {
       "count": 1,
       "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
-    "ai-assisted-work/docs/concepts/work-classification.md": {
-      "count": 1,
-      "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
-    "ai-assisted-work/docs/concepts/work-management.md": {
-      "count": 1,
-      "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
-    "ai-assisted-work/docs/integration/index.md": {
-      "count": 1,
-      "why": "Provenance and navigation: names the sibling repositories its skills moved to or that compose with it, and takes none of their concepts as its own."
     },
     "ai-assisted-work/docs/integration/skill-bundles.md": {
-      "count": 3,
+      "count": 1,
       "why": "Provenance and navigation: names the sibling repositories its skills moved to or that compose with it, and takes none of their concepts as its own."
     },
-    "ai-assisted-work/docs/playbooks/obsidian-logseq-and-git-pkm.md": {
-      "count": 1,
-      "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
-    "ai-assisted-work/docs/playbooks/scaled-agile-and-pi-planning.md": {
-      "count": 4,
-      "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
-    "ai-assisted-work/docs/playbooks/weekly-status-reporting.md": {
-      "count": 2,
-      "why": "Guidance and worked examples about kinds of work, including architecture and planning; prose, not a type, field or default of the work layer."
-    },
     "ai-assisted-work/docs/skills/index.md": {
-      "count": 4,
+      "count": 1,
       "why": "Provenance and navigation: names the sibling repositories its skills moved to or that compose with it, and takes none of their concepts as its own."
     },
     "ai-assisted-work/scripts/test-work-schema.mjs": {
-      "count": 7,
+      "count": 10,
       "why": "Tests the deprecated architecture fields until work-ontology 2.0.0 removes them."
     },
-    "delivery-planning/.claude-plugin/marketplace.json": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
     "delivery-planning/README.md": {
-      "count": 7,
+      "count": 3,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/docs/README.md": {
@@ -89,43 +45,11 @@
       "count": 6,
       "why": "The pointer page left when the binding moved to the continuum's Delivery Planning seam (WI-069 decision A6)."
     },
-    "delivery-planning/docs/concepts.md": {
-      "count": 2,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/docs/configuration.md": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/docs/examples.md": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/docs/quarter-planning.md": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/docs/references/data-contract.md": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
     "delivery-planning/docs/references/feature-requests.md": {
       "count": 1,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
-    "delivery-planning/docs/references/framing.md": {
-      "count": 2,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/docs/references/optional-bindings.md": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
     "delivery-planning/docs/references/platform-roadmap.md": {
-      "count": 5,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/docs/references/roadmap-overlay.md": {
       "count": 5,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
@@ -134,11 +58,11 @@
       "why": "Test data and worked examples written in a continuum workspace's forms; they exercise the skill defaults above."
     },
     "delivery-planning/skills/knowledge-graph/SKILL.md": {
-      "count": 8,
+      "count": 2,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/skills/knowledge-graph/assets/roles.json": {
-      "count": 2,
+      "count": 1,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/skills/knowledge-graph/examples/workspace/records/registers.json": {
@@ -146,14 +70,10 @@
       "why": "Test data and worked examples written in a continuum workspace's forms; they exercise the skill defaults above."
     },
     "delivery-planning/skills/knowledge-graph/references/graph-map.md": {
-      "count": 8,
+      "count": 2,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/skills/knowledge-graph/scripts/lib/build.mjs": {
-      "count": 3,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/knowledge-graph/scripts/lib/plateau.mjs": {
       "count": 1,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
@@ -162,47 +82,11 @@
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/skills/knowledge-graph/tests/graph.test.mjs": {
-      "count": 56,
+      "count": 103,
       "why": "Test data and worked examples written in a continuum workspace's forms; they exercise the skill defaults above."
-    },
-    "delivery-planning/skills/quarter-planning/SKILL.md": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/quarter-planning/bin/quarter.py": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/quarter-planning/inputs.toml": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/skills/quarter-planning/references/data-contract.md": {
       "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/quarter-planning/references/framing-and-approvals.md": {
-      "count": 3,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/quarter-planning/src/bindings.py": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/quarter-planning/src/cards.py": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/quarter-planning/src/framing.py": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/quarter-planning/src/stages.py": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/stage-grid/SKILL.md": {
-      "count": 2,
       "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/skills/stage-grid/examples/harbourline/stage-grid/stage-grid-data.js": {
@@ -212,18 +96,6 @@
     "delivery-planning/skills/stage-grid/examples/workspace/planning/graph.json": {
       "count": 1,
       "why": "Test data and worked examples written in a continuum workspace's forms; they exercise the skill defaults above."
-    },
-    "delivery-planning/skills/stage-grid/inputs.toml": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/stage-grid/references/configuration.md": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
-    },
-    "delivery-planning/skills/stage-grid/scripts/lib/grid.mjs": {
-      "count": 1,
-      "why": "A skill default that reads a continuum form (a PL-NNN platform, the definition ladder, building-block classes) rather than a binding; recorded in WI-069 D4 as a follow-up, to become a workspace binding in a later release."
     },
     "delivery-planning/skills/stage-grid/tests/stage-grid.test.mjs": {
       "count": 1,

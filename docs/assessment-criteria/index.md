@@ -12,7 +12,7 @@ Every criterion of the [Architecture Assessment Standard](../../standards/assess
 
 | Lens | Version | Applies to | Criteria | Blockers |
 |---|---|---|---|---|
-| [Core architecture lens](core.md) | 0.6.0 | always | 51 | 5 |
+| [Core architecture lens](core.md) | 0.6.1 | always | 51 | 5 |
 | [AI solution lens](ai-solution.md) | 0.4.0 | designs with the `ai-solution` profile | 28 | 3 |
 | [AI agent lens](ai-agent.md) | 0.1.0 | designs with the `ai-agent` profile | 23 | 9 |
 | [Privacy by design](privacy.md) | 0.1.0 | designs with the `personal-data` profile | 8 | 1 |
@@ -40,7 +40,7 @@ Every criterion of the [Architecture Assessment Standard](../../standards/assess
 | [CORE-STR-04](core-str-04.md) | Is every service deployed to a node, and every store owned by one service? | core | minor | tool |
 | [CORE-STR-05](core-str-05.md) | Does every element and connector reference resolve? | core | blocker | tool |
 | [CORE-STR-06](core-str-06.md) | Is every element owned by a team? | core | minor | tool |
-| [CORE-STR-07](core-str-07.md) | Do platform dependencies run down the landscape and through contracts only? | core | major | reviewer |
+| [CORE-STR-07](core-str-07.md) | Do platform dependencies run down the bands, as the context map records them, and through contracts only? | core | major | reviewer |
 | [CORE-QA-01](core-qa-01.md) | Does the design state quality-attribute scenarios with a stimulus, a response and a measurable response measure? | core | blocker | both |
 | [CORE-QA-02](core-qa-02.md) | Are the qualities that matter covered, and is each omission deliberate? | core | major | both |
 | [CORE-QA-03](core-qa-03.md) | Are the scenarios prioritised by importance and difficulty, and do the high, high scenarios have a design response? | core | minor | both |

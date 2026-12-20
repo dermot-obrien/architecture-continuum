@@ -1,11 +1,11 @@
 ---
 name: architecture
-description: "Author, check and assess an architecture on the architecture continuum, one flow per level: platforms, outcomes and use cases, capabilities, bounded contexts, architecture and solution building blocks, services and runtime agents, each to its standard; a capability's definition stage; a check of pages and registers; and a design's assessment: specify, triage, assess, report. Use when asked to create one of those artefacts (/architecture platform, strategy, capability, context, abb, sbb, service, runtime-agent), a capability's stage (/architecture stage), a solution's dependencies (/architecture dependencies), whether an architecture is compliant (/architecture check), or a design's assessment (/architecture specify, triage, assess, report), or a builder brief (/architecture brief). Also answers to its former names: aaa-create-platform, aaa-create-strategy, aaa-create-capability, aaa-create-context, aaa-create-abb, aaa-create-sbb, aaa-create-service, aaa-create-runtime-agent, aaa-rung, aaa-continuum."
+description: "Author, check and assess an architecture on the architecture continuum, one flow per level, from platforms, outcomes, use cases and capabilities through bounded contexts and building blocks to services and runtime agents, each to its standard. Use when asked to create one of those artefacts (/architecture platform, strategy, capability, context, abb, sbb, service, runtime-agent), a capability's stage (/architecture stage), a solution's dependencies (/architecture dependencies), whether an architecture is compliant (/architecture check), a design's assessment (/architecture specify, triage, assess, report), a builder brief (/architecture brief) or a release's evidence record (/architecture evidence). Also answers to its former names: aaa-create-platform, aaa-create-strategy, aaa-create-capability, aaa-create-context, aaa-create-abb, aaa-create-sbb, aaa-create-service, aaa-create-runtime-agent, aaa-rung, aaa-continuum."
 license: CC-BY-4.0 AND Apache-2.0
 compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage, dependencies and brief flows. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
-  version: "0.38.2"
+  version: "0.39.1"
   last_modified: "2026-12-18"
 ---
 
@@ -13,22 +13,22 @@ metadata:
 
 An architecture on the continuum, authored and checked one level at a time: the demand (platforms, outcomes, use cases, capabilities), the solution (bounded contexts, architecture and solution building blocks) and the runtime (services, runtime agents), each held as a page with front matter in the repository's own layout, with every link back to its parent kept.
 
-This skill was ten skills, `aaa-create-platform` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`. They shared one method, one set of standards and one bindings file, so they are now flows of one skill, each in its own reference. A user who types an old name gets the flow it named.
+This skill has seventeen flows, listed below, each in its own reference. Ten of them were formerly skills of their own, `aaa-create-platform` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`; they shared one method, one set of standards and one bindings file, so they became flows of one skill. A user who types an old name gets the flow it named.
 
 ## The flows
 
 | The user | Flow | Read |
 |---|---|---|
-| `/architecture platform`, "create a business platform", `PL-NNN` | A platform with its executive owner, mission, outcomes and capabilities | [references/flows/platform.md](references/flows/platform.md) |
+| `/architecture platform`, "create a business platform", `PL-NNN` | A platform with its executive owner, mission, outcomes and capabilities, its band and its layers | [references/flows/platform.md](references/flows/platform.md) |
 | `/architecture strategy`, "a business outcome", "a use case", `OC-NNN`, `UC-NNN` | An outcome with its measure, and the use case that supports it | [references/flows/strategy.md](references/flows/strategy.md) |
-| `/architecture capability`, "define a capability", `CAP-NNN` | A capability in the capability model, with its level and maturity | [references/flows/capability.md](references/flows/capability.md) |
-| `/architecture context`, "a bounded context", `BC-NNN` | A bounded context with its ubiquitous language | [references/flows/context.md](references/flows/context.md) |
-| `/architecture abb`, "an architecture building block", `ABB-NNN` | A logical building block at container grain, with its diagrams | [references/flows/abb.md](references/flows/abb.md) |
+| `/architecture capability`, "define a capability", `CAP-NNN` | A capability in the capability model, with its level, maturity and team | [references/flows/capability.md](references/flows/capability.md) |
+| `/architecture context`, "a bounded context", `BC-NNN` | A bounded context with its ubiquitous language and its relationships on the context map | [references/flows/context.md](references/flows/context.md) |
+| `/architecture abb`, "an architecture building block", `ABB-NNN` | A logical building block at container grain, in a layer of its platform, with its diagrams | [references/flows/abb.md](references/flows/abb.md) |
 | `/architecture sbb`, "a solution building block", `SBB-NNN` | A building block mapped to technologies, simple or composite | [references/flows/sbb.md](references/flows/sbb.md) |
-| `/architecture service`, "a deployable service" | A runtime service that implements an SBB inside one context | [references/flows/service.md](references/flows/service.md) |
+| `/architecture service`, "a deployable service" | A runtime service that implements an SBB inside one context, with the team that operates it | [references/flows/service.md](references/flows/service.md) |
 | `/architecture runtime-agent`, "a runtime agent", "an agent profile" | An autonomous agent with tiered guardrails, scope and provenance | [references/flows/runtime-agent.md](references/flows/runtime-agent.md) |
 | `/architecture stage [CAP-NNN]` (or `rung`, its former name), "what stage is this capability at" | Read-only. Each capability's stage, per flow, and what blocks the next | [references/flows/stage.md](references/flows/stage.md) |
-| `/architecture dependencies [SA-NNN]`, "what does this solution depend on", "the solution with its lower layers" | Read-only. A solution architecture's own blocks, the lower-layer blocks it depends on with the platform, layer and increments of each, and what is outside the catalogue | [references/flows/dependencies.md](references/flows/dependencies.md) |
+| `/architecture dependencies [SA-NNN]`, "what does this solution depend on", "the solution with what it depends on" | Read-only. A solution architecture's own blocks, the blocks below it that it depends on with the platform, band and increments of each, and what is outside the catalogue | [references/flows/dependencies.md](references/flows/dependencies.md) |
 | `/architecture brief SBB-NNN`, "a builder brief", "what does the builder need to implement this block" | Read-only. A scoped packet for implementing one solution building block: the block, the architecture building blocks it realises, and the patterns that govern it | [references/flows/brief.md](references/flows/brief.md) |
 | `/architecture check`, "is this compliant", `/architecture scaffold` | Read-only. Every page and register against the continuum's standards; or the layout of a new root | [references/flows/check.md](references/flows/check.md) |
 | `/architecture specify`, "turn this design into a specification", "write the design as data" | Writes only the specification. A design document turned into a design specification valid against the schema, with a list of what the document does not say. A solution design written from the pattern skill's template is translated table by table | [references/flows/specify.md](references/flows/specify.md) |

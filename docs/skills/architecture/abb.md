@@ -25,7 +25,8 @@ diagram standard for a top-level ABB. PNG export needs draw.io desktop.
 1. The bounded context it lives in. If missing, it suggests one and an owner.
 2. The capability it realises. If missing, it suggests a technology-agnostic L3 capability.
 3. Whether to create that vertical slice, context and capability and ABB, together.
-4. Its key interfaces and the SBBs you plan.
+4. Its key interfaces and the SBBs you plan, and the layer of its platform it sits in (`layer`).
+   Every platform has at least one layer.
 5. Its dependencies on other ABBs: for each, the `ABB-NNN`, the cardinality (`1`, `0..1`,
    `1..n`, `0..n`) and a one-line rationale. A dependency that does not exist yet is noted as
    a gap, with an offer to create it.

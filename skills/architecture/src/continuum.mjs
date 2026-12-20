@@ -45,6 +45,9 @@ export const SCHEME_KIND = {
   outcome: "outcome",
   "use-case": "use-case",
   capability: "capability",
+  enterprise: "enterprise",
+  band: "band",
+  "organisation-unit": "organisation-unit",
   landscape: "landscape",
   product: "product",
   feature: "feature",
@@ -86,7 +89,7 @@ export const RELATION_FIELDS = new Set([
   "composes_contexts", "supersedes", "superseded_by", "supported_by_use_cases", "fulfils",
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
   "implemented_by", "composes", "composed_by", "run_by", "stores", "owned_by", "hosted_on", "hosts",
-  "hosts_stores", "read_by", "written_by", "landscape", "dependencies", "primary_ra", "realises_ras",
+  "hosts_stores", "read_by", "written_by", "band", "landscape", "dependencies", "primary_ra", "realises_ras",
   "federation.authoritative",
 ]);
 /** Fields whose values name services, which are listed by slug rather than by identifier. */
@@ -745,6 +748,9 @@ export function check(config, modules) {
 
 const SCHEMES_HEADER = "scheme,prefix,pattern,entity,home,register,deliverable_type,auto_link,notes";
 const SCHEMES_ROWS = [
+  ["enterprise", "EN", "EN-[0-9]{3}", "Enterprise", "", "", "", "off", "Held in the enterprise's own catalogue; cite it as ns:EN-NNN"],
+  ["band", "BD", "BD-[0-9]{3}", "Band", "", "", "", "off", "Held in the enterprise's own catalogue; the platform names its band, cited as ns:BD-NNN"],
+  ["organisation-unit", "OU", "OU-[0-9]{3}", "Organisation unit", "", "", "", "off", "Held in the enterprise's own catalogue; cite it as ns:OU-NNN"],
   ["platform", "PL", "PL-[0-9]{3}", "Platform", "platform.md", "", "", "linked", "One platform: this component"],
   ["outcome", "OC", "OC-[0-9]{3}", "Outcome", "demand/outcomes/{id}-*/index.md", "demand/outcomes.csv", "", "linked", ""],
   ["use-case", "UC", "UC-[0-9]{3}", "Use case", "demand/use-cases/{id}-*/index.md", "demand/use-cases.csv", "", "linked", "UML sense: a set of behaviours that gives an actor an observable result of value"],
@@ -769,13 +775,13 @@ const SCHEMES_ROWS = [
 const REGISTERS = {
   "demand/outcomes.csv": "id,name,kpi,target,owned_by,required_capabilities,status",
   "demand/use-cases.csv": "id,name,actor,outcome,requires_capabilities,realised_by,fulfilled_by_features,frequency,status,path",
-  "demand/capabilities.csv": "id,name,level,parent,realised_by_abbs,maturity,status,path",
+  "demand/capabilities.csv": "id,name,level,parent,team,realised_by_abbs,maturity,status,path",
   "demand/features.csv": "id,name,what,fulfils,implemented_by,product",
-  "solution/contexts.csv": "id,name,subdomain_kind,realises_capabilities,contains,owner,stores_owned,status,path",
-  "solution/abbs.csv": "id,name,short_name,status,category,part_of,realises_capabilities,realised_by,requires,folded_into,path",
+  "solution/contexts.csv": "id,name,subdomain_kind,realises_capabilities,contains,owner,relationships,stores_owned,status,path",
+  "solution/abbs.csv": "id,name,short_name,status,category,part_of,layer,realises_capabilities,realised_by,requires,folded_into,path",
   "solution/sbbs.csv": "id,name,status,realises,realised_by_services,technologies,cloud_provider,deployment_model,path",
   "solution/contracts.csv": "id,name,kind,provider,consumers,definition,versioning,notes",
-  "runtime/services.csv": "id,slug,name,kind,runtime_type,context,composes,realises,nodes,code,run_by,status,path",
+  "runtime/services.csv": "id,slug,name,kind,runtime_type,context,composes,realises,nodes,code,run_by,operated_by,status,path",
   "runtime/nodes.csv": "id,name,cloud,module,hosts,sizing,optional,identity,notes",
   "runtime/stores.csv": "id,name,technology,node,owned_by,written_by,read_by,layout,retention,notes",
   "decisions/decisions.csv": "id,title,status,affects,resolves,path",

@@ -1,0 +1,28 @@
+{
+  "$comment": "Retired terms that stay, and why. Read by scripts/check-terms.mjs. repo is continuum, delivery or work; path is a glob (*, ** and {a,b}); terms limits the entry to those term ids.",
+  "allow": [
+    { "repo": "delivery", "path": "**CHANGELOG.md", "why": "release history, as each release was described at the time" },
+    { "repo": "work", "path": "CHANGELOG.md", "why": "release history, as each release was described at the time" },
+    { "repo": "work", "path": "change/work-items/**", "why": "the bundle's own past work items, kept as written when they ran" },
+    { "repo": "work", "path": "docs/about/design-decisions.md", "terms": ["old-product-name"], "why": "dated decision records, which name the bundles as they were called when each decision was taken" },
+    { "repo": "continuum", "path": "CHANGELOG.md", "why": "the release history records what each release was called and did at the time" },
+    { "repo": "continuum", "path": "README.md", "terms": ["old-product-name"], "why": "the history paragraph says the repository was renamed" },
+    { "repo": "continuum", "path": "docs/articles/**", "why": "published essays, kept as written on the day" },
+    { "repo": "continuum", "path": "research_notes/**", "why": "research notes quote the documents as they stood when the research was done" },
+    { "repo": "continuum", "path": "{docs,skills/architecture/references}/continuum.md", "terms": ["landscape-id", "layer-id"], "why": "the survey table records what each repository said on 16 October 2026" },
+    { "repo": "continuum", "path": "standards/standard-metamodel.md", "terms": ["old-product-name"], "why": "the version history names v1.0.0 as it was released" },
+    { "repo": "continuum", "path": "skills/workspace/references/retired.json", "terms": ["old-product-name"], "why": "the retired-tooling list names the tools it clears out by their old names" },
+    { "repo": "continuum", "path": "scripts/{check-terms.mjs,terms-allowlist.json}", "why": "this check's own term list and allowlist" },
+    { "repo": "continuum", "path": "scripts/check-layering.mjs", "terms": ["old-product-name"], "why": "the term list looks for the old name in the lower frameworks" },
+    { "repo": "continuum", "path": "ontology/architecture.schema.json", "terms": ["old-repository"], "why": "a schema's $ref is its identity, which a rename does not change; GitHub redirects the old URL" },
+    { "repo": "continuum", "path": "{standards,skills/architecture/references/standards}/ontology/ontology-schema.json", "terms": ["old-repository"], "why": "the schema's $id is its identity, which a rename does not change" },
+    { "repo": "continuum", "path": "{standards,skills/architecture/references/standards}/standard-frontmatter.md", "terms": ["landscape-id", "layer-id"], "why": "the example front matter of the deprecated landscape kind, in its section marked deprecated" },
+    { "repo": "continuum", "path": "{standards,skills/architecture/references/standards}/schemas/v1.1.0/landscape.schema.json", "why": "the deprecated landscape kind's own schema, still read so existing repositories stay valid" },
+    { "repo": "continuum", "path": "standards/platforms/platform-diagram-standard.md", "terms": ["platform-landscape"], "why": "names the earlier file name, platform-landscape.drawio, which stays valid" },
+    { "repo": "continuum", "path": "{standards,skills/architecture/references/standards}/assessment/examples/**", "why": "recorded assessment runs, kept as the skill produced them against core lens 0.6.0" },
+    { "repo": "continuum", "path": "skills/architecture/tests/test_dependencies.py", "why": "tests that the deprecated landscape form is still read" },
+    { "repo": "continuum", "path": "{skills/architecture/src/continuum.mjs,scripts/validate-frontmatter.mjs}", "terms": ["landscape-field"], "why": "maps the deprecated landscape kind to its schema so it still validates" },
+    { "repo": "continuum", "path": "docs/landscape.{drawio,svg}", "terms": ["continuum-extends-work"], "why": "the edge from delivery-planning to ai-assisted-work: Delivery Planning's ontology does extend the work ontology" },
+    { "repo": "delivery", "path": "skills/knowledge-graph/{scripts/lib/build.mjs,tests/graph.test.mjs}", "terms": ["layers-of-platforms"], "why": "reads, and tests reading, the deprecated platformLayers name when platformOrder is absent" }
+  ]
+}

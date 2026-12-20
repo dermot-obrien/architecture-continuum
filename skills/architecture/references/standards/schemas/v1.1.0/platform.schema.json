@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "platform.schema.json",
   "title": "Platform Artefact (v1.1.0)",
-  "description": "A team-owned, boundary-defined, self-service unit of capability. The unifying organisational concept (replaces DDD Domain). Contains Bounded Contexts; provides Capabilities; owns Outcomes.",
+  "description": "A team-owned, self-service unit of ownership. It sits in one band, with an order within the band, contains one or more bounded contexts, provides capabilities and owns outcomes. Domain stays as demand-space subject matter; see docs/structuring-ontology.md.",
   "type": "object",
 
   "allOf": [

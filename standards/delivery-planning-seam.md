@@ -67,11 +67,11 @@ The knowledge graph derives `deliveredBy` and `inPlateau` from those increments.
 
 ## Read the platforms a period touches
 
-A period can be read as the platforms its capability increments touch, when an increment or its work item names a platform `PL-NNN`, as the continuum's profile of the increment types it. The knowledge graph writes that reading, and only from data that is present. When no platform is named, the reading is empty. A check warns when one platform's increment depends on a higher-layer platform, against an optional layer order on the graph map. Delivery Planning does not store a layer order; the continuum's band and platform `order` is the natural source, and the check is skipped when the order is absent. The contract is the [platform roadmap](https://github.com/dermot-obrien/delivery-planning/blob/main/docs/references/platform-roadmap.md).
+A period can be read as the platforms its capability increments touch, when an increment or its work item names a platform `PL-NNN`, as the continuum's profile of the increment types it. The knowledge graph writes that reading, and only from data that is present. When no platform is named, the reading is empty. A check warns when one platform's increment depends on a platform ranked higher, against an optional `platformOrder` on the graph map. `platformOrder` is a list from the bottom up, and each entry is either one platform id or an array of platform ids that share a band. A platform may depend on platforms in its own entry or an earlier one. Delivery Planning does not store the order; the continuum supplies one array per band, in band order, each holding that band's platforms in their `order`, and the check is skipped when the order is absent. The check reads the dependencies recorded on increments and work items, which approximate the context map; the continuum's own dependencies flow reads the context map itself. The contract is the [platform roadmap](https://github.com/dermot-obrien/delivery-planning/blob/main/docs/references/platform-roadmap.md).
 
 ## Read an epic's lanes from the use cases it cites
 
-An epic's lanes can be read from the use-case mapping when the work item cites use cases and those use cases name capabilities. The mapping is not copied here. When it is absent, the epic's own lane stays as recorded. The contract is [epic lanes](https://github.com/dermot-obrien/delivery-planning/blob/main/docs/references/epic-lanes.md).
+An epic's lanes can be read from the use-case mapping when the work item cites use cases and those use cases name capabilities. Delivery Planning reads a use case's capabilities from the capability fields named in its bindings, and the continuum binds `requires_capabilities`, the field `use-case.schema.json` defines. The mapping is not copied here. When it is absent, the epic's own lane stays as recorded. The contract is [epic lanes](https://github.com/dermot-obrien/delivery-planning/blob/main/docs/references/epic-lanes.md).
 
 ## Canvases generated in the continuum
 
@@ -86,7 +86,7 @@ One canvas per use case. It reads that use case from the continuum:
 | Reading | Taken from |
 |---|---|
 | The use case | its id and name |
-| The capabilities it names | `capability`, `capability_id`, `capabilities` or `capability_ids` |
+| The capabilities it names | `requires_capabilities`, the capability field the continuum binds |
 | The building blocks a step needs | `steps[].needs`, each an `ABB-NNN` |
 
 It does not read a second copy of the use-case mapping. The same fields are what an epic's lanes are read from, when a work item cites the use case. See [epic lanes](https://github.com/dermot-obrien/delivery-planning/blob/main/docs/references/epic-lanes.md).

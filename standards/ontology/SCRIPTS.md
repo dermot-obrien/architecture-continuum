@@ -11,7 +11,7 @@ provenance:
 
 # Ontology Scripts
 
-> Part of the [ai-assisted-architecture](https://github.com/dermot-obrien/ai-assisted-architecture) framework.
+> Part of the [architecture-continuum](https://github.com/dermot-obrien/architecture-continuum) framework.
 
 Reference documentation for the CLI scripts that operate on YAML/JSON files conforming to the modernisation ontology. The scripts are generic operations on schema-conformant data — they make no assumption about industry, palette, reporting format, or any other organisation-specific convention.
 

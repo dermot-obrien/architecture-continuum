@@ -1,19 +1,19 @@
 # Architecture Continuum
 
-[![Version](https://img.shields.io/badge/version-0.4.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.23.0-blue.svg)](CHANGELOG.md)
 [![Licence: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-blue.svg)](LICENSES/CC-BY-4.0.txt)
 [![Licence: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSES/Apache-2.0.txt)
 [![REUSE 3.3](https://img.shields.io/badge/REUSE-3.3-lightgrey.svg)](https://reuse.software/spec-3.3/)
 
-One vocabulary for describing a platform from the landscape it sits in down to the deployable units that run it, and the [Agent Skills](https://agentskills.io) that write each level to its standard. The continuum is the method; the skills are how an agent applies it. It works with any agent that reads Agent Skills.
+One vocabulary for describing a platform from the enterprise and band it sits in down to the deployable units that run it, and the [Agent Skills](https://agentskills.io) that write each level to its standard. The continuum is the method; the skills are how an agent applies it. It works with any agent that reads Agent Skills.
 
 Start with the [playbook](docs/playbook.md) when you are deciding which agent does the work. It is the workflow: a high-reasoning model specifies the architecture, and a lower-cost model generates the code from that specification, leaving a trail from the code back to the building blocks. The pages below define the vocabulary that workflow uses.
 
 ## The continuum
 
-![The continuum: the platform landscape, platform, capability, bounded context, architecture building block, solution building block, service and deployment node down the middle; outcome, use case, domain, product and module on the left; consideration, contracts, architecture pattern, reference architecture and store on the right](docs/continuum.svg)
+![The continuum: the enterprise and its bands, platform, capability, bounded context, architecture building block, solution building block, service and deployment node down the middle; outcome, use case, domain, product and module on the left; consideration, contracts, architecture pattern, reference architecture and store on the right](docs/continuum.svg)
 
-Three bands. The demand space (landscape, platform, capability) says who owns what and what must be possible. The solution space (bounded context, architecture building block, solution building block) says how it is structured and built. The runtime (service, deployment node) says what runs where. Patterns sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
+Three spaces. The demand space (enterprise and band, platform, capability) says who owns what and what must be possible. The solution space (bounded context, architecture building block, solution building block) says how it is structured and built. The runtime (service, deployment node) says what runs where. Patterns sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
 
 Each level takes its definition from the practice that owns it, and the handovers between practices are stated rather than assumed: platform from platform engineering, capability and building block from TOGAF, domain and bounded context from domain-driven design, service and node from the C4 model and ArchiMate, with the AWS, Azure and Google Cloud Well-Architected frameworks placed where their workload and pillars land. Where this bundle departs from a source it says so, so a reader can tell current practice from a choice made here.
 
@@ -43,31 +43,36 @@ Each level takes its definition from the practice that owns it, and the handover
 | The definitions | [`docs/continuum.md`](docs/continuum.md) | The authority when a standard, a schema and a skill disagree |
 | The standards | [`standards/`](standards/standards-index.md) | How each kind of artefact is written: document structure, diagrams, front matter, traceability, the definition ladder |
 | The schemas | `standards/schemas/` | JSON Schemas for every kind's front matter |
-| The ontology | `standards/ontology/`, [`ontology/`](ontology/README.md) | The optional queryable model, and the architecture layer that extends AI-Assisted Work's work ontology |
-| The skills | [`skills/`](docs/skills/README.md) | Nine Agent Skills, each carrying its copy of the standards it reads |
+| The ontology | `standards/ontology/`, [`ontology/`](ontology/README.md) | The optional queryable model, and the architecture layer of the ontology, which extends Delivery Planning's delivery ontology and reaches AI-Assisted Work's only through it |
+| The skills | [`skills/`](docs/skills/README.md) | Two Agent Skills, each carrying its copy of the standards it reads |
 | The foundation | [`foundation/`](foundation/README.md) | A starter model, seeded into a workspace by a script, optional |
 
 ## Skills
 
-Two skills. `architecture` has a flow per level: eight write one kind of artefact each, keeping the thread from outcome to service intact, one reads the model and reports how far each capability has been defined, one compiles a scoped brief for implementing a solution building block, and one checks a whole repository against the continuum. `workspace` sets a repository up for them.
+Two skills. `architecture` has seventeen flows. Eight write one kind of artefact each, keeping the thread from outcome to service intact. Stage reports how far each capability has been defined, dependencies reads what a solution architecture depends on, brief compiles a scoped packet for implementing a solution building block, and check tests a whole repository against the continuum. Specify, triage, assess and report take a design through its assessment, and evidence writes a release's evidence record. `workspace` sets a repository up for them.
 
 | Skill and flow | Does |
 |---|---|
 | [`/architecture strategy`](docs/skills/architecture/strategy.md) | Business outcomes with their measures, and the use cases that support them |
-| [`/architecture platform`](docs/skills/architecture/platform.md) | Platforms with an executive owner, the capabilities they provide and the contexts they contain |
-| [`/architecture capability`](docs/skills/architecture/capability.md) | Capabilities, added to the capability model |
-| [`/architecture context`](docs/skills/architecture/context.md) | Bounded contexts and their ubiquitous language |
-| [`/architecture abb`](docs/skills/architecture/abb.md) | Architecture building blocks with their diagrams |
+| [`/architecture platform`](docs/skills/architecture/platform.md) | Platforms with an executive owner, their band and layers, the capabilities they provide and the contexts they contain |
+| [`/architecture capability`](docs/skills/architecture/capability.md) | Capabilities with their team, added to the capability model |
+| [`/architecture context`](docs/skills/architecture/context.md) | Bounded contexts, their ubiquitous language and their relationships on the context map |
+| [`/architecture abb`](docs/skills/architecture/abb.md) | Architecture building blocks, each in a layer of its platform, with their diagrams |
 | [`/architecture sbb`](docs/skills/architecture/sbb.md) | Solution building blocks, simple or composite, mapped to technologies |
-| [`/architecture service`](docs/skills/architecture/service.md) | Services, the deployable units, each realising an SBB inside one context |
+| [`/architecture service`](docs/skills/architecture/service.md) | Services, the deployable units, each realising an SBB inside one context and operated by one team |
 | [`/architecture runtime-agent`](docs/skills/architecture/runtime-agent.md) | Autonomous runtime agents with guardrails, capability scope and provenance |
 | [`/architecture stage`](docs/skills/architecture/stage.md) | Read-only. Each capability's stage on the definition ladder, per flow, and what blocks the next |
+| [`/architecture dependencies`](docs/skills/architecture/dependencies.md) | Read-only. A solution architecture with what it depends on below it, by band, from the catalogue and the context map |
 | [`/architecture brief`](docs/skills/architecture/brief.md) | Read-only. A scoped packet for implementing one solution building block: the block, its parent architecture building blocks and the patterns that govern it |
 | [`/architecture check`](docs/skills/architecture/check.md) | Read-only. Every page and register of an architecture against the continuum's standards, with each disagreement named; scaffolds the layout for a new repository |
+| [`/architecture specify`](docs/skills/architecture/specify.md) | Writes only the specification. A design document turned into a design specification valid against the schema, with what the document does not say |
+| [`/architecture triage`](docs/skills/architecture/triage.md) | Writes only the triage record. The assessment type and risk tier, AT1 to AT4, and the plan they set |
+| [`/architecture assess`](docs/skills/architecture/assess.md) | Writes only the assessment record. A design specification against the lenses, at the depth its triage set, with findings, dispositions and a proposed outcome |
+| [`/architecture report`](docs/skills/architecture/report.md) | Writes only the report and readout. An assessment record turned into a plain-language report and a slide readout for the people who decide |
 | [`/architecture evidence`](docs/skills/architecture/evidence.md) | Writes only the record. A release's evidence record: each catalogued control of the pages it releases, with the evidence a pipeline found or `none yet` |
 | [`workspace`](docs/skills/workspace.md) | Initialises or reinitialises a repository for the skills: clears out what retired tooling left, installs the declared skills, and wires the build so it runs without them |
 
-The flows were ten skills, `aaa-create-strategy` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`. The `aaa-` prefix was a namespace, not a meaning, so they are now one skill, as `work` and `research` became in their bundles. The skill still answers to the old names, and for one release it reads the old `[suite.aaa-*]` binding tables with a warning; [Configuration](docs/configuration.md#architecture) says how to move to the one `[suite.architecture]` table.
+Ten of the flows were formerly skills of their own, `aaa-create-strategy` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`. The `aaa-` prefix was a namespace, not a meaning, so they are now one skill, as `work` and `research` became in their bundles. The skill still answers to the old names, and for one release it reads the old `[suite.aaa-*]` binding tables with a warning; [Configuration](docs/configuration.md#architecture) says how to move to the one `[suite.architecture]` table.
 
 Every skill follows the [Agent Skills specification](https://agentskills.io/specification). CI validates them on every pull request with the specification's reference validator, `skills-ref`, and with `scripts/validate-skills.mjs`, which also checks that relative links resolve and warns when a `SKILL.md` body passes the specification's 500-line or 5,000-token guidance.
 
@@ -138,7 +143,7 @@ You should see a table of seven capabilities, each with its stage and the artefa
 
 | Page | Read it for |
 |---|---|
-| [The continuum](docs/continuum.md) | The definitions the bundle is built on, from the platform landscape to a deployable unit, each anchored in current practice, with the relationships in one picture and every reference |
+| [The continuum](docs/continuum.md) | The definitions the bundle is built on, from the enterprise to a deployable unit, each anchored in current practice, with the relationships in one picture and every reference |
 | [The schema on the continuum](docs/schema.md) | The front matter schemas as one picture, in the continuum's layout, generated and checked |
 | [Views of the continuum](docs/continuum-views.md) | The continuum in the words of C4, TOGAF, domain-driven design, ArchiMate, platform engineering, Team Topologies and the Well-Architected frameworks |
 | [The skill bundles](docs/landscape.md) | The landscape of skill bundles and where a solution's architecture lives |

@@ -1,11 +1,11 @@
 ---
 name: workspace
-description: "Initialise or reinitialise a repository that uses the architecture skills. Clears out what retired tooling left behind (framework submodules, aaw-* and aar-* skills, the old modules block, stale installed copies and build output), installs the skills .agents/skills.json declares, writes the repository's door script so its check and regeneration skip quietly when the skills are missing, wires package.json and .gitignore, and runs the Docusaurus build. Use when asked to set up, initialise, reinitialise, reset or clean a repository for the architecture skills, to clear out old skill or framework remnants, to make a site build without the skills installed, or to reinstall the skills and rebuild the site."
+description: "Initialise or reinitialise a repository that uses the architecture skills. Clears out what retired tooling left behind (framework submodules, aaw-* and aar-* skills, the former aaa-* architecture skills, the old modules block, stale installed copies and build output), installs the skills .agents/skills.json declares, writes the repository's door script so its check and regeneration skip quietly when the skills are missing, wires package.json and .gitignore, and runs the Docusaurus build. Use when asked to set up, initialise, reinitialise, reset or clean a repository for the architecture skills, to clear out old skill or framework remnants, to make a site build without the skills installed, or to reinstall the skills and rebuild the site."
 license: Apache-2.0
 compatibility: Node.js 18 or newer and git; no npm packages. The build needs the repository's own Docusaurus packages. Regeneration runs the pattern and model skills (Python 3.11 or newer, PyYAML), the portfolio skill (Python 3.11 or newer) and markdown-deck (its npm packages, and a Chromium-based browser for PDFs) when they are installed, and skips each one that is not.
 metadata:
   author: dermot-obrien
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Workspace

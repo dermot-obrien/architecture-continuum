@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology@1.5.0",
+  "$id": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology@1.5.1",
   "title": "Work ontology",
   "description": "The work layer of the layered ontology in DD-11: WorkItem, Activity, Task, Initiative, Deliverable, Stakeholder and the shared primitives, as they are written on disk (progress.yaml, snake_case). The source of truth for these concepts. Higher layers reference these definitions by $ref, using the module's identifier without its version (pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem), and extend them with allOf, never copy them. Objects are open, so a layer adds fields without redefining a type. A Deliverable is what a work item produces; a registered product that consumers use and raise feature requests against belongs to the delivery layer, not to this one.",
-  "$comment": "packages/protocol/src/schema.ts is checked against this file by scripts/check-protocol-schema.mjs. The progress.yaml templates are tested against it by scripts/test-work-schema.mjs.",
+  "$comment": "The progress.yaml templates are tested against this file by scripts/test-work-schema.mjs.",
   "$defs": {
     "WorkItemId": {
       "description": "A work item's identifier, such as WI-001.",
@@ -193,7 +193,7 @@
       }
     },
     "Deliverable": {
-      "description": "A product a work item leaves behind: tangible and verifiable by someone other than its author. Named before the activities, which are derived from it. The delivery layer extends it with a type from a register and a size in points.",
+      "description": "A product a work item leaves behind: tangible and verifiable by someone other than its author. Named before the activities, which are derived from it. A planning layer above extends it with a size in points and an approval stage.",
       "type": "object",
       "required": ["id", "name"],
       "properties": {

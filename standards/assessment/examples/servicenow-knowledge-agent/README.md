@@ -8,7 +8,7 @@ A worked example of the [Architecture Assessment Standard](../../standard-archit
 | [earlier-runs/](earlier-runs/) | The runs that developed the method: SD-002's first specification, triages TR-001 to TR-004 and assessments AS-002 to AS-004, each with its report |
 | [visuals/](visuals/) | The [best-practice solution diagram](visuals/solution-diagram.html) the design started from, and the [review deck](visuals/review-deck.html) presenting AS-005 under TR-006 |
 
-The records keep the paths and lens versions they were made with: they name `standards/assessment/examples/SD-002-servicenow-knowledge-agent/` and the flat files one level up, from before the exemplar was gathered into this folder, and AS-005 was assessed against core lens 0.4.0.
+The records keep the paths and lens versions they were made with: they name `standards/assessment/examples/SD-002-servicenow-knowledge-agent/` and the flat files one level up, from before the exemplar was gathered into this folder, and AS-005 was assessed against core lens 0.4.0. In those records CORE-STR-07 still reads `context.landscape`. The live criterion, core lens 0.6.1, reads `context.band`.
 
 ## How the runs went
 

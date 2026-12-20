@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Playbook
 
-This is the entry point. It says which agent does the work, in what order, and what that is for. The [continuum](continuum.md) defines each kind of page. The [schema](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md) and the [standards](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/standards-index.md) say how a page is written. Those are the specification. This page is the workflow that uses them.
+This is the entry point. It says which agent does the work, in what order, and what that is for. The [continuum](continuum.md) defines each kind of page. The [schema](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) and the [standards](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/standards-index.md) say how a page is written. Those are the specification. This page is the workflow that uses them.
 
 The workflow has two aims that have to be met together. It keeps the expensive reasoning on a small number of decisions, and it leaves a trail a person can walk from a class in the code to the building block that owns it, and from that block to the capability it serves.
 
@@ -31,7 +31,7 @@ The roles, the handover, and the three reasons a builder stops are summarised in
 1. The architect authors the smallest set of pages that makes the behaviour reusable. A new capability, its bounded context, and its architecture building block when they do not exist. The pattern document that shows the blocks working together. The solution building block, with technologies chosen and the architecture building block's ports kept.
 2. The architect checks that the specification is coherent. `/architecture stage` reports nothing blocking the context, the architecture building block, or the ports. Where a design will be assessed, `/architecture specify` writes that design as data, and the gaps it lists are closed by the architect before a builder starts.
 3. `/architecture brief <sbb-id>` compiles the stipulations for one solution building block: the ports and their contracts, the technologies already chosen, the governing pattern, and the paths the builder may write. The architect reads the brief. An open choice or a missing parent is closed on the pages, and the brief is run again.
-4. The builder generates the code and the contract tests inside those paths, and records the module, the key classes, and the tests on the existing solution building block page.
+4. The builder generates the code and the contract tests inside those paths, records the module, the key classes and the tests in the code repository, and returns those references with the work. The solution building block page stays with the architect, who adds them to the page's Parts table.
 5. The builder stops when a contract is missing, a port or a pattern would have to change, or the same contract test has failed twice. The architect changes the specification and issues a new brief. The builder does not make that change.
 
 A neighbouring solution building block stays out of the brief, so the builder cannot couple to its internals. The next block is a separate brief, after its own page is specified.
@@ -44,7 +44,7 @@ A neighbouring solution building block stays out of the brief, so the builder ca
 | You are authoring or changing architecture pages | [Architect playbook](playbook-architect.md), then the flow for that level |
 | You are generating or changing code | [Builder playbook](playbook-builder.md), then the [engineering principles](engineering-principles.md) |
 | You need the meaning of a word, an identifier, or a relationship | [The continuum](continuum.md). It wins when a playbook and a definition disagree |
-| You are checking that a page is valid | The [schema](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md) and the standard for that kind |
+| You are checking that a page is valid | The [schema](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) and the standard for that kind |
 
 ## What this page does not decide
 

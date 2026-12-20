@@ -1,12 +1,12 @@
 # Command reference
 
-Every command this repository ships, with its options as its `--help` prints them. Paths assume the skills are installed in `.agents/skills/` of your workspace, and that `<aaa>` is a clone of this repository and `<aaw>` a clone of [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). From the root of a clone of this repository, drop the `<aaa>/` prefix.
+Every command this repository ships, with its options as its `--help` prints them. Paths assume the skills are installed in `.agents/skills/` of your workspace, and that `<continuum>` is a clone of this repository and `<aaw>` a clone of [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). From the root of a clone of this repository, drop the `<continuum>/` prefix.
 
 On macOS and Linux type `python3` where this page says `python`.
 
 - [Installing](#installing): `update-skills`, `skills.mjs`, the seeder
-- [Skill tools](#skill-tools): `stage.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
-- [Validation](#validation): skills, bundle, front matter
+- [Skill tools](#skill-tools): `stage.py`, `dependencies.py`, `evidence.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
+- [Validation](#validation): skills, bundle, front matter, the risk and control register
 - [Ontology tools](#ontology-tools): validate, consolidate, namespace-divergent
 - [Maintainer scripts](#maintainer-scripts)
 - [Exporting diagrams](#exporting-diagrams)
@@ -27,22 +27,22 @@ Installs the continuum and the skills it works with into a repository, or update
 The installer is AI-Assisted Work's `bin/skills.mjs`, a single Node script with no dependencies. This repository does not ship one. The commands this bundle's skills use:
 
 ```text
-node <aaw>/bin/skills.mjs install [<name>...] --bundle <aaa> [--workspace <dir>] [--copy] [--dry-run]
-node <aaw>/bin/skills.mjs list --bundle <aaa> [--json]
+node <aaw>/bin/skills.mjs install [<name>...] --bundle <continuum> [--workspace <dir>] [--copy] [--dry-run]
+node <aaw>/bin/skills.mjs list --bundle <continuum> [--json]
 node <aaw>/bin/skills.mjs sync [--locked] [--copy]
 node <aaw>/bin/skills.mjs update [<name>...]
 node <aaw>/bin/skills.mjs check
 node <aaw>/bin/skills.mjs remove <name>...
 ```
 
-`install` copies the named skills, or every skill in `<aaa>/bundle.json`, into `.agents/skills/` and links `.claude/skills/<name>` at each when `.claude` exists (`--copy` copies instead). `sync` installs what a committed `.agents/skills.json` declares, such as `{ "sources": [ { "bundle": "https://github.com/dermot-obrien/architecture-continuum.git", "ref": "v0.7.0" } ] }`, and removes what it no longer declares; `--locked` installs exactly the commits in `.agents/skills.lock.json`, and needs a plain `sync` to have written that lock first. `check` exits 1 when an installed skill has changed or is missing. `--from <folder>` installs from copies on the machine with no network, and `SKILLS_BASE_URL` clones from a mirror. AAW's README documents the rest; [Installation](installation.md) shows each route.
+`install` copies the named skills, or every skill in `<continuum>/bundle.json`, into `.agents/skills/` and links `.claude/skills/<name>` at each when `.claude` exists (`--copy` copies instead). `sync` installs what a committed `.agents/skills.json` declares, such as `{ "sources": [ { "bundle": "https://github.com/dermot-obrien/architecture-continuum.git", "ref": "v0.7.0" } ] }`, and removes what it no longer declares; `--locked` installs exactly the commits in `.agents/skills.lock.json`, and needs a plain `sync` to have written that lock first. `check` exits 1 when an installed skill has changed or is missing. `--from <folder>` installs from copies on the machine with no network, and `SKILLS_BASE_URL` clones from a mirror. AAW's README documents the rest; [Installation](installation.md) shows each route.
 
 Version 0.3.0 and earlier shipped `aaa install`, which ran through AAW's framework engine. It was removed in 0.4.0; the `v0.3.0` tag still has it.
 
 ### seed-foundation.mjs
 
 ```text
-node <aaa>/scripts/seed-foundation.mjs [--workspace <dir>] [--profile <names>] [--force] [--dry-run]
+node <continuum>/scripts/seed-foundation.mjs [--workspace <dir>] [--profile <names>] [--force] [--dry-run]
 ```
 
 Copies a foundation profile into a workspace: the capability model files (`capability-model.md`, its two CSVs, `README.md` and `diagrams/`) into `capabilities/`, each listed capability into `capabilities/CAP-NNN/`, each ABB into `building-blocks/architecture-building-blocks/`, each SBB into `building-blocks/solution-building-blocks/`, and `foundation-workspace.yaml` at the root. No skill needs the seed. It has no dependencies, so it runs without `npm install`. `npm run seed-foundation -- <options>` runs it from a clone's root.
@@ -97,6 +97,35 @@ no folder bound), `note` (latent evidence, or a capability named elsewhere with 
 
 Exit codes: 0 done, 1 `--check` found a claim above the evidence, 2 the bindings did not
 resolve.
+
+### dependencies.py
+
+```text
+python .agents/skills/architecture/bin/dependencies.py [SA-NNN ...] [--bindings <file>] [--json] [--version]
+```
+
+What a solution architecture depends on below it, read from the catalogue: its own blocks, the blocks they require to the end of the chain, the platform and band of each, platform dependencies from the context map, what is outside the catalogue and when each dependency becomes available. With no id it reports every solution architecture. Exit 0 done, 1 a named solution architecture has no pattern document, 2 the bindings do not resolve. [The flow](skills/architecture/dependencies.md) explains the warnings.
+
+### evidence.py
+
+```text
+python .agents/skills/architecture/bin/evidence.py --release <release> [--evidence C-NNN=ID ...] [--evidence-file <file.json>] [--register <controls.csv>] [--out <file>] [--json] [--require-evidence] [--version] PAGE ...
+```
+
+Writes a release's evidence record from the pages it releases: each catalogued control `C-NNN` in the pages' Controls and Guardrails tables, with the evidence a pipeline found, the page's Evidence cell, or `none yet`. It needs no bindings. `/architecture evidence` runs it.
+
+| Option | Effect |
+|---|---|
+| `PAGE ...` | The pages the release releases: SBB, reference architecture or solution architecture documents. Required |
+| `--release` | The release the record belongs to. Required |
+| `--evidence C-NNN=ID` | The evidence a pipeline step found for one control. Repeatable, and wins over `--evidence-file` |
+| `--evidence-file` | A JSON object of control id to evidence id |
+| `--register` | The `controls.csv` of a risk and control register; every control in the record must be in it |
+| `--out` | Write the record to this file instead of stdout |
+| `--json` | Print the record with its notes, errors, gaps and the pages that named each control |
+| `--require-evidence` | Exit 3 when a control is left at `none yet` |
+
+Exit codes: 0 written, 1 a page could not be read, evidence was given for a control no page names, or a control is not in the register, 3 a gap remains and `--require-evidence` was given.
 
 ### brief.py
 
@@ -162,7 +191,7 @@ Exit codes: 0 done, 1 a step failed (the installer, npm, or a regeneration or ch
 Each skill carries a check an installer runs after installing it. Run all of them from the workspace root with:
 
 ```text
-node <aaa>/scripts/validate-bundle.mjs --run-checks . <aaa>
+node <continuum>/scripts/validate-bundle.mjs --run-checks . <continuum>
 ```
 
 Or one at a time, from the workspace root:
@@ -188,6 +217,8 @@ node .agents/skills/architecture/bin/check.mjs --json --flow <flow>
 ```
 
 Run it from the workspace root. It prints one JSON object: `skill`, `flow`, `status` (`ok` or `error`), `bindingsFile`, `bindings` with each key of the skill's `inputs.toml` as an absolute path (`null` when not declared), and `problems` and `warnings`. It exits non-zero when `status` is `error`, and the flow stops. No other skill is needed. The stage flow resolves its own bindings with `stage.py --doctor`, and the check flow with `continuum.mjs doctor`.
+
+## Validation
 
 ### validate-skills.mjs
 
@@ -238,8 +269,16 @@ when any file fails. Needs `npm install` in a clone of this repository.
 To validate your own workspace, point it at a folder of artefacts:
 
 ```bash
-node <aaa>/scripts/validate-frontmatter.mjs --root capabilities
+node <continuum>/scripts/validate-frontmatter.mjs --root capabilities
 ```
+
+### check-risk-control-register.mjs
+
+```text
+node scripts/check-risk-control-register.mjs [--root <dir>]
+```
+
+Checks the foundation's risk and control register, `<root>/risks-and-controls/`, against the building blocks it is harvested from. It fails when an id is malformed or repeated, when a row names a block that is not in the foundation, when a statement is not on its block's page word for word, when a NIST SP 800-53 id is malformed, when a risk and a control do not name each other, or when a foundation page cites a `C-NNN` or `R-NNN` the register does not hold. Default root `foundation`. It prints the number of controls, risks and errors, and exits 1 on any error. CI runs it.
 
 ## Ontology tools
 
@@ -275,6 +314,10 @@ For working on this repository. Run from its root.
 | `python scripts/generate_sbb_diagrams.py` | Regenerates the foundation SBBs' `components.drawio` |
 | `node scripts/sync-skill-standards.mjs [--check]` | Writes each skill's copy of the standards under `references/standards/` from `standards/`, as `skill-standards.json` lists them; `--check` fails when a copy differs. CI runs `--check` |
 | `node scripts/generate-schema-diagram.mjs [--check]` | Draws the front matter schemas as `docs/schema.svg` in the layout of `docs/continuum.drawio`, and writes the tables of [docs/schema.md](schema.md); `--check` writes nothing and fails when either is stale, when a schema field has no line, or when the two pictures differ in a way the script does not explain. CI runs `--check` |
+| `node scripts/check-layering.mjs [--delivery <dir> --work <dir>] [--write-baseline]` | Checks the chain: this bundle extends only Delivery Planning, and neither lower bundle names more of a higher one than `scripts/layering-baseline.json` accepts |
+| `node scripts/check-terms.mjs [--delivery <dir> --work <dir>]` | Fails on a term the structuring ontology or a rename retired, outside `scripts/terms-allowlist.json` |
+| `node scripts/generate-structuring-ontology.mjs [--check]` | Draws `docs/structuring-ontology.svg` and `docs/landscape.svg` from their draw.io sources; `--check` writes nothing and fails when either SVG is stale, or when a draw.io file uses a shape it cannot draw. CI runs `--check` |
+| `python scripts/generate-continuum-views.py` | Writes `docs/views/continuum-*.svg`, one view of the continuum per tradition, from the table in the script. It takes no options; change the table and run it again |
 
 Each accepts `--help`. `gen-capability-csvs.mjs`, `sync-cap-abb-frontmatter.mjs` and `generate_sbb_diagrams.py` take no other options and write files.
 [CONTRIBUTING.md](../CONTRIBUTING.md#checks-before-a-pull-request) lists what to run before a
