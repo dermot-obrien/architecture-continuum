@@ -5,7 +5,7 @@ Every command this repository ships, with its options as its `--help` prints the
 On macOS and Linux type `python3` where this page says `python`.
 
 - [Installing](#installing): `update-skills`, `skills.mjs`, the seeder
-- [Skill tools](#skill-tools): `stage.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
+- [Skill tools](#skill-tools): `stage.py`, `dependencies.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
 - [Validation](#validation): skills, bundle, front matter
 - [Ontology tools](#ontology-tools): validate, consolidate, namespace-divergent
 - [Maintainer scripts](#maintainer-scripts)
@@ -97,6 +97,14 @@ no folder bound), `note` (latent evidence, or a capability named elsewhere with 
 
 Exit codes: 0 done, 1 `--check` found a claim above the evidence, 2 the bindings did not
 resolve.
+
+### dependencies.py
+
+```text
+python .agents/skills/architecture/bin/dependencies.py [SA-NNN ...] [--bindings <file>] [--json] [--version]
+```
+
+What a solution architecture depends on below it, read from the catalogue: its own blocks, the blocks they require to the end of the chain, the platform and band of each, platform dependencies from the context map, what is outside the catalogue and when each dependency becomes available. With no id it reports every solution architecture. Exit 0 done, 1 a named solution architecture has no pattern document, 2 the bindings do not resolve. [The flow](skills/architecture/dependencies.md) explains the warnings.
 
 ### brief.py
 
@@ -275,6 +283,8 @@ For working on this repository. Run from its root.
 | `python scripts/generate_sbb_diagrams.py` | Regenerates the foundation SBBs' `components.drawio` |
 | `node scripts/sync-skill-standards.mjs [--check]` | Writes each skill's copy of the standards under `references/standards/` from `standards/`, as `skill-standards.json` lists them; `--check` fails when a copy differs. CI runs `--check` |
 | `node scripts/generate-schema-diagram.mjs [--check]` | Draws the front matter schemas as `docs/schema.svg` in the layout of `docs/continuum.drawio`, and writes the tables of [docs/schema.md](schema.md); `--check` writes nothing and fails when either is stale, when a schema field has no line, or when the two pictures differ in a way the script does not explain. CI runs `--check` |
+| `node scripts/check-layering.mjs [--delivery <dir> --work <dir>] [--write-baseline]` | Checks the chain: this bundle extends only Delivery Planning, and neither lower bundle names more of a higher one than `scripts/layering-baseline.json` accepts |
+| `node scripts/check-terms.mjs [--delivery <dir> --work <dir>]` | Fails on a term the structuring ontology or a rename retired, outside `scripts/terms-allowlist.json` |
 
 Each accepts `--help`. `gen-capability-csvs.mjs`, `sync-cap-abb-frontmatter.mjs` and `generate_sbb_diagrams.py` take no other options and write files.
 [CONTRIBUTING.md](../CONTRIBUTING.md#checks-before-a-pull-request) lists what to run before a

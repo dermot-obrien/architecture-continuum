@@ -54,14 +54,15 @@ Two skills. `architecture` has a flow per level: eight write one kind of artefac
 | Skill and flow | Does |
 |---|---|
 | [`/architecture strategy`](docs/skills/architecture/strategy.md) | Business outcomes with their measures, and the use cases that support them |
-| [`/architecture platform`](docs/skills/architecture/platform.md) | Platforms with an executive owner, the capabilities they provide and the contexts they contain |
-| [`/architecture capability`](docs/skills/architecture/capability.md) | Capabilities, added to the capability model |
-| [`/architecture context`](docs/skills/architecture/context.md) | Bounded contexts and their ubiquitous language |
-| [`/architecture abb`](docs/skills/architecture/abb.md) | Architecture building blocks with their diagrams |
+| [`/architecture platform`](docs/skills/architecture/platform.md) | Platforms with an executive owner, their band and layers, the capabilities they provide and the contexts they contain |
+| [`/architecture capability`](docs/skills/architecture/capability.md) | Capabilities with their team, added to the capability model |
+| [`/architecture context`](docs/skills/architecture/context.md) | Bounded contexts, their ubiquitous language and their relationships on the context map |
+| [`/architecture abb`](docs/skills/architecture/abb.md) | Architecture building blocks, each in a layer of its platform, with their diagrams |
 | [`/architecture sbb`](docs/skills/architecture/sbb.md) | Solution building blocks, simple or composite, mapped to technologies |
-| [`/architecture service`](docs/skills/architecture/service.md) | Services, the deployable units, each realising an SBB inside one context |
+| [`/architecture service`](docs/skills/architecture/service.md) | Services, the deployable units, each realising an SBB inside one context and operated by one team |
 | [`/architecture runtime-agent`](docs/skills/architecture/runtime-agent.md) | Autonomous runtime agents with guardrails, capability scope and provenance |
 | [`/architecture stage`](docs/skills/architecture/stage.md) | Read-only. Each capability's stage on the definition ladder, per flow, and what blocks the next |
+| [`/architecture dependencies`](docs/skills/architecture/dependencies.md) | Read-only. A solution architecture with what it depends on below it, by band, from the catalogue and the context map |
 | [`/architecture brief`](docs/skills/architecture/brief.md) | Read-only. A scoped packet for implementing one solution building block: the block, its parent architecture building blocks and the patterns that govern it |
 | [`/architecture check`](docs/skills/architecture/check.md) | Read-only. Every page and register of an architecture against the continuum's standards, with each disagreement named; scaffolds the layout for a new repository |
 | [`/architecture evidence`](docs/skills/architecture/evidence.md) | Writes only the record. A release's evidence record: each catalogued control of the pages it releases, with the evidence a pipeline found or `none yet` |
