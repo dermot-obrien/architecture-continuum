@@ -24,6 +24,8 @@ matter.
 2. The context name, such as "Shipment Tracking".
 3. The owning team, for both the model and the implementation.
 4. The five to ten most important terms in the domain, and what each means here.
+5. The contexts it works with, each with the pattern and its role. These relationships are the
+   context map, from which platform and team dependencies are read.
 
 It pushes on the language. A term that means something different in a neighbouring context
 marks the boundary, and is worth recording.

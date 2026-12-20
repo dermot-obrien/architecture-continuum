@@ -8,7 +8,7 @@ created: 2026-05-08
 last_modified: 2026-10-18
 owner: "Architecture Team"
 triggers:
-  - "Creating any catalog artefact (Outcome, Use Case, Platform, Capability, Bounded Context, ABB, SBB, API, Service, View, Decision Record, Event, Deployment Node, Consideration, Technical Debt)"
+  - "Creating any catalog artefact (Enterprise, Band, Organisation Unit, Outcome, Use Case, Platform, Capability, Bounded Context, ABB, SBB, API, Service, View, Decision Record, Event, Deployment Node, Consideration, Technical Debt)"
   - "Validating workspace artefacts in CI"
   - "Migrating v1.0.0 artefacts to v1.1.0"
   - "Querying the catalog by relations or status"
@@ -317,6 +317,8 @@ relationships:
 
 **Roles:** `upstream`, `downstream`, `peer`, `customer`, `supplier`.
 
+These relationships are the context map, the one place dependencies are recorded. A context whose `role` is `downstream` or `customer` depends on the context it names in `with`; `upstream` or `supplier` is the reverse; `peer` records no dependency. Platform and team dependencies are derived from it and are not stored.
+
 ### 5.3 Per-kind specialised relations
 
 Defined within each per-kind section in §6.
@@ -379,7 +381,7 @@ fulfilled_by_features: [FE-003]      # the product features that fulfil it
 
 A use case whose `portfolio.state` is `placeholder` (§2.9) need not yet carry `primary_actor`, `supports_outcome` or `success_criteria`.
 
-On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `follows` names the capability flow the use case follows, as `CAP-NNN/<flow id>`. The same field on a pattern scenario names the use case scenario that scenario realises, as `UC-NNN/<scenario id>`. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`. `steps` is optional. Each entry is one step of one scenario and `needs` names the architecture building block that step needs, as `ABB-NNN`. The step does not store a context, a platform, a layer or a solution building block. Those are read from the catalogue: the context is that block's `part_of`, the platform is that context's `part_of`, the layer is that platform's `layer`, and the solution building blocks are those whose `realises` lists the block. Where a step has no block yet, the entry is omitted. A use case also reaches its building blocks through `steps[].needs` where a step names one. `value_stream` is optional and names a value stream as `VS-NNN`, with `value_stream_stage` the stage on it. The bundle keeps that id rule and does not require a value stream page. Where a use case names neither, both fields are omitted.
+On the continuum a use case supports an outcome, requires capabilities, is fulfilled by the features of a product and is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks. `follows` names the capability flow the use case follows, as `CAP-NNN/<flow id>`. The same field on a pattern scenario names the use case scenario that scenario realises, as `UC-NNN/<scenario id>`. `realised_by` is the inverse of `serves` on the pattern, and `fulfilled_by_features` the inverse of `fulfils` on the feature. `realised_by_abbs` is removed: a use case reaches its building blocks through the pattern that realises it, and the capabilities it requires are named in `requires_capabilities`. `steps` is optional. Each entry is one step of one scenario and `needs` names the architecture building block that step needs, as `ABB-NNN`. The step does not store a context, a platform, a layer or a solution building block. Those are read from the catalogue: the context is that block's `part_of`, the platform is that context's `part_of`, the layer is the block's own `layer` (one of its platform's `layers`), the band is the platform's `band`, and the solution building blocks are those whose `realises` lists the block. Where a step has no block yet, the entry is omitted. A use case also reaches its building blocks through `steps[].needs` where a step names one. `value_stream` is optional and names a value stream as `VS-NNN`, with `value_stream_stage` the stage on it. The bundle keeps that id rule and does not require a value stream page. Where a use case names neither, both fields are omitted.
 
 **Schema:** [`schemas/v1.1.0/use-case.schema.json`](./schemas/v1.1.0/use-case.schema.json).
 
@@ -422,7 +424,7 @@ title: "CAP-004 Identity Lifecycle Management"
 level: L1 | L2 | L3                  # required: capability area, capability group, capability
 parent: CAP-003 | null               # required for L2/L3; null for L1
 
-components:                          # TOGAF G189 four-component definition
+components:                          # TOGAF G189's organisation, people, processes and technology, with policy
   organisation: "Identity Governance Steering Committee"
   people: ["IAM engineers", "Compliance analysts"]
   processes: ["Provisioning workflow", "Credential rotation"]
@@ -1121,7 +1123,9 @@ components:
   organisation: "Identity Governance Steering Committee"
   people: ["IAM engineers", "Compliance analysts"]
   processes: ["Provisioning workflow", "Credential rotation"]
+  policy: ["Joiner, mover and leaver policy"]
   technology: "Identity directory, token issuance, policy evaluation"
+team: "Identity Platform Team"
 maturity:
   current: 3
   target: 5

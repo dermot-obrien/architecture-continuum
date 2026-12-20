@@ -67,7 +67,7 @@ The knowledge graph derives `deliveredBy` and `inPlateau` from those increments.
 
 ## Read the platforms a period touches
 
-A period can be read as the platforms its capability increments touch, when an increment or its work item names a platform `PL-NNN`, as the continuum's profile of the increment types it. The knowledge graph writes that reading, and only from data that is present. When no platform is named, the reading is empty. A check warns when one platform's increment depends on a higher-layer platform, against an optional layer order on the graph map. Delivery Planning does not store a layer order; the continuum's band and platform `order` is the natural source, and the check is skipped when the order is absent. The contract is the [platform roadmap](https://github.com/dermot-obrien/delivery-planning/blob/main/docs/references/platform-roadmap.md).
+A period can be read as the platforms its capability increments touch, when an increment or its work item names a platform `PL-NNN`, as the continuum's profile of the increment types it. The knowledge graph writes that reading, and only from data that is present. When no platform is named, the reading is empty. A check warns when one platform's increment depends on a platform ranked higher, against an optional `platformOrder` on the graph map, platform ids from the bottom up. Delivery Planning does not store the order; the continuum supplies it from each platform's band and `order`, and the check is skipped when the order is absent. The contract is the [platform roadmap](https://github.com/dermot-obrien/delivery-planning/blob/main/docs/references/platform-roadmap.md).
 
 ## Read an epic's lanes from the use cases it cites
 

@@ -40,6 +40,9 @@ declared means the step that needs it is reported as not done, never quietly ski
 3. **Owner**: which team owns the model and the implementation.
 4. **Ubiquitous language**: the five to ten most important terms in this domain and what each
    means here specifically.
+5. **Relationships**: the contexts this one works with, each with the pattern and this context's
+   role (`relationships`). This is the context map, from which platform and team dependencies are
+   read. A context whose `role` is `downstream` or `customer` depends on the context it names in `with`; `upstream` or `supplier` is the reverse; `peer` records no dependency.
 
 Push on the language. Where a term already means something different in a neighbouring
 context, that difference is the boundary and is worth recording explicitly.

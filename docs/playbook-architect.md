@@ -14,10 +14,10 @@ Author the level that is missing, and stop when the next level would be code.
 | The work needs | Flow | The page is finished when |
 |---|---|---|
 | An outcome or a use case | `/architecture strategy` | The outcome has its measure, and the use case names the outcome it supports |
-| A platform and its owner | `/architecture platform` | The platform names its owner, the capabilities it provides, and the contexts it contains |
-| A capability | `/architecture capability` | The capability is in the model, with its level and its parent |
-| A bounded context | `/architecture context` | The context has its language, and it names the capabilities it realises |
-| A technology-neutral responsibility | `/architecture abb` | The architecture building block has its ports, and it names the context and the capabilities |
+| A platform and its owner | `/architecture platform` | The platform names its owner, its band and order, its layers, the capabilities it provides, and the contexts it contains |
+| A capability | `/architecture capability` | The capability is in the model, with its level, its parent and its team |
+| A bounded context | `/architecture context` | The context has its language and its relationships on the context map, and it names the capabilities it realises |
+| A technology-neutral responsibility | `/architecture abb` | The architecture building block has its ports, and it names the context, its layer and the capabilities |
 | Blocks working together, products not yet chosen | The pattern skill, type architecture pattern (`AP-NNN`) | Every box is a local role, an architecture building block, or an architecture pattern, and the scenarios walk the ports |
 | The same arrangement with products chosen | The pattern skill, type reference architecture (`RA-NNN`) | Every box is a local role, a solution building block, or a reference architecture |
 | Architecture building blocks, solution building blocks, named technologies, or pattern types together | The pattern skill, type collaboration (`CL-NNN`) | The page arranges those. A named technology is written in the document and has no catalogue identifier |

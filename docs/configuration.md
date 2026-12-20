@@ -35,7 +35,7 @@ Rules that apply to every key below:
 | `schemes` | file | | check | The schemes register. Default `<root>/registers/identifier-schemes.csv` |
 | `namespaces` | file | | check | The namespaces register. Default `<root>/registers/identifier-namespaces.csv` |
 | `schemas` | dir | | check | Front matter schemas to check against instead of the skill's v1.1.0 copy |
-| `platformDir` | dir | platform, capability, context | | `PL-NNN` documents |
+| `platformDir` | dir | platform, capability, context, stage, dependencies | | `PL-NNN` documents, and the enterprise's band (`BD-NNN`) documents beside them |
 | `outcomeDir` | dir | strategy | platform | `OC-NNN` folders |
 | `useCaseDir` | dir | strategy | | `UC-NNN` folders. May be the same folder as `outcomeDir` |
 | `capabilityDir` | dir | capability | context, abb, stage | `CAP-NNN` folders (or `capabilityIdPattern`), with `capability-model.md` and its two CSVs |
@@ -196,6 +196,10 @@ either no `kind` or the right one.
 | capability | `status` | R6 needs `active` |
 | capability, pattern | `references[]` with `type` `cost-model`, `evidence` or `runbook` | R4, R5, R6 |
 | abb | `requires` | R2. An empty list is enough |
+| abb | `part_of` | The context a flow step's block sits in, for the crossings |
+| bounded-context | `part_of`, `relationships` | The platform of each crossing, and the relationship at it |
+| platform | `band` | The band of each platform a flow crosses; a dependency on a higher band warns |
+| band | `order` | Which band is higher |
 | sbb | `realises`, `status` | R4. Status `accepted` or `active` |
 | consideration | `affects`, `consideration_status`, `resolved_by` | R2 and R3 |
 | decision-record | `status` | R3. `accepted` or `active` |

@@ -1,6 +1,6 @@
 # Command reference
 
-Every command this repository ships, with its options as its `--help` prints them. Paths assume the skills are installed in `.agents/skills/` of your workspace, and that `<aaa>` is a clone of this repository and `<aaw>` a clone of [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). From the root of a clone of this repository, drop the `<aaa>/` prefix.
+Every command this repository ships, with its options as its `--help` prints them. Paths assume the skills are installed in `.agents/skills/` of your workspace, and that `<continuum>` is a clone of this repository and `<aaw>` a clone of [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). From the root of a clone of this repository, drop the `<continuum>/` prefix.
 
 On macOS and Linux type `python3` where this page says `python`.
 
@@ -27,22 +27,22 @@ Installs the continuum and the skills it works with into a repository, or update
 The installer is AI-Assisted Work's `bin/skills.mjs`, a single Node script with no dependencies. This repository does not ship one. The commands this bundle's skills use:
 
 ```text
-node <aaw>/bin/skills.mjs install [<name>...] --bundle <aaa> [--workspace <dir>] [--copy] [--dry-run]
-node <aaw>/bin/skills.mjs list --bundle <aaa> [--json]
+node <aaw>/bin/skills.mjs install [<name>...] --bundle <continuum> [--workspace <dir>] [--copy] [--dry-run]
+node <aaw>/bin/skills.mjs list --bundle <continuum> [--json]
 node <aaw>/bin/skills.mjs sync [--locked] [--copy]
 node <aaw>/bin/skills.mjs update [<name>...]
 node <aaw>/bin/skills.mjs check
 node <aaw>/bin/skills.mjs remove <name>...
 ```
 
-`install` copies the named skills, or every skill in `<aaa>/bundle.json`, into `.agents/skills/` and links `.claude/skills/<name>` at each when `.claude` exists (`--copy` copies instead). `sync` installs what a committed `.agents/skills.json` declares, such as `{ "sources": [ { "bundle": "https://github.com/dermot-obrien/architecture-continuum.git", "ref": "v0.7.0" } ] }`, and removes what it no longer declares; `--locked` installs exactly the commits in `.agents/skills.lock.json`, and needs a plain `sync` to have written that lock first. `check` exits 1 when an installed skill has changed or is missing. `--from <folder>` installs from copies on the machine with no network, and `SKILLS_BASE_URL` clones from a mirror. AAW's README documents the rest; [Installation](installation.md) shows each route.
+`install` copies the named skills, or every skill in `<continuum>/bundle.json`, into `.agents/skills/` and links `.claude/skills/<name>` at each when `.claude` exists (`--copy` copies instead). `sync` installs what a committed `.agents/skills.json` declares, such as `{ "sources": [ { "bundle": "https://github.com/dermot-obrien/architecture-continuum.git", "ref": "v0.7.0" } ] }`, and removes what it no longer declares; `--locked` installs exactly the commits in `.agents/skills.lock.json`, and needs a plain `sync` to have written that lock first. `check` exits 1 when an installed skill has changed or is missing. `--from <folder>` installs from copies on the machine with no network, and `SKILLS_BASE_URL` clones from a mirror. AAW's README documents the rest; [Installation](installation.md) shows each route.
 
 Version 0.3.0 and earlier shipped `aaa install`, which ran through AAW's framework engine. It was removed in 0.4.0; the `v0.3.0` tag still has it.
 
 ### seed-foundation.mjs
 
 ```text
-node <aaa>/scripts/seed-foundation.mjs [--workspace <dir>] [--profile <names>] [--force] [--dry-run]
+node <continuum>/scripts/seed-foundation.mjs [--workspace <dir>] [--profile <names>] [--force] [--dry-run]
 ```
 
 Copies a foundation profile into a workspace: the capability model files (`capability-model.md`, its two CSVs, `README.md` and `diagrams/`) into `capabilities/`, each listed capability into `capabilities/CAP-NNN/`, each ABB into `building-blocks/architecture-building-blocks/`, each SBB into `building-blocks/solution-building-blocks/`, and `foundation-workspace.yaml` at the root. No skill needs the seed. It has no dependencies, so it runs without `npm install`. `npm run seed-foundation -- <options>` runs it from a clone's root.
@@ -162,7 +162,7 @@ Exit codes: 0 done, 1 a step failed (the installer, npm, or a regeneration or ch
 Each skill carries a check an installer runs after installing it. Run all of them from the workspace root with:
 
 ```text
-node <aaa>/scripts/validate-bundle.mjs --run-checks . <aaa>
+node <continuum>/scripts/validate-bundle.mjs --run-checks . <continuum>
 ```
 
 Or one at a time, from the workspace root:
@@ -238,7 +238,7 @@ when any file fails. Needs `npm install` in a clone of this repository.
 To validate your own workspace, point it at a folder of artefacts:
 
 ```bash
-node <aaa>/scripts/validate-frontmatter.mjs --root capabilities
+node <continuum>/scripts/validate-frontmatter.mjs --root capabilities
 ```
 
 ## Ontology tools

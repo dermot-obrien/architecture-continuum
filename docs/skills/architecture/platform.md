@@ -22,6 +22,13 @@ Standards it loads: platform (`platform-standard.md`), traceability and front ma
 3. The owner team that runs it day to day.
 4. Its purpose: the business mission.
 5. The outcomes (`OC-NNN`) it owns.
+6. Its band (`BD-NNN`) and its `order` in the band. It may depend only on platforms in its own
+   band or a lower one.
+7. Its own layers, bottom first, if it has more than one.
+
+It does not ask for dependencies on other platforms: those are read from the context map. If no
+band exists yet, it offers to create the enterprise and its bands from the platform standard's
+reference bands.
 
 A platform named after a product or system is a mislabelled building block, and the skill
 says so.

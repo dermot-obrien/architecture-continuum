@@ -73,6 +73,7 @@ Every artefact links to the one above it, so any building block can be traced to
 outcome that justifies it.
 
 ```text
+Enterprise (EN) -> Band (BD) -> Platform (PL)
 Outcome (OC) -> Use Case (UC) -> Platform (PL) -> Capability (CAP) -> Bounded Context (BC)
     -> Architecture Building Block (ABB) -> Solution Building Block (SBB) -> Service
 ```

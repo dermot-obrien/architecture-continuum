@@ -44,15 +44,17 @@ A **Platform** is the primary organisational and architectural unit in this fram
 
 A Platform carries everything needed to deliver and consume capability: strategic ownership, business outcomes, capabilities, model boundaries (bounded contexts), building blocks, and self-service consumption interfaces.
 
-#### 2.2.1 Why Platform Replaces Domain
+#### 2.2.1 Why Platform Replaces Domain as the Unit of Ownership
 
 Traditional enterprise architecture separates **Domain** (demand space ownership, DDD's demand space), **Bounded Context** (solution space model boundary), and **Platform** (consumption model) into three distinct concepts. In practice, these three boundaries converge on the same thing — a coherent unit of capability owned by one team, with an explicit boundary. Maintaining them as separate entities creates unnecessary indirection.
 
-This framework uses **Platform** as the unifying concept because:
+This framework uses **Platform** as the unit of ownership and grouping because:
 
 1. **Industry alignment.** It is the term used by Gartner, CNCF, Team Topologies, and the broader platform engineering community.
 2. **Audience clarity.** "Platform" is understood by executives, engineers, and architects alike. "Bounded Context" is DDD jargon; "Domain" is overloaded.
 3. **Completeness.** A platform naturally carries ownership, strategy, model boundaries, building blocks, and consumption interfaces — no gaps, no redundancy.
+
+The continuum still keeps domain and subdomain in their DDD sense, as the demand space a platform's contexts serve ([The continuum](continuum.md), Domain and subdomain). What the platform replaces is the domain as the unit of ownership and grouping, not the word.
 
 #### 2.2.2 Platforms and Bounded Contexts
 
@@ -115,11 +117,11 @@ A **Bounded Context** is a linguistic and structural boundary where a specific d
 
 | Level | Space | Element | Owner |
 | :--- | :--- | :--- | :--- |
-| **Enterprise** | Strategy | Outcome | Executive Leadership |
+| **Outcome** | Strategy | Outcome | Executive Leadership |
 | **Platform** | **Ownership** | **Platform** | **Strategic Owner + Platform Team** |
 | **Context** | **Solution** | **Bounded Context** | **Platform Team** |
 | **Logical** | Solution | ABB | Team Lead / Architect |
-| **Physical** | Solution | SBB / Service | Developers |
+| **Physical** | Solution | SBB / Service | The team that operates each service (`operated_by`) |
 
 
 ### 2.5 ABBs & SBBs (The "How")

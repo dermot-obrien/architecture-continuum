@@ -45,15 +45,15 @@ function workspace() {
   page("demand/use-cases/UC-001-ask/index.md", `kind: use-case\nid: UC-001\ntitle: "UC-001 Ask"\n${common()}primary_actor: "Reader"\nsuccess_criteria: ["Answered"]\nsupports_outcome: OC-001\nrequires_capabilities: [CAP-001]\nrealised_by: [AP-001, RA-001]\n`);
   row("demand/use-cases.csv", "UC-001,Ask,Reader,OC-001,CAP-001,AP-001 RA-001,,high,active,use-cases/UC-001-ask/index.md");
   page("demand/capabilities/CAP-001-answering/index.md", `kind: capability\nid: CAP-001\ntitle: "CAP-001 Answering"\n${common()}level: L1\nprovided_by_platform: PL-001\nrealised_by_abbs: [ABB-001]\ncomponents:\n  organisation: "The team"\n  people: ["Readers"]\n  processes: ["Ask, check, show"]\n  technology: "The agent"\nmaturity: { current: 2, target: 4 }\n`);
-  row("demand/capabilities.csv", "CAP-001,Answering,L1,,ABB-001,3,active,capabilities/CAP-001-answering/index.md");
+  row("demand/capabilities.csv", "CAP-001,Answering,L1,,,ABB-001,3,active,capabilities/CAP-001-answering/index.md");
   page("solution/contexts/BC-001-answering/index.md", `kind: bounded-context\nid: BC-001\ntitle: "BC-001 Answering"\n${common()}part_of: PL-001\ncontains: [ABB-001]\nrealises_capabilities: [CAP-001]\nsubdomain_kind: core\nubiquitous_language:\n  - { term: "Question", definition: "What a reader asks" }\n  - { term: "Answer", definition: "What the agent returns" }\n  - { term: "Citation", definition: "The passage an answer rests on" }\n`);
   row("solution/contexts.csv", "BC-001,Answering,core,CAP-001,ABB-001,Team,,active,contexts/BC-001-answering/index.md");
   page("solution/abbs/ABB-001-agent/index.md", `kind: abb\nid: ABB-001\ntitle: "ABB-001 Agent"\n${common()}category: "Application"\npart_of: BC-001\nrealises_capabilities: [CAP-001]\nrealised_by: [SBB-001]\ndomains: [application]\ninterfaces:\n  - { id: "I1", direction: "in", type: "request", description: "Ask" }\nmandatory_subabbs: [iam, observability, governance]\n`);
-  row("solution/abbs.csv", "ABB-001,Agent,AGT,active,Application,BC-001,CAP-001,SBB-001,,,abbs/ABB-001-agent/index.md");
+  row("solution/abbs.csv", "ABB-001,Agent,AGT,active,Application,BC-001,,CAP-001,SBB-001,,,abbs/ABB-001-agent/index.md");
   page("solution/sbbs/SBB-001-agent-on-lambda/index.md", `kind: sbb\nid: SBB-001\ntitle: "SBB-001 Agent on Lambda"\n${common()}realises: [ABB-001]\nrealised_by_services: [api]\ntechnologies:\n  - { name: "AWS Lambda", vendor: "AWS" }\nproduct_mapping:\n  - { abb_component: "Agent", technology: "Lambda" }\ncloud_provider: aws\ndeployment_model: managed\n`);
   row("solution/sbbs.csv", "SBB-001,Agent on Lambda,active,ABB-001,api,AWS Lambda,aws,managed,sbbs/SBB-001-agent-on-lambda/index.md");
   page("runtime/services/SV-001-api/index.md", `kind: service\nid: api\nnumeric_id: SV-001\ntitle: "SV-001 API"\n${common()}realises: [SBB-001]\npart_of: BC-001\nruntime_type: serverless\nrun_by: [PRD-001]\n`);
-  row("runtime/services.csv", "SV-001,api,API,service,function,BC-001,,SBB-001,,,PRD-001,active,services/SV-001-api/index.md");
+  row("runtime/services.csv", "SV-001,api,API,service,function,BC-001,,SBB-001,,,PRD-001,,active,services/SV-001-api/index.md");
   const drawio = "<mxfile>\n  <diagram name=\"Structure\"/>\n</mxfile>\n";
   for (const [id, type, extra] of [["AP-001", "architecture-pattern", "implemented_by: [RA-001]\n"], ["RA-001", "reference-architecture", "implements: [AP-001]\n"]]) {
     const dir = `solution/patterns/${id}-example`;
@@ -130,7 +130,7 @@ test("each kind of disagreement is named", () => {
   const { ws, root } = workspace();
   try {
     // A row with no page, and a page with no row.
-    writeFileSync(path.join(root, "solution/abbs.csv"), readFileSync(path.join(root, "solution/abbs.csv"), "utf8") + "ABB-002,Ghost,GH,active,Application,BC-001,,,,,\n");
+    writeFileSync(path.join(root, "solution/abbs.csv"), readFileSync(path.join(root, "solution/abbs.csv"), "utf8") + "ABB-002,Ghost,GH,active,Application,BC-001,,,,,,\n");
     let r = run(ws);
     assert.ok(r.findings.some((f) => f.code === "REG-002" && f.message.includes("ABB-002 has no page")), codes(r).join());
     // A retired row needs no page.
@@ -386,7 +386,7 @@ federation:
 
 # ABB-002 API Gateway
 `);
-    writeFileSync(path.join(root, "solution/abbs.csv"), readFileSync(path.join(root, "solution/abbs.csv"), "utf8") + "ABB-002,API Gateway,APIGW,active,Integration,BC-001,CAP-001,,,,abbs/ABB-002-api-gateway/index.md\n");
+    writeFileSync(path.join(root, "solution/abbs.csv"), readFileSync(path.join(root, "solution/abbs.csv"), "utf8") + "ABB-002,API Gateway,APIGW,active,Integration,BC-001,,CAP-001,,,,abbs/ABB-002-api-gateway/index.md\n");
 
     // Proxy SBB: carries assumed ports and federation.authoritative, omits technologies and product_mapping.
     const sbbDir = path.join(root, "solution/sbbs/SBB-002-vault");

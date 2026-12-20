@@ -52,7 +52,7 @@ A platform is a team-owned, self-service unit that provides capabilities to its 
 
 A capability is what the business must be able to do, in business terms. Capabilities have three levels: a capability area (L1), a capability group (L2) and a capability (L3), each linked to its parent. A platform provides it.
 
-A capability has four facets: people, process, policy and technology. They split across the picture. Its technology goes left: an ABB realises it, usually at L3 and allowed at any level, as the capability's technology arm. Its people, process and policy go right, to the team that owns them. The team owns the process, so people and process sit within the team, and the capability's technology sits with its ABB.
+A capability has four facets: people, process, policy and technology. Its `components` record them (`people`, `processes`, `policy` and `technology`), with `organisation`, after TOGAF, naming who governs it. They split across the picture. Its technology goes left: an ABB realises it, usually at L3 and allowed at any level, as the capability's technology arm. Its people, process and policy go right, to the team that owns them. The team owns the process, so people and process sit within the team, and the capability's technology sits with its ABB.
 
 ### Team
 
@@ -114,7 +114,7 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 | Store | continuum | owned by 1 deployable unit; hosted on 0..1 node | Data has one owner; any other writer goes through its contract |
 | Team | Delivery Planning | type; owns people, process and policy of 0..* capabilities; operates 0..* deployable units | Linked to capabilities and units by the continuum |
 | Team dependency (derived) | continuum | from 1 team to 1 team; intended interaction mode | Read from the context map and the operates link; only the mode is stored |
-| Capability increment | Delivery Planning | moves 1 lane in 1 period; lists elements and outcome measures; carried by 1..* initiatives and by epics | The continuum types the lane as a capability |
+| Capability increment | Delivery Planning | moves 1 lane in 1 period; lists elements and criteria, read as outcome measures; carried by 0..* initiatives and by epics | The continuum types the lane as a capability |
 | Initiative | AAW | groups 0..* work items | |
 | Work item, as an epic | AAW, profiled by Delivery Planning | part of 0..1 initiative; lane, flows, stages; platform; bounded contexts | The continuum types the platform and context links |
 | Activity | AAW, profiled by Delivery Planning | part of 1 work item; produces 1 deliverable; capability, ABB, SBB, deployable units | The continuum holds the architecture links |
