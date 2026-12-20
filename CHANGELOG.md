@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.24.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.23.0...v0.24.0) (2026-12-20)
+
+
+### Added
+
+* **architecture:** align every page, diagram and skill flow with the structuring ontology ([#160](https://github.com/dermot-obrien/architecture-continuum/issues/160)) ([c17ef86](https://github.com/dermot-obrien/architecture-continuum/commit/c17ef8681cb0d0fe50e2b349b2b70d5fd87f275c))
+
 ## [0.23.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.22.1...v0.23.0) (2026-12-19)
 
 
