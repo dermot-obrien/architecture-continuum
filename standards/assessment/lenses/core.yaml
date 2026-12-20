@@ -3,7 +3,7 @@ lens:
   id: core
   prefix: CORE
   title: Core architecture lens
-  version: 0.6.0
+  version: 0.6.1
   applies_when: always
   description: >-
     The criteria every design is assessed against, whatever it is built from. They ask whether the design answers its demand, sits correctly on the continuum, moves it toward its target state, says how it meets its quality attributes, records its decisions, and can be operated, afforded and changed. Security appears here only as architecture: trust boundaries, identity and the placement of controls. Whether those controls are implemented and effective is a cybersecurity assessment's question, handed over, not answered here.
@@ -215,8 +215,8 @@ criteria:
     sources: [teamtopologies, continuum]
   - id: CORE-STR-07
     area: STR
-    question: Do platform dependencies run down the landscape and through contracts only?
-    reads: [connectors, context.landscape]
+    question: Do platform dependencies run down the bands, as the context map records them, and through contracts only?
+    reads: [connectors, context.band]
     decided_by: reviewer
     severity: major
     sources: [continuum, hohpe]

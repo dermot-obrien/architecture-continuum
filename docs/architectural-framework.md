@@ -1,6 +1,6 @@
 # Architectural Framework
 
-This document defines the conceptual model and structural hierarchy for the AI-Assisted Architecture repository. It bridges **Strategic Domain-Driven Design (DDD)**, **Enterprise Architecture (TOGAF)**, **Platform Engineering**, and **Cloud-Native Engineering**.
+This document defines the conceptual model and structural hierarchy for the Architecture Continuum repository. It bridges **Strategic Domain-Driven Design (DDD)**, **Enterprise Architecture (TOGAF)**, **Platform Engineering**, and **Cloud-Native Engineering**.
 
 
 ## 1. The Conceptual Hierarchy
@@ -9,6 +9,7 @@ The framework operates across several layers of abstraction, from business strat
 
 | Level | Type | Space | Question | Element |
 | :--- | :--- | :--- | :--- | :--- |
+| **Enterprise** | Organisational | **Structure** | *What may depend on what, and who manages it?* | **Enterprise, Band, Organisation Unit** |
 | **Strategy** | Strategy | — | *Why?* | **Business Outcome** |
 | **Operational**| Operational | — | *How is it used?* | **Use Case** |
 | **Platform** | Organisational | **Ownership** | *Who owns and provides it?* | **Platform** |
@@ -19,7 +20,11 @@ The framework operates across several layers of abstraction, from business strat
 | **Runtime** | Execution | Solution | *How does it run?* | **Service** |
 
 
-## 2. Layer Definitions & Relationships
+## 2. Level Definitions & Relationships
+
+### 2.0 Enterprise, Bands and Organisation Units (Structure)
+An **Enterprise** is one business. It holds ordered **Bands**, strata of its platforms from foundation at the bottom to products and experiences at the top; a platform depends only on platforms in its own band or a lower one, through their contracts. **Organisation Units** group platforms for management by membership only, so the business can reorganise without redrawing the bands. Inside each platform, its own **layers** order its building blocks the same way. Platform and team dependencies are read from the context map, not written by hand. The full model, including the team that owns a capability's people, process and policy and operates its services, is [the structuring ontology](structuring-ontology.md).
+
 
 ### 2.1 Outcomes & Use Cases (Strategy)
 Architectural decisions must be justified by **Outcomes** (e.g., "Reduce operational risk by 20%"). Outcomes are realised through **Use Cases**, which provide the operational context for why specific technology is needed.
@@ -169,4 +174,4 @@ The **Thinnest Viable Platform** principle (Team Topologies) applies: start with
 *   **CNCF Platform Engineering Maturity Model** (2024): Five-dimension maturity model (investment, adoption, interfaces, operations, measurement) for assessing platform engineering practice.
 
 
-*Created by AI-Assisted Architecture Framework*
+*Created by the Architecture Continuum framework*

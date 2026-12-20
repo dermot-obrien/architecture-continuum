@@ -2,7 +2,7 @@
 
 Version 1.0.0
 
-> Part of the [ai-assisted-architecture](https://github.com/dermot-obrien/ai-assisted-architecture) framework.
+> Part of the [architecture-continuum](https://github.com/dermot-obrien/architecture-continuum) framework.
 
 ## Purpose
 
@@ -377,7 +377,7 @@ Recursive via `parent_capability_id`. The original ontology had SubCapability as
 
 `maturity` is a Capability attribute (crawl/walk/run/fly) but maturity *targets* are expressed through milestone criteria. This separation matters: current maturity is a fact about today; target maturity is a commitment about a future date and belongs in the governance layer.
 
-#### Maturity horizons are bands of the definition ladder
+#### Maturity horizons are spans of the definition ladder
 
 Crawl, walk, run and fly are not a scale of their own. They are a coarse reading of the [definition ladder](../capabilities/standard-definition-ladder.md) (R0 to R6), grouped into four bands, and this table is the whole of their definition:
 
@@ -388,9 +388,9 @@ Crawl, walk, run and fly are not a scale of their own. They are a coarse reading
 | run | R5 Proven | An implementation has exercised it end to end and the evidence is linked |
 | fly | R6 In service | It runs for real, with an owner, a runbook and a reported measure |
 
-A capability at R0 is not in the capability model and so has no horizon. A capability's horizon is the band containing its definition stage, which is the stage of its lowest flow, and it moves only when the stage does. Where a stage is derived (by `/architecture stage`), the horizon is derived from it and is never set independently.
+A capability at R0 is not in the capability model and so has no horizon. A capability's horizon is the span containing its definition stage, which is the stage of its lowest flow, and it moves only when the stage does. Where a stage is derived (by `/architecture stage`), the horizon is derived from it and is never set independently.
 
-This is a mapping, not a new scale, and it does not replace AAA capability maturity (0 to 5, None to Optimising). That maturity measures how well an in-service capability performs, so it becomes meaningful at fly and continues beyond it, while the horizons stop at fly. `Milestone.maturity_horizon` uses the same four values with the same meaning: the band a milestone commits the capability to reach.
+This is a mapping, not a new scale, and it does not replace the continuum's capability maturity (0 to 5, None to Optimising). That maturity measures how well an in-service capability performs, so it becomes meaningful at fly and continues beyond it, while the horizons stop at fly. `Milestone.maturity_horizon` uses the same four values with the same meaning: the band a milestone commits the capability to reach.
 
 ### 4.3 Component
 

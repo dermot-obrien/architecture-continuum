@@ -57,7 +57,8 @@ KIND_LEVELS = {
     "external": None, "context": None,
 }
 BOX_SECTION_RE = re.compile(r"^(required\s+)?building\s+blocks$", re.I)
-LAYER_RE = re.compile(r"^LY-(\d+)$")
+LAYER_RE = re.compile(r"^LY-(\d+)$")   # deprecated: a landscape layer, read when a platform names no band
+BAND_RE = re.compile(r"^BD-\d{3}$")
 
 
 def stage_index(stage: str) -> int:
@@ -221,6 +222,8 @@ class Workspace:
         self.considerations = self._index(paths.get("considerationDir"), "consideration", r"^CN-\d{3}$")
         self.contexts = self._index(paths.get("contextDir"), "bounded-context", r"^BC-\d{3}$")
         self.platforms = self._index(paths.get("platformDir"), "platform", r"^PL-\d{3}$")
+        # Bands sit beside the platforms; their order ranks the platforms they hold.
+        self.bands = self._index(paths.get("platformDir"), "band", BAND_RE, quiet=True)
         root = paths.get("patternDir")
         self.patterns = [Pattern(d, root, self) for d in (docs.scan(root) if root else [])
                          if not d.problems and text(d.get("kind")) in ("", "pattern")
@@ -247,13 +250,13 @@ class Workspace:
                 return word
         return ""
 
-    def _index(self, root: str | None, kind: str, id_re, ident=None) -> dict:
+    def _index(self, root: str | None, kind: str, id_re, ident=None, quiet: bool = False) -> dict:
         rx = re.compile(id_re)
         out = {}
         if not root:
             return out
         for d in docs.scan(root):
-            for p in d.problems:
+            for p in ([] if quiet else d.problems):
                 self.warnings.append(f"{d.path}: {p}")
             k = text(d.get("kind"))
             if k and k != kind:
@@ -365,11 +368,50 @@ class Derivation:
         }
 
 
-def _layer_index(doc) -> int | None:
+def platform_rank(ws: Workspace, plat: str) -> tuple:
+    """(rank, label) of a platform: its band's order and the band's id, or (None, '').
+
+    A platform depends only on platforms in its own band or a lower one. A platform that names
+    no band is read from the deprecated landscape layer it names (`LY-n`), if any.
+    """
+    doc = ws.platforms.get(plat) if plat else None
     if doc is None:
-        return None
+        return None, ""
+    band = text(doc.get("band"))
+    bdoc = ws.bands.get(band) if band else None
+    if bdoc is not None:
+        try:
+            return int(bdoc.get("order")), band
+        except (TypeError, ValueError):
+            pass
     m = LAYER_RE.fullmatch(text(doc.get("layer")))
-    return int(m.group(1)) if m else None
+    return (int(m.group(1)), f"LY-{m.group(1)}") if m else (None, "")
+
+
+def context_map_platform_edges(ws: Workspace) -> list:
+    """(consumer, provider, through) between platforms, read from the context map.
+
+    A context that is downstream of, or a customer of, another depends on it; an upstream or
+    supplier role reads the other way. Peer relationships carry no direction and are skipped.
+    `through` names the two contexts.
+    """
+    out, seen = [], set()
+    for cid, d in sorted(ws.contexts.items()):
+        for rel in as_list(d.get("relationships")):
+            if not isinstance(rel, dict):
+                continue
+            other, role = text(rel.get("with")), text(rel.get("role"))
+            if role in ("downstream", "customer"):
+                cons, prov = cid, other
+            elif role in ("upstream", "supplier"):
+                cons, prov = other, cid
+            else:
+                continue
+            pc, pp = _platform_of_context(ws, cons), _platform_of_context(ws, prov)
+            if pc and pp and pc != pp and (pc, pp, cons, prov) not in seen:
+                seen.add((pc, pp, cons, prov))
+                out.append((pc, pp, [f"{cons} to {prov}"]))
+    return out
 
 
 def _primary_abb(ws: Workspace, doc, cid: str) -> str:
@@ -439,7 +481,7 @@ def _home_platform(ws: Workspace, doc, cid: str) -> tuple:
 
 
 def flow_reading(ws: Workspace, pats, home: str) -> dict:
-    """Contexts and platforms the patterns of one flow cross, and a higher-layer warning."""
+    """Contexts and platforms the patterns of one flow cross, and a higher-band warning."""
     blocks = []
     for p in pats:
         blocks.extend(_blocks_of(p))
@@ -458,14 +500,14 @@ def flow_reading(ws: Workspace, pats, home: str) -> dict:
         if plat and (not platforms or platforms[-1] != plat):
             platforms.append(plat)
     warning = ""
-    home_layer = _layer_index(ws.platforms.get(home)) if home else None
-    if home_layer is not None:
+    home_rank, home_label = platform_rank(ws, home)
+    if home_rank is not None:
         for plat in platforms:
             if plat == home:
                 continue
-            layer = _layer_index(ws.platforms.get(plat))
-            if layer is not None and layer > home_layer:
-                warning = (f"depends on {plat} in LY-{layer}, a higher layer than {home} in LY-{home_layer}")
+            rank, label = platform_rank(ws, plat)
+            if rank is not None and rank > home_rank:
+                warning = (f"depends on {plat} in {label}, a higher band than {home} in {home_label}")
                 break
     return {"contexts": contexts, "crossings": crossings, "platforms": platforms, "warning": warning}
 

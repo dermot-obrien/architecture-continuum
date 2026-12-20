@@ -5,15 +5,15 @@
 [![Licence: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSES/Apache-2.0.txt)
 [![REUSE 3.3](https://img.shields.io/badge/REUSE-3.3-lightgrey.svg)](https://reuse.software/spec-3.3/)
 
-One vocabulary for describing a platform from the landscape it sits in down to the deployable units that run it, and the [Agent Skills](https://agentskills.io) that write each level to its standard. The continuum is the method; the skills are how an agent applies it. It works with any agent that reads Agent Skills.
+One vocabulary for describing a platform from the enterprise and band it sits in down to the deployable units that run it, and the [Agent Skills](https://agentskills.io) that write each level to its standard. The continuum is the method; the skills are how an agent applies it. It works with any agent that reads Agent Skills.
 
 Start with the [playbook](docs/playbook.md) when you are deciding which agent does the work. It is the workflow: a high-reasoning model specifies the architecture, and a lower-cost model generates the code from that specification, leaving a trail from the code back to the building blocks. The pages below define the vocabulary that workflow uses.
 
 ## The continuum
 
-![The continuum: the platform landscape, platform, capability, bounded context, architecture building block, solution building block, service and deployment node down the middle; outcome, use case, domain, product and module on the left; consideration, contracts, architecture pattern, reference architecture and store on the right](docs/continuum.svg)
+![The continuum: the enterprise and its bands, platform, capability, bounded context, architecture building block, solution building block, service and deployment node down the middle; outcome, use case, domain, product and module on the left; consideration, contracts, architecture pattern, reference architecture and store on the right](docs/continuum.svg)
 
-Three bands. The demand space (landscape, platform, capability) says who owns what and what must be possible. The solution space (bounded context, architecture building block, solution building block) says how it is structured and built. The runtime (service, deployment node) says what runs where. Patterns sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
+Three spaces. The demand space (enterprise and band, platform, capability) says who owns what and what must be possible. The solution space (bounded context, architecture building block, solution building block) says how it is structured and built. The runtime (service, deployment node) says what runs where. Patterns sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
 
 Each level takes its definition from the practice that owns it, and the handovers between practices are stated rather than assumed: platform from platform engineering, capability and building block from TOGAF, domain and bounded context from domain-driven design, service and node from the C4 model and ArchiMate, with the AWS, Azure and Google Cloud Well-Architected frameworks placed where their workload and pillars land. Where this bundle departs from a source it says so, so a reader can tell current practice from a choice made here.
 
@@ -43,7 +43,7 @@ Each level takes its definition from the practice that owns it, and the handover
 | The definitions | [`docs/continuum.md`](docs/continuum.md) | The authority when a standard, a schema and a skill disagree |
 | The standards | [`standards/`](standards/standards-index.md) | How each kind of artefact is written: document structure, diagrams, front matter, traceability, the definition ladder |
 | The schemas | `standards/schemas/` | JSON Schemas for every kind's front matter |
-| The ontology | `standards/ontology/`, [`ontology/`](ontology/README.md) | The optional queryable model, and the architecture layer that extends AI-Assisted Work's work ontology |
+| The ontology | `standards/ontology/`, [`ontology/`](ontology/README.md) | The optional queryable model, and the architecture layer of the ontology, which extends Delivery Planning's delivery ontology and reaches AI-Assisted Work's only through it |
 | The skills | [`skills/`](docs/skills/README.md) | Nine Agent Skills, each carrying its copy of the standards it reads |
 | The foundation | [`foundation/`](foundation/README.md) | A starter model, seeded into a workspace by a script, optional |
 
@@ -138,7 +138,7 @@ You should see a table of seven capabilities, each with its stage and the artefa
 
 | Page | Read it for |
 |---|---|
-| [The continuum](docs/continuum.md) | The definitions the bundle is built on, from the platform landscape to a deployable unit, each anchored in current practice, with the relationships in one picture and every reference |
+| [The continuum](docs/continuum.md) | The definitions the bundle is built on, from the enterprise to a deployable unit, each anchored in current practice, with the relationships in one picture and every reference |
 | [The schema on the continuum](docs/schema.md) | The front matter schemas as one picture, in the continuum's layout, generated and checked |
 | [Views of the continuum](docs/continuum-views.md) | The continuum in the words of C4, TOGAF, domain-driven design, ArchiMate, platform engineering, Team Topologies and the Well-Architected frameworks |
 | [The skill bundles](docs/landscape.md) | The landscape of skill bundles and where a solution's architecture lives |

@@ -368,7 +368,7 @@ The [Building Block Calibration Standard, section 5](../standard-building-block-
 | **Connector — delegation** | Forwards a boundary port inward to the part that implements (or needs) it. | `connectors[].type: delegation` |
 | **Connector — assembly** | Wires one part's *required* interface to another part's *provided* interface (ball-and-socket). | `connectors[].type: assembly` |
 
-The composite structure is declared in frontmatter (see [Frontmatter Standard §6.7.1](../../standard-frontmatter.md#671-composite-sbbs-uml-composite-structure)) and drawn with the Mermaid composite-structure convention in the [SBB Diagram Standard](./standard-sbb-diagram.md#composite-structure-diagrams-mermaid). Ports map to TOGAF service contracts: a `provided` port is the SBB-level realisation of one of the parent ABB's `interfaces` (link them with `ports[].abb_interface`), so the technology-agnostic contract on the ABB stays stable while the products beneath the SBB change ([Executable Contracts Standard](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/agent-native/executable-contracts.md)).
+The composite structure is declared in frontmatter (see [Frontmatter Standard §6.7.1](../../standard-frontmatter.md#671-composite-sbbs-uml-composite-structure)) and drawn with the Mermaid composite-structure convention in the [SBB Diagram Standard](./standard-sbb-diagram.md#composite-structure-diagrams-mermaid). Ports map to TOGAF service contracts: a `provided` port is the SBB-level realisation of one of the parent ABB's `interfaces` (link them with `ports[].abb_interface`), so the technology-agnostic contract on the ABB stays stable while the products beneath the SBB change ([Executable Contracts Standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/agent-native/executable-contracts.md)).
 
 ### <a id="composite-vs-simple-sbbs"></a>When to use composite vs simple SBBs
 
@@ -421,7 +421,7 @@ This SBB is composite. It assembles the sub-SBBs below behind a <N>-port boundar
 
 Every `parts[].sbb` MUST also appear in the SBB's `contains` relation (and the sub-SBB carries the inverse `part_of`), so the composition is bidirectionally traceable per the [Traceability Standard](../../standard-traceability.md).
 
-A complete worked example lives at [`example-composite/`](./example-composite/) (`SBB-301 Strategy Engine`): a composite SBB assembling three sub-SBBs behind a two-port boundary, with the matching Mermaid composite diagram and §2.10 tables. For a simple SBB, see [`example/`](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/example/).
+A complete worked example lives at [`example-composite/`](./example-composite/) (`SBB-301 Strategy Engine`): a composite SBB assembling three sub-SBBs behind a two-port boundary, with the matching Mermaid composite diagram and §2.10 tables. For a simple SBB, see [`example/`](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/example/).
 
 
 ## Conventions

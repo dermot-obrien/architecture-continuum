@@ -27,7 +27,7 @@ Use template mode when the document's front matter has `pattern_type: solution-d
 | The document's path | `design.source`; `design.provenance` is `ai-generated`, `ai-raw`, whatever the document's own provenance says |
 | Goals and Non-Goals: Kind, Statement, Measure | `drivers.goals` or `drivers.non_goals`: the statement, followed by "measured by" and the measure when there is one |
 | Who Uses It | Confirms `design.exposure`; no field of its own. A blank From where is asked in the gaps list |
-| Where It Sits: Kind, Identifier | Platform `context.platform`; Bounded context `context.bounded_contexts`; Outcome `context.outcomes`; Capability `context.realises`; Use case `context.serves`; Product `context.products`; Landscape `context.landscape` |
+| Where It Sits: Kind, Identifier | Platform `context.platform`; Bounded context `context.bounded_contexts`; Outcome `context.outcomes`; Capability `context.realises`; Use case `context.serves`; Product `context.products`; Enterprise `context.enterprise`; Band `context.band` (a Landscape row is read as the deprecated `context.landscape`) |
 | Stakeholders: Stakeholder, Concerns | `drivers.stakeholders`: `role`, and `concerns` split at semicolons |
 | Constraints, Assumptions and Obligations: Kind, Statement, Source, Classification | `drivers.constraints` and `drivers.assumptions` (`id`, `statement`, `source`); `drivers.obligations` (`id`, `source`, `classification`, `statement`) |
 | Trust zones: Trust zone, Trust, What it holds | `trust_zones`: `id`, `name`, `trust`, `description` |

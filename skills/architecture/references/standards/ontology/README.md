@@ -2,7 +2,7 @@
 
 Version 1.0.0
 
-> Part of the [ai-assisted-architecture](https://github.com/dermot-obrien/ai-assisted-architecture) framework.
+> Part of the [architecture-continuum](https://github.com/dermot-obrien/architecture-continuum) framework.
 
 ## What this is
 

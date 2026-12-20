@@ -18,9 +18,9 @@ A multi-file architecture fails in AI-assisted engineering in two directions.
 
 The Architect locks boundaries, ports and collaboration patterns into short specifications. The Builder works inside one solution building block, with only that block's declared contracts in context.
 
-## Who owns which band
+## Who owns which space
 
-| Continuum band | Primary role | Model profile | What it may produce |
+| Continuum space | Primary role | Model profile | What it may produce |
 |---|---|---|---|
 | Demand (`strategy`, `platform`, `capability`) | Architect | Frontier reasoning | Outcomes, platform ownership, the capability model |
 | Upper solution (`context`, `abb`, contracts, `patterns`) | Architect | Frontier reasoning | Bounded contexts, architecture building blocks, port interfaces, collaboration patterns |

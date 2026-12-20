@@ -39,6 +39,10 @@ Gather from the user:
 3. **Owner team**: who runs it day to day.
 4. **Purpose**: the primary business mission.
 5. **Outcomes**: which Strategic Outcomes (`OC-NNN`) this platform owns.
+6. **Band**: which of the enterprise's bands (`BD-NNN`) holds the platform, and its `order` within the band. A platform may depend only on platforms in its own band or a lower one.
+7. **Layers**: the platform's own layers, bottom first, if it has more than one; its architecture building blocks each name one.
+
+Its dependencies on other platforms are not asked for: they are read from the context map of its bounded contexts ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
 
 If the named platform sounds like a product or a system rather than a business area, say so.
 A platform called "Kafka" is a building block that has been mislabelled.
@@ -52,7 +56,14 @@ Load the platform, traceability and frontmatter standards.
 ### Step 1: `<platformDir>/PL-NNN/index.md`
 
 Create the Platform folder and `index.md`, using the next available identifier. Link to the
-parent Strategic Outcome folders using folder-relative paths with no `/index.md` suffix.
+parent Strategic Outcome folders using folder-relative paths with no `/index.md` suffix. Set
+`band`, `order` and, when there is more than one, `layers`.
+
+### Step 2: the enterprise and its bands, when there are none
+
+If `platformDir` holds no `kind: band` page, say so and offer to create the enterprise
+(`EN-NNN`) and its bands (`BD-NNN`) beside the platforms, starting from the reference bands in
+the platform standard, which the business adapts. Do not create them without the user's agreement.
 
 ## Phase 4: Self-verification
 

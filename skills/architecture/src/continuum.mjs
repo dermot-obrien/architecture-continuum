@@ -45,6 +45,9 @@ export const SCHEME_KIND = {
   outcome: "outcome",
   "use-case": "use-case",
   capability: "capability",
+  enterprise: "enterprise",
+  band: "band",
+  "organisation-unit": "organisation-unit",
   landscape: "landscape",
   product: "product",
   feature: "feature",
@@ -86,7 +89,7 @@ export const RELATION_FIELDS = new Set([
   "composes_contexts", "supersedes", "superseded_by", "supported_by_use_cases", "fulfils",
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
   "implemented_by", "composes", "composed_by", "run_by", "stores", "owned_by", "hosted_on", "hosts",
-  "hosts_stores", "read_by", "written_by", "landscape", "dependencies", "primary_ra", "realises_ras",
+  "hosts_stores", "read_by", "written_by", "band", "landscape", "dependencies", "primary_ra", "realises_ras",
   "federation.authoritative",
 ]);
 /** Fields whose values name services, which are listed by slug rather than by identifier. */

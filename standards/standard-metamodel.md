@@ -17,7 +17,7 @@ triggers:
 
 > **Status:** Iterative consolidation in progress.
 >
-> This file is the merged metamodel for the AI-Assisted Architecture framework. It supersedes the earlier `standard-frontmatter.md` draft and a prior enterprise-architecture `governance/schema.json` schema.
+> This file is the merged metamodel for the Architecture Continuum framework. It supersedes the earlier `standard-frontmatter.md` draft and a prior enterprise-architecture `governance/schema.json` schema.
 >
 > The merge proceeds **grouping by grouping**. Each grouping draws on canonical external sources (TOGAF, ArchiMate, BMM, BIZBOK, DDD, C4) and is consolidated against actual usage. Groupings are listed in [§1 Groupings](#1-groupings); each has its own section once consolidated.
 >

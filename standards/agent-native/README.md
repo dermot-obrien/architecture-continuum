@@ -63,9 +63,9 @@ An agent-native workspace has **two segmentations of agent**, and both do work:
 **Builders build runtime agents.** Same principles, two enforcement planes. See
 [`agent-types.md`](agent-types.md) — read it early; it frames everything else.
 
-## Which AAA metamodel system
+## Which continuum metamodel system
 
-Agent-native spans **both** of AAA's modelling systems — it adds no third:
+Agent-native spans **both** of the continuum's modelling systems — it adds no third:
 
 - The **modernisation ontology** (`standards/ontology/`) — `Platform` / `Capability` /
   `Component` / `Interface` / `Standard`, ids like `P301`, `comp_P301_*`, `standard_P301_*`.

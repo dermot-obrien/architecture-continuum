@@ -11,7 +11,7 @@ sidebar_label: "CORE-CST-01"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | CST: Cost and sustainability |
 | Default severity | major |
 | Decided by | A tool, by its rule |

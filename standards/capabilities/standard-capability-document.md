@@ -116,7 +116,8 @@ A metadata table immediately after the heading:
 | **Parent** | `CAP-NNN` or `—` | Parent ID: the area for a group, the group for a capability. An area has no parent. |
 | **Version** | `MAJOR.MINOR.PATCH` | Semantic versioning. |
 | **Status** | `draft`| Current lifecycle status. |
-| **Platform** | Platform name | The L1 platform this capability belongs to (e.g. `Models`, `Agents`, `Governance`). |
+| **Platform** | Platform name | The platform this capability belongs to (e.g. `Models`, `Agents`, `Governance`). |
+| **Team** | Team name | The team that delivers and runs the capability (`team` in the front matter), as Delivery Planning defines it. |
 
 ### Description
 

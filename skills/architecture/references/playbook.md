@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Playbook
 
-This is the entry point. It says which agent does the work, in what order, and what that is for. The [continuum](continuum.md) defines each kind of page. The [schema](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md) and the [standards](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/standards-index.md) say how a page is written. Those are the specification. This page is the workflow that uses them.
+This is the entry point. It says which agent does the work, in what order, and what that is for. The [continuum](continuum.md) defines each kind of page. The [schema](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) and the [standards](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/standards-index.md) say how a page is written. Those are the specification. This page is the workflow that uses them.
 
 The workflow has two aims that have to be met together. It keeps the expensive reasoning on a small number of decisions, and it leaves a trail a person can walk from a class in the code to the building block that owns it, and from that block to the capability it serves.
 
@@ -44,7 +44,7 @@ A neighbouring solution building block stays out of the brief, so the builder ca
 | You are authoring or changing architecture pages | [Architect playbook](playbook-architect.md), then the flow for that level |
 | You are generating or changing code | [Builder playbook](playbook-builder.md), then the [engineering principles](engineering-principles.md) |
 | You need the meaning of a word, an identifier, or a relationship | [The continuum](continuum.md). It wins when a playbook and a definition disagree |
-| You are checking that a page is valid | The [schema](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/docs/schema.md) and the standard for that kind |
+| You are checking that a page is valid | The [schema](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) and the standard for that kind |
 
 ## What this page does not decide
 

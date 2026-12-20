@@ -2,7 +2,7 @@
 # Generates docs/views/continuum-*.svg, one view of the continuum per tradition, from one table.
 # Run from the repository root: python scripts/generate-continuum-views.py
 from xml.sax.saxutils import escape
-ROWS=["Platform landscape","Platform","Product","Product feature","Domain and subdomain","Capability","Bounded context","Architecture building block","Solution building block","Architecture pattern and reference architecture","Service, the deployable unit","Module and component","Deployment node","Store","Contracts","Outcome and use case","Consideration and decision"]
+ROWS=["Enterprise and band","Platform","Product","Product feature","Domain and subdomain","Capability","Bounded context","Architecture building block","Solution building block","Architecture pattern and reference architecture","Service, the deployable unit","Module and component","Deployment node","Store","Contracts","Outcome and use case","Consideration and decision"]
 VIEWS={
  "c4":("C4 view","The C4 model (Simon Brown): software system, container, component, code, with landscape, dynamic and deployment diagrams","#1168BD",[
   ("System landscape diagram","every software system and person, one level up from a system context",'full'),
@@ -77,7 +77,7 @@ VIEWS={
   ("Outcome, Goal, Driver; Business Process","motivation layer",'full'),
   ("Assessment; Principle; Requirement","",'partial')]),
  "platform":("Platform engineering view","Team Topologies (2nd edition), the CNCF Platforms White Paper and maturity model, Hohpe's Platform Strategy, and the Backstage system model","#B8442A",[
-  ("Platform of platforms; Backstage Domain","layers of platforms, consumed down and through contracts",'full'),
+  ("Platform of platforms; Backstage Domain","bands of platforms, consumed down and through contracts",'full'),
   ("Platform; platform team; Backstage System","the Thinnest Viable Platform",'full'),
   ("Platform as a product","",'full'),
   ("The stream-aligned team's flow of features","what a stream delivers",'partial'),
@@ -113,7 +113,7 @@ VIEWS={
   ("The workload's business goals; the pillars as quality attributes","",'full'),
   ("Architecture decision record","the AWS Prescriptive Guidance ADR process",'full')]),
  "teamtopologies":("Team Topologies view","Skelton and Pais, Team Topologies (2nd edition, 2025): four team types, three interaction modes, fracture planes, the Team API and the Thinnest Viable Platform","#2A6F4E",[
-  ("Platform groupings; the thinnest viable platform at each layer","a platform can itself be composed of platforms",'partial'),
+  ("Platform groupings; the thinnest viable platform in each band","a platform can itself be composed of platforms",'partial'),
   ("Platform team, X-as-a-Service","owns the platform as a product for stream-aligned teams",'full'),
   ("The stream a stream-aligned team is aligned to","a product, a service, a user journey or a persona; the team owns its flow of change end to end",'full'),
   ("The flow of change through the stream","features are what flows; the team builds, runs and fixes them",'partial'),

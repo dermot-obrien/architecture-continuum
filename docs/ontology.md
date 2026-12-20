@@ -1,6 +1,6 @@
 # Ontology
 
-AI-Assisted Architecture ships an optional modernisation ontology: a JSON Schema that gives shape to enterprise reporting. It captures platforms, capabilities, components (ABBs and SBBs), interfaces, changes, milestones, commitments, transitions, initiatives, slips, decisions, drivers, risks, controls, standards, patterns, views and stakeholders, with an optional anchor to an industry reference taxonomy. It is industry-neutral and tool-neutral: author the data in YAML or JSON, validate it, and aggregate it across platforms.
+Architecture Continuum ships an optional modernisation ontology: a JSON Schema that gives shape to enterprise reporting. It captures platforms, capabilities, components (ABBs and SBBs), interfaces, changes, milestones, commitments, transitions, initiatives, slips, decisions, drivers, risks, controls, standards, patterns, views and stakeholders, with an optional anchor to an industry reference taxonomy. It is industry-neutral and tool-neutral: author the data in YAML or JSON, validate it, and aggregate it across platforms.
 
 It runs beside the Markdown artefacts, not instead of them. Use it when you want a queryable
 model for governance reporting; ignore it when documents and diagrams are enough. The

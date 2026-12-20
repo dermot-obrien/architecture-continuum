@@ -6,7 +6,7 @@ The front matter schemas in [`standards/schemas/v1.1.0/`](../standards/schemas/v
 
 ## How to read it
 
-Each box with a series (`PL-NNN`, `CAP-NNN` and so on) is a kind of the schemas. The spine of the continuum runs down the middle (landscape, platform, capability, bounded context, ABB, SBB, service, deployment node) with a darker border, the demand-side kinds on the left, and patterns, decisions, contracts and stores on the right. Each line is one or more identifier fields: a relationship is recorded on both sides as a field and its inverse, and the line stands for both, named in the table below. In the SVG, hovering over a line shows its fields.
+Each box with a series (`PL-NNN`, `CAP-NNN` and so on) is a kind of the schemas. The spine of the continuum runs down the middle (enterprise and band, platform, capability, bounded context, ABB, SBB, service, deployment node) with a darker border, the demand-side kinds on the left, and patterns, decisions, contracts and stores on the right. Each line is one or more identifier fields: a relationship is recorded on both sides as a field and its inverse, and the line stands for both, named in the table below. In the SVG, hovering over a line shows its fields.
 
 Two boxes are dashed because they are on the continuum but are not kinds: domain and subdomain is recorded as `subdomain_kind` on the bounded context, and module and component as `module_path` and `packages` on the service. Their dotted lines are not fields. The API box is dashed because the kind is still a placeholder. A field that relates a kind to itself, such as an ABB that requires another ABB, is marked with ↻ in the box rather than drawn as a loop.
 
@@ -28,8 +28,8 @@ The layout (where each box sits and how each line is routed) is declared in the 
 
 | Kind | Identifier | Schema | Relates to itself through |
 |---|---|---|---|
-| Platform landscape | `LS-NNN` | [`landscape.schema.json`](../standards/schemas/v1.1.0/landscape.schema.json) |  |
-| Platform | `PL-NNN` | [`platform.schema.json`](../standards/schemas/v1.1.0/platform.schema.json) | ↻ consumes, through landscape dependencies |
+| Enterprise and band | `EN-NNN, BD-NNN` | [`band.schema.json`](../standards/schemas/v1.1.0/band.schema.json) |  |
+| Platform | `PL-NNN` | [`platform.schema.json`](../standards/schemas/v1.1.0/platform.schema.json) | ↻ depends on, read from the context map |
 | Capability | `CAP-NNN` | [`capability.schema.json`](../standards/schemas/v1.1.0/capability.schema.json) | ↻ parent |
 | Bounded context | `BC-NNN` | [`bounded-context.schema.json`](../standards/schemas/v1.1.0/bounded-context.schema.json) | ↻ relationships.with |
 | Architecture building block | `ABB-NNN` | [`abb.schema.json`](../standards/schemas/v1.1.0/abb.schema.json) | ↻ requires.abb |
@@ -48,9 +48,9 @@ The layout (where each box sits and how each line is routed) is declared in the 
 | API | `API-NNN, placeholder` | [`_placeholders/api.schema.json`](../standards/schemas/v1.1.0/_placeholders/api.schema.json) |  |
 | Store | `ST-NNN` | [`store.schema.json`](../standards/schemas/v1.1.0/store.schema.json) |  |
 
-Not drawn: `view` and `event`, placeholders with no relationship fields yet; `candidate`, not an artefact: a possible pattern, noted until it is promoted. Two fields name artefacts of any kind and are not drawn as lines: `decision-record.affects_artefacts` and `technical-debt.affects`.
+Not drawn: `view` and `event`, placeholders with no relationship fields yet; `candidate`, not an artefact: a possible pattern, noted until it is promoted; `landscape`, deprecated: replaced by the enterprise and its bands. Two fields name artefacts of any kind and are not drawn as lines: `decision-record.affects_artefacts` and `technical-debt.affects`.
 
-The structuring kinds, `enterprise`, `band`, `organisation-unit`, and their fields, `enterprise.bands`, `band.part_of`, `organisation-unit.part_of`, `organisation-unit.platforms`, `platform.band`, are drawn in [the structuring ontology](structuring-ontology.md), which leads the continuum, and are checked against its draw.io source rather than drawn here.
+The structuring kinds, `enterprise`, `organisation-unit`, and their fields, `enterprise.bands`, `band.part_of`, `organisation-unit.part_of`, `organisation-unit.platforms`, are drawn in [the structuring ontology](structuring-ontology.md), which leads the continuum, and are checked against its draw.io source rather than drawn here.
 
 ## The lines
 
@@ -58,7 +58,7 @@ Each line, read from subject to object as the continuum reads it, with every fie
 
 | From | Relationship | To | Fields | In the continuum picture |
 |---|---|---|---|---|
-| Platform landscape | holds, in layers | Platform | `landscape.layers.platforms`, `platform.layer`, `platform.landscape`, `landscape.dependencies.consumer`, `landscape.dependencies.provider` | Yes |
+| Enterprise and band | holds, in order | Platform | `platform.band` | Yes |
 | Platform | provides | Capability | `platform.provides_capabilities`, `capability.provided_by_platform` | Yes |
 | Platform | contains | Bounded context | `platform.contains_bounded_contexts`, `bounded-context.part_of` | No: in the continuum's text and relationship table; left out of its picture to keep the spine readable |
 | Capability | realised by | Bounded context | `bounded-context.realises_capabilities` | Yes |

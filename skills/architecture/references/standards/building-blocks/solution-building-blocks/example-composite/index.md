@@ -128,7 +128,7 @@ provenance:
 > **Worked example** — the canonical reference for a **composite SBB**. It demonstrates the
 > UML composite-structure pattern (parts, ports, connectors) in frontmatter and the matching
 > Mermaid composite diagram. The trading domain (Patternode) is illustrative; the *structure*
-> is the point. For a simple SBB, see [`../example/`](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/example/).
+> is the point. For a simple SBB, see [`../example/`](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/example/).
 >
 > **Zoom-out companion:** this composite shows the **inside** of the Strategy Engine. For the
 > **outside** view — the actors and external systems of the wider Patternode platform — see the
@@ -137,11 +137,11 @@ provenance:
 
 ## 1  Purpose
 
-This SBB realises the logical [ABB-009 Algorithmic Trading Strategy Engine](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/architecture-building-blocks/ABB-009/) as a **composite** assembly of three independently-deployed sub-SBBs:
+This SBB realises the logical [ABB-009 Algorithmic Trading Strategy Engine](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/architecture-building-blocks/ABB-009/) as a **composite** assembly of three independently-deployed sub-SBBs:
 
-- **[SBB-310](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/SBB-310/) Bar Service** — turns the raw tick stream into OHLCV bars.
-- **[SBB-311](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/SBB-311/) Strategy Runtime** — evaluates strategy logic over bars and emits trade signals.
-- **[SBB-312](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/SBB-312/) Order Router** — risk-checks signals and routes orders to the execution gateway.
+- **[SBB-310](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/SBB-310/) Bar Service** — turns the raw tick stream into OHLCV bars.
+- **[SBB-311](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/SBB-311/) Strategy Runtime** — evaluates strategy logic over bars and emits trade signals.
+- **[SBB-312](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/SBB-312/) Order Router** — risk-checks signals and routes orders to the execution gateway.
 
 The composite exposes a deliberately small **two-port boundary**: a `provided` `order-api` (REST) for control and a `required` `market-data-feed` (pub-sub) for the tick stream. Everything else — bar windows, strategy plug-ins, routing rules — churns *inside* the boundary without changing the contract the rest of the platform depends on. This is why it is modelled as a composite rather than a flat SBB: each part has its own lifecycle, the wiring between parts is itself an architectural decision, and the parts are substitutable behind their port contracts.
 
@@ -245,9 +245,9 @@ This SBB is composite. It assembles three sub-SBBs behind a two-port boundary.
 
 | Part (role) | Sub-SBB | Responsibility | Multiplicity |
 |-------------|---------|----------------|--------------|
-| `bar-builder` | [SBB-310](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/SBB-310/) | Aggregates ticks into OHLCV bars | 1 |
-| `signal-generator` | [SBB-311](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/SBB-311/) | Produces trade signals from bars | 1..* |
-| `order-router` | [SBB-312](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/solution-building-blocks/SBB-312/) | Risk-checks signals and routes orders | 1 |
+| `bar-builder` | [SBB-310](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/SBB-310/) | Aggregates ticks into OHLCV bars | 1 |
+| `signal-generator` | [SBB-311](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/SBB-311/) | Produces trade signals from bars | 1..* |
+| `order-router` | [SBB-312](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/SBB-312/) | Risk-checks signals and routes orders | 1 |
 
 **Connectors**
 
@@ -290,7 +290,7 @@ This SBB is composite. It assembles three sub-SBBs behind a two-port boundary.
 
 ## 5  ABB Traceability
 
-This SBB realises [ABB-009 Algorithmic Trading Strategy Engine](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/building-blocks/architecture-building-blocks/ABB-009/). Every ABB component is mapped in §2.2; the boundary ports trace to the ABB interfaces via `ports[].abb_interface` (I1, I4). The three parts each carry the inverse `part_of: SBB-301`, so the composition is bidirectionally traceable.
+This SBB realises [ABB-009 Algorithmic Trading Strategy Engine](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/architecture-building-blocks/ABB-009/). Every ABB component is mapped in §2.2; the boundary ports trace to the ABB interfaces via `ports[].abb_interface` (I1, I4). The three parts each carry the inverse `part_of: SBB-301`, so the composition is bidirectionally traceable.
 
 | ABB Capability | SBB Realisation |
 |----------------|-----------------|
