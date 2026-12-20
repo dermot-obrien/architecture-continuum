@@ -44,7 +44,9 @@
       "description": "Where the design sits on the continuum. Every field names catalogued artefacts; none is copied.",
       "additionalProperties": false,
       "properties": {
-        "landscape": { "$ref": "envelope.schema.json#/$defs/landscapeId" },
+        "enterprise": { "$ref": "envelope.schema.json#/$defs/enterpriseId" },
+        "band": { "$ref": "envelope.schema.json#/$defs/bandId" },
+        "landscape": { "$ref": "envelope.schema.json#/$defs/landscapeId", "deprecated": true, "description": "Deprecated: use enterprise and band." },
         "platform": { "$ref": "envelope.schema.json#/$defs/platformId" },
         "bounded_contexts": { "type": "array", "uniqueItems": true, "items": { "$ref": "envelope.schema.json#/$defs/bcId" } },
         "outcomes": { "type": "array", "uniqueItems": true, "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" } },

@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 20
 
-      # AAA ships no node_modules; the validator is zero-dependency on purpose.
+      # The continuum ships no node_modules; the validator is zero-dependency on purpose.
       - name: Validate skills against the agentskills.io spec
         run: node scripts/validate-skills.mjs skills
 
@@ -36,6 +36,11 @@ jobs:
       # name nothing of the continuum (docs/structuring-ontology.md).
       - name: The ontology chain holds in this repository
         run: node scripts/check-layering.mjs
+
+      # No page, diagram, schema or skill still uses a term the structuring ontology or a
+      # rename retired, outside what scripts/terms-allowlist.json keeps and says why.
+      - name: No retired terms in use
+        run: node scripts/check-terms.mjs
 
       # The foundation's risk and control register is harvested from the building blocks;
       # this fails when a row drifts from its block or a page cites an id the register lacks.
@@ -239,3 +244,6 @@ jobs:
       # terms beyond scripts/layering-baseline.json, which says why each accepted use stays.
       - name: Check the two lower bundles against the baseline
         run: node scripts/check-layering.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work
+
+      - name: Check all three bundles for retired terms
+        run: node scripts/check-terms.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work

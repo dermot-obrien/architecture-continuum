@@ -47,7 +47,7 @@ C4 also has three supplementary views: the system landscape (many systems), the 
 
 ## 2. The alignment
 
-| C4 element | AAA construct | Rule |
+| C4 element | Continuum construct | Rule |
 |---|---|---|
 | Person | None | Persons appear on the context diagram only. No artefact is created for a person ([C4 Context Standard](./standard-c4-context-diagram.md)). |
 | Software System | A Capability (L3), with its Bounded Context as the boundary | A system is a capability realised by a set of ABBs, never one ABB. The context diagram belongs to the capability. There is no top-level ABB. |

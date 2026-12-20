@@ -101,7 +101,7 @@ builder agents ──author→verify→reconcile──▶ deploy ──▶ RUNTI
 3. **Operates** — it does functional work, checking each action against its run-time
    guardrails and stamping each output with provenance (which agent, which model, which
    release).
-4. **Reconciled** — [reconciliation](https://github.com/dermot-obrien/ai-assisted-architecture/blob/main/standards/agent-native/reconciliation.md) loops compare its action log to its
+4. **Reconciled** — [reconciliation](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/agent-native/reconciliation.md) loops compare its action log to its
    intended policy and its catalogue entry to its deployment; drift or a guardrail near-miss
    **opens builder work**, closing the loop back to the top.
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * Post-install check and binding resolver for an AI-Assisted Architecture skill.
+ * Post-install check and binding resolver for an Architecture Continuum skill.
  *
  * Run from the workspace root. SKILL_DIR names the installed skill's directory, and
  * defaults to the folder this file is in. Checks that the ontology schema
@@ -26,7 +26,7 @@
  * Exit 0: correct (warnings may be printed). Exit 1: problems, one line each.
  * Exit 2: usage or environment error. Offline and read-only.
  *
- * The same file ships in every AI-Assisted Architecture skill, so each skill is complete on its own;
+ * The same file ships in every Architecture Continuum skill, so each skill is complete on its own;
  * CI checks the copies are identical.
  */
 

@@ -1,7 +1,7 @@
 # Concepts
 
-The ideas you need to use AI-Assisted Architecture, in the order you meet them. For the
-definition of each kind of artefact, from the enterprise landscape to a deployable unit, read
+The ideas you need to use Architecture Continuum, in the order you meet them. For the
+definition of each kind of artefact, from the enterprise to a deployable unit, read
 [The continuum](continuum.md); for the reasoning behind the hierarchy, with sources, read
 [Architectural Framework](architectural-framework.md).
 
@@ -152,9 +152,10 @@ cases, the SBBs and the remaining capabilities stay in `foundation/` as referenc
 Separately from the Markdown artefacts, the framework defines a modernisation ontology: a JSON
 Schema for platform, capability, component, change and risk data kept as YAML or JSON, with
 scripts to validate, consolidate and de-duplicate it. It is optional. See [Ontology](ontology.md).
-The architecture layer of the layered ontology, `ontology/architecture.schema.json`, links
-architecture artefacts to the work items that produce them; see [ontology/README.md](../ontology/README.md).
+The architecture layer of the layered ontology, `ontology/architecture.schema.json`, extends
+Delivery Planning's delivery ontology and links architecture artefacts to the work that
+produces them; see [ontology/README.md](../ontology/README.md).
 
 ## Where AI-Assisted Work fits
 
-The skills are installed with `skills.mjs` from [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), which also provides work-management skills. The seam between them, how a piece of work produces architecture artefacts and so moves a capability up the ladder, is described in [standards/aaw-work-seam.md](../standards/aaw-work-seam.md).
+The skills are installed with `skills.mjs` from [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), which also provides work-management skills; the installer and bundle format are a shared foundation, not a dependency between frameworks. The frameworks form a strict chain: this bundle builds on [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), which builds on AAW, and neither names anything of this one ([the structuring ontology](structuring-ontology.md)). How the continuum reads Delivery Planning's lanes, stages, increments and teams is in [standards/delivery-planning-seam.md](../standards/delivery-planning-seam.md); how a piece of work produces architecture artefacts and so moves a capability up the ladder is in [standards/aaw-work-seam.md](../standards/aaw-work-seam.md).

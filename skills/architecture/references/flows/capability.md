@@ -49,6 +49,7 @@ propose it rather than inventing it.
    ABB (`/architecture abb`), and an L3 capability is often only a row in the capability model,
    so a new capability document is usually an area or a group. If what is proposed holds more
    than one business ability, it is a group. Name the ability, never the technology.
+6. **Team**: the team (`team`, as Delivery Planning defines it) that delivers and runs the capability, and the policy that governs it (`components.policy`), when one applies.
 
 If the proposed name contains a product or vendor, it is not a capability. Rename it to the
 ability and record the product against the SBB that realises it.

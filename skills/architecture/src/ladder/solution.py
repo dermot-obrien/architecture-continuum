@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Dermot O'Brien
 # SPDX-License-Identifier: Apache-2.0
-"""A solution architecture's lower layers, derived as dependencies.
+"""What a solution architecture depends on below it, derived as dependencies.
 
 A solution architecture stores no list of what it depends on. Every link is already in the
 catalogue, so the dependencies are read, not stored:
@@ -10,8 +10,10 @@ catalogue, so the dependencies are read, not stored:
 - Each solution building block `realises` architecture building blocks, and each of those
   `requires` other architecture building blocks, followed to the end of the chain.
 - A block's `part_of` gives its context, the context's `part_of` its platform, and the
-  platform's `layer` its layer.
-- The landscape's `dependencies` record which platform consumes which, and through what.
+  platform's `band` its band, whose `order` ranks it. A platform that names no band is read
+  from the deprecated landscape layer (`layer: LY-n`).
+- Which platform consumes which is read from the context map: a context that is downstream of,
+  or a customer of, another depends on it. A deprecated landscape's `dependencies` are read too.
 - A needed integration point is inside when a connection in one of the reference architectures
   satisfies it, or when its row names a block the solution has; otherwise it is outside.
 - `delivers` on a block names the capability increments that make it available.
@@ -24,7 +26,8 @@ import re
 
 from . import docs
 from .docs import as_list, text
-from .derive import (ANY_ID_RE, Workspace, _context_of, _layer_index, _platform_of_context)
+from .derive import (ANY_ID_RE, Workspace, _context_of, _platform_of_context, context_map_platform_edges,
+                     platform_rank)
 
 SA_RE = re.compile(r"^SA-\d{3}$")
 RA_RE = re.compile(r"^RA-\d{3}$")
@@ -32,7 +35,7 @@ BLOCK_RE = re.compile(r"\b(?:ABB-\d{3}|SBB-\d{3}(?:\.\d+){0,2})\b")
 
 
 class Catalogue:
-    """The patterns, by identifier, and the landscapes, read beside a Workspace."""
+    """The patterns, by identifier, and any deprecated landscapes, read beside a Workspace."""
 
     def __init__(self, ws: Workspace):
         self.ws = ws
@@ -64,8 +67,8 @@ class Catalogue:
         return None
 
     def platform_edges(self) -> list:
-        """(consumer, provider, through) from every landscape's dependencies."""
-        out = []
+        """(consumer, provider, through) from the context map, then any deprecated landscape."""
+        out = context_map_platform_edges(self.ws)
         for ls in self.landscapes.values():
             for dep in as_list(ls.get("dependencies")):
                 if isinstance(dep, dict) and text(dep.get("consumer")) and text(dep.get("provider")):
@@ -122,9 +125,9 @@ def _connections(doc) -> list:
 def _place(cat: Catalogue, ident: str) -> dict:
     ctx = _context_of(cat.ws, ident)
     plat = _platform_of_context(cat.ws, ctx)
-    layer = _layer_index(cat.ws.platforms.get(plat)) if plat else None
+    rank, label = platform_rank(cat.ws, plat)
     return {"context": ctx or None, "platform": plat or None,
-            "layer": f"LY-{layer}" if layer is not None else None}
+            "band": label or None, "rank": rank}
 
 
 def _delivers(cat: Catalogue, idents: list) -> list:
@@ -137,9 +140,8 @@ def _delivers(cat: Catalogue, idents: list) -> list:
     return out
 
 
-def _layer_num(place: dict):
-    m = re.fullmatch(r"LY-(\d+)", place.get("layer") or "")
-    return int(m.group(1)) if m else None
+def _rank(place: dict):
+    return place.get("rank")
 
 
 def derive_solution(ws: Workspace, sa: str, cat: Catalogue | None = None) -> dict:
@@ -197,8 +199,9 @@ def derive_solution(ws: Workspace, sa: str, cat: Catalogue | None = None) -> dic
     for r in own_rows:
         if r["platform"] and r["platform"] not in home_platforms:
             home_platforms.append(r["platform"])
-    home_layers = [n for n in (_layer_num(r) for r in own_rows) if n is not None]
-    home_layer = min(home_layers) if home_layers else None
+    home_ranks = [r for r in own_rows if _rank(r) is not None]
+    home_row = min(home_ranks, key=_rank) if home_ranks else None
+    home_rank = _rank(home_row) if home_row else None
 
     # What those blocks require, followed to the end of the chain.
     deps, order = {}, []
@@ -224,13 +227,13 @@ def derive_solution(ws: Workspace, sa: str, cat: Catalogue | None = None) -> dic
 
     # A dependency belongs below the solution, or on its own platform.
     for d in dependencies:
-        n = _layer_num(d)
-        if home_layer is not None and n is not None and n > home_layer:
-            warnings.append(f"{d['block']} is in {d['layer']}, above the solution's LY-{home_layer}")
+        n = _rank(d)
+        if home_rank is not None and n is not None and n > home_rank:
+            warnings.append(f"{d['block']} is in {d['band']}, above the solution's {home_row['band']}")
         if d["platform"] is None:
             warnings.append(f"{d['block']} has no platform: its part_of, or its context's, is missing")
 
-    # The platforms they sit on, and what the landscape says each consumes.
+    # The platforms they sit on, and what the context map says each consumes.
     edges = cat.platform_edges()
     needed = []
     for d in dependencies:
@@ -248,8 +251,8 @@ def derive_solution(ws: Workspace, sa: str, cat: Catalogue | None = None) -> dic
                 frontier.append(prov)
     for p in needed:
         if p not in reached:
-            warnings.append(f"the solution depends on {p}, but no landscape records that "
-                            f"{' or '.join(home_platforms) or 'its platform'} consumes it")
+            warnings.append(f"the solution depends on {p}, but the context map records no dependency of "
+                            f"{' or '.join(home_platforms) or 'its platform'} on it")
 
     # Needed integration points: inside when satisfied, outside otherwise.
     present = set(own) | set(realised) | set(deps) | {s for d in dependencies for s in d["sbbs"]}

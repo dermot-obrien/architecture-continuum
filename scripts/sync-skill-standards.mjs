@@ -35,7 +35,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST = "skill-standards.json";
-const REPO_URL = "https://github.com/dermot-obrien/ai-assisted-architecture";
+const REPO_URL = "https://github.com/dermot-obrien/architecture-continuum";
 const COPY_DIR = "references/standards";
 const IMAGE = /\.(png|svg|jpe?g|gif|webp)$/i;
 

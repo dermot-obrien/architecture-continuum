@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Dermot O'Brien
 # SPDX-License-Identifier: Apache-2.0
-"""A solution architecture's lower layers, derived as dependencies from the catalogue.
+"""What a solution architecture depends on below it, derived as dependencies from the catalogue.
 
     python -m unittest discover -s skills/architecture/tests
 """
@@ -61,10 +61,16 @@ def _points(*rows):
     return head + "\n".join(f"| {p} | {n} | {d} | {c} |" for p, n, d, c in rows) + "\n"
 
 
-def build(root, landscape_edges=None, mail_layer="LY-2"):
-    """A summarisation service in miniature: SA-101 on PL-003 over the API foundation and a model."""
-    edges = landscape_edges if landscape_edges is not None else [
-        ("PL-003", "PL-002", "API-001"), ("PL-003", "PL-010", ""), ("PL-002", "PL-001", "")]
+DEFAULT_RELATIONSHIPS = (("BC-110", "BC-020"), ("BC-110", "BC-100"), ("BC-020", "BC-001"))
+
+
+def build(root, relationships=DEFAULT_RELATIONSHIPS, mail_band="BD-002", landscape_edges=None):
+    """A summarisation service in miniature: SA-101 on PL-003 over the API foundation and a model.
+
+    Platforms sit in bands, and their dependencies are read from the context map, where each
+    pair is a downstream context and the context it depends on. With `landscape_edges`, the
+    platforms name deprecated landscape layers instead, and a landscape records the edges.
+    """
     ab = "building-blocks/abbs"
     sb = "building-blocks/sbbs"
     _page(root, ab, "ABB-102", _abb(
@@ -84,9 +90,26 @@ def build(root, landscape_edges=None, mail_layer="LY-2"):
     _page(root, sb, "SBB-021", _sbb("SBB-021", "ABB-021", delivers="delivers: [CI-202]"))
     _page(root, sb, "SBB-004", _sbb("SBB-004", "ABB-009", delivers="delivers: [CI-213]"))
     _page(root, sb, "SBB-001", _sbb("SBB-001", "ABB-001"))
+    rels = {}
+    for down, up in (relationships if landscape_edges is None else ()):
+        rels.setdefault(down, []).append(up)
     for bc, pl in (("BC-110", "PL-003"), ("BC-020", "PL-002"), ("BC-001", "PL-001"), ("BC-100", "PL-010")):
-        _page(root, "contexts", bc, f"---\nkind: bounded-context\nid: {bc}\ntitle: \"{bc}\"\npart_of: {pl}\n---\n# {bc}\n")
-    for pl, ly in (("PL-003", mail_layer), ("PL-002", "LY-1"), ("PL-010", "LY-1"), ("PL-001", "LY-0")):
+        rel = "".join(f"\n  - {{ with: {up}, pattern: customer-supplier, role: downstream }}" for up in rels.get(bc, []))
+        rel = f"\nrelationships:{rel}" if rel else ""
+        _page(root, "contexts", bc, f"---\nkind: bounded-context\nid: {bc}\ntitle: \"{bc}\"\npart_of: {pl}{rel}\n---\n# {bc}\n")
+    if landscape_edges is None:
+        for bd, order in (("BD-000", 0), ("BD-001", 1), ("BD-002", 2)):
+            _page(root, "platforms", bd, f"---\nkind: band\nid: {bd}\ntitle: \"{bd}\"\npart_of: EN-001\norder: {order}\n---\n# {bd}\n")
+        for pl, bd in (("PL-003", mail_band), ("PL-002", "BD-001"), ("PL-010", "BD-001"), ("PL-001", "BD-000")):
+            _page(root, "platforms", pl, f"---\nkind: platform\nid: {pl}\ntitle: \"{pl}\"\nband: {bd}\n---\n# {pl}\n")
+    else:
+        _landscape(root, landscape_edges)
+    return _rest(root)
+
+
+def _landscape(root, edges):
+    """The deprecated form: platforms in landscape layers, with the edges on a landscape."""
+    for pl, ly in (("PL-003", "LY-2"), ("PL-002", "LY-1"), ("PL-010", "LY-1"), ("PL-001", "LY-0")):
         _page(root, "platforms", pl, f"---\nkind: platform\nid: {pl}\ntitle: \"{pl}\"\nlayer: {ly}\n---\n# {pl}\n")
     deps = "\n".join(f"  - {{ consumer: {c}, provider: {p}" + (f", through: [{t}]" if t else "") + " }"
                      for c, p, t in edges)
@@ -101,6 +124,11 @@ dependencies:
 ---
 # LS-001
 """)
+
+
+def _rest(root):
+    ab = "building-blocks/abbs"
+    sb = "building-blocks/sbbs"
     _page(root, "patterns", "RA-101", """---
 kind: pattern
 id: RA-101
@@ -159,16 +187,16 @@ class Dependencies(unittest.TestCase):
         self.assertEqual(deps["ABB-021"]["required_by"], ["ABB-102"])
         self.assertEqual(deps["ABB-001"]["required_by"], ["ABB-021"])
         self.assertEqual(deps["ABB-021"]["sbbs"], ["SBB-021"])
-        self.assertEqual((deps["ABB-021"]["platform"], deps["ABB-021"]["layer"]), ("PL-002", "LY-1"))
-        self.assertEqual(deps["ABB-001"]["layer"], "LY-0")
+        self.assertEqual((deps["ABB-021"]["platform"], deps["ABB-021"]["band"]), ("PL-002", "BD-001"))
+        self.assertEqual(deps["ABB-001"]["band"], "BD-000")
         self.assertEqual(deps["ABB-009"]["delivers"], ["CI-203", "CI-213"])
         self.assertEqual(deps["ABB-009"]["rationale"], "Calls a foundation model")
         self.assertEqual(deps["ABB-001"]["cross_cutting"], ["iam", "observability", "governance"])
 
-    def test_landscape_dependencies_are_read(self):
-        self.assertIn({"consumer": "PL-003", "provider": "PL-002", "through": ["API-001"]},
+    def test_platform_dependencies_are_read_from_the_context_map(self):
+        self.assertIn({"consumer": "PL-003", "provider": "PL-002", "through": ["BC-110 to BC-020"]},
                       self.sa["platform_dependencies"])
-        self.assertIn({"consumer": "PL-002", "provider": "PL-001", "through": []},
+        self.assertIn({"consumer": "PL-002", "provider": "PL-001", "through": ["BC-020 to BC-001"]},
                       self.sa["platform_dependencies"])
         self.assertEqual(self.sa["warnings"], [])
 
@@ -176,27 +204,39 @@ class Dependencies(unittest.TestCase):
         # SBB-102 P02 is met by a connection; ABB-021 P04 names ABB-001, which the solution has.
         self.assertEqual(self.sa["outside"], [{"block": "ABB-009", "point": "P03", "name": "Model inference"}])
 
-    def test_render_reads_by_layer(self):
+    def test_render_reads_by_band(self):
         text = solution_cli.render([self.sa])
         self.assertTrue(text.startswith("SA-101 Inbox assistant"), text)
         self.assertIn("ABB-021 (SBB-021)", text)
-        self.assertIn("PL-002, LY-1", text)
+        self.assertIn("PL-002, BD-001", text)
         self.assertIn("ABB-009 P03 Model inference", text)
-        self.assertIn("PL-003 consumes PL-002 through API-001", text)
+        self.assertIn("PL-003 consumes PL-002 through BC-110 to BC-020", text)
 
 
 class Warnings(unittest.TestCase):
     def test_an_undeclared_platform_dependency_is_named(self):
         with tempfile.TemporaryDirectory() as root:
-            ws = build(root, landscape_edges=[("PL-003", "PL-002", ""), ("PL-002", "PL-001", "")])
+            ws = build(root, relationships=(("BC-110", "BC-020"), ("BC-020", "BC-001")))
             sa = solution.derive_solution(ws, "SA-101")
-            self.assertTrue(any("PL-010" in w and "no landscape" in w for w in sa["warnings"]), sa["warnings"])
+            self.assertTrue(any("PL-010" in w and "context map records no dependency" in w for w in sa["warnings"]),
+                            sa["warnings"])
 
     def test_a_dependency_above_the_solution_is_named(self):
         with tempfile.TemporaryDirectory() as root:
-            ws = build(root, mail_layer="LY-0")
+            ws = build(root, mail_band="BD-000")
             sa = solution.derive_solution(ws, "SA-101")
-            self.assertTrue(any("above the solution's LY-0" in w for w in sa["warnings"]), sa["warnings"])
+            self.assertTrue(any("above the solution's BD-000" in w for w in sa["warnings"]), sa["warnings"])
+
+    def test_a_deprecated_landscape_is_still_read(self):
+        with tempfile.TemporaryDirectory() as root:
+            ws = build(root, landscape_edges=[("PL-003", "PL-002", "API-001"), ("PL-003", "PL-010", ""),
+                                              ("PL-002", "PL-001", "")])
+            sa = solution.derive_solution(ws, "SA-101")
+            deps = {d["block"]: d for d in sa["dependencies"]}
+            self.assertEqual(deps["ABB-021"]["band"], "LY-1")
+            self.assertIn({"consumer": "PL-003", "provider": "PL-002", "through": ["API-001"]},
+                          sa["platform_dependencies"])
+            self.assertEqual(sa["warnings"], [])
 
     def test_a_missing_solution_is_reported(self):
         with tempfile.TemporaryDirectory() as root:

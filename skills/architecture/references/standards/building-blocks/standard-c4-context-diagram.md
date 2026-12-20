@@ -19,7 +19,7 @@ triggers:
 
 # C4 System Context — Diagram Standard
 
-This standard defines the convention for the **C4 Level 1 (System Context)** diagram in the AAA framework. A context diagram is the "elevator pitch" view of a system: it shows the **system boundary**, **who uses it** (actors / personas), and **what external systems it integrates with** — nothing about the internal structure. It is the most stakeholder-friendly view in the framework and is deliberately the zoom level *above* the composite SBB diagram (which shows the inside).
+This standard defines the convention for the **C4 Level 1 (System Context)** diagram in the continuum. A context diagram is the "elevator pitch" view of a system: it shows the **system boundary**, **who uses it** (actors / personas), and **what external systems it integrates with** — nothing about the internal structure. It is the most stakeholder-friendly view in the framework and is deliberately the zoom level *above* the composite SBB diagram (which shows the inside).
 
 C4 Context complements, and does not replace, the ABB component diagram and the composite SBB diagram. It is rendered in **Mermaid** so it lives inline in markdown, stays diffable in code review, and needs no Draw.io CLI export.
 
@@ -104,19 +104,19 @@ flowchart LR
 ```
 
 
-## How C4 Context maps onto AAA constructs
+## How C4 Context maps onto continuum constructs
 
-C4 is an external modelling notation; AAA is the framework. The mapping is explicit and must be documented wherever a context diagram is used:
+C4 is an external modelling notation; the continuum is the framework. The mapping is explicit and must be documented wherever a context diagram is used:
 
-| C4 Context element | AAA construct | Notes |
+| C4 Context element | Continuum construct | Notes |
 |---|---|---|
 | The system (the boundary) | A **Capability** | The boundary names the thing the framework already catalogues; the diagram does not introduce a new artefact. An ABB is never the boundary ([Building Block Calibration Standard](./standard-building-block-calibration.md)). |
 | Internal software system (node inside the boundary) | An **ABB** within the capability, or a **realising SBB / Service** | Each node is one container. At capability altitude these are usually ABBs; at platform altitude they may be the SBBs/Services that realise them. State which in the surrounding prose. |
-| External software system | Often an ABB **`requires`** dependency, or an out-of-scope third party | Where an external system corresponds to a logical dependency the ABB declares, cite the `requires` entry so the context view and the gap-analysis data agree. Pure third-party SaaS with no AAA artefact is just an external node. |
-| Person / persona / actor | **No AAA equivalent** | This is C4's unique addition. AAA's golden thread runs Outcome → Platform → Bounded Context → ABB → SBB → Service and has no first-class "person" entity. Persons appear *only* on the context diagram; do not invent an artefact for them. |
+| External software system | Often an ABB **`requires`** dependency, or an out-of-scope third party | Where an external system corresponds to a logical dependency the ABB declares, cite the `requires` entry so the context view and the gap-analysis data agree. Pure third-party SaaS with no continuum artefact is just an external node. |
+| Person / persona / actor | **No continuum equivalent** | This is C4's unique addition. The continuum's golden thread runs Outcome → Platform → Bounded Context → ABB → SBB → Service and has no first-class "person" entity. Persons appear *only* on the context diagram; do not invent an artefact for them. |
 | Relationship (edge) | An interaction, not an `Interface` | Context edges are coarse ("places orders"); they are not the `I<N>` interfaces of the ABB document. An interface may underlie an edge, but the edge is the stakeholder-level summary. |
 
-The single most important mapping rule: **the "system" in a context diagram is always an existing AAA Capability.** If you find yourself drawing a context diagram for something with no catalogued home, create the Capability first.
+The single most important mapping rule: **the "system" in a context diagram is always an existing continuum Capability.** If you find yourself drawing a context diagram for something with no catalogued home, create the Capability first.
 
 
 ## Relationship to composite SBBs (zoom-in)
@@ -152,5 +152,5 @@ Before finalising a C4 Context diagram, verify:
 4. [ ] **Node content**: Does every node have Name + `[Type]` + a 2–4 word description?
 5. [ ] **Boundary**: Are internal systems inside one dashed boundary subgraph, with persons (left) and external systems (right) outside it?
 6. [ ] **Edges**: Are edges directed initiator → recipient, with verb labels where they help?
-7. [ ] **AAA mapping documented**: Does the surrounding prose name the Capability the boundary is, and reconcile external systems with `requires` dependencies where applicable?
+7. [ ] **Continuum mapping documented**: Does the surrounding prose name the Capability the boundary is, and reconcile external systems with `requires` dependencies where applicable?
 8. [ ] **Zoom-in link**: If the system has a composite SBB, is the context diagram cross-linked to it as the zoom-in view (and do the external systems reconcile with the composite's required ports)?

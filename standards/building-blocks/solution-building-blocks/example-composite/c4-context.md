@@ -45,7 +45,7 @@ provenance:
 
 The Patternode trading system is a small, fully AI-operated algorithmic trading platform. At the context altitude it is **one boundary** with two kinds of neighbour: the **people who run it** and the **external systems it depends on**. The internal systems shown here are the top-level building blocks of the platform; one of them, the **Strategy Engine**, is realised by the [SBB-301 composite](./index.md), so this diagram is the natural entry point before zooming into that wiring.
 
-In AAA terms the boundary is the **Patternode trading platform Capability**; the internal nodes are the **ABBs** that compose it (the Strategy Engine being [ABB-009](../../architecture-building-blocks/ABB-009/)); the external nodes are either ABB `requires`-style dependencies or out-of-scope third parties; and the two persons have **no AAA artefact** — they exist only on this view, which is exactly C4's unique contribution.
+In continuum terms the boundary is the **Patternode trading platform Capability**; the internal nodes are the **ABBs** that compose it (the Strategy Engine being [ABB-009](../../architecture-building-blocks/ABB-009/)); the external nodes are either ABB `requires`-style dependencies or out-of-scope third parties; and the two persons have **no continuum artefact** — they exist only on this view, which is exactly C4's unique contribution.
 
 ## 2  Context diagram
 
@@ -112,11 +112,11 @@ flowchart LR
 | **Trader (Dermot)** | Person | Monitors strategies, reviews performance, and makes promotion decisions (paper → live). Human-in-the-loop for the irreversible step. |
 | **AI Agents (Claude)** | Person | Develop, deploy, and operate the trading system end to end — the majority "workforce" for this platform. |
 
-Neither actor is an AAA artefact. They appear only on this context view; the golden thread (Outcome → Platform → Bounded Context → ABB → SBB → Service) has no person entity.
+Neither actor is a continuum artefact. They appear only on this context view; the golden thread (Outcome → Platform → Bounded Context → ABB → SBB → Service) has no person entity.
 
 ## 4  Internal systems (the platform boundary)
 
-| System | Type | Responsibility | AAA home |
+| System | Type | Responsibility | Continuum home |
 |--------|------|----------------|----------|
 | **Strategy Engine** | Software System | GIFS signal generation, bar processing, order execution. | [ABB-009](../../architecture-building-blocks/ABB-009/), realised by [SBB-301](./index.md) (composite). |
 | **Order & Portfolio Service** | Software System | Order routing and virtual portfolio management across the paper accounts. | ABB (catalogue pending). |

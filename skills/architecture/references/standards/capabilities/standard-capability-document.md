@@ -116,7 +116,8 @@ A metadata table immediately after the heading:
 | **Parent** | `CAP-NNN` or `—` | Parent ID: the area for a group, the group for a capability. An area has no parent. |
 | **Version** | `MAJOR.MINOR.PATCH` | Semantic versioning. |
 | **Status** | `draft`| Current lifecycle status. |
-| **Platform** | Platform name | The L1 platform this capability belongs to (e.g. `Models`, `Agents`, `Governance`). |
+| **Platform** | Platform name | The platform this capability belongs to (e.g. `Models`, `Agents`, `Governance`). |
+| **Team** | Team name | The team that delivers and runs the capability (`team` in the front matter), as Delivery Planning defines it. |
 
 ### Description
 
@@ -260,7 +261,7 @@ A table mapping this capability to its realising ABBs:
 
 | ABB ID | ABB Name | Relationship | Coverage | Notes |
 |--------|----------|-------------|----------|-------|
-| [ABB-NNN](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/building-blocks/architecture-building-blocks/ABB-NNN/) | Name | `primary` / `supporting` / `cross-cutting` | `full` / `partial` | Optional notes |
+| [ABB-NNN](https://github.com/dermot-obrien/architecture-continuum/tree/main/building-blocks/architecture-building-blocks/ABB-NNN/) | Name | `primary` / `supporting` / `cross-cutting` | `full` / `partial` | Optional notes |
 
 **Relationship types:**
 
@@ -294,7 +295,7 @@ For capability areas and groups only. List the child groups or capabilities. A c
 
 | Capability ID | Name | Level | Maturity |
 |---------------|------|-------|----------|
-| [CAP-NNN](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/standards/CAP-NNN/) or [ABB-NNN](https://github.com/dermot-obrien/ai-assisted-architecture/tree/main/building-blocks/architecture-building-blocks/ABB-NNN/) | Name | L2 / L3 | 0–5 |
+| [CAP-NNN](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/CAP-NNN/) or [ABB-NNN](https://github.com/dermot-obrien/architecture-continuum/tree/main/building-blocks/architecture-building-blocks/ABB-NNN/) | Name | L2 / L3 | 0–5 |
 
 For an L3 capability, this section is omitted.
 

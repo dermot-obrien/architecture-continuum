@@ -148,7 +148,21 @@ Most platforms have exactly one bounded context. This is the normal case — the
 The Bounded Context Standard defines the rules for model boundaries, ubiquitous language, and ABB containment within a platform.
 
 
-### 1.7 Measuring Platform Success
+### 1.7 Bands, Order and Layers
+
+A platform sits in one **band** of its enterprise (`BD-NNN`), with an **order** within the band, and depends only on platforms in its own band or a lower one, through their contracts. Which platforms it depends on is read from the context map of its bounded contexts, not written on the platform. Inside the platform, its own **layers** (such as infrastructure, data, domain, application and experience) order its building blocks: each ABB names the layer it sits in and uses only lower ones. Organisation units group platforms for management and never change a platform's band. The model is [the structuring ontology](../../docs/structuring-ontology.md).
+
+The continuum offers a reference set of bands for a business to adapt, renaming or splitting them as it needs; a band records the reference band it adapts in `adapts`.
+
+| Order | Reference band | Typical platforms |
+| :--- | :--- | :--- |
+| 0 | Foundation and infrastructure | Compute, network, identity, observability, delivery pipelines |
+| 1 | Shared services | Integration, configuration and secrets, governance, cost management |
+| 2 | Data | Data management, analytics, AI services |
+| 3 | Domain | The platforms of the business's own domains |
+| 4 | Products and experience | Channels and the products customers and staff use |
+
+### 1.8 Measuring Platform Success
 
 Platform success is measured across three dimensions:
 
@@ -167,7 +181,7 @@ platforms/
   PL-001/
     index.md            # The platform definition
   diagrams/
-    platform-landscape.drawio   # Portfolio overview diagram
+    platform-portfolio.drawio   # Portfolio overview diagram, cards in band rows
 ```
 
 
@@ -178,7 +192,9 @@ platforms/
 | **Platform ID** | `PL-NNN` | Unique identifier (e.g., `PL-001`). |
 | **Name** | Platform Name | e.g., "Security", "Observability". |
 | **Strategic Owner** | Role | The executive accountable for outcomes (e.g., CISO). |
-| **Owner Team** | Team Name | The team that owns and operates the platform. |
+| **Owner Team** | Team Name | The team that owns and operates the platform, as Delivery Planning defines a team. |
+| **Band** | `BD-NNN` | The band that holds the platform, with its **order** within the band. |
+| **Layers** | Names, bottom first | The layers inside the platform that its ABBs sit in. |
 | **Status** | `DRAFT` / `APPROVED` / `DEPRECATED` | Lifecycle status. |
 
 
@@ -200,6 +216,10 @@ Every Platform must be documented with:
 
 | Relationship | Description |
 | :--- | :--- |
+| Band **holds** Platform(s) | The platform's `band` and `order`; a platform depends only on its own band or a lower one. |
+| Organisation unit **groups** Platform(s) | Membership for management; it never changes the band. |
+| Platform **depends on** Platform(s) | Read from the context map between their bounded contexts, and checked against band order. |
+| Platform **has** Layer(s) | The platform's `layers`; an ABB sits in one and uses only lower ones. |
 | Platform **owns** Outcome(s) | The platform is accountable for delivering these business results. |
 | Platform **provides** Capability(ies) | The abstract business capabilities this platform enables. |
 | Platform **contains** Bounded Context(s) | The model boundaries within the platform. Each BC has its own ubiquitous language. |
@@ -222,9 +242,10 @@ Every Platform must be documented with:
 
 1. [ ] **Identifier**: Does the ID follow the `PL-NNN` prefix rule?
 2. [ ] **Dual Ownership**: Are both Strategic Owner (executive) and Owner Team (delivery) specified?
-3. [ ] **Outcome Linkage**: Are the associated Strategic Outcomes listed and linked?
-4. [ ] **Capability Linkage**: Are the provided Capabilities listed?
-5. [ ] **Bounded Context(s)**: Is at least one Bounded Context defined with ubiquitous language?
-6. [ ] **ABB Containment**: Are all ABBs mapped to a bounded context within the platform?
-7. [ ] **Self-Service**: Are the consumption interfaces described?
-8. [ ] **Platform as Product**: Does the platform definition treat the platform as an internal product, not just a grouping label?
+3. [ ] **Band**: Does the platform name its band and its order within it, and are its layers named if its ABBs use them?
+4. [ ] **Outcome Linkage**: Are the associated Strategic Outcomes listed and linked?
+5. [ ] **Capability Linkage**: Are the provided Capabilities listed?
+6. [ ] **Bounded Context(s)**: Is at least one Bounded Context defined with ubiquitous language?
+7. [ ] **ABB Containment**: Are all ABBs mapped to a bounded context within the platform?
+8. [ ] **Self-Service**: Are the consumption interfaces described?
+9. [ ] **Platform as Product**: Does the platform definition treat the platform as an internal product, not just a grouping label?

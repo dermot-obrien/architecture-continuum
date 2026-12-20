@@ -5,7 +5,7 @@ license: CC-BY-4.0 AND Apache-2.0
 compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage, dependencies and brief flows. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
-  version: "0.38.2"
+  version: "0.39.0"
   last_modified: "2026-12-18"
 ---
 
@@ -28,7 +28,7 @@ This skill was ten skills, `aaa-create-platform` to `aaa-create-runtime-agent`, 
 | `/architecture service`, "a deployable service" | A runtime service that implements an SBB inside one context | [references/flows/service.md](references/flows/service.md) |
 | `/architecture runtime-agent`, "a runtime agent", "an agent profile" | An autonomous agent with tiered guardrails, scope and provenance | [references/flows/runtime-agent.md](references/flows/runtime-agent.md) |
 | `/architecture stage [CAP-NNN]` (or `rung`, its former name), "what stage is this capability at" | Read-only. Each capability's stage, per flow, and what blocks the next | [references/flows/stage.md](references/flows/stage.md) |
-| `/architecture dependencies [SA-NNN]`, "what does this solution depend on", "the solution with its lower layers" | Read-only. A solution architecture's own blocks, the lower-layer blocks it depends on with the platform, layer and increments of each, and what is outside the catalogue | [references/flows/dependencies.md](references/flows/dependencies.md) |
+| `/architecture dependencies [SA-NNN]`, "what does this solution depend on", "the solution with what it depends on" | Read-only. A solution architecture's own blocks, the blocks below it that it depends on with the platform, band and increments of each, and what is outside the catalogue | [references/flows/dependencies.md](references/flows/dependencies.md) |
 | `/architecture brief SBB-NNN`, "a builder brief", "what does the builder need to implement this block" | Read-only. A scoped packet for implementing one solution building block: the block, the architecture building blocks it realises, and the patterns that govern it | [references/flows/brief.md](references/flows/brief.md) |
 | `/architecture check`, "is this compliant", `/architecture scaffold` | Read-only. Every page and register against the continuum's standards; or the layout of a new root | [references/flows/check.md](references/flows/check.md) |
 | `/architecture specify`, "turn this design into a specification", "write the design as data" | Writes only the specification. A design document turned into a design specification valid against the schema, with a list of what the document does not say. A solution design written from the pattern skill's template is translated table by table | [references/flows/specify.md](references/flows/specify.md) |

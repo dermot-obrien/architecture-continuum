@@ -26,7 +26,7 @@ Examples of unacceptable behavior:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer via [GitHub Issues](https://github.com/dermot-obrien/ai-assisted-architecture/issues) or by contacting [@dermot-obrien](https://github.com/dermot-obrien) directly. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer via [GitHub Issues](https://github.com/dermot-obrien/architecture-continuum/issues) or by contacting [@dermot-obrien](https://github.com/dermot-obrien) directly. All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Dermot O'Brien
 # SPDX-License-Identifier: Apache-2.0
-"""dependencies: a solution architecture's lower layers, read from the catalogue as dependencies.
+"""dependencies: what a solution architecture depends on below it, read from the catalogue.
 
     python bin/dependencies.py                 every solution architecture
     python bin/dependencies.py SA-101          one solution architecture
@@ -56,7 +56,7 @@ def main(argv=None) -> int:
 
 
 def _owner(row: dict) -> str:
-    bits = [x for x in (row.get("platform"), row.get("layer")) if x]
+    bits = [x for x in (row.get("platform"), row.get("band")) if x]
     return ", ".join(bits) or "no platform"
 
 
@@ -72,10 +72,10 @@ def render(items: list) -> str:
         lines.append(title if title.startswith(s["id"]) else f"{s['id']} {title}".rstrip())
         lines.append(f"  realises {', '.join(s['reference_architectures']) or 'nothing'}"
                      + (f"; serves {', '.join(s['serves'])}" if s["serves"] else ""))
-        rows = [("Layer", "Block", "Owned by", "Available from")]
+        rows = [("Position", "Block", "Owned by", "Available from")]
         for r in s["own"]:
             rows.append(("solution", r["block"], _owner(r), ", ".join(r["delivers"]) or "none yet"))
-        for d in sorted(s["dependencies"], key=lambda d: d.get("layer") or "LY-~", reverse=True):
+        for d in sorted(s["dependencies"], key=lambda d: (d.get("rank") if d.get("rank") is not None else -1), reverse=True):
             block = d["block"] + (f" ({', '.join(d['sbbs'])})" if d["sbbs"] else " (no SBB)")
             rows.append(("depends on", block, _owner(d), ", ".join(d["delivers"]) or "none yet"))
         for o in s["outside"]:

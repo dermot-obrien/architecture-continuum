@@ -16,7 +16,7 @@ schemas and the [calibration standard](../../../standards/building-blocks/standa
 
 It needs Node.js 18 or later and three npm packages, ajv, ajv-formats and js-yaml. Either run
 `npm install` once in the skill's folder, or add the three to the workspace's own `package.json`
-and install there; the skill looks in both places. Like every AAA skill it needs no other skill.
+and install there; the skill looks in both places. Like every skill in this bundle it needs no other skill.
 
 | Binding | Holds | If unbound |
 |---|---|---|

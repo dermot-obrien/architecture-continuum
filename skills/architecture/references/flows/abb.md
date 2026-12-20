@@ -65,7 +65,7 @@ than inventing it silently.
 3. Put the proposal to the user: "I've identified that the required parent Bounded Context
    and Capability don't exist yet. Would you like me to create this full vertical slice
    (Context + Capability + ABB) for you?"
-4. Once the hierarchy is agreed, ask about key interfaces and planned SBBs.
+4. Once the hierarchy is agreed, ask about key interfaces and planned SBBs, and which of its platform's layers the ABB sits in (`layer`, by the name the platform's `layers` give it), when the platform has layers. A block uses only blocks in its own layer or a lower one.
 5. Capture capability dependencies: which other ABBs must be present for this one to deliver
    its capability. For an AI Agent Platform that might be a Reasoning Engine, Tool
    Integration and Safety and Guardrails. For each dependency record:

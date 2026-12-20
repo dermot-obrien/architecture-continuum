@@ -9,7 +9,7 @@ For a team that wants one path from a broad business vision down to deployed cod
 
 The three frameworks split the work in one way. The continuum holds what must be possible and how it is built: outcomes, platforms, capabilities, bounded contexts, building blocks, patterns and their evidence. Delivery Planning holds the delivery constructs: periods, epics and their slices, capability increments, capacity and priority. AAW holds the work itself, from the work item down: activities, deliverables, sprints and the branches and pull requests they produce.
 
-The worked example on this page is published as three pictures in [standards/exemplars/solutions/](../standards/exemplars/solutions/README.md): from a business outcome to the inference pattern, the generic AI service, and a summarisation solution with its lower layers drawn as dependencies. Identifiers in the example other than the foundation catalogue's are illustrative.
+The worked example on this page is published as three pictures in [standards/exemplars/solutions/](../standards/exemplars/solutions/README.md): from a business outcome to the inference pattern, the generic AI service, and a summarisation solution with the blocks it depends on drawn below it. Identifiers in the example other than the foundation catalogue's are illustrative.
 
 ## One view for business, delivery and platform
 
@@ -96,15 +96,15 @@ A use case rarely fits inside one bounded context, and that is expected. A use c
 - Contexts sit over ABBs, not SBBs. A context is a boundary of language and model, and the model is logical. SBBs inherit their context through what they realise, so a technology choice never redraws a language boundary.
 - One context holds several capabilities, never the other way round.
 - A capability group and a context are two cuts of the same capabilities: the group by business purpose, planned as a lane; the context by model and language. A group usually sits in one context, because it belongs to one platform.
-- The context map's relationships are the flow's dependencies between platforms. An upstream context sits in the same layer or a lower one.
+- The context map's relationships are the flow's dependencies between platforms. An upstream context sits on a platform in the same band or a lower one.
 
-`/architecture stage` lists, for each flow, the contexts it crosses in step order and the relationship at each crossing, and warns when a flow depends on a platform in a higher layer than its own.
+`/architecture stage` lists, for each flow, the contexts it crosses in step order and the relationship at each crossing, and warns when a flow depends on a platform in a higher band than its own.
 
-## Platforms and layers
+## Enterprise, bands and platforms
 
-A landscape declares its layers, `LY-0` at the bottom, and the rule that a platform consumes only platforms in lower layers, through their contracts. A platform provides capability groups and contains the bounded contexts where its capabilities live. Each capability sits in one context, so it belongs to exactly one platform. A capability area is the business view and can span platforms; a capability group is what a platform team owns and plans.
+An enterprise holds its bands, ordered from 0 at the bottom, and a platform depends only on platforms in its own band or a lower one, through their contracts; which platform depends on which is read from the context map. Inside a platform, its own layers (infrastructure, data, domain, application and experience, say) order its building blocks the same way. Organisation units group platforms for management and can be redrawn without touching the bands ([the structuring ontology](structuring-ontology.md)). A platform provides capability groups and contains the bounded contexts where its capabilities live. Each capability sits in one context, so it belongs to exactly one platform. A capability area is the business view and can span platforms; a capability group is what a platform team owns and plans.
 
-Delivery Planning reads platforms and layers from the continuum: one roadmap per platform, whose lanes are its capability groups, with the stage grid banded by layer. AAW's epic carries the lane and its flows, and its activities produce continuum artefacts: building blocks, services, and the evidence for R5 and R6.
+The continuum reads Delivery Planning's plan, never the other way round: an increment's lane is read as a capability group, its stage as a step on the definition ladder, and its platform as a `PL-NNN`, so a period can be shown as one roadmap per platform, with the stage grid banded by band. Delivery Planning's epic carries the lane and its flows, its team owns the capability's people, process and policy and operates the services, and the activities produce continuum artefacts: building blocks, services, and the evidence for R5 and R6. [The Delivery Planning seam](../standards/delivery-planning-seam.md) has the details.
 
 ## Architecture on the roadmap
 
@@ -130,7 +130,7 @@ The overlay is generated, never drawn by hand. [diagram-model](https://github.co
 
 A use case is realised by an architecture pattern: the use case's `realised_by` lists the pattern, the pattern's `serves` lists the use case, and the pattern's scenarios `follows` the use case's. That is UML's use case realisation. A reference architecture makes it concrete with SBBs, and a solution architecture is one consumer's instance of reference architectures, which may name the use cases it `serves`.
 
-`/architecture dependencies SA-NNN` derives a solution architecture's lower layers with nothing new stored: its own blocks, the blocks they depend on in lower layers with each one's context, platform, layer and delivering increment, and each needed integration point that no catalogued block offers, as an outside dependency. The summarisation exemplar draws this as bands by layer.
+`/architecture dependencies SA-NNN` derives what a solution architecture depends on with nothing new stored: its own blocks, the blocks they depend on below them with each one's context, platform, band and delivering increment, and each needed integration point that no catalogued block offers, as an outside dependency. The summarisation exemplar draws this in bands.
 
 ## Sprints
 
@@ -166,16 +166,16 @@ Architecture decides where a control sits and what it must achieve. Cybersecurit
 
 ## Worked example: a summarisation service with an API and MCP
 
-One service on three platform layers: summaries of documents and email threads, offered through a REST API and an MCP endpoint, produced by a foundation model. The pictures are in [standards/exemplars/solutions/](../standards/exemplars/solutions/README.md).
+One service on platforms in three bands: summaries of documents and email threads, offered through a REST API and an MCP endpoint, produced by a foundation model. The pictures are in [standards/exemplars/solutions/](../standards/exemplars/solutions/README.md).
 
-| Layer | Platform | Bounded context | What it provides |
+| Band | Platform | Bounded context | What it provides |
 |---|---|---|---|
-| LY-0 | Spring Boot base | Service runtime, generic | The existing service template: build, security, configuration and observability |
-| LY-1 | API foundation | API foundation, generic | A health API, an MCP endpoint that hosts tools registered from above, and tool authorisation |
-| LY-1 | Integration | AI services (`BC-013`), generic | `ABB-009` Generic AI service, realised by `SBB-004`: one way to call a foundation model, with prompt templates, guardrails and token budgets |
-| LY-2 | Summarisation | Summarisation, core | Document summary and email summary, each as a REST operation and an MCP tool |
+| 0, foundation | Spring Boot base | Service runtime, generic | The existing service template: build, security, configuration and observability |
+| 1, shared services | API foundation | API foundation, generic | A health API, an MCP endpoint that hosts tools registered from above, and tool authorisation |
+| 1, shared services | Integration | AI services (`BC-013`), generic | `ABB-009` Generic AI service, realised by `SBB-004`: one way to call a foundation model, with prompt templates, guardrails and token budgets |
+| 2, domain | Summarisation | Summarisation, core | Document summary and email summary, each as a REST operation and an MCP tool |
 
-The mail system and the model provider sit outside the landscape, each reached through an anti-corruption layer: a mail adapter, and `ABB-009`'s model inference port. Summarising an email thread crosses four contexts, and each step of the scenario is owned by one:
+The mail system and the model provider sit outside the enterprise's platforms, each reached through an anti-corruption layer: a mail adapter, and `ABB-009`'s model inference port. Summarising an email thread crosses four contexts, and each step of the scenario is owned by one:
 
 | Step | Owned by | What happens | Across the boundary |
 |---|---|---|---|

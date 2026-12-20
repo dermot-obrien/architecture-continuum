@@ -11,7 +11,7 @@ sidebar_label: "CORE-QA-02"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.0 |
+| Lens | [Core architecture lens](core.md) 0.6.1 |
 | Area | QA: Quality attributes |
 | Default severity | major |
 | Decided by | A tool checks presence; a reviewer judges |

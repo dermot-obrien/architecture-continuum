@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-FileCopyrightText: 2026 Dermot O'Brien
 // SPDX-License-Identifier: Apache-2.0
-// Part of the ai-assisted-architecture framework: https://github.com/dermot-obrien/ai-assisted-architecture
+// Part of the architecture-continuum framework: https://github.com/dermot-obrien/architecture-continuum
 //
 // validate-frontmatter.mjs — validate catalog-artefact frontmatter against the
 // v1.1.0 JSON Schemas (standards/schemas/v1.1.0/).

@@ -1,4 +1,4 @@
-# AI-Assisted Architecture Standards
+# Architecture Continuum Standards
 
 This directory contains the canonical standards for all architectural layers in the framework. All AI agents and architects MUST follow these standards when creating or modifying artefacts.
 
