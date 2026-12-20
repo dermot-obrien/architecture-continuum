@@ -53,7 +53,7 @@ node ../ai-assisted-work/bin/skills.mjs install --bundle ../architecture-continu
 It prints one line per skill, then runs each skill's post-install check:
 
 ```text
-installed architecture 0.39.0 from bundle architecture-continuum (.claude/skills linked)
+installed architecture 0.39.1 from bundle architecture-continuum (.claude/skills linked)
 installed workspace 0.2.2 from bundle architecture-continuum (.claude/skills linked)
   warning: .aaa-config.yaml: not found in <workspace>, so no workspace ontology schema is set. ...
   .agents/skill-bindings.toml: not found at or above <workspace>. Create it with [suite.architecture] declaring the folders the flows you use need.
