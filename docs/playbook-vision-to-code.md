@@ -95,7 +95,7 @@ A use case rarely fits inside one bounded context, and that is expected. A use c
 
 - Contexts sit over ABBs, not SBBs. A context is a boundary of language and model, and the model is logical. SBBs inherit their context through what they realise, so a technology choice never redraws a language boundary.
 - One context holds several capabilities, never the other way round.
-- A capability group and a context are two cuts of the same capabilities: the group by business purpose, planned as a lane; the context by model and language. A group usually sits in one context, because it belongs to one platform.
+- A capability group and a context are two cuts of the same capabilities: the group by business purpose, often planned as a lane; the context by model and language. A group usually sits in one context, because it belongs to one platform.
 - The context map's relationships are the flow's dependencies between platforms. An upstream context sits on a platform in the same band or a lower one.
 
 `/architecture stage` lists, for each flow, the contexts it crosses in step order and the relationship at each crossing, and warns when a flow depends on a platform in a higher band than its own.
@@ -104,7 +104,7 @@ A use case rarely fits inside one bounded context, and that is expected. A use c
 
 An enterprise holds its bands, ordered from 0 at the bottom, and a platform depends only on platforms in its own band or a lower one, through their contracts; which platform depends on which is read from the context map. Inside a platform, its own layers (infrastructure, data, domain, application and experience, say) order its building blocks the same way. Organisation units group platforms for management and can be redrawn without touching the bands ([the structuring ontology](structuring-ontology.md)). A platform provides capability groups and contains the bounded contexts where its capabilities live. Each capability sits in one context, so it belongs to exactly one platform. A capability area is the business view and can span platforms; a capability group is what a platform team owns and plans.
 
-The continuum reads Delivery Planning's plan, never the other way round: an increment's lane is read as a capability group, its stage as a step on the definition ladder, and its platform as a `PL-NNN`, so a period can be shown as one roadmap per platform, with the stage grid banded by band. Delivery Planning's epic carries the lane and its flows, its team owns the capability's people, process and policy and operates the services, and the activities produce continuum artefacts: building blocks, services, and the evidence for R5 and R6. [The Delivery Planning seam](../standards/delivery-planning-seam.md) has the details.
+The continuum reads Delivery Planning's plan, never the other way round: an increment's lane is read as a capability or a capability area, its stage as a step on the definition ladder, and its platform as a `PL-NNN`, so a period can be shown as one roadmap per platform, with the stage grid banded by band. Delivery Planning's epic carries the lane and its flows, its team owns the capability's people, process and policy and operates the services, and the activities produce continuum artefacts: building blocks, services, and the evidence for R5 and R6. [The Delivery Planning seam](../standards/delivery-planning-seam.md) has the details.
 
 ## Architecture on the roadmap
 

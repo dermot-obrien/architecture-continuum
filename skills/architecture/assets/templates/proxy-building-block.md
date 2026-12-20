@@ -43,6 +43,7 @@ building_block:
 # ABB proxy only:
 # category: "<domain category>"
 # part_of: "<BC-NNN>"
+# layer: "<layer name>"                  # when its platform has layers
 # realises_capabilities: ["<CAP-NNN>"]
 # domains: ["application", "technology"]
 # ports:

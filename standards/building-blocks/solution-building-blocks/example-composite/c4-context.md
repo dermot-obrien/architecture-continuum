@@ -112,7 +112,7 @@ flowchart LR
 | **Trader (Dermot)** | Person | Monitors strategies, reviews performance, and makes promotion decisions (paper → live). Human-in-the-loop for the irreversible step. |
 | **AI Agents (Claude)** | Person | Develop, deploy, and operate the trading system end to end — the majority "workforce" for this platform. |
 
-Neither actor is a continuum artefact. They appear only on this context view; the golden thread (Outcome → Platform → Bounded Context → ABB → SBB → Service) has no person entity.
+Neither actor is a continuum artefact. They appear only on this context view; the golden thread (Enterprise → Band → Platform → Capability → Bounded Context → ABB → SBB → Service, with outcomes and use cases beside it) has no person entity.
 
 ## 4  Internal systems (the platform boundary)
 
