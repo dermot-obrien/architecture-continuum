@@ -37,7 +37,7 @@ Vision and priority (AAW initiative) → outcome with measures (continuum) → u
 | Architecture Continuum | What is being defined and built (outcome, use case, capability, bounded context, building blocks, decisions) and how far it has got (the definition ladder, derived by `/architecture stage`) |
 | Delivery Planning | How much of it a period buys (capacity, epics framed from stage to stage, capability increments, the register of deliverables, approval stages and the period's close) |
 
-Capabilities keep their TOGAF meaning: an ability the organisation has, which says what it does and not how. They sit at three levels, the capability area (L1), the capability group (L2) and the capability (L3). Where an L3 capability needs technology, exactly one primary ABB realises that part; people, process and information stay on the capability. A capability group is usually the unit that carries flows, sits on the ladder and becomes a planning lane. The definitions are in [The continuum](continuum.md).
+Capabilities keep their TOGAF meaning: an ability the organisation has, which says what it does and not how. They sit at three levels, the capability area (L1), the capability group (L2) and the capability (L3). Where an L3 capability needs technology, exactly one primary ABB realises that part; people, process and policy stay on the capability, owned by its team. A capability group is usually the unit that carries flows, sits on the ladder and becomes a planning lane. The definitions are in [The continuum](continuum.md).
 
 ## The stages
 

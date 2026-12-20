@@ -26,6 +26,7 @@ PNG export needs draw.io desktop.
 3. The use case (`UC-NNN`) that requires it. If none exists, it suggests one.
 4. Whether to create that strategic slice with it.
 5. Its level (L1, L2 or L3) and maturity.
+6. Its team (`team`), which owns its people, process and policy, and the policies it works under.
 
 A name containing a product or vendor is not a capability. The skill renames it to the
 ability and leaves the product for the SBB that realises it.

@@ -23,15 +23,22 @@ All artefacts must be linked according to the following downward and upward trac
 
 | Source Layer | Target Layer | Relationship |
 | :--- | :--- | :--- |
+| **Enterprise** | Band | Enterprise *holds* ordered Bands. |
+| **Band** | Platform | Band *holds* Platforms, in order; a Platform depends only on Platforms in its own Band or a lower one. |
+| **Organisation Unit** | Platform | Organisation Unit *groups* Platforms by membership; it adds no dependency. |
 | **Outcome** | Platform | Outcome *is owned by* a Platform. |
 | **Outcome** | Capability | Outcome *requires* Capability to be achieved. |
 | **Use Case** | Outcome | Use Case *supports* the realisation of the Outcome. |
-| **Use Case** | ABB | Use Case *is realised by* one or more ABBs. |
+| **Use Case** | Pattern | Use Case *is realised by* an architecture Pattern, whose steps need ABBs. |
 | **Platform** | Bounded Context | Platform *contains* one or more Bounded Contexts. |
 | **Platform** | Capability | Platform *provides* Capabilities. |
+| **Platform** | Layer | Platform *has* its own ordered Layers; an ABB names the one it sits in. |
 | **Bounded Context**| ABB | Bounded Context *contains* the logical model (ABB). |
+| **Bounded Context**| Bounded Context | Bounded Context *relates to* others on the context map (`relationships`); Platform and Team dependencies are derived from it. |
+| **Capability** | Team | Capability's people, process and policy *are owned by* a Team (`team`), defined by Delivery Planning. |
 | **ABB** | SBB | SBB *is a concrete realisation* of the ABB. |
 | **SBB** | Service | Service *is the runtime manifestation* of the SBB. |
+| **Service** | Team | Service *is operated by* a Team (`operated_by`). |
 | **Consideration** | Capability / ABB / SBB / Pattern | Consideration *affects* the artefacts whose definition waits on its question. |
 | **Consideration** | Decision Record | Consideration *is resolved by* one Decision Record. |
 | **Pattern** | Capability | Pattern *realises* the Capabilities named in its `realises` front matter. |

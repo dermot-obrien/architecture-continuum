@@ -18,7 +18,7 @@ triggers:
 
 This standard defines the structure, sections, and conventions for a Capability document. Capabilities describe **what** an organisation must be able to do, expressed in business terms, independent of **how** it is implemented. They sit above Architecture Building Blocks (ABBs) in the traceability chain and provide the bridge between strategic motivation and architecture.
 
-Following The Open Group's definition, a capability encompasses four components: **organisation**, **people**, **processes**, and **technology**. The technology dimension is realised by ABBs and SBBs — the capability itself remains technology-agnostic.
+Following The Open Group's definition, a capability encompasses **organisation**, **people**, **processes** and **technology**, and the continuum adds **policy**: its four facets are people, process, policy and technology, with organisation naming who governs it. The technology facet is realised by ABBs and SBBs, so the capability itself remains technology-agnostic. The people, process and policy facets are owned by the capability's team (`team`), which Delivery Planning defines.
 
 
 ## Traceability Chain
@@ -55,7 +55,7 @@ Solution Building Block (SBB)
 
 All three levels are capabilities in TOGAF's sense: an ability the organisation has, which says what it does and not how, and which is realised through people, processes, information and resources, technology among them. Capability area and capability group name TOGAF's Level 1 and Level 2; capability, used without a level, means Level 3. TOGAF finds three to six levels common in practice; this standard caps the map at three.
 
-An L3 capability and the ABB that realises its technology are one-to-one. The ABB is the capability's technology component, not the capability: the people, processes and information stay with the capability. An L3 capability need not have a document of its own; it can be a row in the capability model's registry, named with its one ABB. Where it has a document, the document names exactly one ABB in `realised_by_abbs`. An L3 capability realised by people and processes alone has no ABB, and that is not a gap. A capability group's `realised_by_abbs` lists the ABBs of its capabilities. The level codes `L1`, `L2` and `L3` are unchanged in front matter.
+An L3 capability and the ABB that realises its technology are one-to-one. The ABB is the capability's technology component, not the capability: the people, processes and policy stay with the capability, owned by its team. An L3 capability need not have a document of its own; it can be a row in the capability model's registry, named with its one ABB. Where it has a document, the document names exactly one ABB in `realised_by_abbs`. An L3 capability realised by people and processes alone has no ABB, and that is not a gap. A capability group's `realised_by_abbs` lists the ABBs of its capabilities. The level codes `L1`, `L2` and `L3` are unchanged in front matter.
 
 A capability here is never a unit of work. SAFe uses Capability for a backlog item, large solution functionality delivered within one planning interval; that is an epic or a feature in delivery planning, which advances a capability's flows but is not the capability. Team Topologies' platform capabilities are the products a platform offers, recorded through the platform's `provides_capabilities`.
 
@@ -117,7 +117,7 @@ A metadata table immediately after the heading:
 | **Version** | `MAJOR.MINOR.PATCH` | Semantic versioning. |
 | **Status** | `draft`| Current lifecycle status. |
 | **Platform** | Platform name | The platform this capability belongs to (e.g. `Models`, `Agents`, `Governance`). |
-| **Team** | Team name | The team that delivers and runs the capability (`team` in the front matter), as Delivery Planning defines it. |
+| **Team** | Team name | The team that owns the capability's people, process and policy (`team` in the front matter), as Delivery Planning defines it. |
 
 ### Description
 
@@ -247,7 +247,7 @@ This section defines the relationship between this capability and the Architectu
 
 The capability-to-ABB relationship follows these rules:
 
-- An L3 capability and its ABB are **one-to-one**: exactly one ABB is `primary` for an L3 capability, realising its technology component, and that ABB is primary for no other capability. The capability keeps its people, process and information components and stays technology-agnostic; the ABB is how its technology need is met, not what the capability is.
+- An L3 capability and its ABB are **one-to-one**: exactly one ABB is `primary` for an L3 capability, realising its technology component, and that ABB is primary for no other capability. The capability keeps its people, process and policy components, owned by its team, and stays technology-agnostic; the ABB is how its technology need is met, not what the capability is.
 - An L3 capability's `supporting` and `cross-cutting` rows are not realisation. They record what its primary ABB depends on, and the ABB's `requires` carries the same dependency.
 - A **capability group** lists the primary ABBs of its capabilities. A capability area aggregates its groups' mappings.
 - **Cross-cutting ABBs** (e.g. IAM, Observability, Governance) are each their own capability, usually in an enabling area. Other capabilities depend on them through the ABB's `requires`, not by sharing them. Mark them as `cross-cutting` in a mapping table to show the dependency.

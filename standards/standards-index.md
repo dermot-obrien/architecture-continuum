@@ -78,7 +78,7 @@ For reviewing a design (draft, not yet read by any skill):
 
 ## Enforcement Rules
 
-- Traceability requirements (**Outcome → Use Case → Platform → Capability → Context → ABB → SBB → Service**) must be applied to every new artefact.
+- Traceability requirements (**Enterprise → Band → Platform**, and **Outcome → Use Case → Platform → Capability → Context → ABB → SBB → Service**) must be applied to every new artefact.
 - A building block is one C4 container (`standard-building-block-calibration.md`): no ABB or SBB is created for a component or for code, and none stands for a whole system, which is a Capability.
 - Colour references must use identifiers (e.g., `1.1`) from the visual design standard.
 - Cross-references must use folder-relative paths and must not append `/index.md`.

@@ -44,7 +44,7 @@ Each level takes its definition from the practice that owns it, and the handover
 | The standards | [`standards/`](standards/standards-index.md) | How each kind of artefact is written: document structure, diagrams, front matter, traceability, the definition ladder |
 | The schemas | `standards/schemas/` | JSON Schemas for every kind's front matter |
 | The ontology | `standards/ontology/`, [`ontology/`](ontology/README.md) | The optional queryable model, and the architecture layer of the ontology, which extends Delivery Planning's delivery ontology and reaches AI-Assisted Work's only through it |
-| The skills | [`skills/`](docs/skills/README.md) | Nine Agent Skills, each carrying its copy of the standards it reads |
+| The skills | [`skills/`](docs/skills/README.md) | Two Agent Skills, each carrying its copy of the standards it reads |
 | The foundation | [`foundation/`](foundation/README.md) | A starter model, seeded into a workspace by a script, optional |
 
 ## Skills
