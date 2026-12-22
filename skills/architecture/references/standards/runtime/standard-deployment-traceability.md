@@ -32,6 +32,8 @@ Read from what runs back up to the catalogue.
 
 Infrastructure as code (Terraform, OpenTofu, Pulumi, Bicep, a script) is a reference on this chain, not an artefact: the service's `deployed_by` names the root and module that create its resources, and the deployment record names the run.
 
+The [playbook for tracing a running resource](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/playbook-trace-a-running-resource.md) walks this chain from a cloud console, and specifies a crawl that does it for a whole account.
+
 ## 2. Build artefacts
 
 A build artefact (`BA-NNN`, kind `build-artefact`) is what a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The catalogue records the line of builds, one record per thing that is built and published, never one per build. One build is named by its digest, and the deployment record names the digest it ran.
