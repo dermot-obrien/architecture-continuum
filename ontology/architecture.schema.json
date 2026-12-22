@@ -317,7 +317,7 @@
       }
     },
     "Role": {
-      "description": "A role in a product's operating model (standards/platforms/standard-product-operating-model.md): a set of accountabilities in one of ten areas, with the decisions it takes and the artefacts it owns. Roles, not teams, describe a product's organisation; a role is assigned to a team by a RoleAssignment.",
+      "description": "A role in a product's operating model (standards/platforms/standard-product-operating-model.md): a set of accountabilities in one of ten areas, with the decisions it takes and the artefacts it owns. Roles, not teams, describe a product's organisation; a role is assigned to a team by a RoleAssignment, and serves capabilities, as an ABB realises them, so a capability can be read to its roles as it is read to its technology.",
       "type": "object",
       "required": [
         "id",
@@ -328,8 +328,9 @@
       ],
       "properties": {
         "id": {
+          "description": "RL-NNN, unique in the workspace.",
           "type": "string",
-          "minLength": 1
+          "pattern": "^RL-[0-9]+$"
         },
         "name": {
           "type": "string",
@@ -383,6 +384,30 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/ArtefactId"
+          }
+        },
+        "capabilities": {
+          "description": "The capabilities the role serves, each with its responsibility: accountable (answers for the capability working as the product needs), realises (builds the technology that realises it), operates (runs what realises it) or provides (provides it to the product from outside the product's boundary). The capability's served_by_roles is the other direction.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "capability",
+              "responsibility"
+            ],
+            "properties": {
+              "capability": {
+                "$ref": "#/$defs/CapabilityId"
+              },
+              "responsibility": {
+                "enum": [
+                  "accountable",
+                  "realises",
+                  "operates",
+                  "provides"
+                ]
+              }
+            }
           }
         },
         "reliance": {

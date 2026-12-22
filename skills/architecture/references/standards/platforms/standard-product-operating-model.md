@@ -15,11 +15,12 @@ triggers:
   - "Assigning a product's roles to teams"
   - "Checking that a product can operate as an independent and coherent unit"
   - "Recording how a product relies on platforms and enterprise functions outside it"
+  - "Mapping a product's roles to the capabilities they serve, and capabilities back to roles"
 ---
 
 # Product Operating Model Standard
 
-This standard describes the people side of a product: every role the product needs, from strategy to account management, which team holds each one, and how the product relies on what sits outside it. Its aim is that each product operates as an independent and coherent unit. Independent means it can be funded, staffed, priced, changed, run, measured and switched off on its own. Coherent means everything it needs to deliver its outcomes is either inside its boundary or reached through a contract, and one accountable lead answers for all of it.
+This standard describes the people side of a product: every role the product needs, from strategy to account management, which team holds each one, which capabilities each role serves, and how the product relies on what sits outside it. It joins four things the continuum already has or now gains: the product, the team, the capability, and the role between them. Its aim is that each product operates as an independent and coherent unit. Independent means it can be funded, staffed, priced, changed, run, measured and switched off on its own. Coherent means everything it needs to deliver its outcomes is either inside its boundary or reached through a contract, and one accountable lead answers for all of it.
 
 The [Platform Standard](./platform-standard.md) makes the platform the unit of ownership and says a platform offers products (`PRD-NNN`), each with its own team. This standard is how that product's own organisation is written down. Teams are Delivery Planning's (see the [structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)); this standard adds roles and the assignment of roles to teams.
 
@@ -29,10 +30,11 @@ The [Platform Standard](./platform-standard.md) makes the platform the unit of o
 | :--- | :--- |
 | Product | A consumable offering of a platform (`PRD-NNN`), with its own users, plans, backlog and outcomes |
 | Product boundary | What the product owns: its deployable units and their stores, its runtime boundary (a cloud account, subscription, project or cell), its cost and revenue labels, its public contract and documentation, its customers' data, its legal terms and its backlog |
-| Role | A set of accountabilities in one area, with the decisions it may take and the things it owns. A role is defined once per product |
+| Role | A set of accountabilities in one area, with the decisions it may take, the things it owns and the capabilities it serves. A role is defined once per product and identified `RL-NNN`, unique in the workspace |
 | Role assignment | A role given to a team for a period. Exactly one team is accountable for a role at a time; others, and agents, may be responsible for work in it |
 | Area | One of the ten areas in section 3. Every product covers all ten |
 | Reliance class | How the product relies on something outside its boundary (section 5) |
+| Responsibility | How a role serves a capability: `accountable`, `realises`, `operates` or `provides` (section 7) |
 
 ## 2. Roles, not teams
 
@@ -42,12 +44,15 @@ Each role records:
 
 | Field | Meaning |
 | :--- | :--- |
+| `id` | `RL-NNN` |
 | `name` | The role's name, unique within the product |
 | `area` | One of the ten areas |
 | `kind` | `product`, `platform`, `specialist`, `enabling` or `enterprise` (section 4) |
 | `accountable_for` | The outcomes the role answers for, in one or two lines |
 | `decides` | The decisions it may take alone |
 | `owns` | The artefacts and resources it owns, by identifier (`SV-NNN`, `SBB-NNN`, `DN-NNN` and so on) |
+| `capabilities` | The capabilities it serves, each with its responsibility (section 7) |
+| `works_with` | The other roles it works with, and what passes between them |
 | `reliance` | For a role outside the product, its reliance class |
 | `finops_persona` | The FinOps Foundation persona it plays, if any (section 6) |
 
@@ -110,7 +115,22 @@ A product is coherent when nothing on its running path is `governed`, every `sha
 
 The FinOps Foundation's personas are groups of stakeholders, not job titles, and in a small organisation one person plays several. Here they are played by roles: the product lead plays the product persona and owns the budget; the product's engineering roles play engineering; the FinOps practitioner is usually an enabling role; finance, procurement and leadership are enterprise roles. The product is a FinOps scope in the 2026 framework's sense, read through its runtime boundary and the tags of the [Deployment Traceability Standard](../runtime/standard-deployment-traceability.md).
 
-## 7. The independence and coherence check
+## 7. Roles and capabilities
+
+A capability has a technology side and a people side. Its technology is realised by an ABB: the ABB's `realises_capabilities` is the stored direction, and the capability's `realised_by_abbs` reads it back. Its people side is served by roles in the same way: the role's `capabilities` is the stored direction, and the capability's `served_by_roles` reads it back. So a capability can be read down to its technology through its ABBs, and across to the people who answer for it through its roles, and each role can be read to the capabilities it serves.
+
+| Responsibility | The role |
+| :--- | :--- |
+| `accountable` | Answers for the capability working as the product needs it. Every capability a product relies on has one accountable role in that product |
+| `realises` | Builds the technology that realises it, the SBBs of its ABB |
+| `operates` | Runs what realises it, or runs the process the capability needs, such as billing or onboarding |
+| `provides` | Provides the capability to the product from outside its boundary, as a platform or specialist role |
+
+A capability can be served by roles in several products, and by one platform role that provides it to all of them. The capability's `team` stays the team that owns its people, process and policy for the enterprise, usually the providing platform's team; the roles show how each product takes it up. Where a product realises a capability inside its own boundary, rather than consuming it from the providing platform, its own roles carry `realises` and `operates`, and that choice is a note in the product's reliances.
+
+The two directions agree: a role that names a capability is named back in the capability's `served_by_roles`, and the reverse.
+
+## 8. The independence and coherence check
 
 The [Platform Standard](./platform-standard.md) asks that a platform be run as a product. This check asks the same of a product's organisation. A product passes when:
 
@@ -125,9 +145,17 @@ The [Platform Standard](./platform-standard.md) asks that a platform be run as a
 
 A product description records the check's result, check by check. A failed check is an improvement for the product's backlog.
 
-## 8. Writing a product's operating model
+## 9. Writing a product's operating model
 
-A product's operating model is a page beside the product's own page. It holds, in order:
+Each product has a folder of its own, holding its product page. Its operating model is three pages in that folder, or in a folder inside it for one of the product's services:
+
+| Page | Holds |
+| :--- | :--- |
+| Organisation view | Everything below |
+| Roles and responsibilities | Each role's responsibilities, the decisions it takes alone, and the roles it works with, with what passes between them; and the mode in which the product's roles work with each role outside it |
+| Roles and capabilities | The roles' capabilities with their responsibility, in both directions: role to capabilities, and capability to roles |
+
+The organisation view holds, in order:
 
 1. The product boundary, by identifier.
 2. A diagram: the product's roles by area inside its boundary, the roles it relies on outside it with their reliance class, and the enterprise roles that govern it.
@@ -138,9 +166,9 @@ A product's operating model is a page beside the product's own page. It holds, i
 7. The independence and coherence check's result.
 8. The decisions left to the product's owner.
 
-The ontology carries roles and assignments as `Role` and `RoleAssignment` (`ontology/architecture.schema.json`), for a workspace that keeps them as data as well as on the page.
+The capability pages name their roles in `served_by_roles` and in a section beside the one that names their ABBs. The ontology carries roles and assignments as `Role` and `RoleAssignment` (`ontology/architecture.schema.json`), for a workspace that keeps them as data as well as on the page.
 
-## 9. Sources
+## 10. Sources
 
 Checked on 23 December 2026.
 
