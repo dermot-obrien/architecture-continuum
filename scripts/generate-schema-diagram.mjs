@@ -105,8 +105,10 @@ const BOXES = {
   domain: { concept: true, title: 'Domain and subdomain', series: 'not a kind', text: 'recorded as subdomain_kind on the context', x: 120, y: 332, w: 290, h: 52, continuum: '23' },
   feature: { kind: 'feature', title: 'Feature', series: 'FE-NNN', text: 'what; a register row or a page', x: 70, y: 480, w: 340, h: 52, continuum: '46' },
   product: { kind: 'product', title: 'Product', series: 'PRD-NNN', text: 'team, product_state, requires_flows', x: 70, y: 592, w: 340, h: 52, continuum: '24' },
-  module: { concept: true, title: 'Module', series: 'not a kind', text: 'module_path, packages', x: 70, y: 664, w: 150, h: 52, continuum: '25' },
-  'build-artefact': { kind: 'build-artefact', title: 'Build artefact', series: 'BA-NNN', text: 'named by digest', self: 'includes', selfBelow: true, x: 230, y: 664, w: 180, h: 52 },
+  'build-artefact': { kind: 'build-artefact', title: 'Build artefact', series: 'BA-NNN', text: 'by digest', self: 'includes', selfBelow: true, x: 70, y: 664, w: 190, h: 52 },
+  module: { concept: true, title: 'Code module', series: '', text: 'a package of code', x: 270, y: 664, w: 140, h: 52, continuum: '25' },
+  iac: { concept: true, title: 'IaC root, e.g. Terraform', series: 'not a kind', text: 'deployed_by: tool, root and its module', x: 480, y: 760, w: 290, h: 52 },
+  'deployment-record': { concept: true, title: 'Deployment record', series: 'evidence', text: 'per apply: node, IaC run, digests', x: 790, y: 760, w: 210, h: 52 },
   consideration: { kind: 'consideration', title: 'Consideration', series: 'CN-NNN', text: 'question, options, criteria', x: 950, y: 80, w: 165, h: 52, continuum: '32' },
   'decision-record': { kind: 'decision-record', title: 'Decision record', series: 'DR-NNN', text: 'y_statement, change_type', x: 1190, y: 80, w: 180, h: 52, continuum: '32' },
   'technical-debt': { kind: 'technical-debt', title: 'Technical debt', series: 'TD-NNN', text: 'debt_status, quadrant, interest', x: 1190, y: 158, w: 180, h: 48 },
@@ -144,8 +146,12 @@ const LINES = [
   { from: 'product', to: 'platform', label: 'offered by', fields: ['product.platform'], route: [[70, 632], [16, 632], [16, 136], [456, 136], [456, 155], [480, 155]], at: [240, 136] },
   { from: 'product', to: 'capability', label: 'requires', fields: ['product.requires'], route: [[70, 608], [56, 608], [56, 286], [454, 286], [454, 270], [480, 270]], at: [300, 286] },
   { from: 'domain', to: 'bounded-context', label: 'maps to', concept: true, note: '`subdomain_kind` on the bounded context', fields: [], route: [[410, 360], [480, 360]], at: [445, 360], continuum: ['23->9'] },
-  { from: 'service', to: 'module', label: 'contains', concept: true, note: '`module_path` and `packages` on the service', fields: [], route: [[480, 640], [458, 640], [458, 730], [145, 730], [145, 716]], at: [300, 730], continuum: ['12->25'] },
-  { from: 'service', to: 'build-artefact', label: 'ships', fields: ['service.artefacts', 'build-artefact.ships'], route: [[480, 632], [444, 632], [444, 690], [410, 690]], at: [444, 662], rotate: true },
+  { from: 'service', to: 'module', label: 'contains', concept: true, note: '`module_path` and `packages` on the service', fields: [], route: [[480, 640], [458, 640], [458, 690], [410, 690]], at: [434, 690], continuum: ['12->25'] },
+  { from: 'service', to: 'build-artefact', label: 'ships', fields: ['service.artefacts', 'build-artefact.ships'], route: [[480, 632], [444, 632], [444, 654], [165, 654], [165, 664]], at: [300, 654] },
+  { from: 'service', to: 'iac', label: 'deployed by', concept: true, note: '`deployed_by` on the service, a reference to the root and module, not a kind', fields: [], route: [[520, 644], [520, 660], [468, 660], [468, 786], [480, 786]], at: [468, 740], rotate: true },
+  { from: 'iac', to: 'deployment-node', label: 'creates resources on', concept: true, note: 'the resources it creates carry the node, service, SBB and artefact as tags (Deployment Traceability Standard)', fields: [], route: [[625, 760], [625, 726]], at: [625, 743] },
+  { from: 'deployment-record', to: 'deployment-node', label: 'names', concept: true, note: 'the record of one apply names the node, the IaC run and each build\'s digest; it is release evidence, not front matter', fields: [], route: [[840, 760], [840, 726]], at: [840, 743] },
+  { from: 'deployment-record', to: 'build-artefact', label: 'names the digest of a build of', concept: true, note: 'one build of the artefact, by digest', fields: [], route: [[895, 812], [895, 828], [165, 828], [165, 716]], at: [520, 828] },
   { from: 'consideration', to: 'capability', label: 'affects', dashed: true, fields: ['consideration.affects'], route: [[950, 106], [902, 106], [902, 236], [880, 236]], at: [902, 170], rotate: true, continuum: ['32->8'] },
   { from: 'consideration', to: 'decision-record', label: 'resolved by', fields: ['consideration.resolved_by'], route: [[1115, 106], [1190, 106]], at: [1152, 106] },
   { from: 'decision-record', to: 'technical-debt', label: 'consequence, repays', fields: ['decision-record.consequences.technical_debt', 'technical-debt.consequence_of', 'decision-record.repays_debt', 'technical-debt.repaid_by'], route: [[1280, 132], [1280, 158]], at: [1280, 145] },
@@ -191,6 +197,10 @@ const SCHEMA_ONLY = {
   'decision-record->technical-debt': 'beside the continuum, in its text and relationship table; the picture keeps decisions to one box',
   'service->api': 'the continuum draws contracts between contexts; see the continuum-only difference',
   'service->build-artefact': 'beside the continuum, in its text and relationship table: what a deployment runs, which the deployment record and resource tags trace back to the service',
+  'service->iac': 'beside the continuum, in its text: infrastructure as code is a reference on the service, not a kind',
+  'iac->deployment-node': 'beside the continuum, in the Deployment Traceability Standard',
+  'deployment-record->deployment-node': 'beside the continuum, in the Deployment Traceability Standard: the record is evidence, not front matter',
+  'deployment-record->build-artefact': 'beside the continuum, in the Deployment Traceability Standard',
 };
 
 // ------------------------------------------------------------------ agreement
@@ -274,10 +284,10 @@ function label(l) {
 }
 
 const W = 1400;
-const H = 900;
+const H = 1000;
 const legend = [
   'Every box with a series is a kind of the front matter schemas in standards/schemas/v1.1.0; every line is one or more of their identifier fields, forward and inverse (hover a line for its fields).',
-  'A dashed box is on the continuum but is recorded as a field, not a kind. ↻ marks a field that relates a kind to itself. Decision records and technical debt also name affected artefacts of any kind.',
+  'A dashed box is not a kind: a field on another kind (code module, IaC root such as Terraform) or evidence kept outside front matter (deployment record). ↻ marks a field that relates a kind to itself. Decision records and technical debt also name affected artefacts of any kind.',
   'Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the API placeholder here, and technical debt is added.',
   'Generated by scripts/generate-schema-diagram.mjs from the schemas, which also checks the picture against continuum.drawio. Do not edit by hand.',
 ];
@@ -309,14 +319,14 @@ const svg = [
   '<text class="subheading" x="24" y="41">Generated from standards/schemas/v1.1.0. Same places as the continuum picture: demand space, solution space, runtime.</text>',
   '<rect class="band demand" x="8" y="48" width="1384" height="240" rx="8"/><text class="band-title" x="20" y="66">DEMAND SPACE</text>',
   '<rect class="band solution" x="8" y="304" width="1384" height="248" rx="8"/><text class="band-title" x="20" y="322">SOLUTION SPACE</text>',
-  '<rect class="band runtime" x="8" y="565" width="1384" height="173" rx="8"/><text class="band-title" x="20" y="583">RUNTIME</text>',
+  '<rect class="band runtime" x="8" y="565" width="1384" height="273" rx="8"/><text class="band-title" x="20" y="583">RUNTIME</text>',
   ...Object.entries(BOXES).filter(([, b]) => b.group).map(([id, b]) => box(id, b)),
   ...LINES.map(line),
   ...Object.entries(BOXES).filter(([, b]) => !b.group).map(([id, b]) => box(id, b)),
   ...LINES.map(label),
-  `<rect class="legend" x="8" y="750" width="1384" height="${H - 758}" rx="8"/>`,
-  '<text class="legend-title" x="20" y="772">Reading the picture</text>',
-  ...legend.map((t, i) => `<text class="legend-text" x="20" y="${794 + i * 20}">${esc(t)}</text>`),
+  `<rect class="legend" x="8" y="850" width="1384" height="${H - 858}" rx="8"/>`,
+  '<text class="legend-title" x="20" y="872">Reading the picture</text>',
+  ...legend.map((t, i) => `<text class="legend-text" x="20" y="${894 + i * 20}">${esc(t)}</text>`),
   '</svg>',
   '',
 ].join('\n');

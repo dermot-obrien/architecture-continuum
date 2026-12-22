@@ -81,8 +81,12 @@ Each line, read from subject to object as the continuum reads it, with every fie
 | Product | offered by | Platform | `product.platform` | No: stated in the continuum's text (a platform offers products) |
 | Product | requires | Capability | `product.requires` | No: stated in the continuum's text and relationship table |
 | Domain and subdomain | maps to | Bounded context | not a relationship: `subdomain_kind` on the bounded context | Yes |
-| Service | contains | Module | not a relationship: `module_path` and `packages` on the service | Yes |
+| Service | contains | Code module | not a relationship: `module_path` and `packages` on the service | Yes |
 | Service | ships | Build artefact | `service.artefacts`, `build-artefact.ships` | No: beside the continuum, in its text and relationship table: what a deployment runs, which the deployment record and resource tags trace back to the service |
+| Service | deployed by | IaC root, e.g. Terraform | not a relationship: `deployed_by` on the service, a reference to the root and module, not a kind | No: beside the continuum, in its text: infrastructure as code is a reference on the service, not a kind |
+| IaC root, e.g. Terraform | creates resources on | Deployment node | not a relationship: the resources it creates carry the node, service, SBB and artefact as tags (Deployment Traceability Standard) | No: beside the continuum, in the Deployment Traceability Standard |
+| Deployment record | names | Deployment node | not a relationship: the record of one apply names the node, the IaC run and each build's digest; it is release evidence, not front matter | No: beside the continuum, in the Deployment Traceability Standard: the record is evidence, not front matter |
+| Deployment record | names the digest of a build of | Build artefact | not a relationship: one build of the artefact, by digest | No: beside the continuum, in the Deployment Traceability Standard |
 | Consideration | affects | Capability | `consideration.affects` | Yes |
 | Consideration | resolved by | Decision record | `consideration.resolved_by` | No: one box in the continuum |
 | Decision record | consequence, repays | Technical debt | `decision-record.consequences.technical_debt`, `technical-debt.consequence_of`, `decision-record.repays_debt`, `technical-debt.repaid_by` | No: beside the continuum, in its text and relationship table; the picture keeps decisions to one box |
