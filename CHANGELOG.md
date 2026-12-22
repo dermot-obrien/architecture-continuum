@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.25.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.24.0...v0.25.0) (2026-12-22)
+
+
+### Added
+
+* **ontology:** product operating model, with roles that serve capabilities and are assigned to teams ([#164](https://github.com/dermot-obrien/architecture-continuum/issues/164)) ([bb9b5eb](https://github.com/dermot-obrien/architecture-continuum/commit/bb9b5eb758b5eed6e7c820821204105791b25738))
+* **schemas:** build artefact kind, service deployment links and the deployment traceability standard ([#163](https://github.com/dermot-obrien/architecture-continuum/issues/163)) ([b2dd912](https://github.com/dermot-obrien/architecture-continuum/commit/b2dd912bf788bfed5c67c3d68be28e5eaecab3be))
+
 ## [0.24.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.23.0...v0.24.0) (2026-12-20)
 
 
