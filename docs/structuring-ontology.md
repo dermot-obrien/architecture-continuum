@@ -58,6 +58,10 @@ A capability has four facets: people, process, policy and technology. Its `compo
 
 A team owns the people, process and policy of the capabilities it serves, and operates the deployable units that realise them: it runs them and resources running them, with people, budget and on-call cover. Delivery Planning defines the team, beside the capacity and allocation it already plans; the continuum links capabilities and deployable units to it. A team has a type, taken from Team Topologies: stream-aligned, platform, enabling or complicated-subsystem.
 
+### Role
+
+A role is a set of accountabilities in one of ten areas of a product, from strategy to account management, with the decisions it takes, the artefacts it owns and the capabilities it serves. A capability's technology is realised by an ABB and its people side is served by roles, so a capability reads down to its technology and across to its roles in the same way. A product's organisation is written as roles, and each role is assigned to a team: one team can hold many roles, and one team is accountable for a role at a time. An agent may be responsible for work in a role, governed by the accountable team, and is never accountable itself. A role outside the product carries a reliance class saying how the product depends on it. The [Product Operating Model Standard](../standards/platforms/standard-product-operating-model.md) defines the areas, the kinds and the classes, and the check that a product operates as an independent and coherent unit.
+
 ## The seam: bounded context and context map
 
 A bounded context is a boundary of meaning and ownership, in Evans's sense. It is part of one platform, holds one or more ABBs, and relates to other contexts. Those relationships are the context map, and the context map is the one source of dependencies: the dependencies between platforms, and the dependencies between teams, are both read from it.
@@ -106,7 +110,7 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 | Platform | continuum | in 1 band, with `order`; has 1..* layers; contains 1..* bounded contexts; provides 0..* capabilities | Its dependencies are read from the context map |
 | Layer | continuum | part of 1 platform, with `order`; holds 0..* ABBs | Inside a platform, a layer uses only lower layers |
 | Bounded context | continuum | part of 1 platform; holds 1..* ABBs; relates to 0..* contexts | Its relationships are the context map |
-| Capability | continuum | level area, group or capability; parent 0..1; provided by 0..1 platform; technology realised by an ABB; people, process and policy owned by 0..1 team | Its platform is read from its ABB's bounded context |
+| Capability | continuum | level area, group or capability; parent 0..1; provided by 0..1 platform; technology realised by an ABB; people, process and policy owned by 0..1 team, and served by 0..* roles | Its platform is read from its ABB's bounded context |
 | ABB | continuum | part of 1 bounded context; sits in 1 layer; realises 1..* capabilities | The technology arm of a capability, usually at L3, allowed at any level |
 | SBB | continuum | realises 1..* ABBs | Reads its layer from the ABBs it realises |
 | Deployable unit | continuum (kind `service`) | realises 1..* SBBs; part of 1 bounded context; deployed to 0..* nodes; owns 0..* stores; operated by 1 team | What is built, deployed and run |
@@ -114,6 +118,8 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 | Store | continuum | owned by 1 deployable unit; hosted on 0..1 node | Data has one owner; any other writer goes through its contract |
 | Team | Delivery Planning | type; owns people, process and policy of 0..* capabilities; operates 0..* deployable units | Linked to capabilities and units by the continuum |
 | Team dependency (derived) | continuum | from 1 team to 1 team; intended interaction mode | Read from the context map and the operates link; only the mode is stored |
+| Role | continuum | `RL-NNN`; serves 1 product; in 1 of ten areas; kind product, platform, specialist, enabling or enterprise; owns 0..* artefacts; serves 0..* capabilities, each with a responsibility; a reliance class when outside the product | How a product's organisation is written ([Product Operating Model Standard](../standards/platforms/standard-product-operating-model.md)). A capability reads its roles back in `served_by_roles`, as it reads its ABBs in `realised_by_abbs` |
+| Role assignment | continuum | 1 role to 1 team, accountable or responsible, or to 1 agent, responsible only; from a date | Exactly one team is accountable for a role at a time |
 | Capability increment | Delivery Planning | moves 1 lane in 1 period; lists elements and criteria, read as outcome measures; carried by 0..* initiatives and by epics | The continuum types the lane as a capability |
 | Initiative | AAW | groups 0..* work items | |
 | Work item, as an epic | AAW, profiled by Delivery Planning | part of 0..1 initiative; lane, flows, stages; platform; bounded contexts | The continuum types the platform and context links |

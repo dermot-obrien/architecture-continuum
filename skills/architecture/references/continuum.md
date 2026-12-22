@@ -186,6 +186,8 @@ The golden thread the bundle has always drawn, Outcome to Service, extended with
 | Product | runs | Service | Product `runs`; service `run_by` |
 | Capability | is realised by | Bounded context | Context `realises_capabilities` |
 | Capability | is realised by | Architecture building block | Stored as ABB `realises_capabilities`. Capability `realised_by_abbs` is the derived reading |
+| Capability | is served by | Role | Stored as the role's `capabilities`, each with its responsibility. Capability `served_by_roles` is the derived reading ([Product Operating Model Standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/platforms/standard-product-operating-model.md)) |
+| Role | is assigned to | Team | Role assignment: one accountable team at a time; agents responsible only |
 | Capability | is realised by | Architecture pattern, reference architecture | `realises` on either, read by `/architecture stage` |
 | Bounded context | contains | Architecture building block | Stored as ABB `part_of`. Context `contains` is the derived reading |
 | Bounded context | relates to | Bounded context | Context `relationships`, with the context map pattern |

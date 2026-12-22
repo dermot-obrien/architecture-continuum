@@ -23,6 +23,7 @@ This directory contains the canonical standards for all architectural layers in 
 ## Key Standards
 
 - **[Platform Standard](./platforms/platform-standard.md)**: The unit of ownership, which sits in one band, has its own layers and contains one or more bounded contexts.
+- **[Product Operating Model Standard](./platforms/standard-product-operating-model.md)**: A product's roles in ten areas, assigned to teams, with one accountable lead, so that the product operates as an independent and coherent unit.
 - **[Traceability & Hierarchy Standard](./standard-traceability.md)**: The "Golden Thread" linking all levels, from the enterprise and its bands down.
 - **[Building Block Calibration Standard](./building-blocks/standard-building-block-calibration.md)**: The grain of an ABB and an SBB, calibrated against the C4 model. A building block is one container: never a component or code, never a whole system.
 - **[Definition Ladder Standard](./capabilities/standard-definition-ladder.md)**: How far a capability has been defined, as a stage from R0 to R6 that is checked against the artefacts that exist.
