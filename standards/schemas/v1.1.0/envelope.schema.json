@@ -83,13 +83,14 @@
         "candidate",
         "enterprise",
         "band",
-        "organisation-unit"
+        "organisation-unit",
+        "build-artefact"
       ]
     },
     "anyId": {
-      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
+      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
       "type": "string",
-      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "platformId": {
       "type": "string",
@@ -210,6 +211,11 @@
     "dnId": {
       "type": "string",
       "pattern": "^DN-\\d{3}$"
+    },
+    "buildArtefactId": {
+      "type": "string",
+      "pattern": "^BA-\\d{3}$",
+      "description": "A build artefact: BA-NNN, the line of builds a service ships, such as a container image or a package. One build is named by its digest, not by an identifier of its own."
     },
     "storeId": {
       "type": "string",

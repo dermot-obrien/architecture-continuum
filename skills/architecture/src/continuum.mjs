@@ -71,6 +71,7 @@ export const SCHEME_KIND = {
   event: "event",
   "deployment-node": "deployment-node",
   store: "store",
+  "build-artefact": "build-artefact",
 };
 
 /**
@@ -90,10 +91,10 @@ export const RELATION_FIELDS = new Set([
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
   "implemented_by", "composes", "composed_by", "run_by", "stores", "owned_by", "hosted_on", "hosts",
   "hosts_stores", "read_by", "written_by", "band", "landscape", "dependencies", "primary_ra", "realises_ras",
-  "federation.authoritative",
+  "federation.authoritative", "artefacts", "ships", "includes",
 ]);
 /** Fields whose values name services, which are listed by slug rather than by identifier. */
-const SERVICE_FIELDS = new Set(["realised_by_services", "runs", "implemented_by", "hosts", "owned_by", "read_by", "written_by"]);
+const SERVICE_FIELDS = new Set(["realised_by_services", "runs", "implemented_by", "hosts", "owned_by", "read_by", "written_by", "ships"]);
 
 /**
  * Relations with an inverse. When A's field lists B and B's page exists, B's inverse field
@@ -144,6 +145,8 @@ export const INVERSES = [
   ["deployment-node", "hosts", "service", "deployed_to"],
   ["store", "hosted_on", "deployment-node", "hosts_stores"],
   ["deployment-node", "hosts_stores", "store", "hosted_on"],
+  ["service", "artefacts", "build-artefact", "ships"],
+  ["build-artefact", "ships", "service", "artefacts"],
 ];
 
 // ------------------------------------------------------------------------------ small parsers
@@ -768,6 +771,7 @@ const SCHEMES_ROWS = [
   ["service", "SV", "SV-[0-9]{3}", "Service (a deployable unit)", "runtime/services/{id}-*/index.md", "runtime/services.csv", "", "linked", "The page's id is the service's slug; SV-NNN is its numeric_id"],
   ["deployment-node", "DN", "DN-[0-9]{3}", "Deployment node", "", "runtime/nodes.csv", "", "off", "A row of runtime/nodes.csv"],
   ["store", "ST", "ST-[0-9]{3}", "Store", "", "runtime/stores.csv", "", "off", "A row of runtime/stores.csv: a database, bucket, table, index or secret owned by one context"],
+  ["build-artefact", "BA", "BA-[0-9]{3}", "Build artefact", "", "runtime/artefacts.csv", "", "off", "A row of runtime/artefacts.csv: the line of builds a service ships, such as a container image; one build is named by its digest"],
   ["consideration", "CN", "CN-[0-9]{3}", "Consideration", "decisions/{id}-*/index.md", "decisions/considerations.csv", "", "linked", "An open question with more than one credible answer"],
   ["adr", "ADR", "ADR-[0-9]{3}", "Architecture decision record", "decisions/{id}-*.md", "decisions/decisions.csv", "adr", "linked", ""],
   ["technical-debt", "TD", "TD-[0-9]{3}", "Technical debt item", "decisions/{id}-*/index.md", "decisions/technical-debt.csv", "", "linked", "A consequence of a decision, attached to it and to the decision that repays it"],
@@ -784,6 +788,7 @@ const REGISTERS = {
   "runtime/services.csv": "id,slug,name,kind,runtime_type,context,composes,realises,nodes,code,run_by,operated_by,status,path",
   "runtime/nodes.csv": "id,name,cloud,module,hosts,sizing,optional,identity,notes",
   "runtime/stores.csv": "id,name,technology,node,owned_by,written_by,read_by,layout,retention,notes",
+  "runtime/artefacts.csv": "id,name,artefact_type,built_from,build,registry,identified_by,tag_policy,ships,includes,notes",
   "decisions/decisions.csv": "id,title,status,affects,resolves,path",
   "decisions/considerations.csv": "id,title,consideration_status,resolved_by,affects,path",
   "decisions/technical-debt.csv": "id,title,debt_status,quadrant,consequence_of,repaid_by,affects,interest,principal,path",

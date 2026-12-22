@@ -28,6 +28,7 @@
       "standards/ontology/ontology-schema.json",
       "standards/platforms/platform-standard.md",
       "standards/runtime/standard-service.md",
+      "standards/runtime/standard-deployment-traceability.md",
       "standards/schemas/v1.1.0/",
       "standards/schemas/v1.1.0/agent-profile.schema.json",
       "standards/standard-frontmatter.md",

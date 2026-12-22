@@ -69,6 +69,7 @@ const KIND_SCHEMA = {
   enterprise: 'enterprise.schema.json',
   band: 'band.schema.json',
   'organisation-unit': 'organisation-unit.schema.json',
+  'build-artefact': 'build-artefact.schema.json',
   'decision-record': 'decision-record.schema.json',
   consideration: 'consideration.schema.json',
   'technical-debt': 'technical-debt.schema.json',

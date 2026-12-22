@@ -5,7 +5,7 @@ classification: internal
 version: 1.0
 status: draft
 created: 2024-10-01
-last_modified: 2026-03-07
+last_modified: 2026-12-22
 owner: "Architecture Team"
 triggers:
   - "Linking between any architectural layers"
@@ -42,6 +42,9 @@ All artefacts must be linked according to the following downward and upward trac
 | **SBB** | Service | Service *is the runtime manifestation* of the SBB. |
 | **Service** | Bounded Context | Service *is part of* exactly one Bounded Context (`part_of`). |
 | **Service** | Team | Service *is operated by* a Team (`operated_by`). |
+| **Service** | Build artefact | Service *ships* Build artefacts (`artefacts`, artefact `ships`). |
+| **Build artefact** | Build artefact | Build artefact *includes* the artefacts built into it (`includes`). |
+| **Running resource** | Service, SBB, Build artefact, Deployment node | A running resource *carries* the catalogue's identifiers as tags, and a deployment record *names* the build it runs ([Deployment Traceability Standard](runtime/standard-deployment-traceability.md)). |
 | **Consideration** | Capability / ABB / SBB / Pattern | Consideration *affects* the artefacts whose definition waits on its question. |
 | **Consideration** | Decision Record | Consideration *is resolved by* one Decision Record. |
 | **Pattern** | Capability | Pattern *realises* the Capabilities named in its `realises` front matter. |

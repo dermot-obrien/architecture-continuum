@@ -48,7 +48,7 @@ Every catalog artefact's `index.md` begins with a YAML frontmatter block carryin
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `id` | string | * | Canonical ID. Format: `<TYPE>-NNN` (zero-padded 3 digits) for every kind except `service` (kebab-case slug). MUST match the folder name. Immutable. |
-| `kind` | enum | * | One of: `outcome`, `use-case`, `enterprise`, `band`, `organisation-unit`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `consideration`, `technical-debt`, `landscape` (deprecated, §6.21), and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
+| `kind` | enum | * | One of: `outcome`, `use-case`, `enterprise`, `band`, `organisation-unit`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `build-artefact`, `consideration`, `technical-debt`, `landscape` (deprecated, §6.21), and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
 | `title` | string | * | Human-readable title. Convention: `"<ID> <Name>"` for visual artefacts. |
 | `short_name` | string | recommended | Acronym used in diagrams (e.g. `"IAM"` for ABB-001). |
 | `description` | string | recommended | One- to two-sentence summary. Used by the agent retrieval index (`llms.txt`). |
@@ -652,6 +652,8 @@ packages: ["com.patternode.identity.service"]
 key_classes: ["IdentityServiceApplication", "TokenEndpoint"]
 
 deployed_to: [DN-001, DN-002]
+artefacts: [BA-001]                  # the build artefacts it ships; the inverse of ships on the artefact
+deployed_by: { tool: terraform, repo: "platform", root: "infra/environments/prod", module: "infra/modules/identity" }   # the infrastructure as code that deploys it, a reference
 run_by: [PRD-001]                    # the products that run it; the inverse of runs on the product
 stores: [ST-001]                     # the stores it owns; the inverse of owned_by on the store
 ```
@@ -975,6 +977,29 @@ platforms: [PL-001, PL-002]          # membership only
 ```
 
 **Schema:** [`schemas/v1.1.0/organisation-unit.schema.json`](./schemas/v1.1.0/organisation-unit.schema.json).
+
+### 6.27 Build artefact (`BA-NNN`)
+
+What a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The record is the line of builds, not one build: a build is named by its digest, which a deployment record names when it runs it. Usually a row of a runtime artefacts register; it may also have a page. The [Deployment Traceability Standard](runtime/standard-deployment-traceability.md) sets the labels each build carries, the deployment record and the resource tags that carry the thread from what runs back to the solution building block.
+
+```yaml
+kind: build-artefact
+id: BA-001
+title: "BA-001 Identity service image"
+artefact_type: container-image       # required: container-image | function-package | library-package | static-bundle | binary | other
+built_from:                          # required
+  repo: "platform"
+  path: "bounded-contexts/identity/identity-service"
+  build: "bounded-contexts/identity/identity-service/Dockerfile"
+registry: "ECR identity-service"
+identified_by: digest                # digest | version
+tag_policy: immutable                # immutable | mutable | none
+labels: ["org.opencontainers.image.revision", "org.opencontainers.image.source", "acme.service", "acme.artefact"]
+ships: [identity-lifecycle-svc]      # services, by slug; the inverse of artefacts on the service
+includes: [BA-002]                   # artefacts built into this one, e.g. a pinned library package
+```
+
+**Schema:** [`schemas/v1.1.0/build-artefact.schema.json`](./schemas/v1.1.0/build-artefact.schema.json).
 
 ## 7. Backward Compatibility with v1.0.0
 

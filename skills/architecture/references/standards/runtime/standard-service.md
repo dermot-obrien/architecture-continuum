@@ -5,7 +5,7 @@ classification: internal
 version: 1.0
 status: draft
 created: 2026-03-07
-last_modified: 2026-03-07
+last_modified: 2026-12-22
 owner: "Architecture Team"
 triggers:
   - "Defining a deployable microservice"
@@ -26,12 +26,15 @@ This standard defines the rules for **Services** (the unit of execution). A Serv
 | **Runtime Type** | Container / Serverless | The execution environment. |
 | **SBB Realised** | `SBB-NNN` | The SBB this service implements. |
 | **Operated By** | Team name | The team that runs the deployable unit (`operated_by` in the front matter). |
+| **Artefacts** | `BA-NNN` | The build artefacts the service ships (`artefacts`), each naming the service in `ships`. |
+| **Deployed By** | Tool, root, module | The infrastructure as code that deploys it (`deployed_by`): a reference, not an artefact. |
 
 
 ## 2. Structural Rules
 - **Context Integrity**: A Service MUST NOT span across multiple Bounded Contexts. It lives entirely within one.
 - **Interface Adherence**: A Service MUST implement the interfaces defined in its parent ABB/SBB.
 - **Granularity**: A Service should focus on a specific, cohesive set of functionalities (Microservices pattern).
+- **Traceable when running**: A Service that runs built code names the build artefacts it ships and the infrastructure as code that deploys it, and every resource it runs on carries the catalogue's tags, as the [Deployment Traceability Standard](standard-deployment-traceability.md) sets out.
 
 
 ## 3. Communication
@@ -46,3 +49,4 @@ This standard defines the rules for **Services** (the unit of execution). A Serv
 3. [ ] **SBB Link**: Does the service metadata link to a specific SBB?
 4. [ ] **Observability**: Does the service implement the mandatory foundation observability patterns?
 5. [ ] **Operator**: Does the service name the team that runs it (`operated_by`)?
+6. [ ] **Artefacts and deployment**: Does the service name the build artefacts it ships and what deploys it, and do its resources carry the catalogue's tags?

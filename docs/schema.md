@@ -40,6 +40,7 @@ The layout (where each box sits and how each line is routed) is declared in the 
 | Use case | `UC-NNN` | [`use-case.schema.json`](../standards/schemas/v1.1.0/use-case.schema.json) |  |
 | Feature | `FE-NNN` | [`feature.schema.json`](../standards/schemas/v1.1.0/feature.schema.json) |  |
 | Product | `PRD-NNN` | [`product.schema.json`](../standards/schemas/v1.1.0/product.schema.json) |  |
+| Build artefact | `BA-NNN` | [`build-artefact.schema.json`](../standards/schemas/v1.1.0/build-artefact.schema.json) | ↻ includes |
 | Consideration | `CN-NNN` | [`consideration.schema.json`](../standards/schemas/v1.1.0/consideration.schema.json) |  |
 | Decision record | `DR-NNN` | [`decision-record.schema.json`](../standards/schemas/v1.1.0/decision-record.schema.json) |  |
 | Technical debt | `TD-NNN` | [`technical-debt.schema.json`](../standards/schemas/v1.1.0/technical-debt.schema.json) |  |
@@ -80,7 +81,8 @@ Each line, read from subject to object as the continuum reads it, with every fie
 | Product | offered by | Platform | `product.platform` | No: stated in the continuum's text (a platform offers products) |
 | Product | requires | Capability | `product.requires` | No: stated in the continuum's text and relationship table |
 | Domain and subdomain | maps to | Bounded context | not a relationship: `subdomain_kind` on the bounded context | Yes |
-| Service | contains | Module and component | not a relationship: `module_path` and `packages` on the service | Yes |
+| Service | contains | Module, component | not a relationship: `module_path` and `packages` on the service | Yes |
+| Service | ships | Build artefact | `service.artefacts`, `build-artefact.ships` | No: beside the continuum, in its text and relationship table: what a deployment runs, which the deployment record and resource tags trace back to the service |
 | Consideration | affects | Capability | `consideration.affects` | Yes |
 | Consideration | resolved by | Decision record | `consideration.resolved_by` | No: one box in the continuum |
 | Decision record | consequence, repays | Technical debt | `decision-record.consequences.technical_debt`, `technical-debt.consequence_of`, `decision-record.repays_debt`, `technical-debt.repaid_by` | No: beside the continuum, in its text and relationship table; the picture keeps decisions to one box |

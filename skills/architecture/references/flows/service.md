@@ -40,6 +40,10 @@ declared means the step that needs it is reported as not done, never quietly ski
 3. **The proposal**: "To ensure runtime integrity, I suggest we create the parent SBB and
    Context first. Should I generate this implementation slice for you?"
 4. **Details**: the kebab-case name, the runtime environment, and the team that runs it (`operated_by`).
+5. **What it ships and what deploys it**: the build artefacts it ships (`artefacts`, `BA-NNN`, each a row
+   of the artefacts register naming the service in `ships`) and the infrastructure as code root and
+   module that deploy it (`deployed_by`). Ask which tags its resources carry; the
+   [Deployment Traceability Standard](../standards/runtime/standard-deployment-traceability.md) sets them.
 
 If this service is an autonomous agent doing domain work rather than a conventional service,
 stop and use `/architecture runtime-agent` instead: it needs guardrails, capability scope and
@@ -47,7 +51,7 @@ provenance that this skill does not author.
 
 ## Phase 2: Load standards
 
-Load the service, traceability and frontmatter standards.
+Load the service, traceability and frontmatter standards, and the deployment traceability standard when the service runs built code or is deployed to a cloud.
 
 ## Phase 3: Create artefacts
 
