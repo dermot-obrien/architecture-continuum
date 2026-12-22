@@ -129,6 +129,14 @@ A module (or package; the two words are used interchangeably across Python, Java
 
 The source is Alistair Cockburn's ports and adapters, with the C4 component as the level of description. A module is not an architecture building block: the ABB is the logical boundary, the SBB is its concrete technology realisation (which maps explicitly to its implementing modules and deployable services), and the code classes implement the SBB's ports and behaviour ([Engineering Principles](engineering-principles.md)). The bundle records modules on the SBB's parts/code references and on the service (`module_path` and `packages`).
 
+### Build artefact
+
+A build artefact is what a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The catalogue records the line of builds, one record per thing that is built and published, and a single build is named by its content digest. It answers: what exactly is running, and what code was it built from.
+
+The source is ArchiMate's artifact, the deployed thing assigned to a node and realising an application component, and the OCI image specification, which names an image by the digest of its content and carries its source and revision as annotations. SLSA's provenance and the software bill of materials practice rest on the same idea: the digest is the identity of what runs, and a tag or version is only an alias for it. C4 leaves the artefact to the deployment diagram; the bundle records it because without it the thread stops at the service and nothing links a running resource to the code, or a cloud bill to the solution building block.
+
+In the bundle a build artefact is `BA-NNN`, kind `build-artefact`, with `artefact_type`, `built_from`, `registry`, `identified_by`, `tag_policy`, `labels`, the services that ship it in `ships` (the inverse of `artefacts` on the service) and the artefacts built into it in `includes`. Two things sit beside it and are not kinds. Infrastructure as code (Terraform, OpenTofu, Pulumi) is a reference: the service names the root and module that deploy it in `deployed_by`. A deployment record, written for each apply that changes what runs, names the node, the run of the root and the digest of each build it ran, and is release evidence. The [Deployment Traceability Standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/runtime/standard-deployment-traceability.md) sets the record's shape and the tags every running resource carries, so that a resource, and its cost, reaches its service and solution building block.
+
 ### Deployment node
 
 A deployment node is where a service runs: a cloud account and region, a runtime such as Cloud Run or Lambda, a virtual machine, a hosting service, a device. It carries the properties that matter to operating the service: the account, the region, the scaling model, the identity the service runs as. It answers: where does it run, and under whose account.
@@ -192,6 +200,10 @@ The golden thread the bundle has always drawn, Outcome to Service, extended with
 | Service | is part of | Bounded context | Service `part_of` |
 | Service | owns | Store | Service `stores`, store `owned_by` |
 | Service | is deployed to | Deployment node | Service `deployed_to`, node `hosts` |
+| Service | ships | Build artefact | Service `artefacts`, artefact `ships` |
+| Service | is deployed by | Infrastructure as code root and module | Service `deployed_by`, a reference, not an artefact |
+| Build artefact | includes | Build artefact | Artefact `includes` |
+| Running resource | carries, as tags | Service, node, solution building block, build artefact | The resource's tags, as the Deployment Traceability Standard sets them; a deployment record names the build it runs |
 | Store | is part of, and hosted on | Bounded context, deployment node | Store `part_of` and `hosted_on`, node `hosts_stores` |
 | Consideration | affects | Capability, ABB, SBB, architecture pattern, reference architecture | Consideration `affects` |
 | Consideration | is resolved by | Decision record | Consideration `resolved_by` |
@@ -257,6 +269,8 @@ The diagram is meant to be read as current practice, so each element is marked h
 | Store as a resource of a service, not a service | Choice, with support | This bundle, decision D1. C4 counts a database as a container; Backstage counts it as a resource, which is the side this bundle takes |
 | Module and component inside a deployable | Standard | C4 component; ArchiMate application component; the Azure Architecture Center's aggregate as the lower bound of a service |
 | Deployment node | Standard | ArchiMate 3.2 node and device; C4 deployment node; the Well-Architected frameworks' account, region and runtime guidance |
+| Build artefact named by digest | Standard | ArchiMate 3.2 artifact; the OCI image specification's digest and annotations; SLSA provenance |
+| Resource tags that carry catalogue identifiers to cost | Practice, the identifiers a choice | The AWS, Azure and Google Cloud tagging and cost allocation guidance; the FinOps Foundation's allocation capability. Tagging by cost centre or application is practice; tagging by solution building block is this bundle's |
 | Contracts between contexts | Practice | Evans's published language and open host service; consumer-driven contracts; Backstage's API kind |
 | Quality attributes judged at product, architecture pattern and reference architecture | Standard | The AWS, Azure and Google Cloud Well-Architected pillars; ISO/IEC 25010 |
 
@@ -334,6 +348,7 @@ Each disagreement below is real, and each has a resolution this page adopts. The
 | D3 | Service identifiers | Kebab-case slug only; slug with `numeric_id: SV-NNN`; `SV-NNN` as the primary id | Slug with `numeric_id`, so a repository whose prose links identifiers can link `SV-NNN` while code keeps the slug |
 | D4 | Where blocks attach | L3 only; the lowest defined level; L3 one-to-one with an ABB, listed on the group | An L3 capability's technology realised by exactly one ABB, listed on the capability group. Decided: the levels are capability area, capability group and capability |
 | D5 | Pattern types in the bundle's own guidance | Define architecture pattern and reference architecture as named types; leave every document untyped | Define the two types as required on the continuum, with the abstraction each expects, and let a repository that is not yet on it leave documents untyped |
+| D6 | What a running resource is traced by | The service alone, read from an account or a project tag; a build artefact named by digest, a deployment record per apply and catalogue identifiers as resource tags | The artefact, the record and the tags. The service alone cannot say which build runs, and a cost report cannot reach a solution building block through it. The tags carry identifiers only, never digests or versions, so cost history does not fragment |
 
 ## What changes in the bundle
 

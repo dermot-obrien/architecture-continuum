@@ -31,6 +31,7 @@ Do not proceed on an assumed contract.
 | Standard | File name to search for | Copy in `references/standards/` | When |
 |----------|-------------------------|-------------------------------|------|
 | Service | `standard-service.md` | `runtime/standard-service.md` | Always |
+| Deployment traceability | `standard-deployment-traceability.md` | `runtime/standard-deployment-traceability.md` | When the service runs built code or is deployed to a cloud |
 | Traceability | `standard-traceability.md` | `standard-traceability.md` | Always |
 | Frontmatter | `standard-frontmatter.md` | `standard-frontmatter.md` | Always, v1.1.0 or later |
 

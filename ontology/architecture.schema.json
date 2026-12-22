@@ -30,7 +30,8 @@
         "store",
         "enterprise",
         "band",
-        "organisation-unit"
+        "organisation-unit",
+        "build-artefact"
       ]
     },
     "ArtefactId": {

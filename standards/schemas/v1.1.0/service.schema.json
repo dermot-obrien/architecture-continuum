@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "service.schema.json",
   "title": "Service Artefact (v1.1.0)",
-  "description": "A runtime unit of execution, the deployable: realises SBBs, lives in one bounded context, is run by a product, owns its stores and is deployed to nodes. The 'last mile' before code. operated_by is optional so existing records stay valid, but each unit should name the team that operates it.",
+  "description": "A runtime unit of execution, the deployable: realises SBBs, lives in one bounded context, is run by a product, owns its stores, ships build artefacts and is deployed to nodes by the infrastructure as code it names. The 'last mile' before code. operated_by is optional so existing records stay valid, but each unit should name the team that operates it.",
   "type": "object",
 
   "allOf": [
@@ -38,6 +38,18 @@
         "entry_points":{ "type": "array", "items": { "type": "string" }, "uniqueItems": true },
 
         "deployed_to": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/dnId" }, "uniqueItems": true },
+        "artefacts":   { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/buildArtefactId" }, "uniqueItems": true, "description": "The build artefacts the service ships: what a deployment of it runs. The inverse of ships on the build artefact." },
+        "deployed_by": {
+          "type": "object",
+          "description": "The infrastructure as code that deploys the service: a reference, not an artefact of its own. A deployment record names the run of it.",
+          "properties": {
+            "tool":   { "type": "string", "minLength": 1, "description": "The tool, e.g. terraform, opentofu, pulumi, bicep, cdk, a script." },
+            "repo":   { "type": "string", "minLength": 1 },
+            "root":   { "type": "string", "minLength": 1, "description": "Repo-relative path to the root, stack or template that is applied." },
+            "module": { "type": "string", "minLength": 1, "description": "Repo-relative path to the module inside the root that creates the service's resources, where there is one." }
+          },
+          "required": ["tool", "root"]
+        },
 
         "run_by": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/productId" }, "uniqueItems": true, "description": "The products that run the service. The inverse of runs on the product." },
         "stores": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/storeId" }, "uniqueItems": true, "description": "The stores the service owns: resources of the service, each owned by one bounded context. The inverse of owned_by on the store." },

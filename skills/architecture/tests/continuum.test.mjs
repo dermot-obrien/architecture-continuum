@@ -190,6 +190,20 @@ test("the continuum's newer relations are checked from both sides", () => {
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
 
+test("a service names the build artefacts it ships, and each must be a register row", () => {
+  const { ws, root } = workspace();
+  try {
+    const service = path.join(root, "runtime/services/SV-001-api/index.md");
+    writeFileSync(service, readFileSync(service, "utf8").replace("run_by: [PRD-001]\n", "run_by: [PRD-001]\nartefacts: [BA-001]\ndeployed_by: { tool: terraform, root: infra/envs/prod, module: infra/modules/api }\n"));
+    writeFileSync(path.join(root, "runtime/artefacts.csv"), readFileSync(path.join(root, "runtime/artefacts.csv"), "utf8") + "BA-001,API image,container-image,services/api,services/api/Dockerfile,ECR api,digest,immutable,api,,\n");
+    let r = run(ws);
+    assert.equal(r.summary.errors, 0, codes(r).join());
+    writeFileSync(service, readFileSync(service, "utf8").replace("artefacts: [BA-001]", "artefacts: [BA-001, BA-002]"));
+    r = run(ws);
+    assert.ok(r.findings.some((f) => f.code === "REL-001" && /BA-002/.test(f.message)), r.findings.map((f) => f.message).join("; "));
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
 test("technical debt is a consequence of a decision, recorded on both", () => {
   const { ws, root } = workspace();
   try {

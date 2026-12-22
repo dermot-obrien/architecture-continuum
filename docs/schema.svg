@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" font-family="Helvetica, Arial, sans-serif">
 <title>The front matter schemas on the continuum</title>
 <style>
   svg { --bg: #FFFFFF; --ink: #1B2A4A; --muted: #5A6A86; --series: #2F55D4; --line: #3A4A6B; --demand: #EEF2FA; --solution: #EEF6F2; --runtime: #FDF3E7; --group: #F6F7FA; --legend: #D6DAE3; }
@@ -19,12 +19,12 @@
   rect.legend { fill: var(--bg); stroke: var(--legend); } .legend-title { fill: var(--ink); font-size: 14px; font-weight: bold; } .legend-text { fill: var(--muted); font-size: 12px; }
 </style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="bg" width="1400" height="900"/>
+<rect class="bg" width="1400" height="1000"/>
 <text class="heading" x="24" y="24">The front matter schemas on the continuum</text>
 <text class="subheading" x="24" y="41">Generated from standards/schemas/v1.1.0. Same places as the continuum picture: demand space, solution space, runtime.</text>
 <rect class="band demand" x="8" y="48" width="1384" height="240" rx="8"/><text class="band-title" x="20" y="66">DEMAND SPACE</text>
 <rect class="band solution" x="8" y="304" width="1384" height="248" rx="8"/><text class="band-title" x="20" y="322">SOLUTION SPACE</text>
-<rect class="band runtime" x="8" y="565" width="1384" height="173" rx="8"/><text class="band-title" x="20" y="583">RUNTIME</text>
+<rect class="band runtime" x="8" y="565" width="1384" height="273" rx="8"/><text class="band-title" x="20" y="583">RUNTIME</text>
 <g id="box-patterns"><rect class="group" x="950" y="336" width="420" height="210" rx="6"/><text class="title" x="960" y="356">Pattern document<tspan class="series" dx="6">kind pattern</tspan></text><text class="note" x="960" y="373">pattern_type, pattern_scope; abstraction is derived</text></g>
 <g id="line-band-platform"><title>platform.band</title><polyline class="rel" points="680,116 680,149" marker-end="url(#arrow)"/></g>
 <g id="line-platform-capability"><title>platform.provides_capabilities, capability.provided_by_platform</title><polyline class="rel" points="680,201 680,224" marker-end="url(#arrow)"/></g>
@@ -48,7 +48,12 @@
 <g id="line-product-platform"><title>product.platform</title><polyline class="rel" points="70,632 16,632 16,136 456,136 456,155 480,155" marker-end="url(#arrow)"/></g>
 <g id="line-product-capability"><title>product.requires</title><polyline class="rel" points="70,608 56,608 56,286 454,286 454,270 480,270" marker-end="url(#arrow)"/></g>
 <g id="line-domain-bounded-context"><title>not a field: maps to</title><polyline class="rel concept" points="410,360 480,360" marker-end="url(#arrow)"/></g>
-<g id="line-service-module"><title>not a field: contains</title><polyline class="rel concept" points="480,636 450,636 450,690 410,690" marker-end="url(#arrow)"/></g>
+<g id="line-service-module"><title>not a field: contains</title><polyline class="rel concept" points="480,640 458,640 458,690 410,690" marker-end="url(#arrow)"/></g>
+<g id="line-service-build-artefact"><title>service.artefacts, build-artefact.ships</title><polyline class="rel" points="480,632 444,632 444,654 165,654 165,664" marker-end="url(#arrow)"/></g>
+<g id="line-service-iac"><title>not a field: deployed by</title><polyline class="rel concept" points="520,644 520,660 468,660 468,786 480,786" marker-end="url(#arrow)"/></g>
+<g id="line-iac-deployment-node"><title>not a field: creates resources on</title><polyline class="rel concept" points="625,760 625,726" marker-end="url(#arrow)"/></g>
+<g id="line-deployment-record-deployment-node"><title>not a field: names</title><polyline class="rel concept" points="840,760 840,726" marker-end="url(#arrow)"/></g>
+<g id="line-deployment-record-build-artefact"><title>not a field: names the digest of a build of</title><polyline class="rel concept" points="895,812 895,828 165,828 165,716" marker-end="url(#arrow)"/></g>
 <g id="line-consideration-capability"><title>consideration.affects</title><polyline class="rel dashed" points="950,106 902,106 902,236 880,236" marker-end="url(#arrow)"/></g>
 <g id="line-consideration-decision-record"><title>consideration.resolved_by</title><polyline class="rel" points="1115,106 1190,106" marker-end="url(#arrow)"/></g>
 <g id="line-decision-record-technical-debt"><title>decision-record.consequences.technical_debt, technical-debt.consequence_of, decision-record.repays_debt, technical-debt.repaid_by</title><polyline class="rel" points="1280,132 1280,158" marker-end="url(#arrow)"/></g>
@@ -73,7 +78,10 @@
 <g id="box-domain"><rect class="concept" x="120" y="332" width="290" height="52" rx="6"/><text class="title" x="130" y="352">Domain and subdomain<tspan class="series" dx="6">not a kind</tspan></text><text class="note" x="130" y="369">recorded as subdomain_kind on the context</text></g>
 <g id="box-feature"><rect class="side" x="70" y="480" width="340" height="52" rx="6"/><text class="title" x="80" y="500">Feature<tspan class="series" dx="6">FE-NNN</tspan></text><text class="note" x="80" y="517">what; a register row or a page</text></g>
 <g id="box-product"><rect class="side" x="70" y="592" width="340" height="52" rx="6"/><text class="title" x="80" y="612">Product<tspan class="series" dx="6">PRD-NNN</tspan></text><text class="note" x="80" y="629">team, product_state, requires_flows</text></g>
-<g id="box-module"><rect class="concept" x="70" y="664" width="340" height="52" rx="6"/><text class="title" x="80" y="684">Module and component<tspan class="series" dx="6">not a kind</tspan></text><text class="note" x="80" y="701">recorded as module_path and packages</text></g>
+<g id="box-build-artefact"><rect class="side" x="70" y="664" width="190" height="52" rx="6"/><text class="title" x="80" y="684">Build artefact<tspan class="series" dx="6">BA-NNN</tspan></text><text class="note" x="80" y="701">by digest</text><text class="self" x="252" y="701" text-anchor="end">↻ includes</text></g>
+<g id="box-module"><rect class="concept" x="270" y="664" width="140" height="52" rx="6"/><text class="title" x="280" y="684">Code module<tspan class="series" dx="6"></tspan></text><text class="note" x="280" y="701">a package of code</text></g>
+<g id="box-iac"><rect class="concept" x="480" y="760" width="290" height="52" rx="6"/><text class="title" x="490" y="780">IaC root, e.g. Terraform<tspan class="series" dx="6">not a kind</tspan></text><text class="note" x="490" y="797">deployed_by: tool, root and its module</text></g>
+<g id="box-deployment-record"><rect class="concept" x="790" y="760" width="210" height="52" rx="6"/><text class="title" x="800" y="780">Deployment record<tspan class="series" dx="6">evidence</tspan></text><text class="note" x="800" y="797">per apply: node, IaC run, digests</text></g>
 <g id="box-consideration"><rect class="side" x="950" y="80" width="165" height="52" rx="6"/><text class="title" x="960" y="100">Consideration<tspan class="series" dx="6">CN-NNN</tspan></text><text class="note" x="960" y="117">question, options, criteria</text></g>
 <g id="box-decision-record"><rect class="side" x="1190" y="80" width="180" height="52" rx="6"/><text class="title" x="1200" y="100">Decision record<tspan class="series" dx="6">DR-NNN</tspan></text><text class="note" x="1200" y="117">y_statement, change_type</text></g>
 <g id="box-technical-debt"><rect class="side" x="1190" y="158" width="180" height="48" rx="6"/><text class="title" x="1200" y="178">Technical debt<tspan class="series" dx="6">TD-NNN</tspan></text><text class="note" x="1200" y="195">debt_status, quadrant, interest</text></g>
@@ -103,7 +111,12 @@
 <g id="label-product-platform"><title>product.platform</title><rect class="label-bg" x="205.2" y="129" width="69.6" height="14" rx="3"/><text class="label" x="240" y="140" text-anchor="middle">offered by</text></g>
 <g id="label-product-capability"><title>product.requires</title><rect class="label-bg" x="271.4" y="279" width="57.3" height="14" rx="3"/><text class="label" x="300" y="290" text-anchor="middle">requires</text></g>
 <g id="label-domain-bounded-context"><title>not a field: maps to</title><rect class="label-bg" x="419.4" y="353" width="51.1" height="14" rx="3"/><text class="label" x="445" y="364" text-anchor="middle">maps to</text></g>
-<g id="label-service-module"><title>not a field: contains</title><rect class="label-bg" x="416.4" y="656" width="57.3" height="14" rx="3"/><text class="label" x="445" y="667" text-anchor="middle">contains</text></g>
+<g id="label-service-module"><title>not a field: contains</title><rect class="label-bg" x="405.4" y="683" width="57.3" height="14" rx="3"/><text class="label" x="434" y="694" text-anchor="middle">contains</text></g>
+<g id="label-service-build-artefact"><title>service.artefacts, build-artefact.ships</title><rect class="label-bg" x="280.6" y="647" width="38.8" height="14" rx="3"/><text class="label" x="300" y="658" text-anchor="middle">ships</text></g>
+<g id="label-service-iac" transform="rotate(-90 468 740)"><title>not a field: deployed by</title><rect class="label-bg" x="430.1" y="733" width="75.8" height="14" rx="3"/><text class="label" x="468" y="744" text-anchor="middle">deployed by</text></g>
+<g id="label-iac-deployment-node"><title>not a field: creates resources on</title><rect class="label-bg" x="559.4" y="736" width="131.2" height="14" rx="3"/><text class="label" x="625" y="747" text-anchor="middle">creates resources on</text></g>
+<g id="label-deployment-record-deployment-node"><title>not a field: names</title><rect class="label-bg" x="820.6" y="736" width="38.8" height="14" rx="3"/><text class="label" x="840" y="747" text-anchor="middle">names</text></g>
+<g id="label-deployment-record-build-artefact"><title>not a field: names the digest of a build of</title><rect class="label-bg" x="423.6" y="821" width="192.8" height="14" rx="3"/><text class="label" x="520" y="832" text-anchor="middle">names the digest of a build of</text></g>
 <g id="label-consideration-capability" transform="rotate(-90 902 170)"><title>consideration.affects</title><rect class="label-bg" x="876.4" y="163" width="51.1" height="14" rx="3"/><text class="label" x="902" y="174" text-anchor="middle">affects</text></g>
 <g id="label-consideration-decision-record"><title>consideration.resolved_by</title><rect class="label-bg" x="1114.1" y="99" width="75.8" height="14" rx="3"/><text class="label" x="1152" y="110" text-anchor="middle">resolved by</text></g>
 <g id="label-decision-record-technical-debt"><title>decision-record.consequences.technical_debt, technical-debt.consequence_of, decision-record.repays_debt, technical-debt.repaid_by</title><rect class="label-bg" x="1217.5" y="138" width="125.0" height="14" rx="3"/><text class="label" x="1280" y="149" text-anchor="middle">consequence, repays</text></g>
@@ -115,10 +128,10 @@
 <g id="label-service-store"><title>service.stores, store.owned_by, store.read_by, store.written_by</title><rect class="label-bg" x="943.7" y="683" width="32.6" height="14" rx="3"/><text class="label" x="960" y="694" text-anchor="middle">owns</text></g>
 <g id="label-store-deployment-node"><title>store.hosted_on, deployment-node.hosts_stores</title><rect class="label-bg" x="908.3" y="705" width="63.4" height="14" rx="3"/><text class="label" x="940" y="716" text-anchor="middle">hosted on</text></g>
 <g id="label-store-bounded-context"><title>store.part_of</title><rect class="label-bg" x="1124.4" y="549" width="51.1" height="14" rx="3"/><text class="label" x="1150" y="560" text-anchor="middle">part of</text></g>
-<rect class="legend" x="8" y="750" width="1384" height="142" rx="8"/>
-<text class="legend-title" x="20" y="772">Reading the picture</text>
-<text class="legend-text" x="20" y="794">Every box with a series is a kind of the front matter schemas in standards/schemas/v1.1.0; every line is one or more of their identifier fields, forward and inverse (hover a line for its fields).</text>
-<text class="legend-text" x="20" y="814">A dashed box is on the continuum but is recorded as a field, not a kind. ↻ marks a field that relates a kind to itself. Decision records and technical debt also name affected artefacts of any kind.</text>
-<text class="legend-text" x="20" y="834">Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the API placeholder here, and technical debt is added.</text>
-<text class="legend-text" x="20" y="854">Generated by scripts/generate-schema-diagram.mjs from the schemas, which also checks the picture against continuum.drawio. Do not edit by hand.</text>
+<rect class="legend" x="8" y="850" width="1384" height="142" rx="8"/>
+<text class="legend-title" x="20" y="872">Reading the picture</text>
+<text class="legend-text" x="20" y="894">Every box with a series is a kind of the front matter schemas in standards/schemas/v1.1.0; every line is one or more of their identifier fields, forward and inverse (hover a line for its fields).</text>
+<text class="legend-text" x="20" y="914">A dashed box is not a kind: a field on another kind (code module, IaC root such as Terraform) or evidence kept outside front matter (deployment record). ↻ marks a field that relates a kind to itself. Decision records and technical debt also name affected artefacts of any kind.</text>
+<text class="legend-text" x="20" y="934">Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the API placeholder here, and technical debt is added.</text>
+<text class="legend-text" x="20" y="954">Generated by scripts/generate-schema-diagram.mjs from the schemas, which also checks the picture against continuum.drawio. Do not edit by hand.</text>
 </svg>

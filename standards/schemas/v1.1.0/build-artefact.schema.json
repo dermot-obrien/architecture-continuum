@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "build-artefact.schema.json",
+  "title": "Build Artefact (v1.1.0)",
+  "description": "What a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The record is the line of builds, one per thing that is built and published, not one per build: each build is identified by its digest, which a deployment record names when it runs it (ArchiMate's artifact; the OCI image). It names the code it is built from, the build that makes it, the registry it is published to, the services that ship it and the artefacts built into it. With the deployment record and the resource tags of the Deployment Traceability Standard, it carries the thread from what runs back to the solution building blocks.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "build-artefact" },
+        "id":   { "$ref": "envelope.schema.json#/$defs/buildArtefactId" },
+
+        "artefact_type": { "type": "string", "enum": ["container-image", "function-package", "library-package", "static-bundle", "binary", "other"], "description": "What the build makes." },
+        "built_from": {
+          "type": "object",
+          "description": "The code a build is made from and the build that makes it.",
+          "properties": {
+            "repo":  { "type": "string", "minLength": 1, "description": "The repository, by URL or by the name the workspace uses for it." },
+            "path":  { "type": "string", "minLength": 1, "description": "Repo-relative path to the folder or module the build starts from." },
+            "build": { "type": "string", "minLength": 1, "description": "The script, Dockerfile or CI workflow that builds and publishes it, repo-relative." }
+          },
+          "required": ["path"]
+        },
+        "registry":     { "type": "string", "minLength": 1, "description": "Where builds are published, in the provider's words, e.g. the ECR repository gifs-api, a package index." },
+        "identified_by": { "type": "string", "enum": ["digest", "version"], "default": "digest", "description": "What names one build. A container image is named by its content digest; a tag or version is an alias for it, safe only when tags are immutable." },
+        "tag_policy":   { "type": "string", "enum": ["immutable", "mutable", "none"], "description": "Whether a published tag can be moved to another build." },
+        "labels":       { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "description": "The metadata keys every build carries, e.g. the OCI labels org.opencontainers.image.revision and source, and the catalogue's own service and artefact labels." },
+
+        "ships":    { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true, "description": "The services that run builds of it, by slug. The inverse of artefacts on the service." },
+        "includes": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/buildArtefactId" }, "uniqueItems": true, "description": "Artefacts built into this one, such as a library package pinned into an image. Each build records the pin it took in its labels." }
+      },
+      "required": ["artefact_type", "built_from"]
+    }
+  ]
+}
