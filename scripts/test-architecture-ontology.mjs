@@ -126,5 +126,18 @@ expect("the delivery layer still applies: an increment needs a period", (({ peri
 expect("a team, as the delivery layer defines it", { id: "TM-1", name: "Identity", type: "platform" }, `${MODULE}#/$defs/Team`, true);
 expect("a team type outside Team Topologies is refused", { id: "TM-1", name: "Identity", type: "tribe" }, `${MODULE}#/$defs/Team`, false);
 
+const ROLE = `${MODULE}#/$defs/Role`;
+const role = { id: "R-lead", name: "Product lead", product: "PRD-005", area: "strategy", kind: "product", reliance: "owned", finops_persona: "product", owns: ["OC-001", "identity-broker"] };
+expect("a product role in one of the ten areas is a Role", role, ROLE, true);
+expect("an area outside the ten is refused", { ...role, area: "marketing" }, ROLE, false);
+expect("a role's product that is not PRD-NNN is refused", { ...role, product: "Identity" }, ROLE, false);
+expect("a product role relied on as anything but owned is refused", { ...role, reliance: "contracted" }, ROLE, false);
+expect("a platform role relied on through a contract is a Role", { ...role, id: "R-edge", name: "Edge", area: "operate", kind: "platform", reliance: "contracted", finops_persona: null }, ROLE, true);
+expect("a platform role cannot be owned by the product", { ...role, id: "R-edge", kind: "platform", reliance: "owned" }, ROLE, false);
+const ASSIGN = `${MODULE}#/$defs/RoleAssignment`;
+expect("a team accountable for a role is a RoleAssignment", { role: "R-lead", team: "TM-1", accountability: "accountable", from: "2026-12-23" }, ASSIGN, true);
+expect("an agent responsible for work in a role is a RoleAssignment", { role: "R-lead", agent: "agent-docs", accountability: "responsible", from: "2026-12-23" }, ASSIGN, true);
+expect("an agent is never accountable", { role: "R-lead", agent: "agent-docs", accountability: "accountable", from: "2026-12-23" }, ASSIGN, false);
+expect("an assignment names a team or an agent, not both", { role: "R-lead", team: "TM-1", agent: "agent-docs", accountability: "responsible", from: "2026-12-23" }, ASSIGN, false);
 console.log(failed ? `\n${failed} failure(s).` : "\narchitecture.schema.json: all cases pass.");
 process.exit(failed ? 1 : 0);

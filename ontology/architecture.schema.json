@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@3.0.0",
   "title": "Architecture ontology",
-  "description": "The architecture layer of the layered ontology: it builds on the delivery layer, pkg:generic/dermot-obrien/delivery-planning/delivery-ontology, by $ref and allOf, and reaches the work layer of AI-Assisted Work only through it (docs/structuring-ontology.md: each framework depends only on the one directly below it). It holds every link from work and delivery elements to architecture elements, as profiles of the delivery layer's types under the field names the work layer once defined: an epic's platform, bounded contexts and controls; an activity's capability, building blocks, controls and deployable units; an increment's lane, platform and elements. It names the architecture concepts of this bundle's base ontology (standards/ontology/ontology-schema.json) by $ref, so they have one definition, and the delivery layer's Team, which the continuum links to capabilities and deployable units. The seam with delivery and work is standards/aaw-work-seam.md: a decision deliverable becomes a Decision Record, a cross-cutting intervention creates or revises capabilities and building blocks, and a deliverable evidences a definition stage through the kind of artefact it produces.",
+  "description": "The architecture layer of the layered ontology: it builds on the delivery layer, pkg:generic/dermot-obrien/delivery-planning/delivery-ontology, by $ref and allOf, and reaches the work layer of AI-Assisted Work only through it (docs/structuring-ontology.md: each framework depends only on the one directly below it). It holds every link from work and delivery elements to architecture elements, as profiles of the delivery layer's types under the field names the work layer once defined: an epic's platform, bounded contexts and controls; an activity's capability, building blocks, controls and deployable units; an increment's lane, platform and elements. It names the architecture concepts of this bundle's base ontology (standards/ontology/ontology-schema.json) by $ref, so they have one definition, and the delivery layer's Team, which the continuum links to capabilities and deployable units, and to which a product's roles are assigned (Role and RoleAssignment). The seam with delivery and work is standards/aaw-work-seam.md: a decision deliverable becomes a Decision Record, a cross-cutting intervention creates or revises capabilities and building blocks, and a deliverable evidences a definition stage through the kind of artefact it produces.",
   "$comment": "The base ontology's Initiative, Programme, InitiativePhase, Milestone, Criterion, Commitment, DeliveryGate, ScheduleConstraint, DeliveryStatus, Slip, Stakeholder, ExternalReference and Notes are deliberately not named here: they belong to the work and delivery layers, and they move there with the base ontology's next major version.",
   "$defs": {
     "ArtefactKind": {
@@ -315,6 +315,199 @@
           ]
         }
       }
+    },
+    "Role": {
+      "description": "A role in a product's operating model (standards/platforms/standard-product-operating-model.md): a set of accountabilities in one of ten areas, with the decisions it takes and the artefacts it owns. Roles, not teams, describe a product's organisation; a role is assigned to a team by a RoleAssignment.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "product",
+        "area",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product": {
+          "description": "The product the role serves, as PRD-NNN.",
+          "type": "string",
+          "pattern": "^PRD-[0-9]+$"
+        },
+        "area": {
+          "description": "One of the ten areas every product covers.",
+          "enum": [
+            "strategy",
+            "architecture",
+            "design",
+            "build",
+            "deploy",
+            "operate",
+            "cost-maintenance",
+            "finops",
+            "revenue-collection",
+            "account-management"
+          ]
+        },
+        "kind": {
+          "description": "The kind of role, after Team Topologies' team types: product (stream-aligned, inside the product boundary), platform, specialist (complicated subsystem), enabling, or enterprise (governance outside the four types).",
+          "enum": [
+            "product",
+            "platform",
+            "specialist",
+            "enabling",
+            "enterprise"
+          ]
+        },
+        "accountable_for": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decides": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "owns": {
+          "description": "The artefacts the role owns.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtefactId"
+          }
+        },
+        "reliance": {
+          "description": "How the product relies on a role outside its boundary. A product role is owned.",
+          "enum": [
+            "owned",
+            "contracted",
+            "shared-service",
+            "licensed",
+            "governed"
+          ]
+        },
+        "finops_persona": {
+          "description": "The FinOps Foundation core persona the role plays, if any.",
+          "enum": [
+            "finops-practitioner",
+            "engineering",
+            "finance",
+            "product",
+            "procurement",
+            "leadership",
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "product"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reliance": {
+                "const": "owned"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reliance": {
+                "not": {
+                  "const": "owned"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RoleAssignment": {
+      "description": "A role given to a team for a period (standards/platforms/standard-product-operating-model.md). Exactly one team is accountable for a role at a time; other teams, and agents, may be responsible for work in it. An agent is never accountable.",
+      "type": "object",
+      "required": [
+        "role",
+        "accountability",
+        "from"
+      ],
+      "properties": {
+        "role": {
+          "description": "The Role's id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "team": {
+          "description": "The Team's id, as the delivery layer defines it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "agent": {
+          "description": "An agent responsible for work in the role, governed by the role's accountable team.",
+          "type": "string",
+          "minLength": 1
+        },
+        "accountability": {
+          "enum": [
+            "accountable",
+            "responsible"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "format": "date"
+        },
+        "to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "team"
+          ],
+          "not": {
+            "required": [
+              "agent"
+            ]
+          }
+        },
+        {
+          "required": [
+            "agent"
+          ],
+          "not": {
+            "required": [
+              "team"
+            ]
+          },
+          "properties": {
+            "accountability": {
+              "const": "responsible"
+            }
+          }
+        }
+      ]
     },
     "Platform": {
       "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Platform"

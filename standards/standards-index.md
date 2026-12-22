@@ -54,6 +54,7 @@ Always load these standards before creating or modifying artefacts.
 - `standards/building-blocks/solution-building-blocks/standard-sbb-diagram.md`
 - `standards/runtime/standard-service.md`
 - `standards/runtime/standard-deployment-traceability.md` *(build artefacts, deployment records and the resource tags that trace what runs, and what it costs, back to the solution building block)*
+- `standards/platforms/standard-product-operating-model.md` *(a product's roles in ten areas from strategy to account management, assigned to teams; its reliance classes; and the check that it operates as an independent and coherent unit)*
 - `standards/standard-traceability.md`
 - `standards/standard-release-evidence.md` *(the evidence a release shows for its design-stage controls, or `none yet` as a named gap, and the shape of a record that cites `C-NNN`)*
 - `standards/standard-risk-control.md` *(risk id `R-NNN` and control id `C-NNN`; the foundation register in `foundation/risks-and-controls/`)*

@@ -27,6 +27,7 @@
       "standards/ontology/README.md",
       "standards/ontology/ontology-schema.json",
       "standards/platforms/platform-standard.md",
+      "standards/platforms/standard-product-operating-model.md",
       "standards/runtime/standard-service.md",
       "standards/runtime/standard-deployment-traceability.md",
       "standards/schemas/v1.1.0/",
