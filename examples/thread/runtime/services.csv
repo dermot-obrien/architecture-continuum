@@ -1,0 +1,2 @@
+id,slug,name,kind,runtime_type,context,composes,realises,nodes,code,run_by,operated_by,status,path
+SV-001,stock-api,Stock API,,container,,,SBB-001,DN-001,,PRD-001,Shop Systems,active,services/SV-001-stock-api/index.md

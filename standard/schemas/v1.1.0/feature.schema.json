@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "feature.schema.json",
   "title": "Feature Artefact (v1.1.0)",
-  "description": "Something a product does that its users value, in the product's own terms and small enough that one story can deliver it. The hinge between a use case and the services that fulfil it: it fulfils use cases and is implemented by services in bounded contexts. Usually a row of the product's feature register; a feature may also have a page of its own.",
+  "description": "A feature is something a product does that its users value, stated in the product's own terms and small enough that one story can deliver it. Defined in standard/elements/feature.md.",
   "type": "object",
 
   "allOf": [

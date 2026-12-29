@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "decision-record.schema.json",
   "title": "Decision Record Artefact (v1.1.0)",
-  "description": "An architectural decision (MADR body + Y-statement). First-class artefact added in v1.1.0 (extension E1). Cross-cuts the framework: a DR may apply to any artefact kind via `applies_to`. Full design specified in WI-001-D01 §3.",
+  "description": "A decision record is one architectural decision: what was decided, why, what else was considered and what follows from it. Defined in standard/elements/decision-record.md.",
   "type": "object",
 
   "allOf": [
@@ -18,11 +18,12 @@
           "description": "One-sentence summary in Y-statement form: 'In the context of <X>, facing <Y>, we decided for <A> over <B>, to achieve <Q>, accepting <Z>.'"
         },
 
-        "decision_drivers":   { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "considered_options": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
-        "decision_outcome":   { "type": "string", "minLength": 1 },
+        "decision_drivers":   { "description": "What the decision had to satisfy.", "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "considered_options": { "description": "The options that were weighed.", "type": "array", "items": { "type": "string" }, "minItems": 2 },
+        "decision_outcome":   { "description": "The option chosen, and why.", "type": "string", "minLength": 1 },
 
         "consequences": {
+          "description": "What follows from the decision: positive, negative, neutral, and any technical debt taken on.",
           "type": "object",
           "properties": {
             "positive": { "type": "array", "items": { "type": "string" } },
@@ -33,6 +34,7 @@
         },
 
         "change_type": {
+          "description": "What the decision does to the architecture.",
           "type": "string",
           "enum": ["introduce", "modify", "retire", "replace", "principle"]
         },

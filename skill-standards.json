@@ -49,6 +49,7 @@
       "standard/capabilities/standard-capability-document.md",
       "standard/capabilities/standard-definition-ladder.md",
       "standard/contexts/standard-bounded-context.md",
+      "standard/elements/",
       "standard/ontology/README.md",
       "standard/ontology/ontology-schema.json",
       "standard/platforms/platform-standard.md",

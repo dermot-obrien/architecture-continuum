@@ -50,6 +50,7 @@ export const SCHEME_KIND = {
   "organisation-unit": "organisation-unit",
   landscape: "landscape",
   product: "product",
+  "product-portfolio": "product-portfolio",
   feature: "feature",
   "bounded-context": "bounded-context",
   context: "bounded-context",
@@ -92,7 +93,7 @@ export const RELATION_FIELDS = new Set([
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
   "implemented_by", "composes", "composed_by", "run_by", "stores", "owned_by", "hosted_on", "hosts",
   "hosts_stores", "read_by", "written_by", "band", "landscape", "dependencies", "primary_ra", "realises_ras",
-  "federation.authoritative", "artefacts", "ships", "includes", "scope",
+  "federation.authoritative", "artefacts", "ships", "includes", "scope", "product_portfolio", "designs",
 ]);
 /** Fields whose values name services, which are listed by slug rather than by identifier. */
 const SERVICE_FIELDS = new Set(["realised_by_services", "runs", "implemented_by", "hosts", "owned_by", "read_by", "written_by", "ships"]);
@@ -570,7 +571,7 @@ export function check(config, modules) {
     const out = [];
     for (const v of list(at(fm, field))) {
       if (typeof v === "string") out.push(v.trim());
-      else if (v && typeof v === "object") for (const k of ["id", "with", "sbb", "abb", "artefact", "ref", "service", "consumer", "provider"]) if (typeof v[k] === "string") out.push(v[k].trim());
+      else if (v && typeof v === "object") for (const k of ["id", "with", "sbb", "abb", "artefact", "ref", "service", "consumer", "provider", "product"]) if (typeof v[k] === "string") out.push(v[k].trim());
     }
     return out;
   };
@@ -788,6 +789,40 @@ export function check(config, modules) {
     }
   }
 
+  // --- products: what each offers and needs, and the products chosen to supply it
+  const products = pages.filter((p) => p.kind === "product" && inForce(p));
+  const productById = new Map(products.map((p) => [p.id, p]));
+  const major = (v) => String(v ?? "").split(".")[0];
+  const supplies = (id) => list(productById.get(id)?.fm.depends_on).map((d) => d?.product).filter((s) => productById.has(s));
+  const reaches = (from, to, seen = new Set()) => supplies(from).some((s) => s === to || (!seen.has(s) && reaches(s, to, seen.add(s))));
+  for (const p of products) {
+    const ports = new Map(), names = new Set();
+    for (const q of list(p.fm.ports)) {
+      if (ports.has(q?.id)) R.error("PROD-001", p.file, `port ${q.id} is listed twice`);
+      ports.set(q?.id, q);
+    }
+    for (const part of list(p.fm.parts)) {
+      if (names.has(part?.name)) R.error("PROD-001", p.file, `part ${part.name} is listed twice`);
+      names.add(part?.name);
+      for (const el of list(part?.elements)) if (!known(el) && !byId.has(el)) R.error("REL-001", p.file, `part ${part.name} names ${el}, which is not a page or a register row here`);
+    }
+    for (const c of list(p.fm.connectors)) for (const end of [c?.from, c?.to]) if (!ports.has(end) && !names.has(end)) R.error("PROD-001", p.file, `a connector names ${end}, which is neither a port nor a part of ${p.id}`);
+    const filled = new Set();
+    for (const d of list(p.fm.depends_on)) {
+      const need = ports.get(d?.port);
+      if (need?.direction !== "needed") { R.error("PROD-003", p.file, `depends on ${d?.product} through ${d?.port}, which is not a needed port of ${p.id}`); continue; }
+      filled.add(d.port);
+      const supplier = productById.get(d.product);
+      if (!supplier) continue;
+      const offer = list(supplier.fm.ports).find((q) => q?.direction === "offered" && q.contract === need.contract);
+      if (!offer) R.error("PROD-003", p.file, `needs ${need.contract} from ${d.product}, which offers no such contract`);
+      else if (major(offer.version) !== major(need.version)) R.error("PROD-003", p.file, `needs ${need.contract} ${need.version}, but ${d.product} offers ${offer.version}: the major versions differ`);
+    }
+    if (reaches(p.id, p.id)) R.error("PROD-002", p.file, `${p.id} depends on itself through ${supplies(p.id).filter((s) => s === p.id || reaches(s, p.id)).join(", ")}: dependencies between products have no cycles`);
+    for (const [id, q] of ports) if (q?.direction === "needed" && !filled.has(id)) R.warn("PROD-003", p.file, `needs ${q.contract} on ${id}, and depends_on names nothing that supplies it`);
+    if (p.fm.product_state === "available" && !list(p.fm.offerings).length) R.warn("PROD-004", p.file, `${p.id} is available, but states no offering: say what the consumer gets, on what terms and at what price`);
+  }
+
   // --- calibration: a block in use is realised, so the ladder can reach R4 (proxy ABBs defer realisation to the master catalogue)
   for (const a of pages.filter((p) => p.kind === "abb" && !/^(retired|superseded|deprecated)$/.test(p.fm.status ?? "") && p.fm.federation?.role !== "proxy")) {
     if (!targetsOf(a.fm, "realised_by").length) R.warn("CAL-001", a.file, `no SBB realises ${a.id}: the capability it serves cannot pass R4 until one does`);
@@ -813,6 +848,7 @@ const SCHEMES_ROWS = [
   ["use-case", "UC", "UC-[0-9]{3}", "Use case", "demand/use-cases/{id}-*/index.md", "demand/use-cases.csv", "", "linked", "UML sense: a set of behaviours that gives an actor an observable result of value"],
   ["capability", "CAP", "CAP-[0-9]{3}", "Capability", "demand/capabilities/{id}-*/index.md", "demand/capabilities.csv", "", "linked", ""],
   ["product", "PRD", "PRD-[0-9]{3}", "Product", "demand/product.md", "", "", "linked", "One product: this component as shipped"],
+  ["product-portfolio", "PF", "PF-[0-9]{3}", "Product portfolio", "", "", "", "off", "Held in the enterprise's own catalogue; the product names its portfolio, cited as ns:PF-NNN"],
   ["feature", "FE", "FE-[0-9]{3}", "Product feature", "", "demand/features.csv", "", "off", "A row of demand/features.csv with no page of its own"],
   ["bounded-context", "BC", "BC-[0-9]{3}", "Bounded context", "solution/contexts/{id}-*/index.md", "solution/contexts.csv", "", "linked", ""],
   ["abb", "ABB", "ABB-[0-9]{3}", "Architecture building block", "solution/abbs/{id}-*/index.md", "solution/abbs.csv", "", "linked", "One C4 container each (the calibration standard)"],

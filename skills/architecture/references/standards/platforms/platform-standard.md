@@ -48,12 +48,12 @@ This framework uses Platform as the unit of ownership because:
 
 A platform is not a passive grouping label. It is run as an internal product. The self-service interfaces, documentation, SLOs and consumption model are not optional extras; they are what make a platform work. A bounded context that nobody can consume is not complete.
 
-A platform is not itself the product. It is the unit of ownership that offers products (`PRD-NNN`), the consumable offerings other teams use. Each product has features (`FE-NNN`), and the platform provides capabilities:
+A platform is not itself the product. It is the unit of ownership that offers products (`PRD-NNN`), what a consumer is offered, on agreed terms. Each product has features (`FE-NNN`), and the platform provides capabilities:
 
 | Platform Concept | Meta-Model Element | Description |
 | :--- | :--- | :--- |
 | Who owns and offers it | Platform (`PL-NNN`) | The team-owned unit of ownership, with its bounded contexts, band and consumption model. |
-| What it offers | Products (`PRD-NNN`) | The consumable offerings of the platform, each with its own team and the services it runs. |
+| What it offers | Products (`PRD-NNN`) | What the platform offers its consumers, each [a product](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.md) with its own team and the services it runs. |
 | What each product does | Features (`FE-NNN`) | Something a product does that its users value, small enough for one story. |
 | What it provides | Capabilities (`CAP-NNN`) | The business abilities the platform provides; its products require them. |
 | How it's structured | ABBs (`ABB-NNN`) | The logical building blocks that deliver the capabilities. |

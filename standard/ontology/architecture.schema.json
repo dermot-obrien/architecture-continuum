@@ -33,7 +33,8 @@
         "organisation-unit",
         "build-artefact",
         "candidate",
-        "architecture-state"
+        "architecture-state",
+        "product-portfolio"
       ]
     },
     "ArtefactId": {

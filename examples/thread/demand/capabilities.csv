@@ -1,0 +1,3 @@
+id,name,level,parent,team,realised_by_abbs,maturity,status,path
+CAP-001,Selling,L1,,Retail,,2,active,capabilities/CAP-001-selling/index.md
+CAP-002,Stock availability,L2,CAP-001,Shop Systems,ABB-001,1,active,capabilities/CAP-002-stock-availability/index.md

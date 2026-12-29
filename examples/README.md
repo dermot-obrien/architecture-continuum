@@ -2,6 +2,10 @@
 
 Worked examples that ship with this repository, and what each one shows. Paths are relative to the repository root. The standards' examples a skill compares against are also in that skill's `references/standards/`.
 
+## Start here: from an outcome to a running service
+
+[examples/thread/](thread/README.md) is one small architecture followed all the way down, from a business outcome to the service that meets it, with two products, a decision and the states before and after. It passes the architecture check.
+
 ## Artefacts written to the standards
 
 Each standard carries a worked example the skills compare their output against.

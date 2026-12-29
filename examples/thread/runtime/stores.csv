@@ -1,0 +1,2 @@
+id,name,technology,node,owned_by,written_by,read_by,layout,retention,notes
+ST-001,Stock movements,PostgreSQL 17,DN-001,stock-api,stock-api,stock-api,,Seven years,

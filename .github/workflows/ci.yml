@@ -195,6 +195,9 @@ jobs:
       - name: Validate the worked example of architecture states
         run: node scripts/validate-frontmatter.mjs --quiet --root examples/elements/states
 
+      - name: The thread from an outcome to a service passes the architecture check
+        run: node skills/architecture/bin/continuum.mjs check --root examples/thread --strict
+
       # The skills write what the schemas define: kinds, relation fields, inverses, examples,
       # templates and the field names in prose (it needs js-yaml, so it runs after npm ci).
       - name: The schemas, the ontology, the skills and the standards agree
