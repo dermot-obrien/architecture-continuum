@@ -88,8 +88,8 @@ python .agents/skills/architecture/bin/stage.py --check
 ## In planning
 
 `--json` output feeds planning: a piece of work's starting stage is the derived stage now, and the
-stage it reaches is the derived stage at its end. The seam with AI-Assisted Work's planning is
-described in `guidance/how-to/aaw-work-seam.md`.
+stage it reaches is the derived stage at its end. What a plan can read is in
+[Planning and delivering an architecture](../../how-to/planning-and-delivery.md).
 
 ## Related
 

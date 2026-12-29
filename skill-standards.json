@@ -3,12 +3,8 @@
   "skills": {
     "architecture": [
       {
-        "from": "guidance/how-to/aaw-work-seam.md",
-        "to": "references/standards/aaw-work-seam.md"
-      },
-      {
-        "from": "guidance/how-to/delivery-planning-seam.md",
-        "to": "references/standards/delivery-planning-seam.md"
+        "from": "guidance/how-to/planning-and-delivery.md",
+        "to": "references/standards/planning-and-delivery.md"
       },
       "standard/agent-native/agent-specification.md",
       "standard/agent-native/agent-types.md",
@@ -53,11 +49,11 @@
       "standard/capabilities/standard-capability-document.md",
       "standard/capabilities/standard-definition-ladder.md",
       "standard/contexts/standard-bounded-context.md",
-      "standard/ontology/README.md",
-      "standard/ontology/ontology-schema.json",
+      "standard/elements/",
       "standard/platforms/platform-standard.md",
       "standard/platforms/standard-product-operating-model.md",
       "standard/runtime/standard-service.md",
+      "standard/states/standard-architecture-state.md",
       "standard/runtime/standard-deployment-traceability.md",
       "standard/schemas/v1.1.0/",
       "standard/schemas/v1.1.0/agent-profile.schema.json",
@@ -67,11 +63,6 @@
       "standard/standard-traceability.md",
       "standard/strategy/standard-strategy.md",
       "standard/visual-design/visual-design-standard.md",
-      "standard/workspace/aaa-config.yaml",
-      {
-        "from": "scripts/ontology/validate.cjs",
-        "to": "references/scripts/ontology/validate.cjs"
-      },
       {
         "from": "standard/continuum.md",
         "to": "references/continuum.md"

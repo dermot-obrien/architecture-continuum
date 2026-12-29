@@ -57,7 +57,7 @@ identifier. It must carry a definition and a concrete measure.
 Record every measure in `measures[]` in the front matter, each with an identifier formed
 from the outcome's: `OC-NNN-M1`, `OC-NNN-M2` and so on, with `measure`, `target` and `unit`.
 The headline `kpi` is normally `M1`. These identifiers are the criteria that planning cites
-as `advances_criterion_ids` and that considerations may list, so never renumber one once it
+and that considerations may list, so never renumber one once it
 exists: a dropped measure keeps its number and a new one takes the next. When revising an
 outcome, add measures at the end rather than inserting.
 

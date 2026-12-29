@@ -88,13 +88,10 @@ Every component from the parent ABB must be mapped to a technology or service in
 unmapped ABB component is a gap: name it as one rather than leaving it silently absent.
 Include `sidebar_position` in the frontmatter, conventionally matching the SBB number.
 
-Keep the parent ABB's integration point ids unchanged in the Integration Points table, adding the
-protocol; number any integration point the SBB adds after the ABB's highest. Integration point ids are `P` and two digits
-and carry no meaning: where several concrete integration points realise one ABB integration point, one keeps its id, the
-others follow the ABB's highest, and an ABB integration point column names the ABB integration point each realises; never
-use compounds such as `P02.1`. Where the SBB realises only
-some of an ABB's integration points, write `realises: [{ abb: ABB-NNN, coverage: partial, ports: [...] }]`
-and show the uncovered integration points in ABB Traceability.
+Give each integration point the parent ABB offers an answer in the Integration Points table, with its
+protocol. Keep the ABB's id where one answers one. Where the ids differ, or several answer one, an ABB
+integration point column says which is answered. The SBB may add integration points of its own. Ids are `P`
+and two digits and carry no meaning beyond identity.
 
 Write the `## Summary` directly after the description: one overview paragraph naming the
 technologies and the ABB realised, and at most five points of note, no tables, per the building

@@ -18,7 +18,8 @@ Delivery Planning and AI-Assisted Work each act on a target, and finished work i
 
 | Page | Holds |
 |---|---|
-| [The continuum](continuum.md) | Every element defined, with its source and every relationship in one table. It is the authority when a standard, a schema and a skill disagree |
+| [Elements](elements/README.md) | One page per element: its definition, source, where we differ, nearest ArchiMate element, fields and relationships. It is the authority when a standard, a schema and a skill disagree |
+| [The continuum](continuum.md) | Every element in one picture, in order, with those definitions and every relationship in one table |
 | [The structuring ontology](structuring-ontology.md) | The concepts that place an element in a business, with cardinalities |
 | [The schema on the continuum](schema.md) | The front matter schemas as one picture, with every relationship field |
 | [Mappings to mainstream standards](mappings/README.md) | The same elements in the words of TOGAF, ArchiMate, C4 and others |
@@ -28,19 +29,19 @@ Delivery Planning and AI-Assisted Work each act on a target, and finished work i
 
 | Folder | Layer | Purpose |
 | :--- | :--- | :--- |
+| `elements/` | **Definitions** | One page per element, the source of its definition everywhere else. |
 | `strategy/` | **Strategy & Operational** | Outcomes and Use Cases. |
 | `platforms/` | **Ownership** | The enterprise, its bands and organisation units, and platform definitions and ownership. |
 | `capabilities/` | **Business** | Capability definitions and mapping. |
 | `contexts/` | **Solution** | Bounded Context boundaries and model ownership. |
 | `building-blocks/` | **Logical & Physical** | ABBs and SBBs. |
 | `runtime/` | **Runtime** | Services and execution units. |
-| `ontology/` | **Model** | The architecture ontology module, and the older modernisation ontology it still draws on. |
+| `ontology/` | **Types** | The architecture ontology: the identifiers, states, teams and roles another tool refers to. |
 | `mappings/` | **Mappings** | Each element in the words of the mainstream standards. |
 | `agent-native/` | **Operating model** | How the framework operates when most engineers/architects are AI agents (builds on every layer above). |
 | `visual-design/` | **Visual** | Colour palette, typography, and diagram styling. |
 | `assessment/` | Assessment | The draft architecture assessment and triage standards, the lenses and their schemas, and a page per criterion. |
 | `schemas/` | Front matter | The JSON Schemas for every kind's front matter, by version. |
-| `workspace/` | Workspace | The `.aaa-config.yaml` template a workspace copies to its root. |
 
 ## Key Standards
 

@@ -4,8 +4,8 @@ kind: platform
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+last_modified: "2026-12-29"
+owner: "Architecture Team"
 title: "PL-008 Data Management Platform"
 governance_zone: foundation
 strategic_owner: Chief Data Officer
@@ -13,8 +13,6 @@ provides_capabilities:
   - CAP-032
   - CAP-033
   - CAP-034
-contains_bounded_contexts:
-  - BC-008
 owns_outcomes:
   - OC-009
 ---
@@ -41,7 +39,7 @@ The **Data Management Platform** ensures that data across the platform is classi
 - **[CAP-034 Data Sovereignty & Residency](../../capabilities/CAP-034/)**
 
 ## 4. Bounded Contexts
-- **[BC-008 Data Governance](../../contexts/BC-008/)**
+None recorded, because no building block here needs one yet. The words this platform uses are defined in [CAP-031 Data Management](../../capabilities/CAP-031/).
 
 ## 5. Self-Service Interfaces
 - **Data classification and tagging API.** Endpoints for assigning sensitivity labels and privacy classifications to datasets and data flows.

@@ -50,6 +50,7 @@ export const SCHEME_KIND = {
   "organisation-unit": "organisation-unit",
   landscape: "landscape",
   product: "product",
+  "product-portfolio": "product-portfolio",
   feature: "feature",
   "bounded-context": "bounded-context",
   context: "bounded-context",
@@ -67,11 +68,14 @@ export const SCHEME_KIND = {
   consideration: "consideration",
   "technical-debt": "technical-debt",
   api: "api",
+  interface: "interface",
+  contract: "interface",
   view: "view",
   event: "event",
   "deployment-node": "deployment-node",
   store: "store",
   "build-artefact": "build-artefact",
+  "architecture-state": "architecture-state",
 };
 
 /**
@@ -91,7 +95,7 @@ export const RELATION_FIELDS = new Set([
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
   "implemented_by", "composes", "composed_by", "run_by", "stores", "owned_by", "hosted_on", "hosts",
   "hosts_stores", "read_by", "written_by", "band", "landscape", "dependencies", "primary_ra", "realises_ras",
-  "federation.authoritative", "artefacts", "ships", "includes",
+  "federation.authoritative", "artefacts", "ships", "includes", "scope", "product_portfolio", "designs",
 ]);
 /** Fields whose values name services, which are listed by slug rather than by identifier. */
 const SERVICE_FIELDS = new Set(["realised_by_services", "runs", "implemented_by", "hosts", "owned_by", "read_by", "written_by", "ships"]);
@@ -405,7 +409,10 @@ function loadSchemas(dir, Ajv, addFormats) {
       problems.push(`${path.join(dir, f)}: ${e.message}`);
     }
   }
-  return { validators, kinds, problems };
+  // Not a kind of page: an agent profile sits beside the page of the service that runs the agent.
+  const profileFile = path.join(dir, "agent-profile.schema.json");
+  const agentProfile = existsSync(profileFile) ? ajv.compile(JSON.parse(readFileSync(profileFile, "utf8"))) : null;
+  return { validators, kinds, problems, agentProfile };
 }
 
 /**
@@ -449,7 +456,7 @@ export function check(config, modules) {
   const selfNamespaces = new Set([...namespaces.values()].filter((r) => /^(yes|true|self)$/i.test(r.self ?? "")).map((r) => r.namespace));
 
   // --- the schemas
-  const { validators, kinds: kindEnum, problems: schemaProblems } = loadSchemas(config.schemas, Ajv, addFormats);
+  const { validators, kinds: kindEnum, problems: schemaProblems, agentProfile } = loadSchemas(config.schemas, Ajv, addFormats);
   for (const p of schemaProblems) R.error("CONT-007", "", p);
 
   // --- the pages
@@ -494,6 +501,15 @@ export function check(config, modules) {
         R.error("FM-003", file, `${where} ${e.message}${params}`);
       }
     }
+  }
+
+  // --- a runtime agent: the profile beside the page of the service that runs it
+  for (const p of pages.filter((q) => q.kind === "service")) {
+    const file = path.join(p.dir, "agent-profile.yaml");
+    if (!agentProfile || !existsSync(file)) continue;
+    let profile;
+    try { profile = yaml.load(readFileSync(file, "utf8"), { schema: yaml.JSON_SCHEMA }); } catch (e) { R.error("AGT-001", file, `does not parse as YAML: ${e.message.split("\n")[0]}`); continue; }
+    if (!agentProfile(profile)) for (const e of agentProfile.errors) R.error("AGT-001", file, `${e.instancePath || "/"} ${e.message}`);
   }
 
   // --- identifiers against the schemes: a known series, and the page where the scheme says
@@ -569,7 +585,7 @@ export function check(config, modules) {
     const out = [];
     for (const v of list(at(fm, field))) {
       if (typeof v === "string") out.push(v.trim());
-      else if (v && typeof v === "object") for (const k of ["id", "with", "sbb", "abb", "artefact", "ref", "service", "consumer", "provider"]) if (typeof v[k] === "string") out.push(v[k].trim());
+      else if (v && typeof v === "object") for (const k of ["id", "with", "sbb", "abb", "artefact", "ref", "service", "consumer", "provider", "product"]) if (typeof v[k] === "string") out.push(v[k].trim());
     }
     return out;
   };
@@ -737,6 +753,113 @@ export function check(config, modules) {
     }
   }
 
+  // --- architecture states: an order without a circle, and changes that start from what is there
+  const states = pages.filter((p) => p.kind === "architecture-state");
+  const stateById = new Map(states.map((p) => [p.id, p]));
+  const inForce = (p) => !/^(superseded|retired|deprecated)$/.test(p.fm.status ?? "");
+  const changesOf = (p) => list(p.fm.changes).filter((c) => c && typeof c === "object" && typeof c.id === "string");
+  /** The states a state comes after, nearest first; stops at a missing one or at a circle. */
+  const before = (p) => {
+    const out = [];
+    for (let s = stateById.get(p.fm.follows); s && s !== p && !out.includes(s); s = stateById.get(s.fm.follows)) out.push(s);
+    return out;
+  };
+  const baselines = new Map();
+  for (const s of states) {
+    const f = s.fm.follows;
+    const earlier = before(s);
+    if (f && !stateById.has(f)) R.error("STA-001", s.file, `follows ${f}, which is not a state here`);
+    else if (f && earlier.at(-1)?.fm.follows === s.id || f === s.id) R.error("STA-001", s.file, `${s.id} comes after itself: follows goes round in a circle`);
+    if (s.fm.position === "baseline" && inForce(s)) {
+      const previous = stateById.get(f);
+      if (previous && inForce(previous)) R.error("STA-002", s.file, `is the baseline, but follows ${f}, which is still in force: mark ${f} superseded by ${s.id}`);
+      const scope = list(s.fm.scope).slice().sort().join(" ") || "the whole catalogue";
+      if (baselines.has(scope)) R.error("STA-002", s.file, `is the baseline of ${scope}, and so is ${baselines.get(scope)}: one scope has one current state`);
+      else baselines.set(scope, s.id);
+    }
+    // What the states before this one added and removed, oldest first.
+    const added = new Set(), removed = new Set();
+    for (const e of earlier.slice().reverse()) for (const c of changesOf(e)) {
+      if (c.change === "add") { added.add(c.element); removed.delete(c.element); }
+      if (c.change === "remove") removed.add(c.element);
+    }
+    const own = new Map();
+    for (const c of changesOf(s)) {
+      if (!c.id.startsWith(`${s.id}-C`)) R.error("STA-003", s.file, `change ${c.id} does not start with ${s.id}-C, the state it is in`);
+      if (own.has(c.id)) R.error("STA-003", s.file, `change ${c.id} is listed twice`);
+      own.set(c.id, c);
+    }
+    const reachable = new Set([...own.keys(), ...earlier.flatMap((e) => changesOf(e).map((c) => c.id))]);
+    const circles = (id, seen = new Set()) => list(own.get(id)?.after).some((a) => own.has(a) && (seen.has(a) || circles(a, new Set([...seen, a]))));
+    const arriving = new Set([...own.values()].filter((c) => c.change === "add").map((c) => c.element));
+    const exists = (id) => known(id) || added.has(id) || arriving.has(id);
+    for (const c of own.values()) {
+      for (const a of list(c.after)) if (!reachable.has(a)) R.error("STA-004", s.file, `${c.id} comes after ${a}, which is not a change in this state or an earlier one`);
+      if (circles(c.id, new Set([c.id]))) R.error("STA-004", s.file, `${c.id} comes after itself: after goes round in a circle`);
+      if (c.change !== "add" && removed.has(c.element)) R.error("STA-005", s.file, `${c.id} would ${c.change} ${c.element}, which an earlier state removed`);
+      // A state already reached may have removed an element whose page has since gone.
+      else if (c.change !== "add" && s.fm.position !== "baseline" && inForce(s) && !known(c.element) && !added.has(c.element)) R.error("STA-005", s.file, `${c.id} would ${c.change} ${c.element}, which is not a page or a register row here, and no earlier state adds it`);
+      for (const field of ["capability", "replaced_by", "decided_by"]) if (typeof c[field] === "string" && !exists(c[field])) R.error("STA-006", s.file, `${c.id} names ${c[field]} in ${field}, which is not a page or a register row here, and no state up to this one adds it`);
+    }
+  }
+
+  // --- products: what each offers and needs, and the products chosen to supply it
+  // A port is provided or required. Products said offered and needed, and an ABB in and out: still read.
+  const direction = (q) => ({ offered: "provided", in: "provided", needed: "required", out: "required" })[q?.direction] ?? q?.direction;
+  const products = pages.filter((p) => p.kind === "product" && inForce(p));
+  const productById = new Map(products.map((p) => [p.id, p]));
+  const major = (v) => String(v ?? "").split(".")[0];
+  const supplies = (id) => list(productById.get(id)?.fm.depends_on).map((d) => d?.product).filter((s) => productById.has(s));
+  const reaches = (from, to, seen = new Set()) => supplies(from).some((s) => s === to || (!seen.has(s) && reaches(s, to, seen.add(s))));
+  for (const p of products) {
+    const ports = new Map(), names = new Set();
+    for (const q of list(p.fm.ports)) {
+      if (ports.has(q?.id)) R.error("PROD-001", p.file, `port ${q.id} is listed twice`);
+      ports.set(q?.id, q);
+    }
+    for (const part of list(p.fm.parts)) {
+      if (names.has(part?.name)) R.error("PROD-001", p.file, `part ${part.name} is listed twice`);
+      names.add(part?.name);
+      for (const el of list(part?.elements)) if (!known(el) && !byId.has(el)) R.error("REL-001", p.file, `part ${part.name} names ${el}, which is not a page or a register row here`);
+    }
+    for (const c of list(p.fm.connectors)) for (const end of [c?.from, c?.to]) if (!ports.has(end) && !names.has(end)) R.error("PROD-001", p.file, `a connector names ${end}, which is neither a port nor a part of ${p.id}`);
+    const filled = new Set();
+    for (const d of list(p.fm.depends_on)) {
+      const need = ports.get(d?.port);
+      if (direction(need) !== "required") { R.error("PROD-003", p.file, `depends on ${d?.product} through ${d?.port}, which is not a required port of ${p.id}`); continue; }
+      filled.add(d.port);
+      const supplier = productById.get(d.product);
+      if (!supplier) continue;
+      const offer = list(supplier.fm.ports).find((q) => direction(q) === "provided" && q.contract === need.contract);
+      if (!offer) R.error("PROD-003", p.file, `needs ${need.contract} from ${d.product}, which offers no such contract`);
+      else if (major(offer.version) !== major(need.version)) R.error("PROD-003", p.file, `needs ${need.contract} ${need.version}, but ${d.product} offers ${offer.version}: the major versions differ`);
+    }
+    if (reaches(p.id, p.id)) R.error("PROD-002", p.file, `${p.id} depends on itself through ${supplies(p.id).filter((s) => s === p.id || reaches(s, p.id)).join(", ")}: dependencies between products have no cycles`);
+    for (const [id, q] of ports) if (direction(q) === "required" && !filled.has(id)) R.warn("PROD-003", p.file, `needs ${q.contract} on ${id}, and depends_on names nothing that supplies it`);
+    if (p.fm.product_state === "available" && !list(p.fm.offerings).length) R.warn("PROD-004", p.file, `${p.id} is available, but states no offering: say what the consumer gets, on what terms and at what price`);
+  }
+
+  // --- interfaces: a port that names one names one that exists, and an SBB answers what its ABB provides.
+  // Down from an ABB to an SBB is loose: any port that keeps the id, names the ABB's port or carries the
+  // same contract is an answer. Across, from a product to its supplier, is strict: PROD-003.
+  for (const p of pages.filter((q) => ["product", "abb", "sbb"].includes(q.kind))) {
+    for (const q of list(p.fm.ports)) {
+      const c = q?.contract;
+      if (/^(CT|API)-\d{3}$/.test(c ?? "") && !known(c)) R.error("IFC-001", p.file, `port ${q.id ?? q.name} names ${c}, which is not a page or a register row here`);
+    }
+  }
+  for (const s of pages.filter((q) => q.kind === "sbb" && inForce(q) && list(q.fm.ports).length)) {
+    const own = list(s.fm.ports);
+    for (const r of list(s.fm.realises)) {
+      const abb = byId.get(typeof r === "string" ? r : r?.abb);
+      if (abb?.kind !== "abb" || (r?.coverage && r.coverage !== "full")) continue;
+      for (const q of list(abb.fm.ports)) {
+        if (direction(q) !== "provided") continue;
+        if (!own.some((o) => o?.id === q.id || o?.abb_interface === q.id || (q.contract && o?.contract === q.contract))) R.warn("IFC-002", s.file, `${abb.id} provides ${q.name ?? q.contract ?? "a contract"} on ${q.id}, and no port of ${s.id} answers it: add one, or say the coverage is partial`);
+      }
+    }
+  }
+
   // --- calibration: a block in use is realised, so the ladder can reach R4 (proxy ABBs defer realisation to the master catalogue)
   for (const a of pages.filter((p) => p.kind === "abb" && !/^(retired|superseded|deprecated)$/.test(p.fm.status ?? "") && p.fm.federation?.role !== "proxy")) {
     if (!targetsOf(a.fm, "realised_by").length) R.warn("CAL-001", a.file, `no SBB realises ${a.id}: the capability it serves cannot pass R4 until one does`);
@@ -762,6 +885,7 @@ const SCHEMES_ROWS = [
   ["use-case", "UC", "UC-[0-9]{3}", "Use case", "demand/use-cases/{id}-*/index.md", "demand/use-cases.csv", "", "linked", "UML sense: a set of behaviours that gives an actor an observable result of value"],
   ["capability", "CAP", "CAP-[0-9]{3}", "Capability", "demand/capabilities/{id}-*/index.md", "demand/capabilities.csv", "", "linked", ""],
   ["product", "PRD", "PRD-[0-9]{3}", "Product", "demand/product.md", "", "", "linked", "One product: this component as shipped"],
+  ["product-portfolio", "PF", "PF-[0-9]{3}", "Product portfolio", "", "", "", "off", "Held in the enterprise's own catalogue; the product names its portfolio, cited as ns:PF-NNN"],
   ["feature", "FE", "FE-[0-9]{3}", "Product feature", "", "demand/features.csv", "", "off", "A row of demand/features.csv with no page of its own"],
   ["bounded-context", "BC", "BC-[0-9]{3}", "Bounded context", "solution/contexts/{id}-*/index.md", "solution/contexts.csv", "", "linked", ""],
   ["abb", "ABB", "ABB-[0-9]{3}", "Architecture building block", "solution/abbs/{id}-*/index.md", "solution/abbs.csv", "", "linked", "One C4 container each (the calibration standard)"],
@@ -770,13 +894,14 @@ const SCHEMES_ROWS = [
   ["reference-architecture", "RA", "RA-[0-9]{3}", "Reference architecture (technology-specific; local roles, solution building blocks, or reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "The continuum's series for the kind"],
   ["collaboration", "CL", "CL-[0-9]{3}", "Collaboration (architecture building blocks, solution building blocks, named technologies, or any pattern type)", "solution/patterns/{id}-*/index.md", "", "", "linked", "The continuum's series for the kind"],
   ["solution-architecture", "SA", "SA-[0-9]{3}", "Solution architecture (one consumer's instance of reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "Three digits exactly, so NIST's unpadded SA-11 never matches"],
-  ["contract", "CT", "CT-[0-9]{3}", "Contract: an interface, API, event or published artefact", "", "solution/contracts.csv", "", "off", "A row of solution/contracts.csv with no page of its own"],
+  ["interface", "CT", "CT-[0-9]{3}", "Interface: a contract for an interaction, provided or required on ports", "", "solution/contracts.csv", "", "off", "A row of solution/contracts.csv; give it a page only where there is more to say than its specification does"],
   ["service", "SV", "SV-[0-9]{3}", "Service (a deployable unit)", "runtime/services/{id}-*/index.md", "runtime/services.csv", "", "linked", "The page's id is the service's slug; SV-NNN is its numeric_id"],
   ["deployment-node", "DN", "DN-[0-9]{3}", "Deployment node", "", "runtime/nodes.csv", "", "off", "A row of runtime/nodes.csv"],
   ["store", "ST", "ST-[0-9]{3}", "Store", "", "runtime/stores.csv", "", "off", "A row of runtime/stores.csv: a database, bucket, table, index or secret owned by one service"],
   ["build-artefact", "BA", "BA-[0-9]{3}", "Build artefact", "", "runtime/artefacts.csv", "", "off", "A row of runtime/artefacts.csv: the line of builds a service ships, such as a container image; one build is named by its digest"],
   ["consideration", "CN", "CN-[0-9]{3}", "Consideration", "decisions/{id}-*/index.md", "decisions/considerations.csv", "", "linked", "An open question with more than one credible answer"],
   ["adr", "ADR", "ADR-[0-9]{3}", "Architecture decision record", "decisions/{id}-*.md", "decisions/decisions.csv", "adr", "linked", ""],
+  ["architecture-state", "AST", "AST-[0-9]{3}", "Architecture state", "states/{id}-*/index.md", "states/states.csv", "", "linked", "The current, transitional and target states, in order, each with the changes from the one before"],
   ["technical-debt", "TD", "TD-[0-9]{3}", "Technical debt item", "decisions/{id}-*/index.md", "decisions/technical-debt.csv", "", "linked", "A consequence of a decision, attached to it and to the decision that repays it"],
 ];
 const REGISTERS = {
@@ -792,11 +917,12 @@ const REGISTERS = {
   "runtime/nodes.csv": "id,name,cloud,module,hosts,sizing,optional,identity,notes",
   "runtime/stores.csv": "id,name,technology,node,owned_by,written_by,read_by,layout,retention,notes",
   "runtime/artefacts.csv": "id,name,artefact_type,built_from,build,registry,identified_by,tag_policy,ships,includes,notes",
+  "states/states.csv": "id,title,position,follows,scope,status,path",
   "decisions/decisions.csv": "id,title,status,affects,resolves,path",
   "decisions/considerations.csv": "id,title,consideration_status,resolved_by,affects,path",
   "decisions/technical-debt.csv": "id,title,debt_status,quadrant,consequence_of,repaid_by,affects,interest,principal,path",
 };
-const FOLDERS = ["demand/outcomes", "demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "decisions", "registers"];
+const FOLDERS = ["demand/outcomes", "demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "states", "decisions", "registers"];
 
 const quote = (v) => (/[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
 
@@ -813,6 +939,7 @@ The architecture of ${name}, expressed with the [architecture continuum](https:/
 | [demand/](demand/) | The demand space: [outcomes](demand/outcomes.csv), [use cases](demand/use-cases/), [capabilities](demand/capabilities/), the [product](demand/product.md) and its [features](demand/features.csv) | OC, UC, CAP, PRD, FE |
 | [solution/](solution/) | The solution space: [bounded contexts](solution/contexts/), [architecture building blocks](solution/abbs/), [solution building blocks](solution/sbbs/), [architecture patterns and reference architectures](solution/patterns/), [contracts](solution/contracts.csv) | BC, ABB, SBB, AP, RA, CT |
 | [runtime/](runtime/) | What runs where: [services](runtime/services.csv), [nodes](runtime/nodes.csv) and [stores](runtime/stores.csv) | SV, DN, ST |
+| [states/](states/) | The current, transitional and target [states](states/states.csv), in order, and the changes between them | AST |
 | [decisions/](decisions/) | Decision records and open considerations | ADR, CN |
 | [registers/](registers/) | The identifier series and the namespaces this catalogue cites | |
 
@@ -843,7 +970,7 @@ export function scaffold({ root, namespace, name, url = "", workspace }) {
   put("registers/identifier-namespaces.csv", "namespace,name,self,base_url,url_template,manifest,owner,notes\n" +
     [namespace, name, "yes", url, "", "", "", `This catalogue. Another catalogue cites its identifiers as ${namespace}:ABB-001`].map(quote).join(",") + "\n");
   for (const [f, header] of Object.entries(REGISTERS)) put(f, header + "\n");
-  for (const f of ["demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "decisions"]) {
+  for (const f of ["demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "states", "decisions"]) {
     const title = f.split("/").pop().replace(/-/g, " ");
     put(`${f}/README.md`, `# ${title[0].toUpperCase()}${title.slice(1)}\n\nOne folder per element, named after its identifier, with the page at index.md.\n`);
   }
@@ -859,6 +986,7 @@ contextDir       = "${relRoot}/solution/contexts"
 abbDir           = "${relRoot}/solution/abbs"
 sbbDir           = "${relRoot}/solution/sbbs"
 serviceDir       = "${relRoot}/runtime/services"
+stateDir         = "${relRoot}/states"
 decisionDir      = "${relRoot}/decisions"
 considerationDir = "${relRoot}/decisions"
 patternDir       = "${relRoot}/solution/patterns"

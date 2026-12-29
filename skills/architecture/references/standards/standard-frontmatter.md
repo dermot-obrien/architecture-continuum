@@ -48,7 +48,7 @@ Every catalog artefact's `index.md` begins with a YAML frontmatter block carryin
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `id` | string | * | Canonical ID. Format: `<TYPE>-NNN` (zero-padded 3 digits) for every kind except `service` (kebab-case slug). MUST match the folder name. Immutable. |
-| `kind` | enum | * | One of: `outcome`, `use-case`, `enterprise`, `band`, `organisation-unit`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `build-artefact`, `consideration`, `technical-debt`, `landscape` (deprecated, §6.21), and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
+| `kind` | enum | * | One of: `outcome`, `use-case`, `enterprise`, `band`, `organisation-unit`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `interface`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `build-artefact`, `consideration`, `technical-debt`, `landscape` (deprecated, §6.21), and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
 | `title` | string | * | Human-readable title. Convention: `"<ID> <Name>"` for visual artefacts. |
 | `short_name` | string | recommended | Acronym used in diagrams (e.g. `"IAM"` for ABB-001). |
 | `description` | string | recommended | One- to two-sentence summary. Used by the agent retrieval index (`llms.txt`). |
@@ -103,8 +103,8 @@ Three types carry meaning for the [definition ladder](./capabilities/standard-de
 Example:
 ```yaml
 references:
-  - { type: jira, id: "PAT-1234" }
-  - { type: source, repo: "patternode-platform", path: "bounded-contexts/trading-signals/", ref: "main" }
+  - { type: jira, id: "ORD-1234" }
+  - { type: source, repo: "orders-platform", path: "bounded-contexts/order-capture/", ref: "main" }
   - { type: doc, url: "https://docs.example.com/runbook" }
 ```
 
@@ -279,7 +279,7 @@ building-blocks/architecture-building-blocks/
 
 Folder name pattern: `<ID>` for the canonical (baseline) version; `<ID>-target` for the target version; `<ID>-v<semver>` for explicit historical versions. The `id` frontmatter remains `ABB-007` for all of them; the validator checks that exactly one folder per `id` carries `lifecycle_state: baseline` (or omits the field, defaulting to baseline).
 
-The model has no snapshot or transition kinds: an artefact's standing is its own `lifecycle_state`, and a change is recorded by the decision record that makes it (`affects_artefacts`).
+An artefact's standing now is its own `lifecycle_state`. How the whole architecture gets from its current state to a target is recorded by architecture states (§6.28), each listing the elements it adds, changes or removes, and the decision behind a change by the decision record that makes it (`affects_artefacts`).
 
 ---
 
@@ -350,7 +350,7 @@ supported_by_use_cases: [UC-001, UC-002]   # the inverse of supports_outcome on 
 
 `supported_by_use_cases` replaces `realised_by_use_cases`, which is removed: the continuum's verb is supports, since a use case supports an outcome and does not realise it.
 
-`measures[]` is optional. Each entry has `id` (`OC-NNN-M<n>`, required), `measure` (required), `target` and `unit`. The identifiers are what planning cites as `advances_criterion_ids` and what a consideration may list in its `criteria`. See the [Strategy Standard §2.3](./strategy/standard-strategy.md#23-outcome-measures-as-criteria).
+`measures[]` is optional. Each entry has `id` (`OC-NNN-M<n>`, required), `measure` (required), `target` and `unit`. The identifiers are what a plan cites, to say which measures it moves, and what a consideration may list in its `criteria`. See the [Strategy Standard §2.3](./strategy/standard-strategy.md#23-outcome-measures-as-criteria).
 
 **Schema:** [`schemas/v1.1.0/outcome.schema.json`](./schemas/v1.1.0/outcome.schema.json).
 
@@ -431,7 +431,7 @@ components:                          # TOGAF G189's organisation, people, proces
   policy: ["Joiner, mover and leaver policy"]   # with people and processes, owned by the capability's team
   information: ["Identity record", "Entitlement"]   # optional: the business information it needs or produces
   technology: "Identity directory, token issuance, policy evaluation"   # realised by its ABB
-team: "Identity Platform Team"       # the team that owns its people, process and policy, as Delivery Planning defines a team
+team: "Identity Platform Team"       # the team that owns its people, process and policy
 maturity:
   current: 3                         # 0-5: None / Initial / Developing / Defined / Managed / Optimising
   target: 5
@@ -562,7 +562,7 @@ variants: ["Entra-only", "Entra+Okta hybrid"]
 deployment_model: managed | self-hosted | hybrid
 ```
 
-The vendor's offering is a technology: the word product belongs to the consumable offering of a platform (§6.18). `technologies` replaces `products`, and `technology` replaces `sbb_product` in a mapping row (the continuum's decision D2); the old names are removed.
+The vendor's offering is a technology: the word product is kept for a digital product (§6.18). `technologies` replaces `products`, and `technology` replaces `sbb_product` in a mapping row (the continuum's decision D2); the old names are removed.
 
 **Schema:** [`schemas/v1.1.0/sbb.schema.json`](./schemas/v1.1.0/sbb.schema.json).
 
@@ -577,7 +577,7 @@ ports:                               # interaction points on the SBB boundary
   - name: order-api                  # kebab-case, unique within the SBB
     direction: provided              # provided (ball/lollipop) | required (socket)
     protocol: REST/HTTP
-    contract: openapi/v3             # contract id or media type; may be an API-NNN api id
+    contract: CT-001                 # the interface, or what the port is for in words
     abb_interface: I1                # the parent ABB Interface this port realises (traceability)
   - name: market-data-feed
     direction: required
@@ -629,9 +629,19 @@ connectors:                          # links wiring ports and parts
 
 A **simple** (non-composite) SBB omits all four fields and keeps the flat `product_mapping`. See [§ When to use composite vs simple SBBs](./building-blocks/solution-building-blocks/standard-sbb-document.md#composite-vs-simple-sbbs) in the SBB document standard.
 
-### 6.8 API (`API-NNN`)
+### 6.8 Interface (`CT-NNN`)
 
-Reserved in v1.1.0; full per-kind extensions forthcoming. Schema placeholder: [`schemas/v1.1.0/_placeholders/api.schema.json`](./schemas/v1.1.0/_placeholders/api.schema.json).
+```yaml
+kind: interface
+id: CT-001
+title: "CT-001 Support answers"
+version: "2.1.0"                     # the contract's version
+
+what: "Ask a question in any language and get an answer with its sources"   # required
+specification: "https://example.com/support-answers/openapi.yaml"           # where the full contract is
+```
+
+An interface is normally a row of `solution/contracts.csv` and needs a page only where there is more to say than its specification does. Ports name it in `contract`. The kind `api`, `API-NNN`, was reserved for this and is still read.
 
 ### 6.9 Service (kebab-case slug, optional `numeric_id: SV-NNN`)
 
@@ -645,15 +655,15 @@ realises: [SBB-001]                   # required, ≥1
 part_of: BC-001                      # optional: the bounded context it runs, where contexts are used
 composes_contexts: []                # optional: the other contexts it runs, when it composes several
 runtime_type: container | serverless | jvm | native | managed-service   # required
-operated_by: "Identity Platform Team"   # the team that runs it and resources running it, as Delivery Planning defines a team
+operated_by: "Identity Platform Team"   # the team that runs it and resources running it
 
-provides_apis: [API-001]             # multi
-consumes_apis: [API-005]
+provides_apis: [CT-001]              # the interfaces it provides
+consumes_apis: [CT-005]              # the interfaces it requires
 
 # Source-code linkage (forthcoming)
-repo: { url: "https://github.com/example/repo", path: "patternode-platform" }
+repo: { url: "https://github.com/example/repo", path: "orders-platform" }
 module_path: "bounded-contexts/identity/identity-service"
-packages: ["com.patternode.identity.service"]
+packages: ["com.example.identity.service"]
 key_classes: ["IdentityServiceApplication", "TokenEndpoint"]
 
 deployed_to: [DN-001, DN-002]
@@ -734,7 +744,7 @@ hosts_stores: [ST-001]               # stores; the inverse of hosted_on
 
 ### 6.14 and 6.15
 
-Removed. The model has no snapshot or transition kinds (§4); the numbers are kept so the sections after them keep theirs.
+Removed; the numbers are kept so the sections after them keep theirs. States and the changes between them are now the architecture state kind (§6.28).
 
 ### 6.16 Consideration (`CN-NNN`)
 
@@ -780,7 +790,7 @@ The four kinds of pattern document the continuum names, authored by the `pattern
 ```yaml
 kind: pattern
 id: RA-001
-title: "RA-001 Knowledge Store on AWS"
+title: "RA-001 Support Assistant on AWS"
 pattern_type: reference-architecture      # required; agrees with the series
 pattern_scope: platform                   # required
 implements: [AP-001]                      # legacy; no longer required (an RA reuses others by composes)
@@ -800,7 +810,7 @@ A collaboration is an arrangement of architecture building blocks, solution buil
 
 `pattern_type`, with `kind: pattern`, is the signature by which a document is found to be a pattern: a tool decides from the front matter, never from a file or folder name. A placeholder (`portfolio.state: placeholder`, §2.9) need not yet carry `pattern_scope`; every other pattern must. `implements` is legacy and not required.
 
-A pattern scenario step does not store a context. The context is the `part_of` of the architecture building block that step needs, read from the catalogue. `crosses` is optional and names the integration point the step crosses, as a P-id (`P` and two digits). The capability increment and the period that step is live are not stored on the step. They are read from Delivery Planning: the increments in that block's `delivers`, and the period Delivery Planning gives the increment. Where the block has no increment, there is nothing to derive and the Delivery table says `none yet`.
+A pattern scenario step does not store a context. The context is the `part_of` of the architecture building block that step needs, read from the catalogue. `crosses` is optional and names the integration point the step crosses, as a P-id (`P` and two digits). When the step is live is not stored here either. A plan says so, by naming the block or the change that adds it.
 
 `composes` mirrors the document's Building Blocks table for the boxes that are catalogued. An architecture pattern lists architecture building blocks and architecture patterns. A reference architecture lists solution building blocks and reference architectures. A solution architecture lists reference architectures. A collaboration lists architecture building blocks, solution building blocks, and any pattern type. Local roles and named technologies are not catalogued and are not listed. The inverse is `composed_by` on the block or pattern. An architecture pattern carries no `implements`, and a reference architecture no `implemented_by`.
 
@@ -819,21 +829,38 @@ serves: [UC-001]                           # optional; the use cases this soluti
 
 A solution architecture may list the use cases it serves in `serves`. The field is optional. Where it serves none yet, the field is omitted.
 
-A solution architecture stores no list of the blocks it depends on. They are derived: `realises_ras` gives its reference architectures, their `composes` its solution building blocks, each block's `realises` its architecture building blocks, and their `requires` the blocks below, followed to the end of the chain. Each dependency's platform and band are read through its `platform` and that platform's `band` as for a pattern step, the platforms it consumes from `requires` between blocks on different platforms and from any context map (a context whose relationship role is downstream or customer depends on the context it names), and the increments that make it available from `delivers`. A `needed` integration point that no connection in the reference architectures satisfies is outside the catalogue. The architecture skill's `dependencies` command reports this, and warns where a dependency sits in a higher band or on a platform the context map records no dependency on.
+A solution architecture stores no list of the blocks it depends on. They are derived: `realises_ras` gives its reference architectures, their `composes` its solution building blocks, each block's `realises` its architecture building blocks, and their `requires` the blocks below, followed to the end of the chain. Each dependency's platform and band are read through its `platform` and that platform's `band` as for a pattern step, the platforms it consumes from `requires` between blocks on different platforms and from any context map (a context whose relationship role is downstream or customer depends on the context it names). A `needed` integration point that no connection in the reference architectures satisfies is outside the catalogue. The architecture skill's `dependencies` command reports this, and warns where a dependency sits in a higher band or on a platform the context map records no dependency on.
 
 **Schema:** [`schemas/v1.1.0/pattern.schema.json`](./schemas/v1.1.0/pattern.schema.json).
 
 ### 6.18 Product (`PRD-NNN`)
 
-A product is a consumable offering of one platform: what a consumer asks for, in the consumer's terms, and what a named team runs. It requires capabilities, optionally narrowed to flows, and runs services. Its features (`FE-NNN`) are usually rows of a register beside it, and may have pages of their own (§6.19).
+The [definition of a product](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.md) and every field are on its element page. Only `platform` is required; a product in service also states an offering. Its features (`FE-NNN`) are usually rows of a register beside it, and may have pages of their own (§6.19).
 
 ```yaml
 kind: product
 id: PRD-001
-title: "PRD-001 Knowledge Store"
+title: "PRD-001 Customer Support Assistant"
 platform: PL-001                          # required: the platform that offers it
-team: "Patternode"
+team: "Support Products"
+product_manager: "Head of Support Products"
+product_portfolio: PF-001
 product_state: available                  # backlog | available | retired
+outcome: "A customer gets a correct answer without waiting for a person"
+offerings:                                # at least one, once it is available
+  - name: "Standard"
+    outcome: "Answers in the customer's language, day and night"
+    terms: "99.5% of requests answered; support in business hours"
+    price: { amount: 0, reason: "Funded centrally, so that every channel uses it" }
+ports:
+  - { id: P01, direction: provided, contract: CT-001, version: "2.1.0", used_by: machine }
+  - { id: P02, direction: required, contract: CT-002, version: "1.4.0" }              # never the supplier
+depends_on:
+  - { product: PRD-002, version: "3.0.0", port: P02 }                                # the supplier, pinned
+parts:
+  - { name: portal, role: "Where a customer asks", elements: [portal-api] }
+connectors:
+  - { from: portal, to: P01 }
 requires: [CAP-001, CAP-004]
 requires_flows: ["CAP-004/ask"]
 runs: [pipeline, portal-api]              # services, by slug or SV-NNN
@@ -1007,6 +1034,41 @@ includes: [BA-002]                   # artefacts built into this one, e.g. a pin
 
 **Schema:** [`schemas/v1.1.0/build-artefact.schema.json`](./schemas/v1.1.0/build-artefact.schema.json).
 
+### 6.28 Architecture state (`AST-NNN`)
+
+One whole architecture at one point: the current state, a transitional state the business could stay at, or a target. Each state after the first names the one it follows and lists its changes. States have an order and no dates. The [Architecture State Standard](states/standard-architecture-state.md) has the rules.
+
+```yaml
+kind: architecture-state
+id: AST-002
+title: "AST-002 One identity provider"
+position: transitional               # required: baseline | transitional | target
+follows: AST-001                     # the state before it
+scope: [PL-001]                      # platforms, products, capabilities or an enterprise; none means the whole catalogue
+changes:                             # what differs from the state it follows
+  - { id: AST-002-C1, element: SBB-004, change: add, title: "Managed identity provider", capability: CAP-001 }
+  - { id: AST-002-C2, element: SBB-001, change: remove, replaced_by: SBB-004, after: [AST-002-C1], decided_by: DR-007 }
+```
+
+**Schema:** [`schemas/v1.1.0/architecture-state.schema.json`](./schemas/v1.1.0/architecture-state.schema.json).
+
+### 6.29 Product portfolio (`PF-NNN`)
+
+The products that are funded, prioritised and reviewed together. It lists no products: each product names its portfolio in `product_portfolio`. Its owner is the envelope's `owner`.
+
+```yaml
+kind: product-portfolio
+id: PF-001
+title: "PF-001 Customer service products"
+owner: "Director of Customer Service"
+purpose: "The products a customer or an agent uses to settle a query"
+investment_priorities:
+  - "Answers without a person"
+  - "One view of the customer for agents"
+```
+
+**Schema:** [`schemas/v1.1.0/product-portfolio.schema.json`](./schemas/v1.1.0/product-portfolio.schema.json).
+
 ## 7. Backward Compatibility with v1.0.0
 
 ### 7.1 Required vs migrated
@@ -1039,7 +1101,7 @@ The `standard/.../*.md` files keep their existing frontmatter (`document_type: s
 
 ## 8. Schema Diagrams
 
-### 8.1 Composition (envelope + 23 kinds)
+### 8.1 Composition (envelope + 25 kinds)
 
 ```mermaid
 classDiagram
@@ -1080,10 +1142,12 @@ classDiagram
     class DecisionRecord { DR-NNN }
     class Consideration { CN-NNN }
     class TechnicalDebt { TD-NNN }
-    class API { API-NNN ~placeholder~ }
+    class Interface { CT-NNN }
     class View { VW-NNN ~placeholder~ }
     class Event { EV-NNN ~placeholder~ }
     class DeploymentNode { DN-NNN }
+    class BuildArtefact { BA-NNN }
+    class ArchitectureState { AST-NNN }
 
     Envelope <|-- Outcome
     Envelope <|-- UseCase
@@ -1104,10 +1168,12 @@ classDiagram
     Envelope <|-- DecisionRecord
     Envelope <|-- Consideration
     Envelope <|-- TechnicalDebt
-    Envelope <|-- API
+    Envelope <|-- Interface
     Envelope <|-- View
     Envelope <|-- Event
     Envelope <|-- DeploymentNode
+    Envelope <|-- BuildArtefact
+    Envelope <|-- ArchitectureState
 ```
 
 ### 8.2 Relations and Golden Thread
@@ -1118,7 +1184,7 @@ The picture is generated from the schemas by `scripts/generate-schema-diagram.mj
 
 ### 8.3 Lifecycle
 
-The same artefact `id` (e.g. `ABB-007`) can coexist in two states, `lifecycle_state: baseline` at v2.0.0 and `lifecycle_state: target` at v3.0.0, under different folder names (§4). The decision record that moves it from one to the other names it in `affects_artefacts`. There is no snapshot or transition kind: the baseline is the set of artefacts in `baseline`, and the target the set in `target`.
+The same artefact `id` (e.g. `ABB-007`) can coexist in two states, `lifecycle_state: baseline` at v2.0.0 and `lifecycle_state: target` at v3.0.0, under different folder names (§4). The decision record that moves it from one to the other names it in `affects_artefacts`. The architecture state that adds, changes or removes the artefact names it in `changes` (§6.28). What a state contains is read, never listed: the baseline is the set of artefacts in `baseline`, and any later state is the one it follows with its changes applied.
 
 ---
 

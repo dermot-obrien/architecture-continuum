@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "CAP-017 Golden Path & Template Management"
 sidebar_label: "CAP-017 Golden Path & Template Management"
 sidebar_position: 17

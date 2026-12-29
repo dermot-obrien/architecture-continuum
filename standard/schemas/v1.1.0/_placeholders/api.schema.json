@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "api.schema.json",
-  "title": "API Artefact (placeholder — finalised by WI-003)",
-  "description": "First-class API contract artefact (OpenAPI / AsyncAPI). Final shape designed by WI-003 (E8). Stub reserves kind and id pattern.",
+  "title": "API Artefact (deprecated: use interface)",
+  "description": "Replaced by the interface kind, CT-NNN. The kind and its id are still read, so that a catalogue that has one stays valid.",
   "type": "object",
 
   "allOf": [

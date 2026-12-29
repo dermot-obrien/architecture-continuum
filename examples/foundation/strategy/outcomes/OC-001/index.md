@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-001 Zero Trust Workload Posture"
 governance_zone: foundation
 kpi: 100% of internal service calls are authenticated via workload identity tokens.

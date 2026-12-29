@@ -20,7 +20,7 @@ This standard defines the structure, sections, and conventions for a Solution Bu
 
 An SBB has the grain of its ABB: one C4 container, with its products chosen. The [Building Block Calibration Standard](../standard-building-block-calibration.md) applies before this one. No SBB is created for a component or for code, and an assembly of separately deployed building blocks is a system, written as a reference architecture.
 
-An SBB and the ABB it realises share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, **the ABB's integration point identifiers kept unchanged**, and a one-page `## Summary` directly after the description. That is what lets a pattern replace the ABB with this SBB without rewiring. This standard says what an SBB puts in that form; where the two differ, the Building Block Document Standard wins.
+An SBB and the ABB it realises share one document form, the [Building Block Document Standard](../standard-building-block-document.md): the same sections in the same order, **an answer to each integration point the ABB offers**, and a one-page `## Summary` directly after the description. That is what lets a pattern replace the ABB with this SBB without rewiring. This standard says what an SBB puts in that form; where the two differ, the Building Block Document Standard wins.
 
 
 ## File Structure
@@ -79,7 +79,7 @@ realises: [<ABB-NNN>, ...]             # one or more parent ABBs this SBB realis
 building_block:
   type: SBB
   abstraction: physical
-ports:                                 # the realised ABB's integration point ids, unchanged; added integration points follow its highest
+ports:                                 # each answers one of the realised ABB's integration points, most simply by keeping its id, or is added
   - { id: P01, name: "<name>", direction: provided, type: request, protocol: "<protocol>", contract: "<contract>" }
 technologies:                          # ≥1 technology: a product bought, a service subscribed to or a component built
   - { name: "<Technology name>", vendor: "<Vendor>", licensing: "<Licensing model>" }
@@ -246,7 +246,7 @@ A table listing the SBB's integration points, the same entries as `ports` in fro
 |------|-----------|------|----------|----------|--------------|
 | **P01** | offered | request | e.g. HTTPS, MCP Streamable HTTP | What the contract is | C1 Component (product) |
 
-Integration point IDs MUST be the parent ABB's integration point IDs, unchanged. An integration point the SBB adds is numbered after the ABB's highest. An integration point ID is `P` and two digits and carries no meaning beyond identity; compound IDs such as `P02.1` are not used. Where several concrete integration points realise one ABB integration point, one keeps its ID and the others are numbered after the ABB's highest, and the Integration Points table's ABB integration point column names the ABB integration point each realises. An integration point of the ABB that this SBB does not realise is not dropped: it is shown with coverage `none` in section 5. An integration point names a contract, never a counterpart; who satisfies a needed integration point is the pattern's decision ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-integration-points)).
+Each integration point the parent ABB offers MUST have an answer here. Keep the ABB's ID where one answers one; otherwise the ABB integration point column says which it answers. An integration point ID is `P` and two digits and carries no meaning beyond identity; compound IDs such as `P02.1` are not used. Several concrete integration points may answer one of the ABB's. An integration point of the ABB that this SBB does not realise is not dropped: it is shown with coverage `none` in section 5. An integration point names a contract, never a counterpart; who satisfies a needed integration point is the pattern's decision ([Building Block Document Standard, section 3](../standard-building-block-document.md#3-integration-points)).
 
 #### 3.2 Dependent Building Blocks
 
@@ -445,7 +445,7 @@ Before finalising an SBB document, verify:
 2. [ ] **Product Mapping**: Does Section 2.2 map every component from the parent ABB to a specific product/service?
 3. [ ] **Cross-Cutting Sections**: Does the document include all three mandatory sections — 2.5 (IAM), 2.6 (Observability), 2.7 (Governance & Policy)?
 4. [ ] **Technology-Specific**: Does the document correctly name products, vendors, and cloud providers?
-5. [ ] **Integration points**: Are the parent ABB's integration point IDs kept unchanged, any added integration point numbered after the ABB's highest, and does `realises` state partial coverage with the integration points covered?
+5. [ ] **Integration points**: Does every integration point the parent ABB offers have an answer, and does `realises` state partial coverage with the integration points covered?
 6. [ ] **Folder-Relative Links**: Did you avoid using `index.md` in any cross-references?
 7. [ ] **Cross-Cutting Diagram**: Does the component diagram show IAM, Observability, and Governance & Policy as containers with products?
 8. [ ] **Revision History**: Is the versioning and history updated for this change?

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "abb.schema.json",
   "title": "Architecture Building Block (v1.1.0)",
-  "description": "A technology-agnostic logical component (TOGAF). Belongs to one Platform, named directly; realises one or more Capabilities; realised by one or more SBBs.",
+  "description": "An architecture building block is a package of functionality defined at the logical level, technology-agnostic, with published and reasonably stable interfaces, that realises part of a capability. It says what must exist. Defined in standard/elements/abb.md.",
   "type": "object",
 
   "allOf": [
@@ -12,12 +12,12 @@
         "kind": { "const": "abb" },
         "id":   { "type": "string", "pattern": "^ABB-\\d{3}$" },
 
-        "category": { "type": "string", "minLength": 1 },
+        "category": { "description": "The kind of block, in the catalogue's own grouping.", "type": "string", "minLength": 1 },
 
         "platform":             { "$ref": "envelope.schema.json#/$defs/platformId", "description": "Stored. The platform this block belongs to. Platform dependencies are read from requires between blocks on different platforms." },
         "part_of":              { "$ref": "envelope.schema.json#/$defs/bcId", "description": "The earlier form, still read: the bounded context this block belongs to, whose part_of gives the platform when platform is not named. A bounded context now holds solution building blocks, services and stores, not ABBs." },
         "realises_capabilities":{ "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "minItems": 1, "uniqueItems": true, "description": "Stored. The capabilities this block realises. realised_by_abbs on the capability is the derived reading of the same fact." },
-        "realised_by":          { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/sbbId" }, "uniqueItems": true },
+        "realised_by":          { "description": "The solution building blocks that realise this block. The inverse of realises.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/sbbId" }, "uniqueItems": true },
         "composed_by":          { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/architecturePatternId" }, { "$ref": "envelope.schema.json#/$defs/collaborationId" } ] }, "uniqueItems": true, "description": "The patterns that name this ABB among their boxes: an architecture pattern or a collaboration. The inverse of composes on that pattern. An ABB is atomic and composes nothing." },
 
         "requires": {
@@ -63,7 +63,7 @@
         "ports": {
           "type": "array",
           "minItems": 1,
-          "description": "The ABB's ports (UML composite structure): each a contract it provides or requires, named by contract and never by counterpart. Every SBB that realises the ABB keeps these ids. See the Building Block Document Standard, section 3.",
+          "description": "The ABB's ports (UML composite structure): each a contract it provides or requires, named by contract and never by counterpart. The link to an SBB is loose: each provided port has an answer in the SBB, not a copy. See the Building Block Document Standard, section 3.",
           "items": {
             "type": "object",
             "required": ["id", "direction"],
@@ -72,15 +72,16 @@
               "name":        { "type": "string" },
               "direction":   { "type": "string", "enum": ["provided", "required"] },
               "type":        { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
-              "contract":    { "type": "string" },
+              "contract": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/interfaceId" }, { "type": "string", "minLength": 1 }], "description": "The interface, as CT-NNN, or what the port is for in words. No version or protocol is needed here: the SBB adds them." },
               "description": { "type": "string" }
             }
           }
         },
 
-        "author":   { "type": "string" },
-        "delivers": { "type": "array", "items": { "type": "string" }, "description": "The capability increments, planned in Delivery Planning, that move this block (guidance/how-to/aaw-work-seam.md)." },
+        "author":   { "description": "Who wrote the page.", "type": "string" },
+        "delivers": { "type": "array", "items": { "type": "string" }, "deprecated": true, "description": "Deprecated: a plan names the block, or the change to it (AST-NNN-C<n>), and the block does not name the plan. Identifiers of the plan items that move this block; still read." },
         "model": {
+          "description": "Where the page's diagram is, and what kind it is.",
           "type": "object",
           "required": ["diagram"],
           "additionalProperties": true,
@@ -92,6 +93,7 @@
         "one_pager": { "type": "object", "description": "What the one-pager skill picks from the document: picks only, no prose." },
 
         "building_block": {
+          "description": "Settings the building-block page's diagram is generated from.",
           "type": "object",
           "properties": {
             "type":        { "const": "ABB" },
@@ -100,6 +102,7 @@
         },
 
         "mandatory_subabbs": {
+          "description": "The shared services every block is expected to use: identity and access, observability and governance.",
           "type": "array",
           "items": { "type": "string", "enum": ["iam", "observability", "governance"] },
           "minItems": 3,
@@ -107,7 +110,7 @@
           "uniqueItems": true,
           "default": ["iam", "observability", "governance"]
         },
-        "cross_cutting": { "type": "boolean", "default": false },
+        "cross_cutting": { "description": "True when the block serves many capabilities rather than one, such as logging.", "type": "boolean", "default": false },
         "layer": { "type": "string", "minLength": 1, "description": "The layer of its platform this block sits in, by the name the platform's layers give it. A block uses only blocks in lower layers of its platform." }
       },
       "required": ["category", "realises_capabilities", "domains"],

@@ -6,7 +6,6 @@ different things.
 | File | Written by | Read by |
 |---|---|---|
 | [`.agents/skill-bindings.toml`](#skill-bindings) | You | Every skill, through its own `bin/check.mjs --json` (with `--flow` for an architecture flow), `stage.py --doctor` or `brief.py --doctor`, and the post-install checks |
-| [`.aaa-config.yaml`](#aaa-configyaml), optional | You, from the template the architecture skill carries | The post-install checks and the ontology validator |
 | [`foundation-workspace.yaml`](#foundation-workspaceyaml) | `scripts/seed-foundation.mjs` | Nothing yet; a record of what was seeded |
 | [Front matter](#front-matter-read-by-the-stage-flow) | The skills, or you | `/architecture stage`, `validate-frontmatter.mjs` |
 | [Environment variables](#environment-variables) | You | The checks and `/architecture stage` |
@@ -50,7 +49,6 @@ Rules that apply to every key below:
 | `capabilityIdPattern` | str | | capability, context, abb, stage | Regex a capability id matches in full. Default `^CAP-\d{3}$` |
 | `decisionIdPattern` | str | | stage | Regex a decision record id matches in full, such as `^ADR-\d{3}$`. Default `^DR-\d{3}$` |
 | `agentProfileSchema` | file | | runtime-agent | The JSON Schema an agent profile is validated against |
-| `ontologyValidator` | file | | runtime-agent | The validator run over each record the runtime-agent flow writes |
 | `assessment` | dir | | triage, assess, report | An organisation's assessment criteria: a folder with `assessment.yaml` and its lenses. Unset, the shipped lenses apply |
 | `criteriaUrl` | str | | triage, report | The URL prefix where the criteria are published, one page per criterion, so criterion ids become links |
 | `catalogueUrl` | str | | triage, report | The URL prefix of the catalogue, so catalogue ids in a report or readout become links |
@@ -75,11 +73,10 @@ patternDir       = "../docs/architecture/solution/patterns"
 
 Before the ten `aaa-*` skills became one, each read its own table, `[suite.aaa-create-abb]` and the rest. For one release a key missing from `[suite.architecture]` is still read from those tables, with a warning that names the table to move it from; when two old tables give one key different values, the first is used and the conflict is reported. Move the keys into `[suite.architecture]` and delete the old tables.
 
-The runtime-agent flow's two keys may point at the copies the skill carries (paths resolve against `.agents/`, so `skills/...` is `.agents/skills/...`); bind a workspace's own schema or validator instead if it governs one. The validator needs `js-yaml`, `ajv` and `ajv-formats` in the workspace's `node_modules`; see [Ontology](../background/ontology.md#setup).
+The runtime-agent flow's key may point at the copy the skill carries, which is also what it uses when the key is unset (paths resolve against `.agents/`, so `skills/...` is `.agents/skills/...`). Bind a workspace's own schema instead if it governs one.
 
 ```toml
 agentProfileSchema = "skills/architecture/references/standards/schemas/v1.1.0/agent-profile.schema.json"
-ontologyValidator  = "skills/architecture/references/scripts/ontology/validate.cjs"
 ```
 
 ### What the stage flow reads
@@ -147,32 +144,6 @@ The same file may hold tables for other skills, such as `[model]`, `[markdown.*]
 are documented in their own repositories. The architecture skill reads only `[model] local_pattern`, as a
 fallback for the stage flow.
 
-## .aaa-config.yaml
-
-Optional. Without it, the binding check prints a warning and carries on, and the ontology validator uses the schema beside it. Create it only to set a workspace ontology schema, by copying the template the architecture skill carries to the workspace root:
-
-```bash
-cp .agents/skills/architecture/references/standards/workspace/aaa-config.yaml .aaa-config.yaml
-```
-
-The template's source is `standard/workspace/aaa-config.yaml` in this repository.
-
-| Key | Type | Default in the template | Meaning |
-|---|---|---|---|
-| `version` | integer | `1` | Format version of this file |
-| `mode` | string | `local-fs` | Where artefacts live. Only `local-fs` is used |
-| `ontology.schema` | path | `governance/metamodel/ontology-schema.json` | The ontology schema, relative to the workspace root |
-| `ontology.specification` | path | `governance/metamodel/ontology-specification.md` | Its companion specification, for people and agents to read |
-
-The template's schema path is a suggestion for workspaces that govern their own copy; the check warns when the path does not exist. To use the copy `/architecture runtime-agent` carries:
-
-```yaml
-ontology:
-  schema: .agents/skills/architecture/references/standards/ontology/ontology-schema.json
-```
-
-Precedence for the ontology validator's schema: `--schema` on the command line, then `ontology.schema` in the nearest `.aaa-config.yaml` found upward from the working directory, then the `ontology-schema.json` beside the validator: `references/standards/ontology/` in the skill's copy, `standard/ontology/` in this repository. A configured path that does not exist is skipped.
-
 ## foundation-workspace.yaml
 
 Copied from `examples/foundation/workspace-manifest.example.yaml` by `scripts/seed-foundation.mjs`, if it does not exist. It records `foundation_source`, `imported_profiles` and a `policy` block (`workspace_is_canonical`, `allow_framework_fallback_readonly`, `require_copy_before_edit`). No tool reads it yet. Treat it as a note of what was seeded and on what terms.
@@ -229,6 +200,6 @@ These configure this repository, not a workspace.
 
 | File | What it sets |
 |---|---|
-| `bundle.json` | Each skill's `version`, `purl` and post-install `check`, and the ontology module with the delivery layer range it extends. Validated by `scripts/validate-bundle.mjs` |
+| `bundle.json` | Each skill's `version`, `purl` and post-install `check`, and the ontology module. Validated by `scripts/validate-bundle.mjs` |
 | `skill-standards.json` | Which standards each skill carries a copy of under `references/standards/`, written by `scripts/sync-skill-standards.mjs` |
 | `skills/<name>/inputs.toml` | A skill's binding contract: `[inputs.options.<key>]` with `type`, `description`, and either `required` or the `flows` that read it and the flows it is `required_by`; `[inputs]` may set `requires_any`, `flows` and `legacy_suites` |

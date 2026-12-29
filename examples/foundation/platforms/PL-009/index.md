@@ -4,8 +4,8 @@ kind: platform
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+last_modified: "2026-12-29"
+owner: "Architecture Team"
 title: "PL-009 Configuration & Secret Management Platform"
 governance_zone: foundation
 strategic_owner: Head of Platform Engineering
@@ -13,8 +13,6 @@ provides_capabilities:
   - CAP-036
   - CAP-037
   - CAP-038
-contains_bounded_contexts:
-  - BC-009
 owns_outcomes:
   - OC-010
 ---
@@ -41,7 +39,7 @@ The **Configuration & Secret Management Platform** ensures that application conf
 - **[CAP-038 Feature Management & Progressive Delivery](../../capabilities/CAP-038/)**
 
 ## 4. Bounded Contexts
-- **[BC-009 Configuration & Secrets](../../contexts/BC-009/)**
+None recorded, because no building block here needs one yet. The words this platform uses are defined in [CAP-035 Configuration & Secret Management](../../capabilities/CAP-035/).
 
 ## 5. Self-Service Interfaces
 - **Centralised configuration API.** Versioned storage and retrieval of environment-scoped configuration with change history and rollback.

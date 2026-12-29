@@ -6,7 +6,7 @@ This file defines top-level discovery and precedence rules for AI agents working
 
 Installed one by one, or all together from `bundle.json`, with AI-Assisted Work's `bin/skills.mjs` into `.agents/skills/`, with `.claude/skills/` linked at them when `.claude` exists.
 
-The `architecture` skill has seventeen flows, and `workspace` sets a repository up for it. Ten of the flows were formerly skills of their own, named `aaa-*`.
+The `architecture` skill has eighteen flows, and `workspace` sets a repository up for it. Ten of the flows were formerly skills of their own, named `aaa-*`.
 
 | Flow | Invoke | Description |
 |-------|--------|-------------|

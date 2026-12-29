@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "technical-debt.schema.json",
   "title": "Technical Debt Artefact (v1.1.0)",
-  "description": "A technical debt item: a shortfall in the architecture or its build, taken on deliberately or found later, that costs something to carry (the interest) and something to put right (the principal). It is a consequence of a decision, recorded among that decision's consequences, and once settled is attached to the decision that repaid it, so the debt is never separated from the reasoning that made it acceptable. Fowler's quadrant classifies how it was taken on.",
+  "description": "Technical debt is a shortfall in the architecture or its build, taken on deliberately or accepted once found, that costs something to carry (the interest) and something to put right (the principal). Defined in standard/elements/technical-debt.md.",
   "type": "object",
 
   "allOf": [
@@ -17,7 +17,7 @@
         "principal":   { "type": "string", "minLength": 1, "description": "What it would take to put right." },
         "interest":    { "type": "string", "minLength": 1, "description": "What carrying it costs, and how that grows." },
         "repayment":   { "type": "string", "description": "The plan to repay it, when there is one." },
-        "target_date": { "type": "string", "format": "date" },
+        "target_date": { "description": "When the debt is meant to be repaid.", "type": "string", "format": "date" },
 
         "consequence_of": { "$ref": "envelope.schema.json#/$defs/drId", "description": "The decision the debt is a consequence of: the one that took it on, or, for debt found rather than chosen, the one that accepted it. The inverse of consequences.technical_debt on the decision record." },
         "repaid_by":   { "$ref": "envelope.schema.json#/$defs/drId", "description": "The decision that repays the debt. The inverse of repays_debt on the decision record." },

@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-12-17"
 last_modified: "2026-12-17"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "SBB-004 Generic AI Service (Spring AI)"
 sidebar_label: "SBB-004 Generic AI Service (Spring AI)"
 sidebar_position: 4

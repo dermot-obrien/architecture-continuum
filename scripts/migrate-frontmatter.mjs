@@ -93,7 +93,7 @@ function arg(name, fallback) {
 const ROOT = path.resolve(arg('--root', 'examples/foundation'));
 const DRY_RUN = argv.includes('--dry-run');
 const TODAY = arg('--date', new Date().toISOString().slice(0, 10));
-const OWNER = 'dermot.obrien@patternode.com';
+const OWNER = 'Architecture Team';
 
 if (!/^\d{4}-\d{2}-\d{2}$/.test(TODAY)) {
   console.error(`Invalid --date '${TODAY}'; expected YYYY-MM-DD.`);

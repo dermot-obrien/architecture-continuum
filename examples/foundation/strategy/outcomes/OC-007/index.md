@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-007 Service Reliability Target"
 governance_zone: foundation
 kpi: All Tier-1 platform services maintain 99.9% availability with SLO compliance tracked and reported monthly.

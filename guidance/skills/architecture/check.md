@@ -43,7 +43,7 @@ node .agents/skills/architecture/bin/continuum.mjs check            # every find
 node .agents/skills/architecture/bin/continuum.mjs check --quiet    # errors only
 node .agents/skills/architecture/bin/continuum.mjs check --strict   # warnings fail too
 node .agents/skills/architecture/bin/continuum.mjs check --json     # for tools and CI
-node .agents/skills/architecture/bin/continuum.mjs scaffold --root docs/architecture --namespace ks --name "Knowledge Store" --bind
+node .agents/skills/architecture/bin/continuum.mjs scaffold --root docs/architecture --namespace ex --name "Example Platform" --bind
 ```
 
 All options and exit codes are in [Commands](../commands.md#continuummjs).

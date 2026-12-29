@@ -27,10 +27,10 @@ Defines the **vendor-neutral component set** an AI agent carries, and how each c
 maps onto contemporary interoperability standards. The machine-validatable form is
 [`schemas/v1.1.0/agent-profile.schema.json`](../schemas/v1.1.0/agent-profile.schema.json).
 
-An agent is **not a new metamodel entity** — it is modelled as a `Component`
-(`component_type: service`; see [`agent-types.md`](agent-types.md)) that carries an **agent
-profile**: the fields below. A `platform_guardrail` `Standard` governs it; an `Interface`
-carries each contract.
+An agent is **not a new metamodel entity** — it is a [service](../elements/service.md)
+(see [`agent-types.md`](agent-types.md)) with an **agent profile**, the fields below, kept as
+`agent-profile.yaml` beside the service's page. The profile's guardrails govern it, and the ports
+of the building block it realises name each contract.
 
 ## Standards this aligns to (verified, with currency)
 
@@ -60,7 +60,7 @@ carries each contract.
 | 6 | **Memory** | academic | `short_term` (working context), `long_term` (persistent state) |
 | 7 | **Knowledge / context** | MCP Resources | resource refs / RAG sources |
 | 8 | **Capabilities / permissions** | MCP Roots + Elicitation; capability scoping | `allowed_actions`, `boundaries`, what it **may not** do |
-| 9 | **Guardrails / safety** | `platform_guardrail` Standards + OWASP ASI01–ASI10 | refs to guardrail Standards + tier (T0–T3); input/output checks |
+| 9 | **Guardrails / safety** | Controls (`C-NNN`) + OWASP ASI01–ASI10 | each limit, its control, tier (T0–T3) and change path; input/output checks |
 | 10 | **Identity / auth** | A2A `securitySchemes`; NIST agent identity; SPIFFE | `schemes` (api_key \| oauth2 \| mtls \| spiffe), workload identity |
 | 11 | **Evaluation / observability** | (reconciliation + provenance) | `evals`, `observability` (telemetry) |
 | 12 | **Provenance** | this framework ↔ OASF authors/annotations | `origin`, `authored_by`, `review_state`, `verified_by` |
@@ -103,10 +103,10 @@ The guardrail/identity/capability components (§8–10) exist to answer ASI01–
 
 ## Self-verification checklist
 
-1. [ ] Is the agent modelled as a `Component` with an attached agent profile?
+1. [ ] Is the agent a service with an `agent-profile.yaml` beside its page?
 2. [ ] Is every tool MCP-shaped, and are external tool `annotations` treated as untrusted?
 3. [ ] Are discovery skills A2A-shaped and packaged skills `SKILL.md`-shaped (not conflated)?
-4. [ ] Does every real-world action map to a `platform_guardrail` Standard with a tier?
+4. [ ] Does every real-world action map to a guardrail in the profile with a tier?
 5. [ ] Is auth specified with a workload identity scheme for a runtime agent?
 6. [ ] Does the runtime agent publish an Agent Card that `realises` the builder-time profile?
 7. [ ] Validate the profile against `schemas/v1.1.0/agent-profile.schema.json`.

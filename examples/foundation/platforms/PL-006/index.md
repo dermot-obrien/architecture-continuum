@@ -4,8 +4,8 @@ kind: platform
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+last_modified: "2026-12-29"
+owner: "Architecture Team"
 title: "PL-006 Reliability & Resilience Platform"
 governance_zone: foundation
 strategic_owner: Head of Site Reliability Engineering
@@ -13,8 +13,6 @@ provides_capabilities:
   - CAP-024
   - CAP-025
   - CAP-026
-contains_bounded_contexts:
-  - BC-006
 owns_outcomes:
   - OC-007
 ---
@@ -41,7 +39,7 @@ The **Reliability & Resilience Platform** ensures platform services meet their a
 - **[CAP-026 Chaos Engineering & Resilience Testing](../../capabilities/CAP-026/)**
 
 ## 4. Bounded Contexts
-- **[BC-006 Reliability & Resilience](../../contexts/BC-006/)**
+None recorded, because no building block here needs one yet. The words this platform uses are defined in [CAP-023 Reliability & Resilience](../../capabilities/CAP-023/).
 
 ## 5. Self-Service Interfaces
 - **SLO definition and error-budget API.** Declarative configuration of service level objectives with automated error-budget tracking and burn-rate alerting.

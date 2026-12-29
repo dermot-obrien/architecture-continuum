@@ -162,7 +162,7 @@
           "protocol": { "type": "string", "description": "For example https, grpc, amqp, mcp/2026-07-28, a2a/1.0." },
           "contract": {
             "anyOf": [ { "$ref": "envelope.schema.json#/$defs/apiId" }, { "$ref": "envelope.schema.json#/$defs/eventId" }, { "type": "string" } ],
-            "description": "The versioned contract the connector carries: API-NNN, EV-NNN, or a reference to a schema."
+            "description": "The versioned contract the connector carries: CT-NNN, EV-NNN, or a reference to a schema."
           },
           "context_relationship": { "enum": ["published-language", "open-host-service", "customer-supplier", "conformist", "anti-corruption-layer", "shared-kernel", "partnership", "separate-ways"] },
           "data": { "type": "array", "items": { "$ref": "#/$defs/localId" } },

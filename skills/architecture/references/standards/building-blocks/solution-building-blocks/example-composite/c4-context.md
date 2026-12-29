@@ -6,9 +6,9 @@ SPDX-License-Identifier: CC-BY-4.0
 $schema: ../../../schemas/v1.1.0/envelope.schema.json
 id: ABB-009
 kind: view
-title: "Patternode Trading System — C4 System Context"
-short_name: "Patternode Context"
-description: "C4 Level 1 system-context view of the Patternode algorithmic trading platform: its actors, the systems inside the platform boundary, and the external systems it integrates with. The zoom-out companion to the SBB-301 composite diagram."
+title: "Acme Trading System — C4 System Context"
+short_name: "Acme Context"
+description: "C4 Level 1 system-context view of the Acme algorithmic trading platform: its actors, the systems inside the platform boundary, and the external systems it integrates with. The zoom-out companion to the SBB-301 composite diagram."
 
 version: 0.1.0
 status: draft
@@ -23,8 +23,8 @@ classification: internal
 view_of: ABB-009
 related: [SBB-301]
 
-tags: [trading, c4, context, example, patternode]
-sidebar_label: "Patternode C4 Context"
+tags: [trading, c4, context, example, acme]
+sidebar_label: "Acme C4 Context"
 sidebar_position: 300
 
 provenance:
@@ -33,19 +33,19 @@ provenance:
   review_state: ai-raw
 ---
 
-# Patternode Trading System — C4 System Context
+# Acme Trading System — C4 System Context
 
 > **Worked example** — the canonical reference for a **C4 System Context** diagram (see the
 > [C4 System Context standard](../../standard-c4-context-diagram.md)). It is the **zoom-out** companion to the
-> [SBB-301 Strategy Engine composite](./index.md): this diagram shows the *outside* of the Patternode
+> [SBB-301 Strategy Engine composite](./index.md): this diagram shows the *outside* of the Acme
 > trading platform (who uses it and what it integrates with); the composite SBB shows the *inside*
 > (parts, ports, connectors). Read them as a pair — elevator pitch first, then the wiring.
 
 ## 1  What this view shows
 
-The Patternode trading system is a small, fully AI-operated algorithmic trading platform. At the context altitude it is **one boundary** with two kinds of neighbour: the **people who run it** and the **external systems it depends on**. The internal systems shown here are the top-level building blocks of the platform; one of them, the **Strategy Engine**, is realised by the [SBB-301 composite](./index.md), so this diagram is the natural entry point before zooming into that wiring.
+The Acme trading system is a small, fully AI-operated algorithmic trading platform. At the context altitude it is **one boundary** with two kinds of neighbour: the **people who run it** and the **external systems it depends on**. The internal systems shown here are the top-level building blocks of the platform; one of them, the **Strategy Engine**, is realised by the [SBB-301 composite](./index.md), so this diagram is the natural entry point before zooming into that wiring.
 
-In continuum terms the boundary is the Patternode trading platform Capability; the internal nodes are the ABBs that compose it (the Strategy Engine being ABB-009, illustrative, with no page in this repository); the external nodes are either ABB `requires`-style dependencies or out-of-scope third parties; and the two persons have no continuum artefact: they exist only on this view, which is exactly C4's unique contribution.
+In continuum terms the boundary is the Acme trading platform Capability; the internal nodes are the ABBs that compose it (the Strategy Engine being ABB-009, illustrative, with no page in this repository); the external nodes are either ABB `requires`-style dependencies or out-of-scope third parties; and the two persons have no continuum artefact: they exist only on this view, which is exactly C4's unique contribution.
 
 ## 2  Context diagram
 
@@ -56,7 +56,7 @@ flowchart LR
     agents["🤖 AI Agents (Claude)<br/>[Person]<br/>Develop, deploy and<br/>operate the platform"]:::person
 
     %% --- Platform boundary (centre) ---
-    subgraph boundary["Patternode Trading Platform"]
+    subgraph boundary["Acme Trading Platform"]
         direction TB
         engine["Strategy Engine<br/>[Software System]<br/>Trading signals, bar<br/>processing, execution"]:::system
         orders["Order &amp; Portfolio Service<br/>[Software System]<br/>Order routing, virtual<br/>portfolio management"]:::system

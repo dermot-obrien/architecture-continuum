@@ -40,7 +40,7 @@ separation is what makes verification adversarial rather than self-confirming.
 ```
 ┌── AUTHOR ───────────────┐  ┌── VERIFY ───────────────────┐  ┌── RECONCILE ─────────┐
 │ 1 query the catalog/     │  │ 4 adversarial verifier:     │  │ 7 merge              │
-│   ontology graph         │  │   try to REFUTE the change  │  │ 8 standing loops     │
+│   catalogue graph        │  │   try to REFUTE the change  │  │ 8 standing loops     │
 │ 2 edit the ARTEFACT/     │─▶│   - invariants pass?        │─▶│   confirm catalog ==  │
 │   contract first         │  │   - contract honoured?      │  │   reality            │
 │ 3 generate code to       │  │   - guardrails intact?      │  │   (reconciliation.md)│
@@ -71,9 +71,9 @@ matches the model and open drift work if not.
 ## Guardrail tiers (blast radius — P3)
 
 A guardrail an agent can edit is not a guardrail. Tier every guardrail by *who can change
-it and how reversibly*. Guardrails are catalogued as ontology `Standard` artefacts with
-`standard_type: platform_guardrail`; the agent-native overlay adds the **tier** and
-**change-path**:
+it and how reversibly*. A guardrail is an entry in the agent profile. Where the
+catalogue registers controls, the limit is a control (`C-NNN`) and the entry names it. Each has a
+**tier** and a **change path**:
 
 | Tier | Meaning | Enforced where | Change path |
 |---|---|---|---|
@@ -85,12 +85,9 @@ it and how reversibly*. Guardrails are catalogued as ontology `Standard` artefac
 The rule: **T0/T1 limits live where an agent cannot rewrite them.** A change touching a
 T0/T1 artefact is blocked by CI unless its provenance reaches the required `review_state`.
 
-**Where the tier is recorded.** Reference guardrails by their ontology id
-(`standard_P<platform>_<name>`). The tier travels on the guardrail reference in the agent
-profile (`guardrails[].tier` in `agent-profile.schema.json`) and is stated in the `Standard`'s
-`description`. The modernisation-ontology `Standard` entity has no `tier` field today; a
-first-class `agent_native_tier` field is a candidate ontology extension (until then, the
-profile reference is the machine-readable source of the tier).
+**Where the tier is recorded.** On the guardrail in the agent profile (`guardrails[].tier` and
+`guardrails[].change_path` in `agent-profile.schema.json`), beside the limit and the control it
+names.
 
 ## Capability-scoped agents
 
@@ -121,9 +118,9 @@ default":
 The default is *no human*. Reserving review for the irreversible keeps it sharp exactly
 where it matters.
 
-## Relationship to the AAW work seam
+## What a change leaves behind
 
-This model governs *how a change is executed*; the [AAW work seam](../../guidance/how-to/aaw-work-seam.md)
-governs *how it is classified and recorded*. A T0/T1 change produces a **Decision Record**;
-a cross-cutting change revises a Capability/ABB/SBB. The operating model's human-approval
-step and the work seam's Decision Record are the same governance event seen from two sides.
+This model governs *how a change is executed*. What the change leaves in the architecture is in
+[Planning and delivering an architecture](../../guidance/how-to/planning-and-delivery.md): a T0 or T1 change
+produces a **Decision Record**, and a cross-cutting change revises a capability, an ABB or an SBB. The
+human approval step here and the Decision Record are the same governance event seen from two sides.
