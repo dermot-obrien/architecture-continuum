@@ -33,3 +33,7 @@
 /* Many pages are tables: give them the column, and let a wide one scroll by itself. */
 .markdown table { display: block; overflow-x: auto; }
 .markdown img[src$='.svg'] { background: #fff; border-radius: 6px; }
+
+/* An element's page has a wide picture: give it the width the contents list would take, so its text can be read. */
+[class*='docs-doc-id-standard/elements/'] main .row > .col--3 { display: none; }
+[class*='docs-doc-id-standard/elements/'] main .row > .col { --ifm-col-width: 100%; max-width: 100% !important; }

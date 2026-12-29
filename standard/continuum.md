@@ -26,7 +26,7 @@ Three spaces run across the picture. The demand space (enterprise and band, plat
 
 Each element has one page, which holds its definition, where the definition comes from, where we differ from that source, the nearest ArchiMate element, its fields and its relationships. The definitions below are copied from those pages, and so are the ones in the schemas, so there is one place to change each. The relationships are summarised in [one table](#the-relationships) after the levels.
 
-Each picture shows the element and everything one relationship away from it, drawn from the schemas. The orange lines are the relationships those surrounding elements have with each other. An arrow reads from subject to object, and the small text is the front matter field that records the link. A dashed line is derived and never stored.
+Each picture shows the element and everything one relationship away from it, drawn from the schemas. The orange lines are the relationships those surrounding elements have with each other. An arrow reads from subject to object, and the small text is the front matter field that records the link: a field of the element the arrow leaves, unless it names another. A dashed line is derived and never stored.
 
 ### Enterprise
 

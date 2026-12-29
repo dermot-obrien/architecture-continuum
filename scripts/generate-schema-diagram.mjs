@@ -487,7 +487,7 @@ function neighbours(id) {
 const short = (r) => {
   if (!r.fields.length) return r.note;
   const own = r.fields.find((f) => f.startsWith(`${r.from}.`)) ?? r.fields[0];
-  return own.replace(/^envelope\./, '');
+  return own.replace(/^envelope\./, '').replace(`${r.from}.`, '');
 };
 /** The relations between the elements around one element: one entry per pair and direction. */
 function between(id) {
@@ -551,7 +551,7 @@ function arrange(rels, links) {
 function elementSvg(id) {
   const links = between(id), first = neighbours(id);
   const { left, right } = arrange([...first.left, ...first.right], links);
-  const [BW, GAP, CW, ROW, BH, PAD, LANE] = [214, 268, 216, links.length ? 84 : 62, 48, 16, 26];
+  const [BW, GAP, CW, ROW, BH, PAD, LANE] = [208, 204, 160, links.length ? 84 : 62, 48, 16, 26];
   const rows = Math.max(left.length, right.length, 1);
   const place = new Map();
   for (const [side, rels] of [['left', left], ['right', right]]) rels.forEach((r, i) => { if (r.other !== id) place.set(r.other, { side, row: i + (rows - rels.length) / 2 }); });
@@ -630,9 +630,11 @@ function elementSvg(id) {
   });
 
   const cell = (x, y, w, h, t, s, cls) => {
-    const mid = y + h / 2, size = cls === 'centre' ? 15 : 13;
+    // The centre is narrow, so its name takes as many lines as it needs, one fewer where the box is short.
+    const mid = y + h / 2, size = cls === 'centre' && h > BH ? 15 : 12, room = h > BH ? 15 : 99;
+    const words = t.split(' ').reduce((ls, w_) => { if (ls.length && `${ls.at(-1)} ${w_}`.length <= room) ls.push(`${ls.pop()} ${w_}`); else ls.push(w_); return ls; }, []);
     return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`
-      + `<text class="t" x="${x + w / 2}" y="${s ? mid - 3 : mid + 5}" text-anchor="middle" font-size="${size}">${esc(t)}</text>`
+      + words.map((l, i) => `<text class="t" x="${x + w / 2}" y="${(s ? mid - 3 : mid + 5) - (words.length - 1 - i) * 18}" text-anchor="middle" font-size="${size}">${esc(l)}</text>`).join('')
       + (s ? `<text class="s" x="${x + w / 2}" y="${mid + 14}" text-anchor="middle">${esc(s)}</text>` : '');
   };
   const side = (rels, isLeft) => rels.map((r, i) => {
@@ -681,9 +683,13 @@ function overlaps(svg) {
     const [px, py] = [Number(x), Number(y)], x1 = more.includes('middle') ? px - w / 2 : px;
     return { t, box: turned ? [px - h, py - w / 2, px + 2, py + w / 2] : [x1, py - h, x1 + w, py + 2] };
   });
+  const out = [];
+  for (const [, x, size, t] of svg.matchAll(/<text class="t" x="([\d.]+)"[^>]*font-size="(\d+)">([^<]*)</g)) {
+    const w = t.length * size * 0.56, box = boxes.find((b) => Math.abs((b[0] + b[2]) / 2 - Number(x)) < 1);
+    if (box && w > box[2] - box[0] - 6) out.push(`"${t}" is wider than its box`);
+  }
   const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   const wide = ([a, b, c, d]) => [a - 0.5, b - 0.5, c + 0.5, d + 0.5];
-  const out = [];
   texts.forEach((t, i) => {
     if (boxes.some((b) => hit(t.box, b))) out.push(`"${t.t}" is over a box`);
     const lines = new Set(segments.filter((q) => hit(t.box, wide(q.box))).map((q) => q.i));
