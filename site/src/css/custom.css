@@ -1,0 +1,35 @@
+/* The three spaces of the continuum picture, demand, solution and runtime, are the site's colours. */
+:root {
+  --ifm-color-primary: #2f4fc4;
+  --ifm-color-primary-dark: #2a47b0;
+  --ifm-color-primary-darker: #2843a7;
+  --ifm-color-primary-darkest: #213789;
+  --ifm-color-primary-light: #4161d3;
+  --ifm-color-primary-lighter: #4c6ad6;
+  --ifm-color-primary-lightest: #6f87de;
+  --ifm-font-family-base: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-code-font-size: 92%;
+  --ac-demand: #eef2fa;
+  --ac-solution: #eaf5f0;
+  --ac-runtime: #fdf3e7;
+  --ac-demand-edge: #5b7bd5;
+  --ac-solution-edge: #3e9c7b;
+  --ac-runtime-edge: #d9893a;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #9db1f5;
+  --ifm-color-primary-dark: #7d97f1;
+  --ifm-color-primary-darker: #6d8aef;
+  --ifm-color-primary-darkest: #3d64ea;
+  --ifm-color-primary-light: #bdcbf9;
+  --ifm-color-primary-lighter: #cdd8fb;
+  --ifm-color-primary-lightest: #fdfdff;
+  --ac-demand: #1c2437;
+  --ac-solution: #18291f;
+  --ac-runtime: #30251a;
+}
+
+/* Many pages are tables: give them the column, and let a wide one scroll by itself. */
+.markdown table { display: block; overflow-x: auto; }
+.markdown img[src$='.svg'] { background: #fff; border-radius: 6px; }
