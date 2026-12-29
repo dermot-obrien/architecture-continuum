@@ -137,7 +137,7 @@ reads their `realises`, `flows` and `references` front matter.
 
 ## The foundation seed
 
-This repository ships a starter model under `examples/foundation/`: 12 platforms, 45 capabilities, 13 bounded contexts, 11 ABBs, 4 SBBs, 13 outcomes and 5 use cases. No skill needs it. `node scripts/seed-foundation.mjs --workspace <dir>`, run from a clone, copies a profile of it into your workspace, and from then on the workspace copy is yours to change.
+This repository ships a starter model under `examples/foundation/`: 12 platforms, 45 capabilities, 6 bounded contexts, 11 ABBs, 4 SBBs, 13 outcomes and 5 use cases. No skill needs it. `node scripts/seed-foundation.mjs --workspace <dir>`, run from a clone, copies a profile of it into your workspace, and from then on the workspace copy is yours to change.
 
 | Profile | Seeds |
 |---|---|

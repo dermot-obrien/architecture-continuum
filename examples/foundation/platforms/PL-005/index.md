@@ -4,7 +4,7 @@ kind: platform
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
+last_modified: "2026-12-29"
 owner: "Architecture Team"
 title: "PL-005 Cost Management Platform"
 governance_zone: foundation
@@ -13,8 +13,6 @@ provides_capabilities:
   - CAP-020
   - CAP-021
   - CAP-022
-contains_bounded_contexts:
-  - BC-005
 owns_outcomes:
   - OC-006
 ---
@@ -41,7 +39,7 @@ The **Cost Management Platform** governs the financial accountability of platfor
 - **[CAP-022 Budget Governance & Anomaly Detection](../../capabilities/CAP-022/)**
 
 ## 4. Bounded Contexts
-- **[BC-005 Cost Management](../../contexts/BC-005/)**
+None recorded, because no building block here needs one yet. The words this platform uses are defined in [CAP-019 Cost Management](../../capabilities/CAP-019/).
 
 ## 5. Self-Service Interfaces
 - **Cost visibility dashboards.** Self-service views of cloud spend by team, service, and environment with allocation and chargeback breakdowns.

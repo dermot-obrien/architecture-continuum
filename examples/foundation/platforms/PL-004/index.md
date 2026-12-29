@@ -4,7 +4,7 @@ kind: platform
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
+last_modified: "2026-12-29"
 owner: "Architecture Team"
 title: "PL-004 Developer Experience Platform"
 governance_zone: foundation
@@ -14,8 +14,6 @@ provides_capabilities:
   - CAP-017
   - CAP-018
   - CAP-043
-contains_bounded_contexts:
-  - BC-004
 owns_outcomes:
   - OC-005
 ---
@@ -43,7 +41,7 @@ The **Developer Experience Platform** ensures that platform capabilities are con
 - **[CAP-043 Environment Lifecycle Management](../../capabilities/CAP-043/)**
 
 ## 4. Bounded Contexts
-- **[BC-004 Developer Platform](../../contexts/BC-004/)**
+None recorded, because no building block here needs one yet. The words this platform uses are defined in [CAP-015 Developer Experience](../../capabilities/CAP-015/).
 
 ## 5. Self-Service Interfaces
 - **Service catalog and developer portal.** Unified portal for discovering, requesting, and managing platform services and software components.

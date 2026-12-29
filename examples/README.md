@@ -30,7 +30,7 @@ kind:
 | `examples/foundation/strategy/outcomes/`, `use-cases/` | 13 outcomes (`OC-NNN`) and 5 use cases (`UC-NNN`) |
 | `examples/foundation/platforms/` | 12 platforms (`PL-NNN`) |
 | `examples/foundation/capabilities/` | 45 capabilities across L1, L2 and L3, with `capability-model.md` and its two CSVs |
-| `examples/foundation/contexts/` | 13 bounded contexts (`BC-NNN`) |
+| `examples/foundation/contexts/` | 6 bounded contexts (`BC-NNN`), one wherever a building block needs its own language |
 | `examples/foundation/building-blocks/` | 11 ABBs and 4 SBBs, each with its components diagram |
 | `examples/foundation/profiles/` | The `core`, `integration` and `infrastructure` profiles the seeder copies |
 
