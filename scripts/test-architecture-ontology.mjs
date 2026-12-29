@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * Test standard/ontology/architecture.schema.json: the base ontology's worked example still
- * validates through it, entity by entity; its states, changes, teams and roles accept and
- * refuse what they should; and it refers to nothing outside this repository.
+ * Test standard/ontology/architecture.schema.json: its states, changes, teams and roles
+ * accept and refuse what they should, and it refers to nothing outside this repository.
  *
  * Zero dependencies: it uses scripts/validate-bundle.mjs.
  *
@@ -19,7 +18,6 @@ import { Registry, validate } from "./validate-bundle.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registry = new Registry();
-const BASE = registry.addFile(path.join(ROOT, "standard", "ontology", "ontology-schema.json"));
 const MODULE = registry.addFile(path.join(ROOT, "standard", "ontology", "architecture.schema.json"));
 
 let failed = 0;
@@ -40,30 +38,9 @@ function expect(label, value, ref, ok) {
   }
 }
 
-// The base ontology's worked example, whole and entity by entity through the module.
-const example = JSON.parse(readFileSync(path.join(ROOT, "standard", "ontology", "example-identity-platform.json"), "utf8"));
-// The test sets the version to the schema's const, so it does not depend on the example
-// keeping pace with the base ontology's version.
-const base = registry.byId.get(BASE);
-expect("the worked example validates against the base ontology", { ...example, version: base.properties.version.const ?? example.version }, BASE, true);
-const entities = {
-  platform: "Platform",
-  capability: "Capability",
-  component: "Component",
-  driver: "Driver",
-  change: "Change",
-  transition: "Transition",
-  risk: "Risk",
-  standard: "Standard",
-  interface: "Interface",
-};
-for (const [key, def] of Object.entries(entities)) {
-  (example[key] ?? []).forEach((item, i) => expect(`example ${key}[${i}] is an architecture ${def}`, item, `${MODULE}#/$defs/${def}`, true));
-}
-
 // It stands alone: bundle.json extends no ontology, and every reference stays in this repository.
 const bundle = JSON.parse(readFileSync(path.join(ROOT, "bundle.json"), "utf8"));
-const outside = [...readFileSync(path.join(ROOT, bundle.ontology.path), "utf8").matchAll(/"\$ref":\s*"([^"#]+)/g)].map((m) => m[1]).filter((r) => r !== BASE);
+const outside = [...readFileSync(path.join(ROOT, bundle.ontology.path), "utf8").matchAll(/"\$ref":\s*"([^"#]+)/g)].map((m) => m[1]);
 const alone = !bundle.ontology.extends?.length && outside.length === 0;
 console.log(`${alone ? "  ok  " : " FAIL "} the ontology extends nothing and refers to nothing outside this repository`);
 if (!alone) { failed++; console.log(`        ${JSON.stringify({ extends: bundle.ontology.extends, outside })}`); }

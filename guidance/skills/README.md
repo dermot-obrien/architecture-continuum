@@ -13,7 +13,7 @@ Ten of the architecture skill's flows were formerly skills of their own, `aaa-cr
 | [/architecture abb](architecture/abb.md) | Creates a logical Architecture Building Block, in a layer of its platform, with its diagrams | `ABB-NNN/` |
 | [/architecture sbb](architecture/sbb.md) | Creates a Solution Building Block that maps an ABB to technologies, simple or composite | `SBB-NNN/` |
 | [/architecture service](architecture/service.md) | Creates a runtime service that implements an SBB, with the team that operates it | `<name>.md` |
-| [/architecture runtime-agent](architecture/runtime-agent.md) | Specifies an autonomous runtime agent with guardrails, scope and provenance | Ontology records and an agent profile |
+| [/architecture runtime-agent](architecture/runtime-agent.md) | Specifies an autonomous runtime agent with guardrails, scope and provenance | A service page and an agent profile |
 | [/architecture state](architecture/state.md) | Writes a current, transitional or target state, with what changes from the one before | `AST-NNN/` |
 | [/architecture stage](architecture/stage.md) | Derives each capability's stage on the definition ladder and what blocks the next | Nothing: read-only |
 | [/architecture dependencies](architecture/dependencies.md) | Reports a solution architecture with what it depends on below it, by band, from the catalogue | Nothing: read-only |

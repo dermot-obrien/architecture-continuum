@@ -3,11 +3,8 @@
   "allow": [
     {"path": "CHANGELOG.md", "why": "the release history records what each release was called and did at the time"},
     {"path": "README.md", "terms": ["old-product-name"], "why": "the history paragraph says the repository was renamed"},
-    {"path": "standard/standard-metamodel.md", "terms": ["old-product-name"], "why": "the version history names v1.0.0 as it was released"},
     {"path": "skills/workspace/references/retired.json", "terms": ["old-product-name"], "why": "the retired-tooling list names the tools it clears out by their old names"},
     {"path": "scripts/{check-terms.mjs,terms-allowlist.json}", "why": "this check's own term list and allowlist"},
-    {"path": "standard/ontology/architecture.schema.json", "terms": ["old-repository"], "why": "a schema's $ref is its identity, which a rename does not change; GitHub redirects the old URL"},
-    {"path": "{standard,skills/architecture/references/standards}/ontology/ontology-schema.json", "terms": ["old-repository"], "why": "the schema's $id is its identity, which a rename does not change"},
     {"path": "{standard,skills/architecture/references/standards}/standard-frontmatter.md", "terms": ["landscape-id", "layer-id"], "why": "the example front matter of the deprecated landscape kind, in its section marked deprecated"},
     {"path": "{standard,skills/architecture/references/standards}/schemas/v1.1.0/landscape.schema.json", "why": "the deprecated landscape kind's own schema, still read so existing repositories stay valid"},
     {"path": "standard/platforms/platform-diagram-standard.md", "terms": ["platform-landscape"], "why": "names the earlier file name, platform-landscape.drawio, which stays valid"},

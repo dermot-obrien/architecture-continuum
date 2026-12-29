@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 This standards area defines how the framework operates when **the majority of engineers
 and architects are AI agents** rather than humans. It does not replace any existing layer
-(strategy, platforms, capabilities, contexts, building-blocks, runtime, ontology) — it
+(strategy, platforms, capabilities, contexts, building-blocks, runtime) — it
 **builds on them**, changing how they are *enforced and consumed* so that agents can author,
 verify, and operate the architecture safely.
 
@@ -41,14 +41,14 @@ area only adds the parts that don't:
 
 | Need | Already provided by | This area adds |
 |---|---|---|
-| A queryable model of the architecture | the **ontology** (`standard/ontology/`) + the **frontmatter catalog** (`standard/schemas/v1.1.0/`) and `validate`/`consolidate` tooling | nothing — reuse it; it *is* the graph |
+| A queryable model of the architecture | the **front matter catalogue** (`standard/schemas/v1.1.0/`) and the architecture check | nothing — reuse it; it *is* the graph |
 | Traceability / golden thread | **Traceability Standard** + envelope relations | nothing — reuse it |
-| Guardrails | **ontology `Standard` with `standard_type: platform_guardrail`** | reversibility **tiers** + capability scoping (in [operating-model](operating-model.md)) |
+| Guardrails | **controls** (`C-NNN`) in the [register of risks and controls](../standard-risk-control.md) | reversibility **tiers** + capability scoping (in [operating-model](operating-model.md)) |
 | Decisions / change seam | Decision Records, and architecture states for a planned change | nothing — reuse it |
 | **AI-authorship provenance** | — | the **[provenance](provenance.md)** envelope extension |
 | **Agent execution model** | — | the **[operating model](operating-model.md)** (author → verify → reconcile) |
-| **Contracts bound to running code** | `api` / `service` kinds, ontology `Interface` | the **[executable-contracts](executable-contracts.md)** discipline |
-| **Runtime drift control** | static `validate`/`consolidate` gate | **[continuous reconciliation](reconciliation.md)** |
+| **Contracts bound to running code** | `api` / `service` kinds, and ports that name a contract | the **[executable-contracts](executable-contracts.md)** discipline |
+| **Runtime drift control** | the static architecture check | **[continuous reconciliation](reconciliation.md)** |
 
 ## Two kinds of agent
 
@@ -63,24 +63,9 @@ An agent-native workspace has **two segmentations of agent**, and both do work:
 **Builders build runtime agents.** Same principles, two enforcement planes. See
 [`agent-types.md`](agent-types.md) — read it early; it frames everything else.
 
-## Which continuum metamodel system
+## Where it sits on the continuum
 
-Agent-native spans **both** of the continuum's modelling systems — it adds no third:
-
-- The **modernisation ontology** (`standard/ontology/`) — `Platform` / `Capability` /
-  `Component` / `Interface` / `Standard`, ids like `P301`, `comp_P301_*`, `standard_P301_*`.
-  This is where a **runtime agent is catalogued** (a `Component`) and where its **guardrails**
-  live (`Standard` with `standard_type: platform_guardrail`). The worked example uses this.
-- The **v1.1.0 frontmatter catalog** (`standard/schemas/v1.1.0/`) — the universal envelope +
-  per-kind artefacts, ids like `PL-001`. This is where the **provenance envelope**
-  ([`provenance.md`](provenance.md)) lives and where an **agent profile**
-  ([`agent-profile.schema.json`](../schemas/v1.1.0/agent-profile.schema.json)) attaches.
-
-They are complementary, not competing: the ontology answers governance/reporting queries;
-the frontmatter catalog carries artefact authorship + the agent profile. Where a concept
-could live in either, this area fixes which: **guardrails → ontology `Standard`; provenance →
-frontmatter / profile / ontology sidecar; the agent profile references ontology `Standard`
-ids for its guardrails.** Drift between the two systems is caught by reconciliation **R5**.
+Agent-native adds no model of its own. A runtime agent is a [service](../elements/service.md), with its [agent profile](agent-specification.md) as `agent-profile.yaml` beside the service's page. Its guardrails are in the profile, each naming the control that holds it where the catalogue registers controls. The [provenance envelope](provenance.md) is in the front matter of every page and in the profile. `/architecture check` validates the page and the profile.
 
 ## Contents
 
@@ -91,7 +76,7 @@ ids for its guardrails.** Drift between the two systems is caught by reconciliat
 | [`principles.md`](principles.md) | The nine commitments an agent-native workspace upholds (apply on both planes). |
 | [`operating-model.md`](operating-model.md) | The author → verify → reconcile loop, capability-scoped agents, and human-escalation by reversibility. |
 | [`provenance.md`](provenance.md) | The AI-authorship envelope extension (origin / authored-by / review-state / verified-by). |
-| [`executable-contracts.md`](executable-contracts.md) | Refining `api` / `Interface` artefacts into runnable contracts + invariants + consumer-driven tests bound to code. |
+| [`executable-contracts.md`](executable-contracts.md) | Refining contracts into runnable contracts + invariants + consumer-driven tests bound to code. |
 | [`reconciliation.md`](reconciliation.md) | Standing loops that prove the catalog == reality and open work on drift. |
 
 ## The one rule that ties it together

@@ -538,3 +538,17 @@ test("products: one may depend on another by contract, and each PROD rule names 
     ]) assert.ok(codes(a, b).includes(want), `${want} is reported`);
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
+
+test("a runtime agent's profile beside its service page is validated", () => {
+  const { ws, root } = workspace();
+  try {
+    const file = path.join(root, "runtime/services/SV-001-api/agent-profile.yaml");
+    const good = `agent_kind: runtime\nidentity: { id: api, name: "Answering agent" }\nmodel: { model: "any" }\nguardrails:\n  - { control: C-001, limit: "No more than 5 messages an hour", tier: T1, applies_to: action, change_path: human-approved }\n`;
+    const codes = (text) => { writeFileSync(file, text); return run(ws).findings.filter((f) => f.code === "AGT-001").length; };
+    assert.equal(codes(good), 0);
+    assert.equal(codes(good.replace("control: C-001, limit: \"No more than 5 messages an hour\"", "standard_id: standard_P301_rate")), 0, "the earlier form is still read");
+    assert.ok(codes(good.replace("tier: T1, ", "")) > 0);
+    assert.ok(codes(good.replace("control: C-001, limit: \"No more than 5 messages an hour\", ", "")) > 0);
+    assert.ok(codes("agent_kind: [") > 0);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});

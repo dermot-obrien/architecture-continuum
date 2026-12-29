@@ -7,7 +7,6 @@ On macOS and Linux type `python3` where this page says `python`.
 - [Installing](#installing): `update-skills`, `skills.mjs`, the seeder
 - [Skill tools](#skill-tools): `stage.py`, `dependencies.py`, `evidence.py`, `brief.py`, `assess.mjs`, the post-install checks, `check.mjs --json`
 - [Validation](#validation): skills, bundle, front matter, the risk and control register
-- [Ontology tools](#ontology-tools): validate, consolidate, namespace-divergent
 - [Maintainer scripts](#maintainer-scripts)
 - [Exporting diagrams](#exporting-diagrams)
 
@@ -204,7 +203,7 @@ node .agents/skills/workspace/bin/check.mjs
 
 `SKILL_DIR` names the installed skill's folder and defaults to the folder above `bin/`, so it is needed only when the check runs from somewhere else.
 
-`bin/check.mjs`, the same file in `architecture` and `workspace`, checks that `[suite.<skill>]` of `.agents/skill-bindings.toml` answers the skill's `inputs.toml` and that each declared path exists. Without `--flow` it requires the keys marked `required`, and, where `[inputs]` sets `requires_any`, at least one binding; with `--flow <name>` it requires the keys whose `required_by` names that flow. A key missing from the table is read from the old tables `[inputs] legacy_suites` names, with a warning. `.aaa-config.yaml` is optional: without it the check warns and carries on, and with it the check warns when its `ontology.schema` does not exist.
+`bin/check.mjs`, the same file in `architecture` and `workspace`, checks that `[suite.<skill>]` of `.agents/skill-bindings.toml` answers the skill's `inputs.toml` and that each declared path exists. Without `--flow` it requires the keys marked `required`, and, where `[inputs]` sets `requires_any`, at least one binding; with `--flow <name>` it requires the keys whose `required_by` names that flow. A key missing from the table is read from the old tables `[inputs] legacy_suites` names, with a warning.
 
 Exit codes: 0 correct (warnings may print), 1 problems, one per line, 2 usage or environment error (Node older than 18, an unknown flow, or an unknown argument).
 
@@ -280,18 +279,6 @@ node scripts/check-risk-control-register.mjs [--root <dir>]
 
 Checks the foundation's risk and control register, `<root>/risks-and-controls/`, against the building blocks it is harvested from. It fails when an id is malformed or repeated, when a row names a block that is not in the foundation, when a statement is not on its block's page word for word, when a NIST SP 800-53 id is malformed, when a risk and a control do not name each other, or when a foundation page cites a `C-NNN` or `R-NNN` the register does not hold. Default root `foundation`. It prints the number of controls, risks and errors, and exits 1 on any error. CI runs it.
 
-## Ontology tools
-
-A workspace runs the validator that `/architecture runtime-agent` carries, `.agents/skills/architecture/references/scripts/ontology/validate.cjs`, which needs `js-yaml`, `ajv` and `ajv-formats` in the workspace's `node_modules`. In this repository all three scripts are under `scripts/ontology/` and need `npm install` once. Full reference: [Ontology](../background/ontology.md) and [standard/ontology/SCRIPTS.md](../../standard/ontology/SCRIPTS.md).
-
-| Command | Does | Exit codes |
-|---|---|---|
-| `node scripts/ontology/validate.cjs <root> [--schema <path>] [--quiet] [--verbose]` | Validates every YAML or JSON file under `<root>` (or one file) whose top-level `ontology_id` is `modernisation-ontology` | 0 all conform, 1 one or more do not, 2 invocation or I/O error |
-| `node scripts/ontology/consolidate.cjs <root> [--schema <path>] [--output <path>] [--format yaml\|json] [--validate] [--on-collision error\|first-wins\|last-wins] [--annotate-source] [--quiet]` | Merges the documents into one aggregate | 0 produced, 1 collision with `error`, 2 invocation, parse or validation failure |
-| `node scripts/ontology/namespace-divergent.cjs <root> [--dry-run] [--quiet]` | Renames shared ids of cross-platform entity types to per-platform ids, updating references | 0 done, 2 invocation or I/O error |
-
-In this repository the same three are `npm run validate`, `npm run consolidate` and `npm run namespace-divergent`.
-
 ## Maintainer scripts
 
 ### generate-criteria-pages.mjs
@@ -307,7 +294,7 @@ For working on this repository. Run from its root.
 | Command | Does |
 |---|---|
 | `python -m unittest discover -s skills/architecture/tests` | The stage flow's tests. CI also runs them with `STAGE_PURE_YAML=1` |
-| `node scripts/test-architecture-ontology.mjs` | Tests `standard/ontology/architecture.schema.json` against the base ontology's worked example and cases it must refuse |
+| `node scripts/test-architecture-ontology.mjs` | Tests `standard/ontology/architecture.schema.json` against cases it must accept and cases it must refuse |
 | `node scripts/migrate-frontmatter.mjs [--root <dir>] [--date YYYY-MM-DD] [--dry-run]` | Brings front matter up to v1.1.0 from each document's body. Idempotent. Default root `foundation` |
 | `node scripts/gen-capability-csvs.mjs` | Regenerates the foundation's `capability-hierarchy.csv` and `capability-abb-mapping.csv` from `capability-model.md` |
 | `node scripts/sync-cap-abb-frontmatter.mjs` | Aligns each foundation L3 capability's `realised_by_abbs` with the traceability matrix |

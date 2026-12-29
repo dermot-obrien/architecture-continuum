@@ -50,8 +50,6 @@
       "standard/capabilities/standard-definition-ladder.md",
       "standard/contexts/standard-bounded-context.md",
       "standard/elements/",
-      "standard/ontology/README.md",
-      "standard/ontology/ontology-schema.json",
       "standard/platforms/platform-standard.md",
       "standard/platforms/standard-product-operating-model.md",
       "standard/runtime/standard-service.md",
@@ -65,11 +63,6 @@
       "standard/standard-traceability.md",
       "standard/strategy/standard-strategy.md",
       "standard/visual-design/visual-design-standard.md",
-      "standard/workspace/aaa-config.yaml",
-      {
-        "from": "scripts/ontology/validate.cjs",
-        "to": "references/scripts/ontology/validate.cjs"
-      },
       {
         "from": "standard/continuum.md",
         "to": "references/continuum.md"

@@ -29,7 +29,7 @@
 
         "measures": {
           "type": "array",
-          "description": "Optional. The outcome's measures, each with an id that planning cites as a criterion (advances_criterion_ids) and that a consideration may list in its criteria. kpi and kpi_target remain the headline measure; measures[] makes each measure addressable.",
+          "description": "Optional. The outcome's measures, each with an id that planning cites as a criterion and that a consideration may list in its criteria. kpi and kpi_target remain the headline measure; measures[] makes each measure addressable.",
           "uniqueItems": true,
           "items": {
             "type": "object",

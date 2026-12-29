@@ -122,7 +122,7 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 
 ## Where the bundle stands
 
-The ontology module, `standard/ontology/architecture.schema.json`, stands on its own. It holds the team, the derived team dependency, the role, and the architecture state and its changes, and names the base ontology's concepts by reference.
+The ontology module, `standard/ontology/architecture.schema.json`, stands on its own. It holds the team, the derived team dependency, the role, and the architecture state and its changes.
 
 The front matter schemas in `standard/schemas/v1.1.0/` carry the kinds `enterprise` (`EN-NNN`), `band` (`BD-NNN`) and `organisation-unit` (`OU-NNN`) and `architecture-state` (`AST-NNN`); a platform's `band`, `order` and `layers`; an ABB's `platform` and `layer`; a capability's `team` and its `policy` component; and a deployable unit's `operated_by`. The landscape kind, a platform's `landscape` and `layer`, and `LY-n` are deprecated and still read, so existing repositories stay valid. The stage and dependencies flows rank platforms by their band's `order` and read platform dependencies from ABB `requires` and any context map, falling back to a deprecated `layer` for a platform that names no band. The [platform standard](platforms/platform-standard.md) offers the reference bands a business adapts. Team dependencies are defined as derived, from what blocks require, any context map and each unit's `operated_by`; no command prints them yet.
 

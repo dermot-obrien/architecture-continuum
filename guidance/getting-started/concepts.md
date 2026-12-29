@@ -22,7 +22,7 @@ your workspace. The next three sections explain how it finds them.
 
 The workspace is the folder your agent opens, normally a git repository. The installer, AI-Assisted Work's `skills.mjs`, puts the skills in `.agents/skills/` there, and links `.claude/skills/` at them when `.claude` exists. Everything a skill writes goes somewhere inside the workspace that you choose.
 
-Each skill is complete on its own. It carries the standards it reads in its `references/standards/`, the `.aaa-config.yaml` template, and its own binding resolver, so a workspace needs no clone of this repository and no other skill. A clone is needed only for the optional tools: seeding the foundation catalogue and the maintainer scripts.
+Each skill is complete on its own. It carries the standards it reads in its `references/standards/`, and its own binding resolver, so a workspace needs no clone of this repository and no other skill. A clone is needed only for the optional tools: seeding the foundation catalogue and the maintainer scripts.
 
 ## Bindings: where artefacts are written
 
@@ -94,7 +94,7 @@ Outcome (OC) -> Use Case (UC) -> Platform (PL) -> Capability (CAP)
 You can start anywhere. A skill that finds a parent missing proposes it and asks before
 creating it, so asking for an SBB first will get you an offer to create its ABB and context.
 The rules are in `standard/standard-traceability.md`, and the kinds and their fields in
-`standard/standard-frontmatter.md`, which the draft `standard/standard-metamodel.md` will supersede when it is accepted.
+`standard/standard-frontmatter.md`.
 
 Two more kinds sit beside the thread. A runtime agent (`/architecture runtime-agent`) is an
 autonomous agent catalogued with its guardrails and capability scope. A consideration
@@ -152,10 +152,7 @@ cases, the SBBs and the remaining capabilities stay in `examples/foundation/` as
 
 ## The ontology
 
-Separately from the Markdown artefacts, the framework defines a modernisation ontology: a JSON
-Schema for platform, capability, component, change and risk data kept as YAML or JSON, with
-scripts to validate, consolidate and de-duplicate it. It is optional. See [Ontology](../background/ontology.md).
-The architecture ontology, `standard/ontology/architecture.schema.json`, holds the elements as data types that a planning or work tool can refer to; see [standard/ontology/architecture-ontology.md](../../standard/ontology/architecture-ontology.md).
+The architecture ontology, `standard/ontology/architecture.schema.json`, holds the types that a planning or work tool refers to: identifiers, states, teams and roles. See [Architecture ontology](../../standard/ontology/architecture-ontology.md).
 
 ## Where the architecture lives
 

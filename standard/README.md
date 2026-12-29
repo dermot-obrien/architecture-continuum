@@ -36,13 +36,12 @@ Delivery Planning and AI-Assisted Work each act on a target, and finished work i
 | `contexts/` | **Solution** | Bounded Context boundaries and model ownership. |
 | `building-blocks/` | **Logical & Physical** | ABBs and SBBs. |
 | `runtime/` | **Runtime** | Services and execution units. |
-| `ontology/` | **Model** | The architecture ontology module, and the older modernisation ontology it still draws on. |
+| `ontology/` | **Types** | The architecture ontology: the identifiers, states, teams and roles another tool refers to. |
 | `mappings/` | **Mappings** | Each element in the words of the mainstream standards. |
 | `agent-native/` | **Operating model** | How the framework operates when most engineers/architects are AI agents (builds on every layer above). |
 | `visual-design/` | **Visual** | Colour palette, typography, and diagram styling. |
 | `assessment/` | Assessment | The draft architecture assessment and triage standards, the lenses and their schemas, and a page per criterion. |
 | `schemas/` | Front matter | The JSON Schemas for every kind's front matter, by version. |
-| `workspace/` | Workspace | The `.aaa-config.yaml` template a workspace copies to its root. |
 
 ## Key Standards
 

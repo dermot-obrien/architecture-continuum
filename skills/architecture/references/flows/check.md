@@ -38,6 +38,7 @@ Each finding is one line: the level, a code, the file relative to the root, and 
 |---|---|
 | `CONT-00n` | The layout: a `README.md` map at the root, the `demand`, `solution`, `runtime` and `decisions` folders, the two registers of identifiers, the schemes register's columns and patterns |
 | `FM-001` to `FM-003` | Every `index.md` has front matter with a `kind`, the kind has a schema, and the front matter validates against it, error by error |
+| `AGT-001` | An `agent-profile.yaml` beside a service's page validates against the agent profile schema |
 | `FM-005` | An identifier names one page |
 | `ID-001` to `ID-003` | An identifier matches a scheme, the scheme's kind is the page's kind, and the page lives where the scheme's `home` says, `{id}` substituted |
 

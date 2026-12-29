@@ -6,8 +6,7 @@
  * Post-install check and binding resolver for an Architecture Continuum skill.
  *
  * Run from the workspace root. SKILL_DIR names the installed skill's directory, and
- * defaults to the folder this file is in. Checks that the ontology schema
- * .aaa-config.yaml names exists (the file is optional), and that [suite.<skill>] of
+ * defaults to the folder this file is in. Checks that [suite.<skill>] of
  * .agents/skill-bindings.toml answers the skill's inputs.toml: every required binding
  * declared, and every declared directory or file present. Paths resolve against the
  * binding file's directory.
@@ -102,23 +101,6 @@ function toml(text) {
     table[m[1]] = v;
   }
   return out;
-}
-
-// .aaa-config.yaml, optional, and the ontology schema it names.
-const config = path.join(root, ".aaa-config.yaml");
-if (!existsSync(config)) {
-  warnings.push(
-    `.aaa-config.yaml: not found in ${root}, so no workspace ontology schema is set. To set one, copy references/standards/workspace/aaa-config.yaml from this skill to the workspace root.`,
-  );
-} else {
-  const text = readFileSync(config, "utf8").replace(/\r\n/g, "\n");
-  const block = /^ontology:\s*\n((?:[ \t]+.*\n?)*)/m.exec(text)?.[1] ?? "";
-  const schema = /^\s+schema:\s*["']?([^"'#\n]+?)["']?\s*(#.*)?$/m.exec(block)?.[1];
-  if (schema && !existsSync(path.resolve(root, schema))) {
-    warnings.push(
-      `.aaa-config.yaml: ontology.schema ${schema} does not exist, so nothing can be validated against the ontology. Put the schema there, or correct the path.`,
-    );
-  }
 }
 
 // The skill's inputs.toml, answered in [suite.<skill>] of the bindings.

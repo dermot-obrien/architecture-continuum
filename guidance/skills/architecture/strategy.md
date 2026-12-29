@@ -33,7 +33,7 @@ with you before creating anything.
 | `<outcomeDir>/OC-NNN/index.md` | The outcome, its definition, and `measures[]` with ids `OC-NNN-M1`, `OC-NNN-M2` and so on |
 | `<useCaseDir>/UC-NNN/index.md` | The use case, linked to its outcome by a folder-relative path |
 
-Measure ids are permanent. Planning cites them as `advances_criterion_ids` and considerations
+Measure ids are permanent. A plan cites them, and considerations
 list them as criteria, so a dropped measure keeps its number and a new one takes the next. The
 skill tells you the ids it created.
 

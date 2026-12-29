@@ -36,17 +36,14 @@ Do not proceed on an assumed contract.
 | Agent specification | `agent-specification.md` | `agent-native/agent-specification.md` | Always |
 | Agent profile schema | `agent-profile.schema.json` | `schemas/v1.1.0/agent-profile.schema.json` | Always, for validation |
 | Service | `standard-service.md` | `runtime/standard-service.md` | Always |
-| Ontology | `ontology-schema.json` | `ontology/ontology-schema.json` | Always, with the ontology README, `ontology/README.md` |
+| Risks and controls | `standard-risk-control.md` | `standard-risk-control.md` | When a guardrail is catalogued as a control |
 
 For an agent-native workspace, meaning AI-majority engineering, also load `agent-types.md`,
 `principles.md`, `operating-model.md` and `provenance.md` from the agent-native
 standards, in `references/standards/agent-native/`.
 
-The skill also carries the framework's ontology validator, at
-[references/scripts/ontology/validate.cjs](../scripts/ontology/validate.cjs). It defaults to the
-copied `ontology/ontology-schema.json` and needs Node.js with `js-yaml`, `ajv` and
-`ajv-formats` installed where it runs. A repository that wants it can bind it as
-`ontologyValidator`, and bind the copied agent profile schema as `agentProfileSchema`.
+A repository that governs its own agent profile schema binds it as `agentProfileSchema`.
+Otherwise the copied one is used.
 
 ## Scope routing across the family
 

@@ -45,6 +45,5 @@ How to use the [standard](../standard/README.md) and the [skills](skills/README.
 |---|---|
 | [Architectural framework](background/architectural-framework.md) | The reasoning behind the hierarchy, with sources |
 | [Architecture assessment](background/architecture-assessment.md) | The research behind the assessment method |
-| [The modernisation ontology](background/ontology.md) | The optional ontology and its scripts |
 
 Mappings to TOGAF, ArchiMate, C4 and the other mainstream standards are part of what each element means, so they are in the standard: [mappings](../standard/mappings/README.md).
