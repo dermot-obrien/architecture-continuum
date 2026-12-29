@@ -11,7 +11,7 @@ We add three rules. A consumer can install or subscribe to it, use it and stop i
 
 It answers: what is someone offered, and who answers for it running.
 
-![Product at the centre, with every element one relationship away and the field that records each link](product.svg)
+![Product at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](product.svg)
 
 ## Source
 

@@ -9,7 +9,7 @@ A bounded context is the boundary within which one domain model and one ubiquito
 
 It answers: which code shares this model, and who alone may write this data.
 
-![Bounded context at the centre, with every element one relationship away and the field that records each link](bounded-context.svg)
+![Bounded context at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](bounded-context.svg)
 
 ## Source
 

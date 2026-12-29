@@ -9,7 +9,7 @@ A solution architecture is the design that applies one or more reference archite
 
 It answers: how is it built for this consumer.
 
-![Solution architecture at the centre, with every element one relationship away and the field that records each link](solution-architecture.svg)
+![Solution architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](solution-architecture.svg)
 
 ## Source
 

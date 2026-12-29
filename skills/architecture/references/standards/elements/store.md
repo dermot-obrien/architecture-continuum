@@ -9,7 +9,7 @@ A store is a named database, bucket, table, index, queue or secret. One service 
 
 It answers: where is the data, and who alone may write it.
 
-![Store at the centre, with every element one relationship away and the field that records each link](store.svg)
+![Store at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](store.svg)
 
 ## Source
 

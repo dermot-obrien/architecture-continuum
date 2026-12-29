@@ -9,7 +9,7 @@ An architecture pattern is a reusable, technology-agnostic arrangement of buildi
 
 It answers: how is this kind of problem solved, in a form others can build from.
 
-![Architecture pattern at the centre, with every element one relationship away and the field that records each link](architecture-pattern.svg)
+![Architecture pattern at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](architecture-pattern.svg)
 
 ## Source
 

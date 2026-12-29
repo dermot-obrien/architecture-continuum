@@ -9,7 +9,7 @@ A decision record is one architectural decision: what was decided, why, what els
 
 It answers: why is it like this.
 
-![Decision record at the centre, with every element one relationship away and the field that records each link](decision-record.svg)
+![Decision record at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](decision-record.svg)
 
 ## Source
 

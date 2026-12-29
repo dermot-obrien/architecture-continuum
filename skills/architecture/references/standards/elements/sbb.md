@@ -9,7 +9,7 @@ A solution building block is a concrete realisation of one or more architecture 
 
 It answers: which technologies realise it.
 
-![Solution building block at the centre, with every element one relationship away and the field that records each link](sbb.svg)
+![Solution building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](sbb.svg)
 
 ## Source
 

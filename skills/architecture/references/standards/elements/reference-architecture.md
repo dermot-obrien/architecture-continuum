@@ -9,7 +9,7 @@ A reference architecture is a technology-specific arrangement of building blocks
 
 It answers: how is this kind of thing built here.
 
-![Reference architecture at the centre, with every element one relationship away and the field that records each link](reference-architecture.svg)
+![Reference architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](reference-architecture.svg)
 
 ## Source
 

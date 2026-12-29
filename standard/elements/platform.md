@@ -9,7 +9,7 @@ A platform is a team-owned, boundary-defined, self-service unit of capability. I
 
 It answers: who owns and provides it.
 
-![Platform at the centre, with every element one relationship away and the field that records each link](platform.svg)
+![Platform at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](platform.svg)
 
 ## Source
 

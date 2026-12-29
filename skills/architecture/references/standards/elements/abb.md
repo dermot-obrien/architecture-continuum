@@ -9,7 +9,7 @@ An architecture building block is a package of functionality defined at the logi
 
 It answers: how is it structured, independent of product.
 
-![Architecture building block at the centre, with every element one relationship away and the field that records each link](abb.svg)
+![Architecture building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](abb.svg)
 
 ## Source
 

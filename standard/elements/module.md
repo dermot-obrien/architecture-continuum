@@ -9,7 +9,7 @@ A module is a unit of code inside a deployable service, such as a Python package
 
 It answers: how is the code inside a deployable organised.
 
-![Module and component at the centre, with every element one relationship away and the field that records each link](module.svg)
+![Module and component at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](module.svg)
 
 ## Source
 

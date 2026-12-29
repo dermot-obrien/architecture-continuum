@@ -9,7 +9,7 @@ A build artefact is what a build makes and a deployment runs: a container image,
 
 It answers: what exactly is running, and what code was it built from.
 
-![Build artefact at the centre, with every element one relationship away and the field that records each link](build-artefact.svg)
+![Build artefact at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](build-artefact.svg)
 
 ## Source
 

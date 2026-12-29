@@ -9,7 +9,7 @@ A deployment node is where a service runs: a cloud account and region, a runtime
 
 It answers: where does it run, and under whose account.
 
-![Deployment node at the centre, with every element one relationship away and the field that records each link](deployment-node.svg)
+![Deployment node at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](deployment-node.svg)
 
 ## Source
 

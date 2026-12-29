@@ -9,7 +9,7 @@ A band is a stratum of an enterprise's platforms, ordered from 0 at the bottom. 
 
 It answers: which platforms may depend on which.
 
-![Band at the centre, with every element one relationship away and the field that records each link](band.svg)
+![Band at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](band.svg)
 
 ## Source
 

@@ -391,7 +391,8 @@ const page = pageNow.replace(marked, () => tables);
 // ------------------------------------------------------------------ one picture per element
 
 // Each element at the centre with everything one relationship away, half on each side, the
-// arrows showing which way each relationship reads. Drawn from LINES above, so they agree with the schemas,
+// arrows showing which way each relationship reads, and the relationships between those elements in
+// a second colour. Drawn from LINES above, so they agree with the schemas,
 // plus the relationships below, which the whole picture leaves out or draws in a box.
 const TITLES = {
   ...Object.fromEntries(Object.entries(BOXES).filter(([k]) => k !== 'band').map(([k, b]) => [k, [b.title, b.kind || b.concept ? b.series.replace(', placeholder', '') : '']])),
@@ -488,13 +489,146 @@ const short = (r) => {
   const own = r.fields.find((f) => f.startsWith(`${r.from}.`)) ?? r.fields[0];
   return own.replace(/^envelope\./, '');
 };
-function elementSvg(id) {
+/** The relations between the elements around one element: one entry per pair and direction. */
+function between(id) {
   const { left, right } = neighbours(id);
-  const [BW, GAP, CW, ROW, BH, PAD] = [214, 240, 216, 62, 44, 16];
+  const nodes = [...new Set([...left, ...right].map((r) => r.other))].filter((n) => n !== id);
+  // A relation of the pattern group holds for each type in it, and the group stands for its types.
+  const is = (n, x) => n === x || (x === 'patterns' && PATTERNS.has(n)) || (n === 'patterns' && PATTERNS.has(x));
+  const found = new Map();
+  for (const r of RELATIONS) for (const a of nodes) for (const b of nodes) {
+    if (a === b || !is(a, r.from) || !is(b, r.to)) continue;
+    if ((a === 'patterns' || b === 'patterns') && PATTERNS.has(r.from) && PATTERNS.has(r.to)) continue;
+    const key = `${a}>${b}`, label = r.label.replace(' a pattern (serves)', '');
+    const had = found.get(key);
+    if (!had) found.set(key, { from: a, to: b, labels: [label], derived: /derived/.test(label) });
+    else if (!had.labels.includes(label)) { had.labels.push(label); had.derived &&= /derived/.test(label); }
+  }
+  return [...found.values()].map((l) => ({ ...l, label: l.labels.join(', ') }));
+}
+/**
+ * Which side each neighbour is on and in what order, so that related ones are next to each other:
+ * every even split, and every order of each side, by the length of the lines it needs.
+ */
+function arrange(rels, links) {
+  const n = rels.length, size = Math.ceil(n / 2), index = rels.map((r) => r.other);
+  const pairs = links.map((l) => [index.indexOf(l.from), index.indexOf(l.to)]);
+  const best = new Map();
+  const orderOf = (set) => {
+    const key = set.join();
+    if (best.has(key)) return best.get(key);
+    const inside = pairs.filter(([a, b]) => set.includes(a) && set.includes(b));
+    let top = { cost: Infinity, order: set };
+    const at = [];
+    const walk = (left_, order) => {
+      if (!left_.length) {
+        let cost = 0;
+        for (const [a, b] of inside) { const d = Math.abs(at[a] - at[b]); cost += d === 1 ? 1 : 2 + d; }
+        if (cost < top.cost) top = { cost, order };
+        return;
+      }
+      for (const x of left_) { at[x] = order.length; walk(left_.filter((y) => y !== x), [...order, x]); }
+    };
+    if (inside.length) walk(set, []); else top = { cost: 0, order: set };
+    best.set(key, top);
+    return top;
+  };
+  let top = { cost: Infinity };
+  const split = (from, set) => {
+    if (set.length === size) {
+      const rest = rels.map((_, i) => i).filter((i) => !set.includes(i));
+      const across = pairs.filter(([a, b]) => set.includes(a) !== set.includes(b)).length;
+      if (9 * across >= top.cost) return;
+      const l = orderOf(set), r = orderOf(rest), cost = l.cost + r.cost + 9 * across;
+      if (cost < top.cost) top = { cost, left: l.order, right: r.order };
+      return;
+    }
+    for (let i = from; i <= n - (size - set.length); i++) split(i + 1, [...set, i]);
+  };
+  split(0, []);
+  return { left: top.left.map((i) => rels[i]), right: top.right.map((i) => rels[i]) };
+}
+function elementSvg(id) {
+  const links = between(id), first = neighbours(id);
+  const { left, right } = arrange([...first.left, ...first.right], links);
+  const [BW, GAP, CW, ROW, BH, PAD, LANE] = [214, 268, 216, links.length ? 84 : 62, 48, 16, 26];
   const rows = Math.max(left.length, right.length, 1);
-  const width = 2 * PAD + 2 * BW + 2 * GAP + CW, H2 = 2 * PAD + rows * ROW;
-  const cx = PAD + BW + GAP, top = PAD + (ROW - BH) / 2, ch = (rows - 1) * ROW + BH;
+  const place = new Map();
+  for (const [side, rels] of [['left', left], ['right', right]]) rels.forEach((r, i) => { if (r.other !== id) place.set(r.other, { side, row: i + (rows - rels.length) / 2 }); });
+
+  // The lines between neighbours. Next to each other on one side: straight, in the space between.
+  // Otherwise by a lane outside the boxes, and round the top or bottom to reach the other side.
+  const direct = [], lanes = { left: [], right: [] }, round = { top: [], bottom: [] };
+  const joined = new Set();
+  for (const l of links) {
+    const a = place.get(l.from), b = place.get(l.to);
+    if (a.side === b.side) {
+      const pair = [l.from, l.to].sort().join();
+      if (Math.abs(a.row - b.row) === 1 && !joined.has(pair)) { joined.add(pair); direct.push({ ...l, a, b }); } else lanes[a.side].push({ l, lo: Math.min(a.row, b.row), hi: Math.max(a.row, b.row), ends: [[l.from, b.row], [l.to, a.row]] });
+    } else {
+      const over = a.row + b.row <= rows - 1 ? 'top' : 'bottom', far = over === 'top' ? -1 : rows;
+      round[over].push(l);
+      for (const [n, q] of [[l.from, a], [l.to, b]]) lanes[q.side].push({ l, lo: Math.min(far, q.row), hi: Math.max(far, q.row), ends: [[n, far]], round: over });
+    }
+  }
+  const count = {};
+  for (const side of ['left', 'right']) {
+    const used = [];
+    lanes[side].sort((x, y) => !!x.round - !!y.round || (x.hi - x.lo) - (y.hi - y.lo));
+    for (const s of lanes[side]) {
+      let k = 0;
+      while (used[k]?.some((u) => u.lo <= s.hi && s.lo <= u.hi)) k++;
+      (used[k] ??= []).push(s); s.lane = k;
+    }
+    count[side] = used.length;
+  }
+  const outer = Object.fromEntries(['left', 'right'].map((k) => [k, count[k] ? count[k] * LANE + 14 : 0]));
+  const above = round.top.length * LANE + (round.top.length ? 6 : 0), below = round.bottom.length * LANE + (round.bottom.length ? 6 : 0);
+  const caption = links.length ? 22 : 0;
+  const x0 = PAD + outer.left, cx = x0 + BW + GAP, xr = cx + CW + GAP;
+  const width = xr + BW + outer.right + PAD, H2 = 2 * PAD + above + rows * ROW + below + caption;
+  const top = PAD + above + (ROW - BH) / 2, ch = (rows - 1) * ROW + BH;
+  const yOf = (row) => top + row * ROW;
   const [title, series] = TITLES[id];
+
+  // Where each lane's line meets a box: lines going up above lines going down, so that none cross at the box.
+  const port = new Map();
+  for (const side of ['left', 'right']) for (const [n, q] of place) {
+    if (q.side !== side) continue;
+    const here = lanes[side].flatMap((s) => s.ends.filter(([m]) => m === n).map(([, to]) => ({ s, up: to < q.row })));
+    here.sort((x, y) => y.up - x.up || (x.up ? x.s.lane - y.s.lane : y.s.lane - x.s.lane));
+    here.forEach(({ s }, i) => port.set(`${links.indexOf(s.l)} ${n}`, yOf(q.row) + ((i + 1) * BH) / (here.length + 1)));
+  }
+  const laneX = (side, k) => (side === 'left' ? x0 - 14 - k * LANE : xr + BW + 14 + k * LANE);
+  const edge = (side) => (side === 'left' ? x0 : xr + BW);
+  const stubs = { left: [], right: [] };
+  for (const side of ['left', 'right']) for (const s of lanes[side]) for (const [n] of s.ends) stubs[side].push({ lane: s.lane, y: port.get(`${links.indexOf(s.l)} ${n}`) });
+  const lines = [], labels = [];
+  const tag = (l, x, y, turn) => labels.push(`<text class="m" x="${x}" y="${y}" text-anchor="middle"${turn ? ` transform="rotate(-90 ${x} ${y})"` : ''}>${esc(l.label)}</text>`);
+  const draw = (l, points) => lines.push(`<polyline class="o${l.derived ? ' d' : ''}" points="${points.map((q) => q.join(',')).join(' ')}" marker-end="url(#b)"/>`);
+  for (const l of direct) {
+    const down = l.b.row > l.a.row, x = (l.a.side === 'left' ? x0 : xr) + 24;
+    draw(l, down ? [[x, yOf(l.a.row) + BH], [x, yOf(l.b.row)]] : [[x, yOf(l.a.row)], [x, yOf(l.b.row) + BH]]);
+    labels.push(`<text class="m" x="${x + 9}" y="${yOf(Math.min(l.a.row, l.b.row)) + BH + (ROW - BH) / 2 + 4}">${esc(l.label)}</text>`);
+  }
+  for (const side of ['left', 'right']) for (const s of lanes[side].filter((q) => !q.round)) {
+    const i = links.indexOf(s.l), x = laneX(side, s.lane), y1 = port.get(`${i} ${s.l.from}`), y2 = port.get(`${i} ${s.l.to}`);
+    draw(s.l, [[edge(side), y1], [x, y1], [x, y2], [edge(side), y2]]);
+    // The label goes in the longest stretch no other line crosses.
+    const cuts = [Math.min(y1, y2), ...stubs[side].filter((q) => q.lane > s.lane && q.y > Math.min(y1, y2) && q.y < Math.max(y1, y2)).map((q) => q.y).sort((a, b) => a - b), Math.max(y1, y2)];
+    let at = 0;
+    for (let k = 1; k < cuts.length - 1; k++) if (cuts[k + 1] - cuts[k] > cuts[at + 1] - cuts[at]) at = k;
+    tag(s.l, x + 4, (cuts[at] + cuts[at + 1]) / 2, true);
+  }
+  for (const over of ['top', 'bottom']) round[over].forEach((l, k) => {
+    const i = links.indexOf(l), a = place.get(l.from), b = place.get(l.to);
+    const y = over === 'top' ? PAD + 8 + k * LANE : PAD + above + rows * ROW + 6 + k * LANE;
+    const lane = (side) => laneX(side, lanes[side].find((s) => s.l === l).lane);
+    const [y1, y2] = [port.get(`${i} ${l.from}`), port.get(`${i} ${l.to}`)];
+    draw(l, [[edge(a.side), y1], [lane(a.side), y1], [lane(a.side), y], [lane(b.side), y], [lane(b.side), y2], [edge(b.side), y2]]);
+    tag(l, cx + CW / 2, y + 4);
+  });
+
   const cell = (x, y, w, h, t, s, cls) => {
     const mid = y + h / 2, size = cls === 'centre' ? 15 : 13;
     return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`
@@ -502,9 +636,9 @@ function elementSvg(id) {
       + (s ? `<text class="s" x="${x + w / 2}" y="${mid + 14}" text-anchor="middle">${esc(s)}</text>` : '');
   };
   const side = (rels, isLeft) => rels.map((r, i) => {
-    const y = top + ((rows - rels.length) * ROW) / 2 + i * ROW, mid = y + BH / 2;
-    const x = isLeft ? PAD : cx + CW + GAP;
-    const ends = isLeft ? [cx, PAD + BW] : [cx + CW, x];
+    const y = yOf((rows - rels.length) / 2 + i), mid = y + BH / 2;
+    const x = isLeft ? x0 : xr;
+    const ends = isLeft ? [cx, x0 + BW] : [cx + CW, x];
     const [x1, x2] = r.outward ? ends : ends.reverse();
     const [t, s] = TITLES[r.other];
     const derived = /derived/.test(r.label);
@@ -515,23 +649,57 @@ function elementSvg(id) {
   }).join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H2}" viewBox="0 0 ${width} ${H2}" font-family="Helvetica, Arial, sans-serif">
 <!-- Generated by scripts/generate-schema-diagram.mjs from the schemas. Do not edit by hand. -->
-<title>${esc(title)} and what it relates to directly</title>
+<title>${esc(title)}, what it relates to directly, and how those relate to each other</title>
 <style>
-  svg { --bg: #FFFFFF; --ink: #1B2A4A; --muted: #5A6A86; --series: #2F55D4; --line: #3A4A6B; --centre: #E3EAFB; }
-  @media (prefers-color-scheme: dark) { svg { --bg: #121212; --ink: #BECBE6; --muted: #8F9CB8; --series: #8FA8FF; --line: #9AA8C4; --centre: #22304F; } }
+  svg { --bg: #FFFFFF; --ink: #1B2A4A; --muted: #5A6A86; --series: #2F55D4; --line: #3A4A6B; --other: #A35A00; --centre: #E3EAFB; }
+  @media (prefers-color-scheme: dark) { svg { --bg: #121212; --ink: #BECBE6; --muted: #8F9CB8; --series: #8FA8FF; --line: #9AA8C4; --other: #E0A050; --centre: #22304F; } }
   .bg { fill: var(--bg); } .centre { fill: var(--centre); stroke: var(--ink); stroke-width: 1.8; } .n { fill: var(--bg); stroke: var(--muted); stroke-width: 1.2; }
   .t { fill: var(--ink); font-weight: bold; } .s { fill: var(--series); font-size: 11px; font-family: 'Courier New', monospace; }
   .r { fill: none; stroke: var(--line); stroke-width: 1.3; } .d { stroke-dasharray: 5 4; } .l { fill: var(--ink); font-size: 12px; } .f { fill: var(--muted); font-size: 10px; font-family: 'Courier New', monospace; } .h { fill: var(--line); }
+  .o { fill: none; stroke: var(--other); stroke-width: 1; } .m { fill: var(--other); font-size: 11px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; } .g { fill: var(--other); }
 </style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker><marker id="b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="g" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="bg" width="${width}" height="${H2}"/>
-${[side(left, true), side(right, false)].filter(Boolean).join('\n')}
+${[lines.join('\n'), side(left, true), side(right, false), labels.join('\n')].filter(Boolean).join('\n')}
 ${cell(cx, top, CW, ch, title, series, 'centre')}
-</svg>
+${links.length ? `<text class="m" x="${cx + CW / 2}" y="${H2 - PAD + 4}" text-anchor="middle">Orange lines: how the elements around ${esc(/^[A-Z][a-z]/.test(title) ? title[0].toLowerCase() + title.slice(1) : title)} relate to each other</text>\n` : ''}</svg>
 `;
 }
+for (const id of CENTRES) {
+  const seen = new Set();
+  for (const r of [...neighbours(id).left, ...neighbours(id).right]) { if (seen.has(r.other)) problems.push(`element pictures: ${id} has two relations with ${r.other}: give them one line, so it is drawn once`); seen.add(r.other); }
+}
 const ELEMENTS = path.join(ROOT, 'standard', 'elements');
+/** Text over a box, a line or other text, or two lines along the same path: what makes a picture hard to read. */
+function overlaps(svg) {
+  const num = (t, k) => Number(new RegExp(` ${k}="(-?[\\d.]+)"`).exec(t)?.[1]);
+  const boxes = [...svg.matchAll(/<rect class="(?:n|centre)"[^>]*>/g)].map(([t]) => [num(t, 'x'), num(t, 'y'), num(t, 'x') + num(t, 'width'), num(t, 'y') + num(t, 'height')]);
+  const paths = [...svg.matchAll(/<polyline [^>]*points="([^"]+)"/g)].map((m) => m[1].split(' ').map((q) => q.split(',').map(Number)));
+  const segments = paths.flatMap((q, i) => q.slice(1).map((b, k) => ({ i, box: [Math.min(q[k][0], b[0]), Math.min(q[k][1], b[1]), Math.max(q[k][0], b[0]), Math.max(q[k][1], b[1])] })));
+  const texts = [...svg.matchAll(/<text class="([lfm])" x="([\d.]+)" y="([\d.]+)"([^>]*)>([^<]*)</g)].map(([, c, x, y, more, t]) => {
+    const w = t.replace(/&\w+;/g, '&').length * { l: 5.9, f: 6, m: 5.4 }[c], h = c === 'f' ? 8 : 9, turned = more.includes('rotate');
+    const [px, py] = [Number(x), Number(y)], x1 = more.includes('middle') ? px - w / 2 : px;
+    return { t, box: turned ? [px - h, py - w / 2, px + 2, py + w / 2] : [x1, py - h, x1 + w, py + 2] };
+  });
+  const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const wide = ([a, b, c, d]) => [a - 0.5, b - 0.5, c + 0.5, d + 0.5];
+  const out = [];
+  texts.forEach((t, i) => {
+    if (boxes.some((b) => hit(t.box, b))) out.push(`"${t.t}" is over a box`);
+    const lines = new Set(segments.filter((q) => hit(t.box, wide(q.box))).map((q) => q.i));
+    // A label sits on its own line, and on no other.
+    if (lines.size > 1) out.push(`"${t.t}" is over a line that is not its own`);
+    for (const u of texts.slice(i + 1)) if (hit(t.box, u.box)) out.push(`"${t.t}" is over "${u.t}"`);
+  });
+  segments.forEach((a, i) => segments.slice(i + 1).forEach((b) => {
+    const [w, h] = [Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]), Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1])];
+    if (a.i !== b.i && ((w > 1 && h > -5) || (h > 1 && w > -5))) out.push('two lines run along the same path');
+  }));
+  for (const q of segments) if (boxes.some((b) => hit([b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1], wide(q.box)))) out.push('a line crosses a box');
+  return out;
+}
 const elementSvgs = problems.length ? [] : CENTRES.map((id) => [path.join(ELEMENTS, `${id}.svg`), elementSvg(id)]);
+for (const [f, svg] of elementSvgs) for (const o of new Set(overlaps(svg))) problems.push(`element pictures: ${path.basename(f)}: ${o}`);
 
 // ------------------------------------------------------------------ one definition per element
 //

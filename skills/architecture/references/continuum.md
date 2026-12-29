@@ -26,7 +26,7 @@ Three spaces run across the picture. The demand space (enterprise and band, plat
 
 Each element has one page, which holds its definition, where the definition comes from, where we differ from that source, the nearest ArchiMate element, its fields and its relationships. The definitions below are copied from those pages, and so are the ones in the schemas, so there is one place to change each. The relationships are summarised in [one table](#the-relationships) after the levels.
 
-Each picture shows the element and everything one relationship away from it, drawn from the schemas. An arrow reads from subject to object, and the small text is the front matter field that records the link. A dashed line is derived and never stored.
+Each picture shows the element and everything one relationship away from it, drawn from the schemas. The orange lines are the relationships those surrounding elements have with each other. An arrow reads from subject to object, and the small text is the front matter field that records the link. A dashed line is derived and never stored.
 
 ### Enterprise
 
@@ -38,7 +38,7 @@ It answers: what does this architecture belong to.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/enterprise.md)
 <!-- end definition -->
 
-![Enterprise at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/enterprise.svg)
+![Enterprise at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/enterprise.svg)
 
 ### Band
 
@@ -50,7 +50,7 @@ It answers: which platforms may depend on which.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/band.md)
 <!-- end definition -->
 
-![Band at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/band.svg)
+![Band at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/band.svg)
 
 ### Organisation unit
 
@@ -62,7 +62,7 @@ It answers: who manages and funds these platforms.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/organisation-unit.md)
 <!-- end definition -->
 
-![Organisation unit at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/organisation-unit.svg)
+![Organisation unit at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/organisation-unit.svg)
 
 ### Platform
 
@@ -74,7 +74,7 @@ It answers: who owns and provides it.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/platform.md)
 <!-- end definition -->
 
-![Platform at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/platform.svg)
+![Platform at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/platform.svg)
 
 ### Domain and subdomain
 
@@ -86,7 +86,7 @@ It answers: what is this about.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/domain.md)
 <!-- end definition -->
 
-![Domain and subdomain at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/domain.svg)
+![Domain and subdomain at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/domain.svg)
 
 ### Capability
 
@@ -100,7 +100,7 @@ On its own the word means a business capability. The technology that realises on
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/capability.md)
 <!-- end definition -->
 
-![Capability at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/capability.svg)
+![Capability at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/capability.svg)
 
 ### Product portfolio
 
@@ -112,7 +112,7 @@ It answers: which products get the money, and why.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product-portfolio.md)
 <!-- end definition -->
 
-![Product portfolio at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product-portfolio.svg)
+![Product portfolio at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product-portfolio.svg)
 
 ### Product
 
@@ -126,7 +126,7 @@ It answers: what is someone offered, and who answers for it running.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.md)
 <!-- end definition -->
 
-![Product at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.svg)
+![Product at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.svg)
 
 ### Bounded context
 
@@ -138,7 +138,7 @@ It answers: which code shares this model, and who alone may write this data.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/bounded-context.md)
 <!-- end definition -->
 
-![Bounded context at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/bounded-context.svg)
+![Bounded context at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/bounded-context.svg)
 
 ### Architecture building block
 
@@ -150,7 +150,7 @@ It answers: how is it structured, independent of product.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/abb.md)
 <!-- end definition -->
 
-![Architecture building block at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/abb.svg)
+![Architecture building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/abb.svg)
 
 ### Solution building block
 
@@ -162,7 +162,7 @@ It answers: which technologies realise it.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/sbb.md)
 <!-- end definition -->
 
-![Solution building block at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/sbb.svg)
+![Solution building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/sbb.svg)
 
 ### Architecture pattern
 
@@ -174,7 +174,7 @@ It answers: how is this kind of problem solved, in a form others can build from.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-pattern.md)
 <!-- end definition -->
 
-![Architecture pattern at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-pattern.svg)
+![Architecture pattern at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-pattern.svg)
 
 ### Reference architecture
 
@@ -186,7 +186,7 @@ It answers: how is this kind of thing built here.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/reference-architecture.md)
 <!-- end definition -->
 
-![Reference architecture at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/reference-architecture.svg)
+![Reference architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/reference-architecture.svg)
 
 ### Solution architecture
 
@@ -198,7 +198,7 @@ It answers: how is it built for this consumer.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/solution-architecture.md)
 <!-- end definition -->
 
-![Solution architecture at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/solution-architecture.svg)
+![Solution architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/solution-architecture.svg)
 
 ### Collaboration
 
@@ -210,7 +210,7 @@ It answers: how do these things, at different levels, work together.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/collaboration.md)
 <!-- end definition -->
 
-![Collaboration at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/collaboration.svg)
+![Collaboration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/collaboration.svg)
 
 ### Service, the deployable unit
 
@@ -222,7 +222,7 @@ It answers: how does it run.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/service.md)
 <!-- end definition -->
 
-![Service at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/service.svg)
+![Service at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/service.svg)
 
 ### Module and component
 
@@ -234,7 +234,7 @@ It answers: how is the code inside a deployable organised.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/module.md)
 <!-- end definition -->
 
-![Module and component at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/module.svg)
+![Module and component at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/module.svg)
 
 ### Build artefact
 
@@ -246,7 +246,7 @@ It answers: what exactly is running, and what code was it built from.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/build-artefact.md)
 <!-- end definition -->
 
-![Build artefact at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/build-artefact.svg)
+![Build artefact at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/build-artefact.svg)
 
 ### Deployment node
 
@@ -258,7 +258,7 @@ It answers: where does it run, and under whose account.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/deployment-node.md)
 <!-- end definition -->
 
-![Deployment node at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/deployment-node.svg)
+![Deployment node at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/deployment-node.svg)
 
 ### Architecture state and change
 
@@ -270,7 +270,7 @@ It answers: where are we, where are we going, and what has to differ.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-state.md)
 <!-- end definition -->
 
-![Architecture state and change at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-state.svg)
+![Architecture state and change at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-state.svg)
 
 ### Beside the continuum
 
@@ -286,7 +286,7 @@ It answers: why does any of this exist, and how will we know.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/outcome.md)
 <!-- end definition -->
 
-![Outcome at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/outcome.svg)
+![Outcome at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/outcome.svg)
 
 #### Use case
 
@@ -298,7 +298,7 @@ It answers: who needs to do what, and what do they get.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/use-case.md)
 <!-- end definition -->
 
-![Use case at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/use-case.svg)
+![Use case at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/use-case.svg)
 
 #### Feature
 
@@ -310,7 +310,7 @@ It answers: which part of the product meets this need.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/feature.md)
 <!-- end definition -->
 
-![Feature at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/feature.svg)
+![Feature at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/feature.svg)
 
 #### Store
 
@@ -322,7 +322,7 @@ It answers: where is the data, and who alone may write it.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/store.md)
 <!-- end definition -->
 
-![Store at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/store.svg)
+![Store at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/store.svg)
 
 #### Team
 
@@ -334,7 +334,7 @@ It answers: who do I ask.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/team.md)
 <!-- end definition -->
 
-![Team at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/team.svg)
+![Team at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/team.svg)
 
 #### Consideration
 
@@ -346,7 +346,7 @@ It answers: what have we not decided yet.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/consideration.md)
 <!-- end definition -->
 
-![Consideration at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/consideration.svg)
+![Consideration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/consideration.svg)
 
 #### Decision record
 
@@ -358,7 +358,7 @@ It answers: why is it like this.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/decision-record.md)
 <!-- end definition -->
 
-![Decision record at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/decision-record.svg)
+![Decision record at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/decision-record.svg)
 
 #### Technical debt
 
@@ -370,7 +370,7 @@ It answers: what are we living with, and what does it cost.
 [Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/technical-debt.md)
 <!-- end definition -->
 
-![Technical debt at the centre, with every element one relationship away and the field that records each link](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/technical-debt.svg)
+![Technical debt at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/technical-debt.svg)
 
 ## The relationships
 

@@ -9,7 +9,7 @@ A feature is something a product does that its users value, stated in the produc
 
 It answers: which part of the product meets this need.
 
-![Feature at the centre, with every element one relationship away and the field that records each link](feature.svg)
+![Feature at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](feature.svg)
 
 ## Source
 

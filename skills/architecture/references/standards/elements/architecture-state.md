@@ -9,7 +9,7 @@ An architecture state is one whole architecture at one point on the way: the cur
 
 It answers: where are we, where are we going, and what has to differ.
 
-![Architecture state and change at the centre, with every element one relationship away and the field that records each link](architecture-state.svg)
+![Architecture state and change at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](architecture-state.svg)
 
 ## Source
 

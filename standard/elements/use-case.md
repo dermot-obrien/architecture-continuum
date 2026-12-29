@@ -9,7 +9,7 @@ A use case is a set of behaviours that gives an actor an observable result of va
 
 It answers: who needs to do what, and what do they get.
 
-![Use case at the centre, with every element one relationship away and the field that records each link](use-case.svg)
+![Use case at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](use-case.svg)
 
 ## Source
 

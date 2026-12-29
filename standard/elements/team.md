@@ -9,7 +9,7 @@ A team is the unit that answers for products and platforms, owns the people, pro
 
 It answers: who do I ask.
 
-![Team at the centre, with every element one relationship away and the field that records each link](team.svg)
+![Team at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](team.svg)
 
 ## Source
 

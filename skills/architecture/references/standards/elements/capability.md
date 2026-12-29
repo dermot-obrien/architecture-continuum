@@ -11,7 +11,7 @@ It answers: what must be possible.
 
 On its own the word means a business capability. The technology that realises one is an architecture building block.
 
-![Capability at the centre, with every element one relationship away and the field that records each link](capability.svg)
+![Capability at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](capability.svg)
 
 ## Source
 

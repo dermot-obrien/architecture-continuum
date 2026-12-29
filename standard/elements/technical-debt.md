@@ -9,7 +9,7 @@ Technical debt is a shortfall in the architecture or its build, taken on deliber
 
 It answers: what are we living with, and what does it cost.
 
-![Technical debt at the centre, with every element one relationship away and the field that records each link](technical-debt.svg)
+![Technical debt at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](technical-debt.svg)
 
 ## Source
 

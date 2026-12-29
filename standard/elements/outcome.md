@@ -9,7 +9,7 @@ An outcome is a measurable business result. One platform owns it, and capabiliti
 
 It answers: why does any of this exist, and how will we know.
 
-![Outcome at the centre, with every element one relationship away and the field that records each link](outcome.svg)
+![Outcome at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](outcome.svg)
 
 ## Source
 

@@ -9,7 +9,7 @@ An organisation unit is a part of the business as it is managed. It groups platf
 
 It answers: who manages and funds these platforms.
 
-![Organisation unit at the centre, with every element one relationship away and the field that records each link](organisation-unit.svg)
+![Organisation unit at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](organisation-unit.svg)
 
 ## Source
 

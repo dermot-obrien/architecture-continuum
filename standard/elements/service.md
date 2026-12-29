@@ -9,7 +9,7 @@ A service is the unit of execution: a runtime boundary around code that runs as 
 
 It answers: how does it run.
 
-![Service at the centre, with every element one relationship away and the field that records each link](service.svg)
+![Service at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](service.svg)
 
 ## Source
 

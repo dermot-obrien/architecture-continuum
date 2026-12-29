@@ -9,7 +9,7 @@ A collaboration is an arrangement of architecture building blocks, solution buil
 
 It answers: how do these things, at different levels, work together.
 
-![Collaboration at the centre, with every element one relationship away and the field that records each link](collaboration.svg)
+![Collaboration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](collaboration.svg)
 
 ## Source
 

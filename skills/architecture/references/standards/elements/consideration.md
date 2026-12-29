@@ -9,7 +9,7 @@ A consideration is an open question about the architecture with more than one cr
 
 It answers: what have we not decided yet.
 
-![Consideration at the centre, with every element one relationship away and the field that records each link](consideration.svg)
+![Consideration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](consideration.svg)
 
 ## Source
 

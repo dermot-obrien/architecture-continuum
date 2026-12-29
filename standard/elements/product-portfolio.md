@@ -9,7 +9,7 @@ A product portfolio is a set of products that are funded, prioritised and review
 
 It answers: which products get the money, and why.
 
-![Product portfolio at the centre, with every element one relationship away and the field that records each link](product-portfolio.svg)
+![Product portfolio at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](product-portfolio.svg)
 
 ## Source
 
