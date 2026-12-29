@@ -424,14 +424,39 @@ def _primary_abb(ws: Workspace, doc, cid: str) -> str:
     return found[0] if len(found) == 1 else ""
 
 
+def _sbb_own_context(ws: Workspace, sbb: dict) -> str:
+    """The context an SBB names, or, for a part of a composite, the one its composite names."""
+    seen = set()
+    while sbb:
+        parent = text(sbb.get("part_of"))
+        if parent.startswith("BC-"):
+            return parent
+        if parent in seen:
+            return ""
+        seen.add(parent)
+        sbb = ws.sbbs.get(parent)
+    return ""
+
+
 def _context_of(ws: Workspace, ident: str) -> str:
     if ident.startswith("ABB-"):
         d = ws.abbs.get(ident)
-        return text(d.get("part_of")) if d else ""
+        if not d:
+            return ""
+        if text(d.get("part_of")):
+            return text(d.get("part_of"))
+        # No context of its own: that of the solution building blocks realising it, when they agree.
+        found = {_sbb_own_context(ws, s) for s in ws.sbbs.values()
+                 if ident in [text(a) for a in as_list(s.get("realises"))]}
+        found.discard("")
+        return found.pop() if len(found) == 1 else ""
     if ident.startswith("SBB-"):
         d = ws.sbbs.get(ident) or ws.sbbs.get(ident.split(".")[0])
         if not d:
             return ""
+        own = _sbb_own_context(ws, d)
+        if own:
+            return own
         for abb in as_list(d.get("realises")):
             ctx = _context_of(ws, text(abb))
             if ctx:
@@ -440,8 +465,40 @@ def _context_of(ws: Workspace, ident: str) -> str:
 
 
 def _platform_of_context(ws: Workspace, bc: str) -> str:
+    """The platform a context is part of. A context inside a product gives none."""
     d = ws.contexts.get(bc) if bc else None
-    return text(d.get("part_of")) if d else ""
+    parent = text(d.get("part_of")) if d else ""
+    return parent if parent.startswith("PL-") else ""
+
+
+def _platform_of_block(ws: Workspace, ident: str) -> str:
+    """The platform a block names, else, in the earlier form, its context's.
+
+    A solution building block takes the platform of the first ABB it realises that has one.
+    """
+    if ident.startswith("ABB-"):
+        d = ws.abbs.get(ident)
+        named = text(d.get("platform")) if d else ""
+        return named or _platform_of_context(ws, _context_of(ws, ident))
+    if ident.startswith("SBB-"):
+        d = ws.sbbs.get(ident) or ws.sbbs.get(ident.split(".")[0])
+        for abb in as_list(d.get("realises")) if d else []:
+            plat = _platform_of_block(ws, text(abb))
+            if plat:
+                return plat
+    return ""
+
+
+def block_platform_edges(ws: Workspace) -> list:
+    """(consumer, provider, through) between platforms, read from what their ABBs require."""
+    out = []
+    for aid, d in sorted(ws.abbs.items()):
+        for req in as_list(d.get("requires")):
+            other = text(req.get("abb")) if isinstance(req, dict) else text(req)
+            pc, pp = _platform_of_block(ws, aid), _platform_of_block(ws, other)
+            if pc and pp and pc != pp:
+                out.append((pc, pp, [f"{aid} to {other}"]))
+    return out
 
 
 def _blocks_of(pattern: Pattern) -> list:
@@ -471,7 +528,7 @@ def _relationship(ws: Workspace, left: str, right: str) -> str:
 def _home_platform(ws: Workspace, doc, cid: str) -> tuple:
     """(platform id or '', warnings). The platform is derived, not read from provided_by_platform."""
     primary = _primary_abb(ws, doc, cid)
-    home = _platform_of_context(ws, _context_of(ws, primary)) if primary else ""
+    home = _platform_of_block(ws, primary) if primary else ""
     stored = text(capability_field(doc, "provided_by_platform"))
     warnings = []
     if stored and home and stored != home:
@@ -495,8 +552,8 @@ def flow_reading(ws: Workspace, pats, home: str) -> dict:
         rel = _relationship(ws, contexts[i - 1], contexts[i])
         crossings.append({"from": contexts[i - 1], "to": contexts[i], "relationship": rel or None})
     platforms = []
-    for ctx in contexts:
-        plat = _platform_of_context(ws, ctx)
+    for b in blocks:
+        plat = _platform_of_block(ws, b)
         if plat and (not platforms or platforms[-1] != plat):
             platforms.append(plat)
     warning = ""

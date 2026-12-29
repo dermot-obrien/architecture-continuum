@@ -5,7 +5,7 @@ license: CC-BY-4.0 AND Apache-2.0
 compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage, dependencies and brief flows. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
-  version: "0.41.0"
+  version: "0.42.0"
   last_modified: "2026-12-22"
 ---
 
@@ -22,10 +22,10 @@ This skill has seventeen flows, listed below, each in its own reference. Ten of 
 | `/architecture platform`, "create a business platform", `PL-NNN` | A platform with its executive owner, mission, outcomes and capabilities, its band and its layers | [references/flows/platform.md](references/flows/platform.md) |
 | `/architecture strategy`, "a business outcome", "a use case", `OC-NNN`, `UC-NNN` | An outcome with its measure, and the use case that supports it | [references/flows/strategy.md](references/flows/strategy.md) |
 | `/architecture capability`, "define a capability", `CAP-NNN` | A capability in the capability model, with its level, maturity and team | [references/flows/capability.md](references/flows/capability.md) |
-| `/architecture context`, "a bounded context", `BC-NNN` | A bounded context with its ubiquitous language and its relationships on the context map | [references/flows/context.md](references/flows/context.md) |
+| `/architecture context`, "a bounded context", `BC-NNN` | An optional bounded context, inside one product or platform, with its ubiquitous language and its relationships on the context map | [references/flows/context.md](references/flows/context.md) |
 | `/architecture abb`, "an architecture building block", `ABB-NNN` | A logical building block at container grain, in a layer of its platform, with its diagrams | [references/flows/abb.md](references/flows/abb.md) |
 | `/architecture sbb`, "a solution building block", `SBB-NNN` | A building block mapped to technologies, simple or composite | [references/flows/sbb.md](references/flows/sbb.md) |
-| `/architecture service`, "a deployable service" | A runtime service that implements an SBB inside one context, with the team that operates it | [references/flows/service.md](references/flows/service.md) |
+| `/architecture service`, "a deployable service" | A runtime service that implements an SBB, with the team that operates it | [references/flows/service.md](references/flows/service.md) |
 | `/architecture runtime-agent`, "a runtime agent", "an agent profile" | An autonomous agent with tiered guardrails, scope and provenance | [references/flows/runtime-agent.md](references/flows/runtime-agent.md) |
 | `/architecture stage [CAP-NNN]` (or `rung`, its former name), "what stage is this capability at" | Read-only. Each capability's stage, per flow, and what blocks the next | [references/flows/stage.md](references/flows/stage.md) |
 | `/architecture dependencies [SA-NNN]`, "what does this solution depend on", "the solution with what it depends on" | Read-only. A solution architecture's own blocks, the blocks below it that it depends on with the platform, band and increments of each, and what is outside the catalogue | [references/flows/dependencies.md](references/flows/dependencies.md) |

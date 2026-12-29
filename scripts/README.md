@@ -60,6 +60,14 @@ node scripts/sync-skill-standards.mjs
 node scripts/sync-skill-standards.mjs --check
 ```
 
+## check-schema-consistency.mjs
+
+Checks that the schemas, the architecture ontology, the skills and the standards say the same thing. It fails when a kind is in one of the envelope, the ontology or the skill's tools and not the others; when a relation field or an inverse the tools use is in no schema; when an example or a template carries a field or a value its schema does not allow; and when prose names a front matter field that no schema has. CI runs it. It needs `js-yaml`, so run `npm install` first.
+
+```bash
+node scripts/check-schema-consistency.mjs
+```
+
 ## check-risk-control-register.mjs
 
 Checks the foundation's risk and control register, `foundation/risks-and-controls/`, against the building blocks it is harvested from. It fails when an id is malformed or repeated, when a row names a block that is not in the foundation, when a statement is not on its block's page word for word, when a NIST SP 800-53 id is malformed, when a risk and its control do not name each other, or when a foundation page cites a `C-NNN` or `R-NNN` the register does not hold. CI runs it. Zero-dependency Node.

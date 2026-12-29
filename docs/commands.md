@@ -104,7 +104,7 @@ resolve.
 python .agents/skills/architecture/bin/dependencies.py [SA-NNN ...] [--bindings <file>] [--json] [--version]
 ```
 
-What a solution architecture depends on below it, read from the catalogue: its own blocks, the blocks they require to the end of the chain, the platform and band of each, platform dependencies from the context map, what is outside the catalogue and when each dependency becomes available. With no id it reports every solution architecture. Exit 0 done, 1 a named solution architecture has no pattern document, 2 the bindings do not resolve. [The flow](skills/architecture/dependencies.md) explains the warnings.
+What a solution architecture depends on below it, read from the catalogue: its own blocks, the blocks they require to the end of the chain, the platform and band of each, platform dependencies from what blocks require and any context map, what is outside the catalogue and when each dependency becomes available. With no id it reports every solution architecture. Exit 0 done, 1 a named solution architecture has no pattern document, 2 the bindings do not resolve. [The flow](skills/architecture/dependencies.md) explains the warnings.
 
 ### evidence.py
 

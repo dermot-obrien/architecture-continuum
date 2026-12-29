@@ -9,11 +9,13 @@ catalogue, so the dependencies are read, not stored:
   names its solution building blocks (and any reference architectures it reuses).
 - Each solution building block `realises` architecture building blocks, and each of those
   `requires` other architecture building blocks, followed to the end of the chain.
-- A block's `part_of` gives its context, the context's `part_of` its platform, and the
-  platform's `band` its band, whose `order` ranks it. A platform that names no band is read
+- An architecture building block names its `platform` (or, in the earlier form, its context's
+  `part_of` does), a solution building block takes it from the ABB it realises, and the
+  platform's `band` gives its band, whose `order` ranks it. A platform that names no band is read
   from the deprecated landscape layer (`layer: LY-n`).
-- Which platform consumes which is read from the context map: a context that is downstream of,
-  or a customer of, another depends on it. A deprecated landscape's `dependencies` are read too.
+- Which platform consumes which is read from `requires` between blocks on different platforms,
+  and from the context map where contexts are used: a context that is downstream of, or a
+  customer of, another depends on it. A deprecated landscape's `dependencies` are read too.
 - A needed integration point is inside when a connection in one of the reference architectures
   satisfies it, or when its row names a block the solution has; otherwise it is outside.
 - `delivers` on a block names the capability increments that make it available.
@@ -26,8 +28,8 @@ import re
 
 from . import docs
 from .docs import as_list, text
-from .derive import (ANY_ID_RE, Workspace, _context_of, _platform_of_context, context_map_platform_edges,
-                     platform_rank)
+from .derive import (ANY_ID_RE, Workspace, _context_of, _platform_of_block, block_platform_edges,
+                     context_map_platform_edges, platform_rank)
 
 SA_RE = re.compile(r"^SA-\d{3}$")
 RA_RE = re.compile(r"^RA-\d{3}$")
@@ -67,8 +69,8 @@ class Catalogue:
         return None
 
     def platform_edges(self) -> list:
-        """(consumer, provider, through) from the context map, then any deprecated landscape."""
-        out = context_map_platform_edges(self.ws)
+        """(consumer, provider, through) from the blocks, the context map, then any deprecated landscape."""
+        out = block_platform_edges(self.ws) + context_map_platform_edges(self.ws)
         for ls in self.landscapes.values():
             for dep in as_list(ls.get("dependencies")):
                 if isinstance(dep, dict) and text(dep.get("consumer")) and text(dep.get("provider")):
@@ -124,7 +126,7 @@ def _connections(doc) -> list:
 
 def _place(cat: Catalogue, ident: str) -> dict:
     ctx = _context_of(cat.ws, ident)
-    plat = _platform_of_context(cat.ws, ctx)
+    plat = _platform_of_block(cat.ws, ident)
     rank, label = platform_rank(cat.ws, plat)
     return {"context": ctx or None, "platform": plat or None,
             "band": label or None, "rank": rank}
@@ -231,14 +233,10 @@ def derive_solution(ws: Workspace, sa: str, cat: Catalogue | None = None) -> dic
         if home_rank is not None and n is not None and n > home_rank:
             warnings.append(f"{d['block']} is in {d['band']}, above the solution's {home_row['band']}")
         if d["platform"] is None:
-            warnings.append(f"{d['block']} has no platform: its part_of, or its context's, is missing")
+            warnings.append(f"{d['block']} names no platform")
 
-    # The platforms they sit on, and what the context map says each consumes.
+    # The platforms they sit on, and what each consumes.
     edges = cat.platform_edges()
-    needed = []
-    for d in dependencies:
-        if d["platform"] and d["platform"] not in home_platforms and d["platform"] not in needed:
-            needed.append(d["platform"])
     reached, frontier, platform_rows = set(), list(home_platforms), []
     while frontier:
         p = frontier.pop(0)
@@ -249,10 +247,6 @@ def derive_solution(ws: Workspace, sa: str, cat: Catalogue | None = None) -> dic
             if cons == p:
                 platform_rows.append({"consumer": cons, "provider": prov, "through": through})
                 frontier.append(prov)
-    for p in needed:
-        if p not in reached:
-            warnings.append(f"the solution depends on {p}, but the context map records no dependency of "
-                            f"{' or '.join(home_platforms) or 'its platform'} on it")
 
     # Needed integration points: inside when satisfied, outside otherwise.
     present = set(own) | set(realised) | set(deps) | {s for d in dependencies for s in d["sbbs"]}

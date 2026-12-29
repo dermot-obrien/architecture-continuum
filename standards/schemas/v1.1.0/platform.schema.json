@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "platform.schema.json",
   "title": "Platform Artefact (v1.1.0)",
-  "description": "A team-owned, self-service unit of ownership. It sits in one band, with an order within the band, contains one or more bounded contexts, provides capabilities and owns outcomes. Domain stays as demand-space subject matter; see docs/structuring-ontology.md.",
+  "description": "A team-owned, self-service unit of ownership. It sits in one band, with an order within the band, provides capabilities and owns outcomes. Domain stays as demand-space subject matter; see docs/structuring-ontology.md.",
   "type": "object",
 
   "allOf": [
@@ -22,7 +22,7 @@
 
         "owns_outcomes":              { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
         "provides_capabilities":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "uniqueItems": true, "minItems": 1 },
-        "contains_bounded_contexts":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/bcId" }, "uniqueItems": true, "minItems": 1 },
+        "contains_bounded_contexts":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/bcId" }, "uniqueItems": true, "minItems": 1, "description": "Optional. The bounded contexts the platform uses inside it. Derived from part_of on the context: omit it, or keep it agreeing." },
 
         "slos": {
           "type": "array",
@@ -39,7 +39,7 @@
         "consuming_teams":         { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
         "tier": { "type": ["string", "null"], "enum": ["solo", "growth", "scale", null] }
       },
-      "required": ["strategic_owner", "provides_capabilities", "contains_bounded_contexts"]
+      "required": ["strategic_owner", "provides_capabilities"]
     }
   ]
 }

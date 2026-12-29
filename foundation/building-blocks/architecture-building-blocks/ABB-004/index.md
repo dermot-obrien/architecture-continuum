@@ -14,6 +14,7 @@ category: Integration
 short_name: APIGW
 realises_capabilities:
   - CAP-010
+platform: PL-010
 part_of: BC-010
 domains:
   - application

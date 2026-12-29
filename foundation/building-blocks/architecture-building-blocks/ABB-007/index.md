@@ -14,6 +14,7 @@ category: Infrastructure
 short_name: SPP
 realises_capabilities:
   - CAP-013
+platform: PL-011
 part_of: BC-011
 domains:
   - application

@@ -36,7 +36,7 @@ when `status` is `error`. Do not proceed on an error and do not guess a path.
 | Binding | Used for |
 |---|---|
 | `abbDir` | Where a new ABB folder is created |
-| `contextDir` (optional) | The parent Bounded Context, for the mandatory link back |
+| `platformDir` (optional) | The Platform the ABB belongs to, for the mandatory link back |
 | `capabilityDir` (optional) | The parent Capability, for the mandatory link back |
 | `capabilityIdPattern` (optional) | The capability identifier series, `CAP-NNN` by default |
 
@@ -56,15 +56,15 @@ propose that capability and a pattern instead. Only a candidate that passes the 
 Verify the ABB's parentage before creating it. Where a parent is missing, propose it rather
 than inventing it silently.
 
-1. Verify the Bounded Context this ABB lives in. If missing, analyse the request and suggest
-   a plausible Bounded Context name and owner, for example "If this is a Payments ABB, I
-   suggest creating a 'Payment Processing' Bounded Context owned by the Finance Team".
+1. Verify the Platform this ABB belongs to (`platform`, required). If missing, analyse the
+   request and suggest a plausible Platform and owner. Do not ask for a Bounded Context: an ABB
+   sits in none.
 2. Verify the Capability this ABB realises. If missing, suggest a technology-agnostic L3
    Capability name, for example "I suggest linking this to a new 'Transaction Settlement'
    Capability".
-3. Put the proposal to the user: "I've identified that the required parent Bounded Context
+3. Put the proposal to the user: "I've identified that the required Platform
    and Capability don't exist yet. Would you like me to create this full vertical slice
-   (Context + Capability + ABB) for you?"
+   (Platform + Capability + ABB) for you?"
 4. Once the hierarchy is agreed, ask about key interfaces and planned SBBs, and which of its platform's layers the ABB sits in (`layer`, by the name the platform's `layers` give it). Every platform has at least one layer; a platform with one layer names it. A block uses only blocks in its own layer or a lower one.
 5. Capture capability dependencies: which other ABBs must be present for this one to deliver
    its capability. For an AI Agent Platform that might be a Reasoning Engine, Tool

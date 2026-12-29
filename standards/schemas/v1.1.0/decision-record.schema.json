@@ -37,6 +37,7 @@
           "enum": ["introduce", "modify", "retire", "replace", "principle"]
         },
 
+        "resolves": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/considerationId" }, "uniqueItems": true, "description": "The considerations the decision settles; the inverse of resolved_by." },
         "affects_artefacts": {
           "type": "array",
           "items": { "$ref": "envelope.schema.json#/$defs/anyId" },

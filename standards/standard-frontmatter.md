@@ -293,9 +293,9 @@ The framework's "Golden Thread" is expressed via frontmatter relations. Universa
 
 | Relation | Inverse | Cardinality | Description |
 |---|---|---|---|
-| `part_of` | `contains` | single | DDD-style strict containment: a BC `part_of` a Platform; an ABB `part_of` a BC. |
+| `part_of` | `contains` | single | DDD-style strict containment: a BC `part_of` a Product or Platform; an SBB, Service or Store `part_of` a BC. |
 | `contains` | `part_of` | multi | Inverse of `part_of`. |
-| `realises` | `realised_by` | multi | Concretises an abstract concept. SBB `realises` ABB; BC `realises` Capability. |
+| `realises` | `realised_by` | multi | Concretises an abstract concept. SBB `realises` ABB; ABB `realises_capabilities` Capability. |
 | `realised_by` | `realises` | multi | Inverse. |
 | `depends_on` | `depended_on_by` | multi | Runtime or contract dependency. |
 | `depended_on_by` | `depends_on` | multi | Inverse. |
@@ -317,7 +317,7 @@ relationships:
 
 **Roles:** `upstream`, `downstream`, `peer`, `customer`, `supplier`.
 
-These relationships are the context map, the one place dependencies are recorded. A context whose `role` is `downstream` or `customer` depends on the context it names in `with`; `upstream` or `supplier` is the reverse; `peer` records no dependency. Platform and team dependencies are derived from it and are not stored.
+These relationships are the context map. A context whose `role` is `downstream` or `customer` depends on the context it names in `with`; `upstream` or `supplier` is the reverse; `peer` records no dependency. Platform and team dependencies are derived, from ABB `requires` across platforms and from the context map where contexts are used, and are not stored.
 
 ### 5.3 Per-kind specialised relations
 
@@ -403,7 +403,7 @@ layers:                              # the layers inside this platform, bottom f
 
 owns_outcomes: [OC-001, OC-002]
 provides_capabilities: [CAP-004, CAP-005]   # required, ≥1
-contains_bounded_contexts: [BC-001]          # required, ≥1
+contains_bounded_contexts: [BC-001]          # optional; derived from part_of on the context
 
 slos:
   - { name: "Token issuance latency p99", target: "< 100ms" }
@@ -429,6 +429,7 @@ components:                          # TOGAF G189's organisation, people, proces
   people: ["IAM engineers", "Compliance analysts"]
   processes: ["Provisioning workflow", "Credential rotation"]
   policy: ["Joiner, mover and leaver policy"]   # with people and processes, owned by the capability's team
+  information: ["Identity record", "Entitlement"]   # optional: the business information it needs or produces
   technology: "Identity directory, token issuance, policy evaluation"   # realised by its ABB
 team: "Identity Platform Team"       # the team that owns its people, process and policy, as Delivery Planning defines a team
 maturity:
@@ -439,6 +440,8 @@ maturity:
 
 provided_by_platform: PL-001         # optional; omit when the platform is derived from the primary block
 required_by_outcomes: [OC-001, OC-002]
+enables_value_stream_stages:         # optional: the value stream stages it enables; no value stream page is needed
+  - { value_stream: VS-001, stage: "Onboard" }
 realised_by_abbs: [ABB-001, ABB-003]   # recommended: a group lists its capabilities' ABBs; an L3 capability names the one ABB that realises its technology
 gaps: ["Continuous Access Evaluation not yet implemented"]
 
@@ -452,7 +455,7 @@ flows:
 
 The three levels are the capability area (L1), the capability group (L2) and the capability (L3). All three are capabilities in TOGAF's sense and stay technology-agnostic. An L3 capability's technology is realised by exactly one ABB, and an L3 capability often has no document of its own, only a row in the capability model, so most capability documents are areas and groups, and a group's `realised_by_abbs` lists its capabilities' ABBs (the continuum's decision D4). An L3 capability that has a document of its own names exactly one ABB. See the [Capability Document Standard](./capabilities/standard-capability-document.md#the-three-levels).
 
-Realisation completeness is a gap, not a validation error. `realised_by_abbs` is the derived reading of `realises_capabilities` on the architecture building block, which is the stored direction, and it is never required. A capability with no realising block is a gap surfaced by gap analysis. The foundation catalogue ships such placeholders deliberately, awaiting their blocks. `provided_by_platform` is not required. The platform is derived from the primary architecture building block: the one block in `realised_by_abbs` when the capability names exactly one, otherwise the one block whose `realises_capabilities` names the capability when there is exactly one. That block's `part_of` is the context, and the context's `part_of` is the platform. Record `provided_by_platform` only when that derivation cannot be made. A page that already records it stays valid.
+Realisation completeness is a gap, not a validation error. `realised_by_abbs` is the derived reading of `realises_capabilities` on the architecture building block, which is the stored direction, and it is never required. A capability with no realising block is a gap surfaced by gap analysis. The foundation catalogue ships such placeholders deliberately, awaiting their blocks. `provided_by_platform` is not required. The platform is derived from the primary architecture building block: the one block in `realised_by_abbs` when the capability names exactly one, otherwise the one block whose `realises_capabilities` names the capability when there is exactly one. That block's `platform` is the platform; a block in the earlier form is read through its context's `part_of`. Record `provided_by_platform` only when that derivation cannot be made. A page that already records it stays valid.
 
 **Definition ladder fields.** These are optional and additive: a capability without them still validates. They are read by the [Definition Ladder Standard](./capabilities/standard-definition-ladder.md) and derived against by `/architecture stage`.
 
@@ -476,9 +479,9 @@ id: BC-001
 title: "BC-001 Identity & Access"
 owner: "Identity Platform Team"
 
-part_of: PL-001                      # required: parent Platform. Stored.
-contains: [ABB-001]                   # derived from part_of on each block; a page may still list them
-realises_capabilities: [CAP-004]     # derived from realises_capabilities on those blocks
+part_of: PRD-001                     # required: the one product or platform (PL-NNN) it is inside. Stored.
+contains: [SBB-001]                   # derived from part_of on each block; a page may still list them
+realises_capabilities: [CAP-004]     # derived, through the ABBs those blocks realise
 
 ubiquitous_language:                 # required, 3-50 entries
   - { term: "Principal", definition: "Any actor authenticated by the system" }
@@ -491,7 +494,7 @@ subdomain_kind: core | supporting | generic
 c4_levels: [container] | [component] | [container, component]
 ```
 
-`part_of` on the architecture building block is the stored direction for which context holds the block. `contains` is the derived reading: the blocks whose `part_of` is this context. `realises_capabilities` on the block is the stored direction for which capabilities the block realises. The same field on the context is derived from the blocks it contains, and `realised_by_abbs` on the capability is derived from the blocks. A page may still list the derived side. When both sides are present they agree. When the derived side is omitted, it is read from the stored side and is not a second copy.
+A bounded context is optional ([Bounded Context Standard](./contexts/standard-bounded-context.md), "Where it fits"). `part_of` on the solution building block is the stored direction for which context holds the block, as it is on a service and a store. An ABB whose `part_of` names a context is the earlier form, still read. `contains` is the derived reading: the blocks whose `part_of` is this context. `realises_capabilities` on the block is the stored direction for which capabilities the block realises. The same field on the context is derived from the blocks it contains, and `realised_by_abbs` on the capability is derived from the blocks. A page may still list the derived side. When both sides are present they agree. When the derived side is omitted, it is read from the stored side and is not a second copy.
 
 **Schema:** [`schemas/v1.1.0/bounded-context.schema.json`](./schemas/v1.1.0/bounded-context.schema.json).
 
@@ -504,7 +507,7 @@ title: "ABB-001 Identity & Access Management"
 short_name: "IAM"
 category: "Security"
 
-part_of: BC-001                      # required: parent BC. Stored. The context's contains is derived from this.
+platform: PL-001                     # required: the platform it belongs to. part_of: BC-NNN is the earlier form, still read
 layer: domain                        # the layer of its platform it sits in, by the name the platform's layers give; it uses only lower layers
 realises_capabilities: [CAP-004]     # required, ≥1. Stored. The capability's realised_by_abbs is derived from this.
 realised_by: [SBB-001]                # multi: SBBs
@@ -545,6 +548,7 @@ id: SBB-001
 title: "SBB-001 Identity Lifecycle Service (Entra)"
 
 realises: [ABB-001]                   # required, ≥1
+part_of: BC-001                      # optional: its bounded context where contexts are used, or the composite SBB it is a part of
 realised_by_services: [identity-lifecycle-svc]
 composed_by: [RA-001]                 # a reference architecture or a collaboration that names it among its boxes
 
@@ -638,7 +642,8 @@ numeric_id: SV-001                   # optional secondary ID for cross-kind quer
 title: "Identity Lifecycle Service"
 
 realises: [SBB-001]                   # required, ≥1
-part_of: BC-001                      # required: parent BC
+part_of: BC-001                      # optional: the bounded context it runs, where contexts are used
+composes_contexts: []                # optional: the other contexts it runs, when it composes several
 runtime_type: container | serverless | jvm | native | managed-service   # required
 operated_by: "Identity Platform Team"   # the team that runs it and resources running it, as Delivery Planning defines a team
 
@@ -692,6 +697,7 @@ consequences:
 change_type: introduce               # required: introduce, modify, retire, replace or principle
 affects_artefacts: [PL-001, BC-001]  # required unless change_type=principle
 repays_debt: []                      # technical debt the decision repays; the inverse of repaid_by
+resolves: [CN-001]                   # the considerations it settles; the inverse of resolved_by
 
 applies_to: []                       # universal relation
 supersedes: []
@@ -813,7 +819,7 @@ serves: [UC-001]                           # optional; the use cases this soluti
 
 A solution architecture may list the use cases it serves in `serves`. The field is optional. Where it serves none yet, the field is omitted.
 
-A solution architecture stores no list of the blocks it depends on. They are derived: `realises_ras` gives its reference architectures, their `composes` its solution building blocks, each block's `realises` its architecture building blocks, and their `requires` the blocks below, followed to the end of the chain. Each dependency's context, platform and band are read through `part_of` and the platform's `band` as for a pattern step, the platforms it consumes from the context map (a context whose relationship role is downstream or customer depends on the context it names), and the increments that make it available from `delivers`. A `needed` integration point that no connection in the reference architectures satisfies is outside the catalogue. The architecture skill's `dependencies` command reports this, and warns where a dependency sits in a higher band or on a platform the context map records no dependency on.
+A solution architecture stores no list of the blocks it depends on. They are derived: `realises_ras` gives its reference architectures, their `composes` its solution building blocks, each block's `realises` its architecture building blocks, and their `requires` the blocks below, followed to the end of the chain. Each dependency's platform and band are read through its `platform` and that platform's `band` as for a pattern step, the platforms it consumes from `requires` between blocks on different platforms and from any context map (a context whose relationship role is downstream or customer depends on the context it names), and the increments that make it available from `delivers`. A `needed` integration point that no connection in the reference architectures satisfies is outside the catalogue. The architecture skill's `dependencies` command reports this, and warns where a dependency sits in a higher band or on a platform the context map records no dependency on.
 
 **Schema:** [`schemas/v1.1.0/pattern.schema.json`](./schemas/v1.1.0/pattern.schema.json).
 
@@ -853,7 +859,7 @@ implemented_by: [query-api, ranker]  # services, by slug
 
 ### 6.20 Store (`ST-NNN`)
 
-A database, bucket, table, index, queue or secret: a resource owned by one bounded context, recorded on the service that owns it and on the node that hosts it, not a service of its own (the continuum's decision D1). Usually a row of a stores register.
+A database, bucket, table, index, queue or secret: a resource recorded on the service that owns it and on the node that hosts it, not a service of its own (the continuum's decision D1). Usually a row of a stores register.
 
 ```yaml
 kind: store
@@ -861,7 +867,7 @@ id: ST-001
 title: "ST-001 Identity directory"
 store_type: database                 # required: database | table | bucket | index | queue | cache | secret | other
 technology: "PostgreSQL 16"
-part_of: BC-001                      # required: the one context that owns it
+part_of: BC-001                      # optional: the one context that writes it, where contexts are used
 owned_by: identity-lifecycle-svc     # required: the owning service; the inverse of stores
 hosted_on: DN-002                    # the inverse of hosts_stores
 read_by: [audit-export]
@@ -872,7 +878,7 @@ written_by: []                       # another writer is a finding against the o
 
 ### 6.21 Platform landscape (`LS-NNN`), deprecated
 
-Deprecated in favour of an enterprise and its bands (6.24, 6.25), with platform dependencies read from the context map ([the structuring ontology](../docs/structuring-ontology.md)). The kind still validates so that existing catalogues keep working, and leaves the schema in a later major version. Do not write a new one: give each platform its `band` and `order` instead of `landscape` and `layer`.
+Deprecated in favour of an enterprise and its bands (6.24, 6.25), with platform dependencies derived ([the structuring ontology](../docs/structuring-ontology.md)). The kind still validates so that existing catalogues keep working, and leaves the schema in a later major version. Do not write a new one: give each platform its `band` and `order` instead of `landscape` and `layer`.
 
 ```yaml
 kind: landscape                      # deprecated

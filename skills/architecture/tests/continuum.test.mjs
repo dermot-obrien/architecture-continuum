@@ -367,6 +367,45 @@ test("an omitted derived side is not a disagreement, and a present one that diff
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
 
+test("a catalogue with no bounded contexts passes: the building block names its platform", () => {
+  const { ws, root } = workspace();
+  try {
+    const edit = (rel, ...pairs) => {
+      const f = path.join(root, rel);
+      let t = readFileSync(f, "utf8");
+      for (const [a, b] of pairs) { assert.ok(t.includes(a), `${rel}: ${a}`); t = t.replace(a, b); }
+      writeFileSync(f, t);
+    };
+    rmSync(path.join(root, "solution/contexts/BC-001-answering"), { recursive: true });
+    edit("solution/contexts.csv", ["BC-001,Answering,core,CAP-001,ABB-001,Team,,,active,contexts/BC-001-answering/index.md\n", ""]);
+    edit("platform.md", ["contains_bounded_contexts: [BC-001]\n", ""]);
+    edit("solution/abbs/ABB-001-agent/index.md", ["part_of: BC-001\n", "platform: PL-001\n"]);
+    edit("solution/abbs.csv", ["Application,BC-001,", "Application,PL-001,"]);
+    edit("runtime/services/SV-001-api/index.md", ["part_of: BC-001\n", ""]);
+    edit("runtime/services.csv", ["function,BC-001,", "function,,"]);
+    const r = run(ws);
+    assert.deepEqual(r.findings.map((f) => `${f.code} ${f.file} ${f.message}`), []);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("a bounded context may sit inside a product and hold solution building blocks", () => {
+  const { ws, root } = workspace();
+  try {
+    const bc = path.join(root, "solution/contexts/BC-001-answering/index.md");
+    const sbb = path.join(root, "solution/sbbs/SBB-001-agent-on-lambda/index.md");
+    const abb = path.join(root, "solution/abbs/ABB-001-agent/index.md");
+    const pl = path.join(root, "platform.md");
+    writeFileSync(bc, readFileSync(bc, "utf8").replace("part_of: PL-001\n", "part_of: PRD-001\n").replace("contains: [ABB-001]", "contains: [SBB-001]"));
+    writeFileSync(abb, readFileSync(abb, "utf8").replace("part_of: BC-001\n", "platform: PL-001\n"));
+    writeFileSync(pl, readFileSync(pl, "utf8").replace("contains_bounded_contexts: [BC-001]\n", ""));
+    let r = run(ws);
+    assert.ok(r.findings.some((f) => f.code === "REL-002" && f.message.includes("SBB-001")), codes(r).join("\n"));
+    writeFileSync(sbb, readFileSync(sbb, "utf8").replace("realises: [ABB-001]\n", "part_of: BC-001\nrealises: [ABB-001]\n"));
+    r = run(ws);
+    assert.deepEqual(r.findings.filter((f) => f.code === "REL-002" || f.code.startsWith("FM")).map((f) => `${f.code} ${f.message}`), []);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
 test("federated proxy ABBs and SBBs validate without duplicated internals and check their master namespace", () => {
   const { ws, root } = workspace();
   try {

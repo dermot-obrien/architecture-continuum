@@ -13,10 +13,10 @@ The `architecture` skill has seventeen flows, and `workspace` sets a repository 
 | Platform | `/architecture platform` | A business platform with its executive owner, band, layers, capabilities and bounded contexts. |
 | Outcome and use case | `/architecture strategy` | A business outcome with its measure, and the use case that supports it. |
 | Capability | `/architecture capability` | A capability in the capability model, with its level, maturity and team. |
-| Context | `/architecture context` | A bounded context with its ubiquitous language and its relationships on the context map. |
+| Context | `/architecture context` | An optional bounded context inside a product or platform, with its ubiquitous language and its relationships on the context map. |
 | ABB | `/architecture abb` | A logical building block in a layer of its platform, with its diagrams. |
 | SBB | `/architecture sbb` | A solution building block mapped to technologies, simple or composite. |
-| Service | `/architecture service` | A deployable unit that realises an SBB inside one context, with the team that operates it. |
+| Service | `/architecture service` | A deployable unit that realises an SBB, with the team that operates it. |
 | Runtime agent | `/architecture runtime-agent` | An autonomous runtime agent catalogued as a service with guardrails, contracts, capability scope and output provenance. See `standards/agent-native/agent-types.md`. |
 | Stage | `/architecture stage` | Read-only. Each capability's stage on the definition ladder, per flow, and the artefact blocking the next. See `standards/capabilities/standard-definition-ladder.md`. |
 | Dependencies | `/architecture dependencies` | Read-only. A solution architecture with what it depends on below it, by band. |
@@ -90,7 +90,7 @@ For reviewing a design (draft standards, read by the specify, triage, assess and
 
 ## Enforcement Rules
 
-- Traceability requirements (**Enterprise → Band → Platform**, and **Outcome → Use Case → Platform → Capability → Context → ABB → SBB → Service**) must be applied to every new artefact.
+- Traceability requirements (**Enterprise → Band → Platform**, and **Outcome → Use Case → Platform → Capability → ABB → SBB → Service**) must be applied to every new artefact.
 - A building block is one C4 container (`standard-building-block-calibration.md`): no ABB or SBB is created for a component or for code, and none stands for a whole system, which is a Capability.
 - Colour references must use identifiers (e.g., `1.1`) from the visual design standard.
 - Cross-references must use folder-relative paths and must not append `/index.md`.

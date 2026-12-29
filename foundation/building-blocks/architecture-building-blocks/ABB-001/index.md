@@ -14,6 +14,7 @@ category: Security
 short_name: IAM
 realises_capabilities:
   - CAP-004
+platform: PL-001
 part_of: BC-001
 domains:
   - application

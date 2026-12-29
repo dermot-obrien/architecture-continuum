@@ -14,6 +14,7 @@ category: Security
 short_name: PBAC
 realises_capabilities:
   - CAP-005
+platform: PL-001
 part_of: BC-001
 domains:
   - application

@@ -93,16 +93,16 @@ function relationFields() {
 // kind: a kind of the schemas. concept: on the continuum but recorded as a field, not a kind.
 const BOXES = {
   band: { kind: 'band', title: 'Enterprise and band', series: 'EN-NNN, BD-NNN', text: 'bands ordered from 0 at the bottom', x: 480, y: 68, w: 400, h: 48, continuum: '6' },
-  platform: { kind: 'platform', title: 'Platform', series: 'PL-NNN', text: 'strategic_owner, order, layers, slos', self: 'depends on, read from the context map', x: 480, y: 149, w: 400, h: 52, continuum: '7' },
+  platform: { kind: 'platform', title: 'Platform', series: 'PL-NNN', text: 'strategic_owner, order, layers, slos', self: 'depends on, read from the blocks', x: 480, y: 149, w: 400, h: 52, continuum: '7' },
   capability: { kind: 'capability', title: 'Capability', series: 'CAP-NNN', text: 'level, components, team, maturity, flows', self: 'parent', x: 480, y: 224, w: 400, h: 52, continuum: '8' },
-  'bounded-context': { kind: 'bounded-context', title: 'Bounded context', series: 'BC-NNN', text: 'ubiquitous_language, subdomain_kind', self: 'relationships.with', x: 480, y: 336, w: 400, h: 52, continuum: '9' },
+  'bounded-context': { kind: 'bounded-context', title: 'Bounded context', series: 'BC-NNN', text: 'optional; ubiquitous_language', self: 'relationships.with', x: 70, y: 404, w: 340, h: 56, continuum: '9' },
   abb: { kind: 'abb', title: 'Architecture building block', series: 'ABB-NNN', text: 'layer, interfaces, domains, mandatory_subabbs', self: 'requires.abb', x: 480, y: 408, w: 400, h: 52, continuum: '10' },
   sbb: { kind: 'sbb', title: 'Solution building block', series: 'SBB-NNN', text: 'technologies, product_mapping, ports, connectors', self: 'parts.sbb', x: 480, y: 480, w: 400, h: 52, continuum: '11' },
   service: { kind: 'service', title: 'Service', series: 'slug, SV-NNN', text: 'runtime_type, operated_by, repo, module_path', x: 480, y: 592, w: 400, h: 52, continuum: '12' },
   'deployment-node': { kind: 'deployment-node', title: 'Deployment node', series: 'DN-NNN', text: 'account, region, runtime, scaling_model, run_as', self: 'parent', x: 480, y: 674, w: 400, h: 52, continuum: '13' },
   outcome: { kind: 'outcome', title: 'Outcome', series: 'OC-NNN', text: 'kpi, kpi_target, measures', x: 70, y: 147, w: 340, h: 48, continuum: '21' },
   'use-case': { kind: 'use-case', title: 'Use case', series: 'UC-NNN', text: 'primary_actor, scenario, success_criteria', x: 70, y: 228, w: 340, h: 48, continuum: '22' },
-  domain: { concept: true, title: 'Domain and subdomain', series: 'not a kind', text: 'recorded as subdomain_kind on the context', x: 120, y: 332, w: 290, h: 52, continuum: '23' },
+  domain: { concept: true, title: 'Domain and subdomain', series: 'not a kind', text: 'recorded as subdomain_kind on the context', x: 160, y: 326, w: 250, h: 52, continuum: '23' },
   feature: { kind: 'feature', title: 'Feature', series: 'FE-NNN', text: 'what; a register row or a page', x: 70, y: 480, w: 340, h: 52, continuum: '46' },
   product: { kind: 'product', title: 'Product', series: 'PRD-NNN', text: 'team, product_state, requires_flows', x: 70, y: 592, w: 340, h: 52, continuum: '24' },
   'build-artefact': { kind: 'build-artefact', title: 'Build artefact', series: 'BA-NNN', text: 'by digest', self: 'includes', selfBelow: true, x: 70, y: 664, w: 190, h: 52 },
@@ -126,13 +126,13 @@ const BOXES = {
 const LINES = [
   { from: 'band', to: 'platform', label: 'holds, in order', fields: ['platform.band'], route: [[680, 116], [680, 149]], at: [680, 133], continuum: ['6->7'] },
   { from: 'platform', to: 'capability', label: 'provides', fields: ['platform.provides_capabilities', 'capability.provided_by_platform'], route: [[680, 201], [680, 224]], at: [680, 212], continuum: ['7->8'] },
-  { from: 'platform', to: 'bounded-context', label: 'contains', fields: ['platform.contains_bounded_contexts', 'bounded-context.part_of'], route: [[880, 190], [916, 190], [916, 350], [880, 350]], at: [916, 300], rotate: true },
-  { from: 'capability', to: 'bounded-context', label: 'realised by', fields: ['bounded-context.realises_capabilities'], route: [[680, 276], [680, 336]], at: [680, 312], continuum: ['8->9'] },
-  { from: 'capability', to: 'abb', label: 'realised by', fields: ['capability.realised_by_abbs', 'abb.realises_capabilities'], route: [[880, 266], [888, 266], [888, 420], [880, 420]], at: [888, 395], rotate: true },
-  { from: 'bounded-context', to: 'abb', label: 'contains', fields: ['bounded-context.contains', 'abb.part_of'], route: [[680, 388], [680, 408]], at: [680, 398], continuum: ['9->10'] },
+  { from: 'product', to: 'bounded-context', label: 'may contain', fields: ['bounded-context.part_of', 'platform.contains_bounded_contexts'], route: [[70, 620], [44, 620], [44, 432], [70, 432]], at: [44, 540], rotate: true },
+  { from: 'abb', to: 'platform', label: 'belongs to', fields: ['abb.platform'], route: [[880, 416], [916, 416], [916, 190], [880, 190]], at: [916, 380], rotate: true },
+  { from: 'capability', to: 'abb', label: 'technology realised by', fields: ['capability.realised_by_abbs', 'abb.realises_capabilities'], route: [[680, 276], [680, 408]], at: [680, 345], continuum: ['8->10'] },
+  { from: 'bounded-context', to: 'sbb', label: 'contains', fields: ['bounded-context.contains', 'sbb.part_of', 'abb.part_of'], route: [[410, 446], [450, 446], [450, 494], [480, 494]], at: [450, 478], continuum: ['9->11'] },
   { from: 'abb', to: 'sbb', label: 'realised by', fields: ['abb.realised_by', 'sbb.realises'], route: [[680, 460], [680, 480]], at: [680, 470], continuum: ['10->11'] },
-  { from: 'sbb', to: 'service', label: 'realised by', fields: ['sbb.realised_by_services', 'service.realises'], route: [[680, 532], [680, 592]], at: [680, 562], continuum: ['11->12', '12->11'] },
-  { from: 'service', to: 'bounded-context', label: 'part of', fields: ['service.part_of'], route: [[480, 598], [468, 598], [468, 378], [480, 378]], at: [468, 500], rotate: true },
+  { from: 'sbb', to: 'service', label: 'realised by', fields: ['sbb.realised_by_services', 'service.realises'], route: [[680, 532], [680, 592]], at: [680, 562], continuum: ['11->12'] },
+  { from: 'service', to: 'bounded-context', label: 'part of', fields: ['service.part_of', 'service.composes_contexts'], route: [[480, 598], [468, 598], [468, 432], [410, 432]], at: [468, 550], rotate: true },
   { from: 'service', to: 'deployment-node', label: 'deployed to', fields: ['service.deployed_to', 'deployment-node.hosts'], route: [[680, 644], [680, 674]], at: [680, 659], continuum: ['12->13'] },
   { from: 'outcome', to: 'platform', label: 'owned by', fields: ['outcome.owned_by_platform', 'platform.owns_outcomes'], route: [[410, 163], [480, 163]], at: [440, 163], continuum: ['21->7'] },
   { from: 'outcome', to: 'capability', label: 'requires', fields: ['outcome.requires_capabilities', 'capability.required_by_outcomes'], route: [[410, 183], [444, 183], [444, 238], [480, 238]], at: [444, 210], continuum: ['21->8'] },
@@ -145,7 +145,7 @@ const LINES = [
   { from: 'product', to: 'service', label: 'runs', fields: ['product.runs', 'service.run_by'], route: [[410, 622], [480, 622]], at: [445, 622], continuum: ['24->12'] },
   { from: 'product', to: 'platform', label: 'offered by', fields: ['product.platform'], route: [[70, 632], [16, 632], [16, 136], [456, 136], [456, 155], [480, 155]], at: [240, 136] },
   { from: 'product', to: 'capability', label: 'requires', fields: ['product.requires'], route: [[70, 608], [56, 608], [56, 286], [454, 286], [454, 270], [480, 270]], at: [300, 286] },
-  { from: 'domain', to: 'bounded-context', label: 'maps to', concept: true, note: '`subdomain_kind` on the bounded context', fields: [], route: [[410, 360], [480, 360]], at: [445, 360], continuum: ['23->9'] },
+  { from: 'domain', to: 'bounded-context', label: 'maps to', concept: true, note: '`subdomain_kind` on the bounded context', fields: [], route: [[285, 378], [285, 404]], at: [285, 390], continuum: ['23->9'] },
   { from: 'service', to: 'module', label: 'contains', concept: true, note: '`module_path` and `packages` on the service', fields: [], route: [[480, 640], [458, 640], [458, 690], [410, 690]], at: [434, 690], continuum: ['12->25'] },
   { from: 'service', to: 'build-artefact', label: 'ships', fields: ['service.artefacts', 'build-artefact.ships'], route: [[480, 632], [444, 632], [444, 654], [165, 654], [165, 664]], at: [300, 654] },
   { from: 'service', to: 'iac', label: 'deployed by', concept: true, note: '`deployed_by` on the service, a reference to the root and module, not a kind', fields: [], route: [[520, 644], [520, 660], [468, 660], [468, 786], [480, 786]], at: [468, 740], rotate: true },
@@ -153,7 +153,7 @@ const LINES = [
   { from: 'deployment-record', to: 'deployment-node', label: 'names', concept: true, note: 'the record of one apply names the node, the IaC run and each build\'s digest; it is release evidence, not front matter', fields: [], route: [[840, 760], [840, 726]], at: [840, 743] },
   { from: 'deployment-record', to: 'build-artefact', label: 'names the digest of a build of', concept: true, note: 'one build of the artefact, by digest', fields: [], route: [[895, 812], [895, 828], [165, 828], [165, 716]], at: [520, 828] },
   { from: 'consideration', to: 'capability', label: 'affects', dashed: true, fields: ['consideration.affects'], route: [[950, 106], [902, 106], [902, 236], [880, 236]], at: [902, 170], rotate: true, continuum: ['32->8'] },
-  { from: 'consideration', to: 'decision-record', label: 'resolved by', fields: ['consideration.resolved_by'], route: [[1115, 106], [1190, 106]], at: [1152, 106] },
+  { from: 'consideration', to: 'decision-record', label: 'resolved by', fields: ['consideration.resolved_by', 'decision-record.resolves'], route: [[1115, 106], [1190, 106]], at: [1152, 106] },
   { from: 'decision-record', to: 'technical-debt', label: 'consequence, repays', fields: ['decision-record.consequences.technical_debt', 'technical-debt.consequence_of', 'decision-record.repays_debt', 'technical-debt.repaid_by'], route: [[1280, 132], [1280, 158]], at: [1280, 145] },
   { from: 'patterns', to: 'capability', label: 'realises', fields: ['pattern.realises'], route: [[950, 352], [930, 352], [930, 252], [880, 252]], at: [930, 300], rotate: true, continuum: ['34->8'] },
   { from: 'architecture-pattern', to: 'abb', label: 'composes', fields: ['pattern.composes', 'abb.composed_by'], route: [[1030, 427], [880, 427]], at: [990, 427], continuum: ['35->10'] },
@@ -162,7 +162,7 @@ const LINES = [
   { from: 'service', to: 'api', label: 'provides, consumes', fields: ['service.provides_apis', 'service.consumes_apis'], route: [[880, 604], [1000, 604]], at: [940, 604] },
   { from: 'service', to: 'store', label: 'owns', fields: ['service.stores', 'store.owned_by', 'store.read_by', 'store.written_by'], route: [[880, 630], [920, 630], [920, 690], [1000, 690]], at: [960, 690], continuum: ['12->37'] },
   { from: 'store', to: 'deployment-node', label: 'hosted on', fields: ['store.hosted_on', 'deployment-node.hosts_stores'], route: [[1000, 712], [880, 712]], at: [940, 712], continuum: ['37->13'] },
-  { from: 'store', to: 'bounded-context', label: 'part of', fields: ['store.part_of'], route: [[1360, 673], [1360, 646], [1385, 646], [1385, 556], [944, 556], [944, 372], [880, 372]], at: [1150, 556] },
+  { from: 'store', to: 'bounded-context', label: 'part of', fields: ['store.part_of'], route: [[1360, 673], [1360, 646], [1385, 646], [1385, 556], [420, 556], [420, 418], [410, 418]], at: [1150, 556] },
 ];
 
 // Fields drawn in a box rather than by a line: a relation of a kind to itself, or to any kind.
@@ -173,6 +173,10 @@ const IN_A_BOX = {
   // A solution architecture names the reference architectures it realises, and composed_by names
   // the patterns that use this one. Both stay inside the pattern group rather than as new lines.
   'build-artefact.includes': 'build-artefact',
+  // Derived, through the ABBs that the blocks inside the context realise: no line of its own.
+  'bounded-context.realises_capabilities': 'bounded context',
+  // A value stream is an identifier with no page and no schema, as on a use case.
+  'capability.enables_value_stream_stages.value_stream': 'value stream, with no page',
   'pattern.primary_ra': 'reference architecture', 'pattern.realises_ras': 'reference architecture', 'pattern.composed_by': 'pattern',
 };
 
@@ -183,14 +187,14 @@ const DEPRECATED = new Set(['landscape.layers.platforms', 'platform.layer', 'pla
 
 // Lines of the continuum's picture that the schemas draw differently, and why.
 const CONTINUUM_ONLY = {
-  '33->9': 'Contracts between contexts: the schemas record contracts on the services that provide and consume them (service to API), not on the bounded context.',
+  '33->10': 'Contracts between blocks: the schemas record contracts on a block\'s ports and on the services that provide and consume them (service to API), not as a link to a block.',
 };
 // Lines of this picture the continuum leaves out to stay readable, and why that is fine.
 const SCHEMA_ONLY = {
-  'platform->bounded-context': 'in the continuum\'s text and relationship table; left out of its picture to keep the spine readable',
-  'capability->abb': 'the continuum shows the capability realised through the bounded context that contains the ABB; the schemas also record it directly',
-  'service->bounded-context': 'stated in the continuum\'s text (a service lives in one bounded context)',
-  'store->bounded-context': 'stated in the continuum\'s text (a store is owned by one context)',
+  'product->bounded-context': 'in the continuum\'s text and relationship table: a context sits inside one product or platform',
+  'abb->platform': 'in the continuum\'s text and relationship table; left out of its picture to keep the spine readable',
+  'service->bounded-context': 'stated in the continuum\'s text (a service lives in one bounded context, where contexts are used)',
+  'store->bounded-context': 'stated in the continuum\'s text (a store sits in one context, where contexts are used)',
   'product->platform': 'stated in the continuum\'s text (a platform offers products)',
   'product->capability': 'stated in the continuum\'s text and relationship table',
   'consideration->decision-record': 'one box in the continuum',
@@ -252,7 +256,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const textWidth = (s, size) => s.length * size * 0.56;
 
 function box(id, b) {
-  const cls = b.group ? 'group' : b.concept ? 'concept' : b.placeholder ? 'placeholder' : ['band', 'platform', 'capability', 'bounded-context', 'abb', 'sbb', 'service', 'deployment-node'].includes(id) ? 'spine' : 'side';
+  const cls = b.group ? 'group' : b.concept ? 'concept' : b.placeholder ? 'placeholder' : ['band', 'platform', 'capability', 'abb', 'sbb', 'service', 'deployment-node'].includes(id) ? 'spine' : 'side';
   const out = [`<g id="box-${id}">`, `<rect class="${cls}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="6"/>`];
   const tx = b.x + 10;
   const ty = b.y + (b.group ? 20 : 20);

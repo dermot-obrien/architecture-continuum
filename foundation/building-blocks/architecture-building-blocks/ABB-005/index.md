@@ -14,6 +14,7 @@ category: Integration
 short_name: ESM
 realises_capabilities:
   - CAP-011
+platform: PL-010
 part_of: BC-010
 domains:
   - application

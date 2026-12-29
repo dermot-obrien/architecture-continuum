@@ -14,6 +14,7 @@ category: Operations
 short_name: Obs
 realises_capabilities:
   - CAP-006
+platform: PL-002
 part_of: BC-002
 domains:
   - application

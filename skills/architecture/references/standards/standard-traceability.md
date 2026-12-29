@@ -31,16 +31,18 @@ All artefacts must be linked according to the following downward and upward trac
 | **Outcome** | Capability | Outcome *requires* Capability to be achieved. |
 | **Use Case** | Outcome | Use Case *supports* the realisation of the Outcome. |
 | **Use Case** | Pattern | Use Case *is realised by* an architecture Pattern, whose steps need ABBs. |
-| **Platform** | Bounded Context | Platform *contains* one or more Bounded Contexts. |
+| **Platform** | ABB | Platform *holds* ABBs (ABB `platform`). |
+| **Platform** or **Product** | Bounded Context | Platform or Product *may contain* Bounded Contexts (context `part_of`). |
 | **Platform** | Capability | Platform *provides* Capabilities. |
 | **Platform** | Layer | Platform *has* its own ordered Layers; an ABB names the one it sits in. |
-| **Bounded Context**| ABB | Bounded Context *contains* the logical model (ABB). |
-| **Bounded Context**| Bounded Context | Bounded Context *relates to* others on the context map (`relationships`); Platform and Team dependencies are derived from it. |
+| **Bounded Context**| SBB, Service, Store | Bounded Context, where one is used, *contains* the SBBs, Services and Stores that share its model (`part_of` on each). |
+| **Bounded Context**| Bounded Context | Bounded Context *relates to* others on the context map (`relationships`); Platform and Team dependencies are derived from what ABBs require, and from it. |
 | **Capability** | Team | Capability's people, process and policy *are owned by* a Team (`team`), defined by Delivery Planning. |
+| **Capability** | Value stream stage | Capability *enables* a stage of a value stream (`enables_value_stream_stages`, optional). |
 | **ABB** | Capability | ABB *realises* the Capability's technology (`realises_capabilities`). |
 | **ABB** | SBB | SBB *is a concrete realisation* of the ABB. |
 | **SBB** | Service | Service *is the runtime manifestation* of the SBB. |
-| **Service** | Bounded Context | Service *is part of* exactly one Bounded Context (`part_of`). |
+| **Service** | Bounded Context | Service *is part of* at most one Bounded Context (`part_of`). |
 | **Service** | Team | Service *is operated by* a Team (`operated_by`). |
 | **Service** | Build artefact | Service *ships* Build artefacts (`artefacts`, artefact `ships`). |
 | **Build artefact** | Build artefact | Build artefact *includes* the artefacts built into it (`includes`). |

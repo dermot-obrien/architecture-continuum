@@ -5,7 +5,7 @@ with its document, component diagram, C4 system context view where it is top-lev
 and summary.
 
 Use it when you want to create, add or scaffold an ABB, define a logical building block under a
-capability or bounded context, or fill an ABB gap that another artefact's `requires` list
+capability, or fill an ABB gap that another artefact's `requires` list
 exposed.
 
 ## Before you start
@@ -13,7 +13,7 @@ exposed.
 | Binding | Required | Used for |
 |---|---|---|
 | `abbDir` | yes | Where `ABB-NNN/` folders are created |
-| `contextDir` | no | The parent bounded context, for the mandatory link back |
+| `platformDir` | no | The platform it belongs to, for the mandatory link back |
 | `capabilityDir` | no | The parent capability, for the mandatory link back |
 
 Standards it loads: ABB document and ABB diagram (`standard-abb-document.md`,
@@ -22,9 +22,9 @@ diagram standard for a top-level ABB. PNG export needs draw.io desktop.
 
 ## What it asks you
 
-1. The bounded context it lives in. If missing, it suggests one and an owner.
+1. The platform it belongs to (`platform`). If missing, it suggests one and an owner.
 2. The capability it realises. If missing, it suggests a technology-agnostic L3 capability.
-3. Whether to create that vertical slice, context and capability and ABB, together.
+3. Whether to create that vertical slice, platform and capability and ABB, together.
 4. Its key interfaces and the SBBs you plan, and the layer of its platform it sits in (`layer`).
    Every platform has at least one layer.
 5. Its dependencies on other ABBs: for each, the `ABB-NNN`, the cardinality (`1`, `0..1`,
@@ -38,7 +38,7 @@ Identity and access, observability and governance are always assumed, as
 
 | File | Contents |
 |---|---|
-| `<abbDir>/ABB-NNN/index.md` | The ABB, linked to its context and capability, with `requires` and the Capability Dependencies table where it has dependencies, and a C4 System Context section (2.1.1) when top-level |
+| `<abbDir>/ABB-NNN/index.md` | The ABB, linked to its platform and capability, with `requires` and the Capability Dependencies table where it has dependencies, and a C4 System Context section (2.1.1) when top-level |
 | `components.drawio`, `components.png` | The 960 by 1080 component diagram with the cross-cutting sub-ABBs and a legend, exported at 300 DPI |
 | `summary.md`, `summary.drawio`, `summary.png` | The summary panel |
 

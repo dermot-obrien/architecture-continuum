@@ -72,7 +72,7 @@ The platform portfolio uses a **card grid** — each platform is a card showing 
 
 1. **Cards arranged in rows by band.** When the platforms name bands, each band is a row, labelled with its name on the left, with band 0 at the bottom, and the cards in a row follow each platform's `order`. When they name none, use a plain grid: a 3x3 grid for up to 9 platforms, 2x3 or 3x2 for 4 to 6, and a 4-column grid or several pages for 10 or more. An organisation unit may be shown as a tag on each card; it never moves a card between rows.
 2. **Each card is a platform.** The card boundary is the platform boundary — it contains everything that belongs to that platform.
-3. **No connectors or edges.** The portfolio shows the platforms, not their relationships. Platform dependencies are read from the context map and shown on bounded context maps or integration diagrams.
+3. **No connectors or edges.** The portfolio shows the platforms, not their relationships. Platform dependencies are derived, from what building blocks require and any context map, and shown on bounded context maps or integration diagrams.
 4. **Each platform has a unique colour** from the secondary palette (cycling if more than 6 platforms).
 5. **Title bar** at the top with diagram name, version, and date.
 6. **Legend** at the bottom showing card element types.

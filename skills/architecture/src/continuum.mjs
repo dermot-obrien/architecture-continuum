@@ -83,9 +83,9 @@ export const RELATION_FIELDS = new Set([
   "part_of", "contains", "realises", "realised_by", "depends_on", "depended_on_by", "applies_to",
   "governed_by", "realises_capabilities", "requires", "parent", "provided_by_platform",
   "required_by_outcomes", "realised_by_abbs", "resolved_by", "resolves", "affects",
-  "affects_artefacts", "owned_by_platform", "requires_capabilities", "realised_by_use_cases",
+  "affects_artefacts", "owned_by_platform", "requires_capabilities",
   "implements", "implemented_by", "serves", "owns_outcomes", "provides_capabilities",
-  "contains_bounded_contexts", "platform", "runs", "features", "realised_by_services", "parts",
+  "contains_bounded_contexts", "platforms", "bands", "platform", "runs", "features", "realised_by_services", "parts",
   "deployed_to", "provides_apis", "consumes_apis", "supports_outcome", "fulfilled_by_features",
   "composes_contexts", "supersedes", "superseded_by", "supported_by_use_cases", "fulfils",
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
@@ -105,6 +105,8 @@ export const INVERSES = [
   ["sbb", "realises", "abb", "realised_by"],
   ["abb", "part_of", "bounded-context", "contains"],
   ["bounded-context", "contains", "abb", "part_of"],
+  ["sbb", "part_of", "bounded-context", "contains"],
+  ["bounded-context", "contains", "sbb", "part_of"],
   ["capability", "realised_by_abbs", "abb", "realises_capabilities"],
   ["abb", "realises_capabilities", "capability", "realised_by_abbs"],
   ["bounded-context", "part_of", "platform", "contains_bounded_contexts"],
@@ -596,10 +598,11 @@ export function check(config, modules) {
       for (const token of targetsOf(a.fm, fieldA)) {
         const b = byId.get(token);
         if (!b || b.kind !== kindB) continue;
-        // contains and realised_by_abbs are derived. An omitted derived side is read from the
+        // contains, contains_bounded_contexts and realised_by_abbs are derived. An omitted derived side is read from the
         // stored side and is not a disagreement. A derived side that is present and omits the
         // id still disagrees.
         const derived = (kindB === "bounded-context" && fieldB === "contains")
+          || (kindB === "platform" && fieldB === "contains_bounded_contexts")
           || (kindB === "capability" && fieldB === "realised_by_abbs");
         if (derived && at(b.fm, fieldB) === undefined) continue;
         const back = targetsOf(b.fm, fieldB);
@@ -770,7 +773,7 @@ const SCHEMES_ROWS = [
   ["contract", "CT", "CT-[0-9]{3}", "Contract: an interface, API, event or published artefact", "", "solution/contracts.csv", "", "off", "A row of solution/contracts.csv with no page of its own"],
   ["service", "SV", "SV-[0-9]{3}", "Service (a deployable unit)", "runtime/services/{id}-*/index.md", "runtime/services.csv", "", "linked", "The page's id is the service's slug; SV-NNN is its numeric_id"],
   ["deployment-node", "DN", "DN-[0-9]{3}", "Deployment node", "", "runtime/nodes.csv", "", "off", "A row of runtime/nodes.csv"],
-  ["store", "ST", "ST-[0-9]{3}", "Store", "", "runtime/stores.csv", "", "off", "A row of runtime/stores.csv: a database, bucket, table, index or secret owned by one context"],
+  ["store", "ST", "ST-[0-9]{3}", "Store", "", "runtime/stores.csv", "", "off", "A row of runtime/stores.csv: a database, bucket, table, index or secret owned by one service"],
   ["build-artefact", "BA", "BA-[0-9]{3}", "Build artefact", "", "runtime/artefacts.csv", "", "off", "A row of runtime/artefacts.csv: the line of builds a service ships, such as a container image; one build is named by its digest"],
   ["consideration", "CN", "CN-[0-9]{3}", "Consideration", "decisions/{id}-*/index.md", "decisions/considerations.csv", "", "linked", "An open question with more than one credible answer"],
   ["adr", "ADR", "ADR-[0-9]{3}", "Architecture decision record", "decisions/{id}-*.md", "decisions/decisions.csv", "adr", "linked", ""],
@@ -782,8 +785,8 @@ const REGISTERS = {
   "demand/capabilities.csv": "id,name,level,parent,team,realised_by_abbs,maturity,status,path",
   "demand/features.csv": "id,name,what,fulfils,implemented_by,product",
   "solution/contexts.csv": "id,name,subdomain_kind,realises_capabilities,contains,owner,relationships,stores_owned,status,path",
-  "solution/abbs.csv": "id,name,short_name,status,category,part_of,layer,realises_capabilities,realised_by,requires,folded_into,path",
-  "solution/sbbs.csv": "id,name,status,realises,realised_by_services,technologies,cloud_provider,deployment_model,path",
+  "solution/abbs.csv": "id,name,short_name,status,category,platform,part_of,layer,realises_capabilities,realised_by,requires,folded_into,path",
+  "solution/sbbs.csv": "id,name,status,part_of,realises,realised_by_services,technologies,cloud_provider,deployment_model,path",
   "solution/contracts.csv": "id,name,kind,provider,consumers,definition,versioning,notes",
   "runtime/services.csv": "id,slug,name,kind,runtime_type,context,composes,realises,nodes,code,run_by,operated_by,status,path",
   "runtime/nodes.csv": "id,name,cloud,module,hosts,sizing,optional,identity,notes",

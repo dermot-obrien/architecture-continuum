@@ -31,11 +31,11 @@ A Platform is a team-owned, boundary-defined, self-service unit of capability. I
 > "An integrated collection of capabilities defined and presented according to the needs of the platform's users. It is a cross-cutting layer that ensures a consistent experience for acquiring and integrating typical capabilities and services."
 > — CNCF Platforms White Paper
 
-A platform is the unit of ownership. It contains one or more bounded contexts and provides capabilities to its consumers. It does not replace the domain or the bounded context. The domain and its subdomains stay as demand-space subject matter, the business area a platform's contexts serve, and a bounded context stays a boundary of meaning and ownership inside exactly one platform ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
+A platform is the unit of ownership. It holds building blocks and provides capabilities to its consumers. It does not replace the domain or the bounded context. The domain and its subdomains stay as demand-space subject matter, the business area a platform's contexts serve, and a bounded context stays an optional boundary of meaning and ownership inside one product or platform ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
 
 ### 1.1 Why Platform?
 
-Enterprise architecture often names three concepts: the domain (DDD's problem space, the subject matter), the bounded context (the solution-space boundary of one model) and the platform (a consumption model). This framework keeps all three and gives each its own job. The domain and subdomain describe demand-space subject matter. The bounded context is the boundary of meaning and ownership within which one model and one language hold. The platform is the unit of ownership that groups one or more bounded contexts under one team, places them in a band and offers them to consumers.
+Enterprise architecture often names three concepts: the domain (DDD's problem space, the subject matter), the bounded context (the solution-space boundary of one model) and the platform (a consumption model). This framework keeps all three and gives each its own job. The domain and subdomain describe demand-space subject matter. The bounded context is the boundary of meaning and ownership within which one model and one language hold. The platform is the unit of ownership that groups building blocks, and any bounded contexts, under one team, sits in a band and offers them to consumers.
 
 This framework uses Platform as the unit of ownership because:
 
@@ -137,9 +137,7 @@ The CNCF Platforms White Paper identifies capability domains that a platform may
 
 ### 1.6 Platforms and Bounded Contexts
 
-A Platform contains one or more **Bounded Contexts**. A Bounded Context belongs to exactly one Platform.
-
-Most platforms have exactly one bounded context. This is the normal case — the platform boundary and the model boundary are the same thing. A platform has multiple bounded contexts only when distinct models with different ubiquitous languages need to coexist under one strategic ownership boundary.
+Bounded Contexts are optional. In the normal case the platform boundary and the model boundary are the same thing, and none is recorded. A platform uses them when distinct models with different ubiquitous languages coexist inside it, and each then belongs to exactly one platform or product. See the [Bounded Context Standard](../contexts/standard-bounded-context.md), "Where it fits".
 
 **Example — single bounded context (typical):**
 - Platform: Identity & Access -> contains BC: Identity & Access
@@ -152,7 +150,7 @@ The Bounded Context Standard defines the rules for model boundaries, ubiquitous 
 
 ### 1.7 Bands, Order and Layers
 
-A platform sits in one **band** of its enterprise (`BD-NNN`), with an **order** within the band, and depends only on platforms in its own band or a lower one, through their contracts. Which platforms it depends on is read from the context map of its bounded contexts, not written on the platform. Inside the platform, its own **layers** (such as infrastructure, data, domain, application and experience) order its building blocks: each ABB names the layer it sits in and uses only lower ones. Organisation units group platforms for management and never change a platform's band. The model is [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md).
+A platform sits in one **band** of its enterprise (`BD-NNN`), with an **order** within the band, and depends only on platforms in its own band or a lower one, through their contracts. Which platforms it depends on is read from what its ABBs require of ABBs on other platforms, and from the context map where bounded contexts are used, not written on the platform. Inside the platform, its own **layers** (such as infrastructure, data, domain, application and experience) order its building blocks: each ABB names the layer it sits in and uses only lower ones. Organisation units group platforms for management and never change a platform's band. The model is [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md).
 
 The continuum offers a reference set of bands for a business to adapt, renaming or splitting them as it needs; a band records the reference band it adapts in `adapts`.
 
@@ -207,8 +205,8 @@ Every Platform must be documented with:
 - **Purpose**: What this platform provides and why it exists.
 - **Strategic Outcomes**: Link to the **Outcomes (OC-NNN)** this platform is accountable for delivering.
 - **Capabilities**: The **Capabilities (CAP-NNN)** this platform provides.
-- **Bounded Contexts**: The **Bounded Context(s)** contained within this platform, with their ubiquitous language.
-- **Contained ABBs**: The **Architecture Building Blocks (ABB-NNN)** within the platform's bounded context(s).
+- **ABBs**: The **Architecture Building Blocks (ABB-NNN)** that name this platform.
+- **Bounded Contexts** (optional): The **Bounded Contexts** inside this platform, where it uses them, with their ubiquitous language.
 - **Self-Service Interfaces**: How consuming teams interact with this platform (APIs, CLI, portal, SDKs).
 - **Consuming Teams**: Who uses this platform and in what capacity.
 - **SLOs**: Availability, latency, and quality commitments.
@@ -220,7 +218,7 @@ Every Platform must be documented with:
 | :--- | :--- |
 | Band **holds** Platform(s) | The platform's `band` and `order`; a platform depends only on its own band or a lower one. |
 | Organisation unit **groups** Platform(s) | Membership for management; it never changes the band. |
-| Platform **depends on** Platform(s) | Read from the context map between their bounded contexts, and checked against band order. |
+| Platform **depends on** Platform(s) | Read from what their ABBs require, and from the context map where bounded contexts are used, and checked against band order. |
 | Platform **has** Layer(s) | The platform's `layers`; an ABB sits in one and uses only lower ones. |
 | Platform **owns** Outcome(s) | The platform is accountable for delivering these business results. |
 | Platform **provides** Capability(ies) | The abstract business capabilities this platform enables. |
@@ -247,7 +245,7 @@ Every Platform must be documented with:
 3. [ ] **Band**: Does the platform name its band and its order within it, and are its layers named if its ABBs use them?
 4. [ ] **Outcome Linkage**: Are the associated Strategic Outcomes listed and linked?
 5. [ ] **Capability Linkage**: Are the provided Capabilities listed?
-6. [ ] **Bounded Context(s)**: Is at least one Bounded Context defined with ubiquitous language?
-7. [ ] **ABB Containment**: Are all ABBs mapped to a bounded context within the platform?
+6. [ ] **Bounded Context(s)**: If distinct models meet inside the platform, is each one a Bounded Context with its ubiquitous language?
+7. [ ] **ABBs**: Does every ABB of the platform name it (`platform`)?
 8. [ ] **Self-Service**: Are the consumption interfaces described?
 9. [ ] **Platform as Product**: Does the platform definition treat the platform as an internal product, not just a grouping label?
