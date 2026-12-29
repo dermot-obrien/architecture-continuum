@@ -60,7 +60,7 @@ const config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
           editUrl: ({docPath}) => `${repoUrl}/edit/main/${docPath}`,
-          include: ['standard/**/*.md', 'guidance/**/*.md', 'examples/**/*.md', 'CONTRIBUTING.md', 'CHANGELOG.md'],
+          include: ['site/home.mdx', 'standard/**/*.md', 'guidance/**/*.md', 'examples/**/*.md', 'CONTRIBUTING.md', 'CHANGELOG.md'],
           exclude: ['**/node_modules/**', ...repoLinks.notPages],
           beforeDefaultRemarkPlugins: [[repoLinks, {root, repoUrl, baseUrl}]],
         },

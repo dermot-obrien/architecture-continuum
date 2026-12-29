@@ -46,3 +46,6 @@
 .zoom img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .zoom button { position: fixed; top: 0.75rem; right: 0.75rem; padding: 0.4rem 0.9rem; border: 1px solid var(--ifm-color-emphasis-400); border-radius: 6px; background: #fff; color: #1c1e21; font: inherit; cursor: pointer; }
 [data-theme='dark'] .zoom, [data-theme='dark'] .zoom button { background: #121212; color: #e3e3e3; }
+
+/* The home page is where the trail starts, so it needs no trail. */
+[class*='docs-doc-id-site/home'] .theme-doc-breadcrumbs { display: none; }
