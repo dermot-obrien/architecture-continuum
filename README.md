@@ -20,7 +20,15 @@ Start with the [quick start](guidance/getting-started/quick-start.md) to see it 
 
 ## Scope
 
-The continuum covers architecture only: how an architecture is expressed, and how it is checked and assessed. It describes a state of the architecture, whether current, transitional or target. Getting from one state to the next is delivery, and that is covered separately by [Delivery Planning](https://github.com/dermot-obrien/delivery-planning): the epics, capability increments, capacity and teams that move an architecture from its current state, through its transitional states, to its target.
+The continuum covers architecture only: how an architecture is expressed, and how it is checked and assessed. It describes a state of the architecture, whether current, transitional or target. It is one of three frameworks that work together:
+
+| Framework | Covers |
+|---|---|
+| Architecture Continuum | The target of the work: the architecture itself, element by element |
+| [Delivery Planning](https://github.com/dermot-obrien/delivery-planning) | The delivery that moves an architecture from its current state, through its transitional states, to its target: epics, capability increments, capacity and teams |
+| [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) | The work itself: initiatives, work items, activities, tasks and their deliverables |
+
+Delivery Planning and AI-Assisted Work each act on a target, and finished work is a change to that target. Here the target is an architecture expressed in the continuum.
 
 ## The continuum
 
