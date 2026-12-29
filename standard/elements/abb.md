@@ -52,7 +52,7 @@ Kind `abb`, checked by [`abb.schema.json`](../schemas/v1.1.0/abb.schema.json). E
 | `requires` |  | a list: `abb`, `cardinality` (optional), `rationale` (optional) | Capability-level dependencies on other ABBs: the logical building blocks this ABB needs in order to function. This is an abstract dependency between logical components (which ABB must be present), distinct from the concrete part/connector wiring of a composite SBB. Feeds gap analysis: a required ABB that is absent from the catalogue is a gap. |
 | `domains` | Yes | a list: one of `business`, `data`, `application`, `technology` | TOGAF metamodel domains this ABB spans (multi-valued; an API Gateway ABB spans application + technology, etc.). |
 | `interfaces` |  | a list: `id`, `direction`, `type`, `description` | The earlier form of ports, still read: 'in' is provided, 'out' is required, and a bidirectional interface is two ports. |
-| `ports` |  | a list: `id`, `name` (optional), `direction`, `type` (optional), `contract` (optional), `description` (optional) | The ABB's ports (UML composite structure): each a contract it provides or requires, named by contract and never by counterpart. Every SBB that realises the ABB keeps these ids. See the Building Block Document Standard, section 3. |
+| `ports` |  | a list: `id`, `name` (optional), `direction`, `type` (optional), `contract` (optional), `description` (optional) | The ABB's ports (UML composite structure): each a contract it provides or requires, named by contract and never by counterpart. The link to an SBB is loose: each provided port has an answer in the SBB, not a copy. See the Building Block Document Standard, section 3. |
 | `author` |  | text | Who wrote the page. |
 | `delivers` |  | a list: text | Deprecated: a plan names the block, or the change to it (AST-NNN-C<n>), and the block does not name the plan. Identifiers of the plan items that move this block; still read. |
 | `model` |  | `diagram`, `kind` (optional) | Where the page's diagram is, and what kind it is. |
@@ -71,6 +71,7 @@ Kind `abb`, checked by [`abb.schema.json`](../schemas/v1.1.0/abb.schema.json). E
 | [Consideration](consideration.md) | affects | [Architecture building block](abb.md) | `consideration.affects` |
 | [Architecture building block](abb.md) | belongs to | [Platform](platform.md) | `abb.platform` |
 | [Architecture building block](abb.md) | realised by | [Solution building block](sbb.md) | `abb.realised_by`, `sbb.realises` |
+| [Architecture building block](abb.md) | provides, requires | [Interface](interface.md) | `abb.ports.contract` |
 | [Architecture building block](abb.md) | sits in | Layer | `abb.layer` |
 | [Architecture building block](abb.md) | requires | [Architecture building block](abb.md) | `abb.requires.abb` |
 

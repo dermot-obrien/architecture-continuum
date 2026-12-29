@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "interface.schema.json",
+  "title": "Interface Artefact (v1.1.0)",
+  "description": "An interface is a contract for an interaction: what may be asked or announced, what is given back, and what is guaranteed. It belongs to no single element. Products, building blocks and services provide it or require it. Defined in standard/elements/interface.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "interface" },
+        "id":   { "$ref": "envelope.schema.json#/$defs/interfaceId" },
+
+        "what":          { "type": "string", "minLength": 1, "description": "What may be asked or announced through it, what is given back and what is guaranteed, in a sentence or two. The version is the common version field." },
+        "specification": { "type": "string", "minLength": 1, "description": "Where the full contract is, by link or path, such as an OpenAPI, AsyncAPI or protobuf file." }
+      },
+      "required": ["what"]
+    }
+  ]
+}

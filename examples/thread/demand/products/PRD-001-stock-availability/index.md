@@ -22,9 +22,9 @@ offerings:
     terms: "Answers 99.5% of requests in opening hours; three months' notice of a breaking change"
     price: { amount: 0, reason: "ADR-001: every channel should use one answer, so nobody is charged for it" }
 ports:
-  - { id: P01, direction: offered, contract: "stock-availability", version: "1.2.0", interface: machine, description: "Copies of a book, by branch" }
-  - { id: P02, direction: offered, contract: "stock-screen", version: "1.0.0", interface: human, description: "The screen branch staff correct a count on" }
-  - { id: P03, direction: needed, contract: "book-details", version: "2.0.0", description: "The title and edition a stock number belongs to" }
+  - { id: P01, direction: provided, contract: CT-001, version: "1.2.0", used_by: machine, description: "Copies of a book, by branch" }
+  - { id: P02, direction: provided, contract: "stock-screen", version: "1.0.0", used_by: human, description: "The screen branch staff correct a count on" }
+  - { id: P03, direction: required, contract: CT-004, version: "2.0.0", description: "The title and edition a stock number belongs to" }
 depends_on:
   - { product: PRD-002, version: "2.3.0", port: P03 }
 parts:

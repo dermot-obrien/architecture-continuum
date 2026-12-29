@@ -8,9 +8,9 @@ The front matter schemas in [`standard/schemas/v1.1.0/`](schemas/v1.1.0/) are th
 
 Each box with a series (`PL-NNN`, `CAP-NNN` and so on) is a kind of the schemas. The spine of the continuum runs down the middle (enterprise and band, platform, capability, ABB, SBB, service, deployment node) with a darker border, the demand-side kinds and the optional bounded context on the left, and patterns, decisions, contracts and stores on the right. Each line is one or more identifier fields: a relationship is recorded on both sides as a field and its inverse, and the line stands for both, named in the table below. In the SVG, hovering over a line shows its fields.
 
-Two boxes are dashed because they are on the continuum but are not kinds: domain and subdomain is recorded as `subdomain_kind` on the bounded context, and module and component as `module_path` and `packages` on the service. Their dotted lines are not fields. The API box is dashed because the kind is still a placeholder. A field that relates a kind to itself, such as an ABB that requires another ABB, is marked with ↻ in the box rather than drawn as a loop.
+Two boxes are dashed because they are on the continuum but are not kinds: domain and subdomain is recorded as `subdomain_kind` on the bounded context, and module and component as `module_path` and `packages` on the service. Their dotted lines are not fields. A field that relates a kind to itself, such as an ABB that requires another ABB, is marked with ↻ in the box rather than drawn as a loop.
 
-Compared with [the continuum picture](continuum.svg), every box keeps its place but three. The continuum's Contracts box is the API placeholder here, moved down beside the service that provides and consumes it, because that is where the schemas record contracts. Consideration and decision record, one box there, are two kinds here, and technical debt, a consequence of a decision, is added below the decision record.
+Compared with [the continuum picture](continuum.svg), every box keeps its place but three. The continuum's Contracts box is the interface here, moved down beside the service. Consideration and decision record, one box there, are two kinds here, and technical debt, a consequence of a decision, is added below the decision record.
 
 ## How it is kept true
 
@@ -46,10 +46,10 @@ The layout (where each box sits and how each line is routed) is declared in the 
 | Technical debt | `TD-NNN` | [`technical-debt.schema.json`](schemas/v1.1.0/technical-debt.schema.json) |  |
 | Architecture pattern | `AP-NNN` | [`pattern.schema.json`](schemas/v1.1.0/pattern.schema.json) |  |
 | Reference architecture | `RA-NNN` | [`pattern.schema.json`](schemas/v1.1.0/pattern.schema.json) |  |
-| API | `API-NNN, placeholder` | [`_placeholders/api.schema.json`](schemas/v1.1.0/_placeholders/api.schema.json) |  |
+| Interface | `CT-NNN` | [`interface.schema.json`](schemas/v1.1.0/interface.schema.json) |  |
 | Store | `ST-NNN` | [`store.schema.json`](schemas/v1.1.0/store.schema.json) |  |
 
-Not drawn: `view` and `event`, placeholders with no relationship fields yet; `product-portfolio`, drawn in the product's own picture: one field on the product names it; `candidate`, not an artefact: a possible pattern, noted until it is promoted; `landscape`, deprecated: replaced by the enterprise and its bands. Two fields name artefacts of any kind and are not drawn as lines: `decision-record.affects_artefacts` and `technical-debt.affects` and `product.parts.elements` and `product.designs`.
+Not drawn: `view` and `event`, placeholders with no relationship fields yet; `api`, deprecated: replaced by the interface; `product-portfolio`, drawn in the product's own picture: one field on the product names it; `candidate`, not an artefact: a possible pattern, noted until it is promoted; `landscape`, deprecated: replaced by the enterprise and its bands. Two fields name artefacts of any kind and are not drawn as lines: `decision-record.affects_artefacts` and `technical-debt.affects` and `product.parts.elements` and `product.designs`.
 
 The structuring kinds, `enterprise`, `organisation-unit`, `architecture-state`, and their fields, `enterprise.bands`, `band.part_of`, `organisation-unit.part_of`, `organisation-unit.platforms`, `architecture-state.follows`, `architecture-state.scope`, `architecture-state.changes.element`, `architecture-state.changes.capability`, `architecture-state.changes.replaced_by`, `architecture-state.changes.decided_by`, are drawn in [the structuring ontology](structuring-ontology.md), which leads the continuum, and are checked against its draw.io source rather than drawn here.
 
@@ -94,13 +94,14 @@ Each line, read from subject to object as the continuum reads it, with every fie
 | Architecture pattern | composes | Architecture building block | `pattern.composes`, `abb.composed_by` | Yes |
 | Reference architecture | composes | Solution building block | `sbb.composed_by` | Yes |
 | Reference architecture | applies | Architecture pattern | `pattern.implements`, `pattern.implemented_by` | Yes |
-| Service | provides, consumes | API | `service.provides_apis`, `service.consumes_apis` | No: the continuum draws contracts between contexts; see the continuum-only difference |
+| Architecture building block | provides, requires | Interface | `abb.ports.contract` | Yes |
+| Service | provides, requires | Interface | `service.provides_apis`, `service.consumes_apis` | No: stated in the continuum's relationship table; its picture draws the building block's link only |
 | Service | owns | Store | `service.stores`, `store.owned_by`, `store.read_by`, `store.written_by` | Yes |
 | Store | hosted on | Deployment node | `store.hosted_on`, `deployment-node.hosts_stores` | Yes |
 | Store | part of | Bounded context | `store.part_of` | No: stated in the continuum's text (a store sits in one context, where contexts are used) |
 
 ## Drawn in the continuum picture only
 
-- Contracts between blocks: the schemas record contracts on a block's ports and on the services that provide and consume them (service to API), not as a link to a block.
+Nothing.
 
 <!-- end generated -->

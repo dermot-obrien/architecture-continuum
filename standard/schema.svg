@@ -61,7 +61,8 @@
 <g id="line-architecture-pattern-abb"><title>pattern.composes, abb.composed_by</title><polyline class="rel" points="1030,427 880,427" marker-end="url(#arrow)"/></g>
 <g id="line-reference-architecture-sbb"><title>sbb.composed_by</title><polyline class="rel" points="1030,506 880,506" marker-end="url(#arrow)"/></g>
 <g id="line-reference-architecture-architecture-pattern"><title>pattern.implements, pattern.implemented_by</title><polyline class="rel" points="1192,482 1192,451" marker-end="url(#arrow)"/></g>
-<g id="line-service-api"><title>service.provides_apis, service.consumes_apis</title><polyline class="rel" points="880,604 1000,604" marker-end="url(#arrow)"/></g>
+<g id="line-abb-interface"><title>abb.ports.contract</title><polyline class="rel" points="880,450 900,450 900,574 1060,574 1060,588" marker-end="url(#arrow)"/></g>
+<g id="line-service-interface"><title>service.provides_apis, service.consumes_apis</title><polyline class="rel" points="880,604 1000,604" marker-end="url(#arrow)"/></g>
 <g id="line-service-store"><title>service.stores, store.owned_by, store.read_by, store.written_by</title><polyline class="rel" points="880,630 920,630 920,690 1000,690" marker-end="url(#arrow)"/></g>
 <g id="line-store-deployment-node"><title>store.hosted_on, deployment-node.hosts_stores</title><polyline class="rel" points="1000,712 880,712" marker-end="url(#arrow)"/></g>
 <g id="line-store-bounded-context"><title>store.part_of</title><polyline class="rel" points="1360,673 1360,646 1385,646 1385,556 420,556 420,418 410,418" marker-end="url(#arrow)"/></g>
@@ -87,7 +88,7 @@
 <g id="box-technical-debt"><rect class="side" x="1190" y="158" width="180" height="48" rx="6"/><text class="title" x="1200" y="178">Technical debt<tspan class="series" dx="6">TD-NNN</tspan></text><text class="note" x="1200" y="195">debt_status, quadrant, interest</text></g>
 <g id="box-architecture-pattern"><rect class="side" x="1030" y="403" width="324" height="48" rx="6"/><text class="title" x="1040" y="423">Architecture pattern<tspan class="series" dx="6">AP-NNN</tspan></text><text class="note" x="1040" y="440">ABBs and local roles; logical</text></g>
 <g id="box-reference-architecture"><rect class="side" x="1030" y="482" width="324" height="48" rx="6"/><text class="title" x="1040" y="502">Reference architecture<tspan class="series" dx="6">RA-NNN</tspan></text><text class="note" x="1040" y="519">SBBs and technologies; physical</text></g>
-<g id="box-api"><rect class="placeholder" x="1000" y="588" width="370" height="48" rx="6"/><text class="title" x="1010" y="608">API<tspan class="series" dx="6">API-NNN, placeholder</tspan></text><text class="note" x="1010" y="625">the contracts a service provides and consumes</text></g>
+<g id="box-interface"><rect class="side" x="1000" y="588" width="370" height="48" rx="6"/><text class="title" x="1010" y="608">Interface<tspan class="series" dx="6">CT-NNN</tspan></text><text class="note" x="1010" y="625">the contract; ports provide or require it</text></g>
 <g id="box-store"><rect class="side" x="1000" y="673" width="370" height="52" rx="6"/><text class="title" x="1010" y="693">Store<tspan class="series" dx="6">ST-NNN</tspan></text><text class="note" x="1010" y="710">store_type, technology; read_by, written_by</text></g>
 <g id="label-band-platform"><title>platform.band</title><rect class="label-bg" x="629.8" y="126" width="100.4" height="14" rx="3"/><text class="label" x="680" y="137" text-anchor="middle">holds, in order</text></g>
 <g id="label-platform-capability"><title>platform.provides_capabilities, capability.provided_by_platform</title><rect class="label-bg" x="651.4" y="205" width="57.3" height="14" rx="3"/><text class="label" x="680" y="216" text-anchor="middle">provides</text></g>
@@ -124,7 +125,8 @@
 <g id="label-architecture-pattern-abb"><title>pattern.composes, abb.composed_by</title><rect class="label-bg" x="961.4" y="420" width="57.3" height="14" rx="3"/><text class="label" x="990" y="431" text-anchor="middle">composes</text></g>
 <g id="label-reference-architecture-sbb"><title>sbb.composed_by</title><rect class="label-bg" x="961.4" y="499" width="57.3" height="14" rx="3"/><text class="label" x="990" y="510" text-anchor="middle">composes</text></g>
 <g id="label-reference-architecture-architecture-pattern"><title>pattern.implements, pattern.implemented_by</title><rect class="label-bg" x="1166.4" y="459" width="51.1" height="14" rx="3"/><text class="label" x="1192" y="470" text-anchor="middle">applies</text></g>
-<g id="label-service-api"><title>service.provides_apis, service.consumes_apis</title><rect class="label-bg" x="880.6" y="597" width="118.9" height="14" rx="3"/><text class="label" x="940" y="608" text-anchor="middle">provides, consumes</text></g>
+<g id="label-abb-interface"><title>abb.ports.contract</title><rect class="label-bg" x="920.6" y="567" width="118.9" height="14" rx="3"/><text class="label" x="980" y="578" text-anchor="middle">provides, requires</text></g>
+<g id="label-service-interface"><title>service.provides_apis, service.consumes_apis</title><rect class="label-bg" x="880.6" y="597" width="118.9" height="14" rx="3"/><text class="label" x="940" y="608" text-anchor="middle">provides, requires</text></g>
 <g id="label-service-store"><title>service.stores, store.owned_by, store.read_by, store.written_by</title><rect class="label-bg" x="943.7" y="683" width="32.6" height="14" rx="3"/><text class="label" x="960" y="694" text-anchor="middle">owns</text></g>
 <g id="label-store-deployment-node"><title>store.hosted_on, deployment-node.hosts_stores</title><rect class="label-bg" x="908.3" y="705" width="63.4" height="14" rx="3"/><text class="label" x="940" y="716" text-anchor="middle">hosted on</text></g>
 <g id="label-store-bounded-context"><title>store.part_of</title><rect class="label-bg" x="1124.4" y="549" width="51.1" height="14" rx="3"/><text class="label" x="1150" y="560" text-anchor="middle">part of</text></g>
@@ -132,6 +134,6 @@
 <text class="legend-title" x="20" y="872">Reading the picture</text>
 <text class="legend-text" x="20" y="894">Every box with a series is a kind of the front matter schemas in standard/schemas/v1.1.0; every line is one or more of their identifier fields, forward and inverse (hover a line for its fields).</text>
 <text class="legend-text" x="20" y="914">A dashed box is not a kind: a field on another kind (code module, IaC root such as Terraform) or evidence kept outside front matter (deployment record). ↻ marks a field that relates a kind to itself. Decision records and technical debt also name affected artefacts of any kind.</text>
-<text class="legend-text" x="20" y="934">Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the API placeholder here, and technical debt is added.</text>
+<text class="legend-text" x="20" y="934">Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the interface here, and technical debt is added.</text>
 <text class="legend-text" x="20" y="954">Generated by scripts/generate-schema-diagram.mjs from the schemas, which also checks the picture against continuum.drawio. Do not edit by hand.</text>
 </svg>

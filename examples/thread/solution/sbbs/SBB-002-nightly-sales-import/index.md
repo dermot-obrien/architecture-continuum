@@ -18,8 +18,8 @@ product_mapping:
 cloud_provider: none
 deployment_model: self-hosted
 ports:
-  - { id: P01, direction: provided, protocol: "File over SFTP", contract: "till-sales" }
-  - { id: P02, direction: required, protocol: "REST/HTTP", contract: "stock-movement" }
+  - { id: P01, direction: provided, protocol: "File over SFTP", contract: CT-003 }
+  - { id: P02, direction: required, protocol: "REST/HTTP", contract: CT-002 }
 ---
 # SBB-002 Nightly sales import
 

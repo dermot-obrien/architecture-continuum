@@ -68,6 +68,8 @@ export const SCHEME_KIND = {
   consideration: "consideration",
   "technical-debt": "technical-debt",
   api: "api",
+  interface: "interface",
+  contract: "interface",
   view: "view",
   event: "event",
   "deployment-node": "deployment-node",
@@ -802,6 +804,8 @@ export function check(config, modules) {
   }
 
   // --- products: what each offers and needs, and the products chosen to supply it
+  // A port is provided or required. Products said offered and needed, and an ABB in and out: still read.
+  const direction = (q) => ({ offered: "provided", in: "provided", needed: "required", out: "required" })[q?.direction] ?? q?.direction;
   const products = pages.filter((p) => p.kind === "product" && inForce(p));
   const productById = new Map(products.map((p) => [p.id, p]));
   const major = (v) => String(v ?? "").split(".")[0];
@@ -822,17 +826,38 @@ export function check(config, modules) {
     const filled = new Set();
     for (const d of list(p.fm.depends_on)) {
       const need = ports.get(d?.port);
-      if (need?.direction !== "needed") { R.error("PROD-003", p.file, `depends on ${d?.product} through ${d?.port}, which is not a needed port of ${p.id}`); continue; }
+      if (direction(need) !== "required") { R.error("PROD-003", p.file, `depends on ${d?.product} through ${d?.port}, which is not a required port of ${p.id}`); continue; }
       filled.add(d.port);
       const supplier = productById.get(d.product);
       if (!supplier) continue;
-      const offer = list(supplier.fm.ports).find((q) => q?.direction === "offered" && q.contract === need.contract);
+      const offer = list(supplier.fm.ports).find((q) => direction(q) === "provided" && q.contract === need.contract);
       if (!offer) R.error("PROD-003", p.file, `needs ${need.contract} from ${d.product}, which offers no such contract`);
       else if (major(offer.version) !== major(need.version)) R.error("PROD-003", p.file, `needs ${need.contract} ${need.version}, but ${d.product} offers ${offer.version}: the major versions differ`);
     }
     if (reaches(p.id, p.id)) R.error("PROD-002", p.file, `${p.id} depends on itself through ${supplies(p.id).filter((s) => s === p.id || reaches(s, p.id)).join(", ")}: dependencies between products have no cycles`);
-    for (const [id, q] of ports) if (q?.direction === "needed" && !filled.has(id)) R.warn("PROD-003", p.file, `needs ${q.contract} on ${id}, and depends_on names nothing that supplies it`);
+    for (const [id, q] of ports) if (direction(q) === "required" && !filled.has(id)) R.warn("PROD-003", p.file, `needs ${q.contract} on ${id}, and depends_on names nothing that supplies it`);
     if (p.fm.product_state === "available" && !list(p.fm.offerings).length) R.warn("PROD-004", p.file, `${p.id} is available, but states no offering: say what the consumer gets, on what terms and at what price`);
+  }
+
+  // --- interfaces: a port that names one names one that exists, and an SBB answers what its ABB provides.
+  // Down from an ABB to an SBB is loose: any port that keeps the id, names the ABB's port or carries the
+  // same contract is an answer. Across, from a product to its supplier, is strict: PROD-003.
+  for (const p of pages.filter((q) => ["product", "abb", "sbb"].includes(q.kind))) {
+    for (const q of list(p.fm.ports)) {
+      const c = q?.contract;
+      if (/^(CT|API)-\d{3}$/.test(c ?? "") && !known(c)) R.error("IFC-001", p.file, `port ${q.id ?? q.name} names ${c}, which is not a page or a register row here`);
+    }
+  }
+  for (const s of pages.filter((q) => q.kind === "sbb" && inForce(q) && list(q.fm.ports).length)) {
+    const own = list(s.fm.ports);
+    for (const r of list(s.fm.realises)) {
+      const abb = byId.get(typeof r === "string" ? r : r?.abb);
+      if (abb?.kind !== "abb" || (r?.coverage && r.coverage !== "full")) continue;
+      for (const q of list(abb.fm.ports)) {
+        if (direction(q) !== "provided") continue;
+        if (!own.some((o) => o?.id === q.id || o?.abb_interface === q.id || (q.contract && o?.contract === q.contract))) R.warn("IFC-002", s.file, `${abb.id} provides ${q.name ?? q.contract ?? "a contract"} on ${q.id}, and no port of ${s.id} answers it: add one, or say the coverage is partial`);
+      }
+    }
   }
 
   // --- calibration: a block in use is realised, so the ladder can reach R4 (proxy ABBs defer realisation to the master catalogue)
@@ -869,7 +894,7 @@ const SCHEMES_ROWS = [
   ["reference-architecture", "RA", "RA-[0-9]{3}", "Reference architecture (technology-specific; local roles, solution building blocks, or reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "The continuum's series for the kind"],
   ["collaboration", "CL", "CL-[0-9]{3}", "Collaboration (architecture building blocks, solution building blocks, named technologies, or any pattern type)", "solution/patterns/{id}-*/index.md", "", "", "linked", "The continuum's series for the kind"],
   ["solution-architecture", "SA", "SA-[0-9]{3}", "Solution architecture (one consumer's instance of reference architectures)", "solution/patterns/{id}-*/index.md", "", "pattern-physical", "linked", "Three digits exactly, so NIST's unpadded SA-11 never matches"],
-  ["contract", "CT", "CT-[0-9]{3}", "Contract: an interface, API, event or published artefact", "", "solution/contracts.csv", "", "off", "A row of solution/contracts.csv with no page of its own"],
+  ["interface", "CT", "CT-[0-9]{3}", "Interface: a contract for an interaction, provided or required on ports", "", "solution/contracts.csv", "", "off", "A row of solution/contracts.csv; give it a page only where there is more to say than its specification does"],
   ["service", "SV", "SV-[0-9]{3}", "Service (a deployable unit)", "runtime/services/{id}-*/index.md", "runtime/services.csv", "", "linked", "The page's id is the service's slug; SV-NNN is its numeric_id"],
   ["deployment-node", "DN", "DN-[0-9]{3}", "Deployment node", "", "runtime/nodes.csv", "", "off", "A row of runtime/nodes.csv"],
   ["store", "ST", "ST-[0-9]{3}", "Store", "", "runtime/stores.csv", "", "off", "A row of runtime/stores.csv: a database, bucket, table, index or secret owned by one service"],

@@ -16,7 +16,7 @@ architecture-pattern,AP,AP-[0-9]{3},"Architecture pattern (technology-agnostic; 
 reference-architecture,RA,RA-[0-9]{3},"Reference architecture (technology-specific; local roles, solution building blocks, or reference architectures)",solution/patterns/{id}-*/index.md,,pattern-physical,linked,The continuum's series for the kind
 collaboration,CL,CL-[0-9]{3},"Collaboration (architecture building blocks, solution building blocks, named technologies, or any pattern type)",solution/patterns/{id}-*/index.md,,,linked,The continuum's series for the kind
 solution-architecture,SA,SA-[0-9]{3},Solution architecture (one consumer's instance of reference architectures),solution/patterns/{id}-*/index.md,,pattern-physical,linked,"Three digits exactly, so NIST's unpadded SA-11 never matches"
-contract,CT,CT-[0-9]{3},"Contract: an interface, API, event or published artefact",,solution/contracts.csv,,off,A row of solution/contracts.csv with no page of its own
+interface,CT,CT-[0-9]{3},"Interface: a contract for an interaction, provided or required on ports",,solution/contracts.csv,,off,A row of solution/contracts.csv with no page of its own
 service,SV,SV-[0-9]{3},Service (a deployable unit),runtime/services/{id}-*/index.md,runtime/services.csv,,linked,The page's id is the service's slug; SV-NNN is its numeric_id
 deployment-node,DN,DN-[0-9]{3},Deployment node,,runtime/nodes.csv,,off,A row of runtime/nodes.csv
 store,ST,ST-[0-9]{3},Store,,runtime/stores.csv,,off,"A row of runtime/stores.csv: a database, bucket, table, index or secret owned by one service"

@@ -30,7 +30,7 @@ TOGAF Standard, 10th Edition, building blocks and the Solutions Continuum.
 
 ## Where we differ
 
-A composite block records its parts, ports and connectors, as UML composite structure does, and each port maps to an interface in the code.
+A composite block records its parts, ports and connectors, as UML composite structure does. Each port provides or requires an [interface](interface.md), which the code states too.
 
 ## Nearest in ArchiMate
 
@@ -66,7 +66,7 @@ Kind `sbb`, checked by [`sbb.schema.json`](../schemas/v1.1.0/sbb.schema.json). E
 | `variants` |  | a list: text | Other forms of the same block, in words. |
 | `deployment_model` |  | one of `managed`, `self-hosted`, `hybrid` | Whether the block is bought as a managed service, run by us, or both. |
 | `composite` |  | true or false | True when this SBB is an assembly of sub-SBBs described as a UML composite structure. When true, 'parts' and 'connectors' are required. |
-| `ports` |  | a list: `id` (optional), `name` (optional), `type` (optional), `direction`, `protocol` (optional), `contract` (optional), `abb_interface` (optional), `description` (optional) | The SBB's ports (UML ports): on every SBB, the realised ABB's port ids kept unchanged (id), with the concrete protocol; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one. |
+| `ports` |  | a list: `id` (optional), `name` (optional), `type` (optional), `direction`, `protocol` (optional), `contract` (optional), `version` (optional), `abb_interface` (optional), `description` (optional) | The SBB's ports (UML ports): on every SBB, the contracts it provides and requires, each with its concrete protocol and version; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one. |
 | `parts` |  | a list: `name`, `sbb` (optional), `role`, `multiplicity` (optional), `ports` (optional) | The building blocks inside the composite (UML parts, called building blocks in the standards). Each is normally played by a sub-SBB, making this SBB a composite-of-composites. |
 | `connectors` |  | a list: `from`, `to`, `type`, `protocol` (optional), `description` (optional) | Links wiring ports and parts (UML connectors). A 'delegation' connector forwards a boundary port to a part's matching port; an 'assembly' connector wires one part's required interface to another part's provided interface. |
 
@@ -80,5 +80,6 @@ Kind `sbb`, checked by [`sbb.schema.json`](../schemas/v1.1.0/sbb.schema.json). E
 | [Consideration](consideration.md) | affects | [Solution building block](sbb.md) | `consideration.affects` |
 | [Solution building block](sbb.md) | realised by | [Service](service.md) | `sbb.realised_by_services`, `service.realises` |
 | [Solution building block](sbb.md) | has as parts | [Solution building block](sbb.md) | `sbb.parts.sbb` |
+| [Solution building block](sbb.md) | provides, requires | [Interface](interface.md) | `sbb.ports.contract` |
 
 <!-- end generated -->

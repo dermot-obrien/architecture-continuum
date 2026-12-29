@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -522,6 +522,9 @@ test("products: one may depend on another by contract, and each PROD rule names 
     const supplier = `ports:\n  - { id: P01, direction: offered, contract: "books", version: "2.1.0" }\n`;
     const codes = (a, b) => { put("PRD-001", a); put("PRD-002", b); return run(ws).findings.map((f) => `${f.level} ${f.code}`); };
     assert.deepEqual(codes(user, supplier).filter((c) => /PROD|REL|FM/.test(c)), []);
+    const now = (t) => t.replaceAll("direction: offered", "direction: provided").replaceAll("direction: needed", "direction: required");
+    assert.deepEqual(codes(now(user), now(supplier)).filter((c) => /PROD|REL|FM/.test(c)), [], "provided and required are the words now");
+    assert.deepEqual(codes(now(user), supplier).filter((c) => /PROD|REL|FM/.test(c)), [], "and either product may use the earlier ones");
     for (const [want, a, b] of [
       ["error PROD-001", user.replace("from: core", "from: shell"), supplier],
       ["error PROD-001", user.replace("id: P02", "id: P01"), supplier],
@@ -536,6 +539,25 @@ test("products: one may depend on another by contract, and each PROD rule names 
       ["error FM-003", user.replace(', reason: "A trial"', ""), supplier],
       ["error FM-003", user.replace("amount: 0", "amount: 5"), supplier],
     ]) assert.ok(codes(a, b).includes(want), `${want} is reported`);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("interfaces: a port names one that exists, and an SBB answers what its ABB provides", () => {
+  const { ws, root } = workspace();
+  try {
+    const page = (dir) => path.join(root, dir, readdirSync(path.join(root, dir)).find((d) => d.startsWith("SBB-001") || d.startsWith("ABB-001")), "index.md");
+    const [abb, sbb] = [page("solution/abbs"), page("solution/sbbs")];
+    const [a0, s0] = [abb, sbb].map((f) => readFileSync(f, "utf8"));
+    const withPorts = (text, ports) => text.replace(/^(ports|interfaces):\n(?:[ ]+.*\n)+/gm, "").replace(/\n---\n/, `\nports:\n${ports}\n---\n`);
+    writeFileSync(path.join(root, "solution", "contracts.csv"), "id,name\nCT-001,Answers\n");
+    const codes = (a, s) => { writeFileSync(abb, withPorts(a0, a)); writeFileSync(sbb, withPorts(s0, s)); return run(ws).findings.map((f) => `${f.level} ${f.code}`).filter((c) => /IFC|FM-003/.test(c)); };
+    const offer = "  - { id: P01, name: answers, direction: provided, contract: CT-001 }";
+    assert.deepEqual(codes(offer, offer), []);
+    assert.deepEqual(codes(offer, offer.replace("P01", "P07")), [], "the same contract on another port is an answer");
+    assert.deepEqual(codes(offer, "  - { id: P07, direction: provided, contract: other, abb_interface: P01 }"), [], "so is a port that names the ABB's");
+    assert.deepEqual(codes(offer.replace("provided", "required"), offer.replace("P01", "P07").replace("CT-001", "other")), [], "an SBB may need less");
+    assert.deepEqual(codes(offer, "  - { id: P07, direction: provided, contract: other }"), ["warn IFC-002"]);
+    assert.deepEqual(codes(offer, offer.replace("CT-001", "CT-009")), ["error IFC-001"]);
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
 

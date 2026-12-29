@@ -44,11 +44,11 @@ Product.
 
 Three things that are not products: a vendor's offering that realises a building block is a technology; what a piece of work produces is a deliverable; and a platform is the unit of ownership that offers products.
 
-A product's boundary is written as ports. An offered port is a contract the product publishes. A needed port is a contract it depends on, and never names a supplier. `depends_on` then names the product chosen to supply each needed port and the version it is pinned to, so a supplier can change without the boundary changing. One product may depend on any other, on any platform, provided the contract is published and the dependencies do not go round in a circle.
+A product's boundary is written as ports. A provided port offers an [interface](interface.md) the product publishes. A required port is one it depends on, and never names a supplier. `depends_on` then names the product chosen to supply each required port and the version it is pinned to, so a supplier can change without the boundary changing. One product may depend on any other, on any platform, provided the contract is published and the dependencies do not go round in a circle.
 
 Inside the boundary, `parts` says what the product is made of and `connectors` how the parts join each other and the ports. A part is deployed, funded and owned with the product. Something a consumer can take, use and stop on its own, with its own cost and ownership, is a product and not a part.
 
-The architecture check holds a product to this: ports, parts and connectors agree with each other (`PROD-001`), dependencies have no cycles (`PROD-002`), each dependency fills a needed port with a contract the supplier offers at the same major version (`PROD-003`), and a product in service states an offering (`PROD-004`).
+The architecture check holds a product to this: ports, parts and connectors agree with each other (`PROD-001`), dependencies have no cycles (`PROD-002`), each dependency fills a required port with a contract the supplier provides at the same major version (`PROD-003`), and a product in service states an offering (`PROD-004`).
 
 <!-- generated: written by scripts/generate-schema-diagram.mjs from the schemas -->
 
@@ -68,8 +68,8 @@ Kind `product`, checked by [`product.schema.json`](../schemas/v1.1.0/product.sch
 | `consumers` |  | a list: text | Who consumes the product, in their own words. |
 | `outcome` |  | text | The specific outcome a consumer gets from the product, in the consumer's terms. |
 | `offerings` |  | a list: `name`, `outcome`, `terms`, `price` | The formal offerings of the product. At least one is needed for it to be a product on offer (check PROD-004). |
-| `ports` |  | a list: `id`, `direction`, `contract`, `version`, `interface` (optional), `description` (optional) | The product's boundary: every contract it offers and every contract it needs from outside. A needed port names the contract and never the supplier, which depends_on names. |
-| `depends_on` |  | a list: `product`, `version`, `port` | The products chosen to supply this product's needed ports, each pinned to a version. Allowed between any two products, with no cycles (check PROD-002). |
+| `ports` |  | a list: `id`, `direction`, `contract`, `version`, `used_by` (optional), `interface` (optional), `description` (optional) | The product's boundary: every contract it provides and every contract it requires from outside. A required port names the contract and never the supplier, which depends_on names. |
+| `depends_on` |  | a list: `product`, `version`, `port` | The products chosen to supply this product's required ports, each pinned to a version. Allowed between any two products, with no cycles (check PROD-002). |
 | `parts` |  | a list: `name`, `role`, `elements` (optional) | What the product is made of, inside its one boundary. A part is deployed, funded and owned with the product; something with its own of those is a product of its own. |
 | `connectors` |  | a list: `from`, `to`, `carries` (optional) | How the parts are joined to each other and to the ports. |
 | `product_manager` |  | text | The person or role that manages the product through its life. |
@@ -99,5 +99,6 @@ Kind `product`, checked by [`product.schema.json`](../schemas/v1.1.0/product.sch
 | [Product](product.md) | answered for by | [Team](team.md) | `product.team` |
 | [Product](product.md) | funded and prioritised in | [Product portfolio](product-portfolio.md) | `product.product_portfolio` |
 | [Product](product.md) | depends on, by contract | [Product](product.md) | `product.depends_on.product` |
+| [Product](product.md) | provides, requires | [Interface](interface.md) | `product.ports.contract` |
 
 <!-- end generated -->

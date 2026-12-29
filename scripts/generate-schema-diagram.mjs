@@ -120,7 +120,7 @@ const BOXES = {
   patterns: { group: true, kind: 'pattern', title: 'Pattern document', series: 'kind pattern', text: 'pattern_type, pattern_scope; abstraction is derived', x: 950, y: 336, w: 420, h: 210, continuum: '34' },
   'architecture-pattern': { kind: 'pattern', title: 'Architecture pattern', series: 'AP-NNN', text: 'ABBs and local roles; logical', x: 1030, y: 403, w: 324, h: 48, continuum: '35' },
   'reference-architecture': { kind: 'pattern', title: 'Reference architecture', series: 'RA-NNN', text: 'SBBs and technologies; physical', x: 1030, y: 482, w: 324, h: 48, continuum: '36' },
-  api: { kind: 'api', placeholder: true, title: 'API', series: 'API-NNN, placeholder', text: 'the contracts a service provides and consumes', x: 1000, y: 588, w: 370, h: 48, continuum: '33' },
+  interface: { kind: 'interface', title: 'Interface', series: 'CT-NNN', text: 'the contract; ports provide or require it', x: 1000, y: 588, w: 370, h: 48, continuum: '33' },
   store: { kind: 'store', title: 'Store', series: 'ST-NNN', text: 'store_type, technology; read_by, written_by', x: 1000, y: 673, w: 370, h: 52, continuum: '37' },
 };
 
@@ -164,7 +164,8 @@ const LINES = [
   { from: 'architecture-pattern', to: 'abb', label: 'composes', fields: ['pattern.composes', 'abb.composed_by'], route: [[1030, 427], [880, 427]], at: [990, 427], continuum: ['35->10'] },
   { from: 'reference-architecture', to: 'sbb', label: 'composes', fields: ['sbb.composed_by'], route: [[1030, 506], [880, 506]], at: [990, 506], continuum: ['36->11'] },
   { from: 'reference-architecture', to: 'architecture-pattern', label: 'applies', fields: ['pattern.implements', 'pattern.implemented_by'], route: [[1192, 482], [1192, 451]], at: [1192, 466], continuum: ['36->35'] },
-  { from: 'service', to: 'api', label: 'provides, consumes', fields: ['service.provides_apis', 'service.consumes_apis'], route: [[880, 604], [1000, 604]], at: [940, 604] },
+  { from: 'abb', to: 'interface', label: 'provides, requires', fields: ['abb.ports.contract'], route: [[880, 450], [900, 450], [900, 574], [1060, 574], [1060, 588]], at: [980, 574], continuum: ['33->10'] },
+  { from: 'service', to: 'interface', label: 'provides, requires', fields: ['service.provides_apis', 'service.consumes_apis'], route: [[880, 604], [1000, 604]], at: [940, 604] },
   { from: 'service', to: 'store', label: 'owns', fields: ['service.stores', 'store.owned_by', 'store.read_by', 'store.written_by'], route: [[880, 630], [920, 630], [920, 690], [1000, 690]], at: [960, 690], continuum: ['12->37'] },
   { from: 'store', to: 'deployment-node', label: 'hosted on', fields: ['store.hosted_on', 'deployment-node.hosts_stores'], route: [[1000, 712], [880, 712]], at: [940, 712], continuum: ['37->13'] },
   { from: 'store', to: 'bounded-context', label: 'part of', fields: ['store.part_of'], route: [[1360, 673], [1360, 646], [1385, 646], [1385, 556], [420, 556], [420, 418], [410, 418]], at: [1150, 556] },
@@ -183,6 +184,7 @@ const IN_A_BOX = {
   // A value stream is an identifier with no page and no schema, as on a use case.
   'capability.enables_value_stream_stages.value_stream': 'value stream, with no page',
   // The products a product depends on, and the elements its parts and designs name.
+  'product.ports.contract': 'interface, drawn in the picture of each', 'sbb.ports.contract': 'interface, drawn in the picture of each',
   'product.depends_on.product': 'product', 'product.parts.elements': 'any kind', 'product.designs': 'any kind',
   'product.value_streams': 'value stream, with no page', 'product.product_portfolio': 'product portfolio, drawn in the picture of each',
   'pattern.primary_ra': 'reference architecture', 'pattern.realises_ras': 'reference architecture', 'pattern.composed_by': 'pattern',
@@ -194,9 +196,7 @@ const DEPRECATED = new Set(['landscape.layers.platforms', 'platform.layer', 'pla
   'landscape.dependencies.consumer', 'landscape.dependencies.provider']);
 
 // Lines of the continuum's picture that the schemas draw differently, and why.
-const CONTINUUM_ONLY = {
-  '33->10': 'Contracts between blocks: the schemas record contracts on a block\'s ports and on the services that provide and consume them (service to API), not as a link to a block.',
-};
+const CONTINUUM_ONLY = {};
 // Lines of this picture the continuum leaves out to stay readable, and why that is fine.
 const SCHEMA_ONLY = {
   'product->bounded-context': 'in the continuum\'s text and relationship table: a context sits inside one product or platform',
@@ -207,7 +207,7 @@ const SCHEMA_ONLY = {
   'product->capability': 'stated in the continuum\'s text and relationship table',
   'consideration->decision-record': 'one box in the continuum',
   'decision-record->technical-debt': 'beside the continuum, in its text and relationship table; the picture keeps decisions to one box',
-  'service->api': 'the continuum draws contracts between contexts; see the continuum-only difference',
+  'service->interface': 'stated in the continuum\'s relationship table; its picture draws the building block\'s link only',
   'service->build-artefact': 'beside the continuum, in its text and relationship table: what a deployment runs, which the deployment record and resource tags trace back to the service',
   'service->iac': 'beside the continuum, in its text: infrastructure as code is a reference on the service, not a kind',
   'iac->deployment-node': 'beside the continuum, in the Deployment Traceability Standard',
@@ -248,7 +248,7 @@ for (const f of Object.keys(IN_A_BOX)) if (!fields.has(f)) problems.push(`${f} i
 for (const f of DEPRECATED) if (!fields.has(f)) problems.push(`${f} is listed as deprecated, but no schema has it`);
 for (const f of fields.keys()) if (!drawn.has(f) && !IN_A_BOX[f] && !STRUCTURING.fields[f] && !DEPRECATED.has(f)) problems.push(`${f} has no line: add one to LINES, list it in IN_A_BOX or in STRUCTURING`);
 // Kinds with nothing to draw in the whole picture.
-const NO_BOX = { 'product-portfolio': 'drawn in the product\'s own picture: one field on the product names it', view: 'placeholder', event: 'placeholder', candidate: 'not an artefact: a possible pattern, noted until it is promoted', landscape: 'deprecated: replaced by the enterprise and its bands' };
+const NO_BOX = { api: 'deprecated: replaced by the interface', 'product-portfolio': 'drawn in the product\'s own picture: one field on the product names it', view: 'placeholder', event: 'placeholder', candidate: 'not an artefact: a possible pattern, noted until it is promoted', landscape: 'deprecated: replaced by the enterprise and its bands' };
 for (const k of KINDS) if (!NO_BOX[k] && !STRUCTURING.kinds[k] && !Object.values(BOXES).some((b) => b.kind === k)) problems.push(`kind ${k} has no box`);
 
 const edges = [...fs.readFileSync(CONTINUUM, 'utf8').matchAll(/<mxCell\b[^>]*?\bedge="1"[^>]*>/g)].map((m) => {
@@ -304,7 +304,7 @@ const H = 1000;
 const legend = [
   'Every box with a series is a kind of the front matter schemas in standard/schemas/v1.1.0; every line is one or more of their identifier fields, forward and inverse (hover a line for its fields).',
   'A dashed box is not a kind: a field on another kind (code module, IaC root such as Terraform) or evidence kept outside front matter (deployment record). ↻ marks a field that relates a kind to itself. Decision records and technical debt also name affected artefacts of any kind.',
-  'Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the API placeholder here, and technical debt is added.',
+  'Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the interface here, and technical debt is added.',
   'Generated by scripts/generate-schema-diagram.mjs from the schemas, which also checks the picture against continuum.drawio. Do not edit by hand.',
 ];
 
@@ -424,6 +424,8 @@ const LOCAL = [
   ['bounded-context', 'realises, through its blocks', 'capability', ['bounded-context.realises_capabilities']],
   ['abb', 'requires', 'abb', ['abb.requires.abb']],
   ['sbb', 'has as parts', 'sbb', ['sbb.parts.sbb']],
+  ['product', 'provides, requires', 'interface', ['product.ports.contract']],
+  ['sbb', 'provides, requires', 'interface', ['sbb.ports.contract']],
   ['architecture-pattern', 'composes', 'architecture-pattern', ['pattern.composes']],
   ['reference-architecture', 'composes', 'reference-architecture', ['pattern.composes']],
   ['solution-architecture', 'realises', 'reference-architecture', ['pattern.primary_ra', 'pattern.realises_ras']],
@@ -460,12 +462,12 @@ for (const [from, , to, fs_] of LOCAL) {
   for (const f of fs_) if (!hasField(f)) problems.push(`element pictures: ${from} -> ${to} names ${f}, which no schema has`);
 }
 // What each element's picture is called in the page, and the elements that share the pattern group's lines.
-const CENTRES = ['enterprise', 'band', 'organisation-unit', 'platform', 'domain', 'capability', 'product-portfolio', 'product', 'bounded-context', 'abb', 'sbb',
+const CENTRES = ['enterprise', 'band', 'organisation-unit', 'platform', 'domain', 'capability', 'product-portfolio', 'product', 'bounded-context', 'abb', 'sbb', 'interface',
   'architecture-pattern', 'reference-architecture', 'solution-architecture', 'collaboration', 'service', 'build-artefact', 'deployment-node', 'module', 'outcome', 'use-case', 'feature',
   'store', 'team', 'consideration', 'decision-record', 'technical-debt', 'architecture-state'];
 const PATTERNS = new Set(['architecture-pattern', 'reference-architecture', 'solution-architecture', 'collaboration']);
 const KINDS_DRAWN = new Set(CENTRES.map((c) => (PATTERNS.has(c) ? 'pattern' : c)));
-for (const k of KINDS) if (!['placeholder', 'landscape', 'candidate'].includes(NO_BOX[k] === 'placeholder' ? 'placeholder' : k) && !BOXES[k]?.placeholder && !KINDS_DRAWN.has(k)) problems.push(`kind ${k} has no picture of its own: add it to CENTRES`);
+for (const k of KINDS) if (!['placeholder', 'landscape', 'candidate', 'api'].includes(NO_BOX[k] === 'placeholder' ? 'placeholder' : k) && !BOXES[k]?.placeholder && !KINDS_DRAWN.has(k)) problems.push(`kind ${k} has no picture of its own: add it to CENTRES`);
 
 const RELATIONS = [
   ...LINES.map((l) => ({ from: l.from, label: l.label, to: l.to, fields: l.fields, note: l.fields.length ? '' : l.note.split('`')[1] ?? '' })),

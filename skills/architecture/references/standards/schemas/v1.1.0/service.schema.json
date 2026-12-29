@@ -23,8 +23,8 @@
           "enum": ["container", "serverless", "jvm", "native", "managed-service"]
         },
 
-        "provides_apis": { "description": "The APIs the service offers.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/apiId" }, "uniqueItems": true },
-        "consumes_apis": { "description": "The APIs the service calls.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/apiId" }, "uniqueItems": true },
+        "provides_apis": { "description": "The interfaces the service provides, as CT-NNN.", "type": "array", "items": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/interfaceId" }, { "$ref": "envelope.schema.json#/$defs/apiId" }] }, "uniqueItems": true },
+        "consumes_apis": { "description": "The interfaces the service requires, as CT-NNN.", "type": "array", "items": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/interfaceId" }, { "$ref": "envelope.schema.json#/$defs/apiId" }] }, "uniqueItems": true },
 
         "repo": {
           "type": "object",

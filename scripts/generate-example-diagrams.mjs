@@ -29,7 +29,7 @@ for (const f of fs.readdirSync(THREAD, { recursive: true })) {
   const text = /\.(md|csv)$/.test(f) ? lf(path.join(THREAD, f)) : '';
   const title = /^title: "([A-Z]+-\d{3}) (.+)"$/m.exec(text);
   if (title) names.set(title[1], title[2]);
-  if (f.endsWith('.csv')) for (const [, id, name] of text.matchAll(/^((?:FE|ST|BA|DN)-\d{3}),([^,]+),/gm)) names.set(id, name);
+  if (f.endsWith('.csv')) for (const [, id, name] of text.matchAll(/^((?:FE|ST|BA|DN|CT)-\d{3}),([^,]+),/gm)) names.set(id, name);
 }
 const nameOf = (id) => names.get(id) ?? (problems.push(`${id} is not in examples/thread`), id);
 
@@ -222,6 +222,16 @@ const pictures = {
     p.line([[196, 89], [279, 89]], 'REST', { at: [234, 109] }).line([[664, 89], [581, 89]], 'REST', { at: [624, 109] });
     p.line([[291, 89], [340, 89]]).line([[569, 89], [520, 89]]);
     p.port('P02', 285, 89, true, -18, -10).port('P01', 575, 89, true, 18, -10);
+    return p;
+  }],
+  interface: [`The Stock availability interface in the middle. The Online Shop requires it. The product Stock Availability, the Stock ledger and the Stock ledger on PostgreSQL each provide it. ${PORTS}`, () => {
+    const p = new Picture(870, 260);
+    p.box('PRD-003', 16, 100, 180, 60).box('CT-001', 330, 16, 200, 228, { cls: 'c', more: ['Copies of a book,', 'by branch', 'OpenAPI, 1.2.0'] });
+    p.line([[202, 130], [330, 130]], 'requires').port('P02', 196, 130, false, 18, -10);
+    [['PRD-001', 'as a product'], ['ABB-001', 'no protocol yet'], ['SBB-001', 'over REST']].forEach(([id, more], i) => {
+      const y = 16 + i * 80;
+      p.box(id, 640, y, 214, 68, { more }).line([[634, y + 34], [530, y + 34]], 'provides', { at: [574, y + 26] }).port('P01', 640, y + 34, true, -18, -10);
+    });
     return p;
   }],
   'architecture-pattern': ['The pattern as two architecture building blocks in a row: sales go into Sale intake, which passes movements to the Stock ledger, which answers with a count', () => {

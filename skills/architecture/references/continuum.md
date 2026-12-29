@@ -164,6 +164,18 @@ It answers: which technologies realise it.
 
 ![Solution building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/sbb.svg)
 
+### Interface
+
+<!-- definition: interface -->
+An interface is a contract for an interaction: what may be asked or announced, what is given back, and what is guaranteed. It belongs to no single element. Products, building blocks and services provide it or require it.
+
+It answers: what can we rely on from each other, whatever is behind it.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/interface.md)
+<!-- end definition -->
+
+![Interface at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/interface.svg)
+
 ### Architecture pattern
 
 <!-- definition: architecture-pattern -->
@@ -274,7 +286,7 @@ It answers: where are we, where are we going, and what has to differ.
 
 ### Beside the continuum
 
-These elements sit beside the thread rather than on it: why it exists, who needs it, what it does for them, who runs it, and what was decided along the way. Interfaces, APIs and events are the contracts between the elements above, declared on the building blocks and products that offer them and published as versioned artefacts.
+These elements sit beside the thread rather than on it: why it exists, who needs it, what it does for them, who runs it, and what was decided along the way. An [interface](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/interface.md) is the contract between any two of them.
 
 #### Outcome
 
@@ -408,7 +420,9 @@ The golden thread the bundle has always drawn, Outcome to Service, extended with
 | Product | has | Feature | Feature `part_of`, product `features` |
 | Feature | is implemented by | Service, in one or more bounded contexts | Feature `implemented_by` |
 | Team | owns | Product, Platform, Bounded context | Platform `owner`, context `owner`, product `team` |
-| Product | depends on, through a published contract and with no cycles | Product | Product `depends_on`, each filling one of its needed `ports` |
+| Product | depends on, through a published contract and with no cycles | Product | Product `depends_on`, each filling one of its required `ports` |
+| Product, building block | provides or requires | Interface | `ports`, each naming its interface in `contract` |
+| Service | provides or requires | Interface | Service `provides_apis`, `consumes_apis` |
 | Product | is funded and prioritised in | Product portfolio | Product `product_portfolio` |
 | Product | requires | Capability, optionally some flows | Product `requires`, `requires_flows` |
 | Product | runs | Service | Product `runs`; service `run_by` |
