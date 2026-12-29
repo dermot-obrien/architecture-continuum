@@ -11,6 +11,10 @@ It answers: who owns and provides it.
 
 ![Platform at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](platform.svg)
 
+## Example
+
+[PL-001 Bookselling](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/platforms/PL-001-bookselling/index.md) is owned by the Shop Systems team and answered for by the Head of Retail. It provides two capabilities, [CAP-001 Selling](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-001-selling/index.md) and [CAP-002 Stock availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-002-stock-availability/index.md), and offers two products, [PRD-001 Stock Availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-001-stock-availability/index.md) and [PRD-002 Book Catalogue](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-002-book-catalogue/index.md). Harbour Books has [three more platforms](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/README.md), one in each of the other bands.
+
 ## Source
 
 Platform engineering: Evan Bottcher (2018), Team Topologies (2nd edition, 2025) and the CNCF Platforms White Paper (2023).

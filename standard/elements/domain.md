@@ -11,6 +11,18 @@ It answers: what is this about.
 
 ![Domain and subdomain at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](domain.svg)
 
+## Example
+
+The domain of Harbour Books is bookselling. Three of its subdomains, and what each is worth to the business:
+
+| Subdomain | Kind | Why |
+|---|---|---|
+| Stock | Core | Knowing what can be sent today is where it hopes to beat larger shops. Its model is [BC-001 Stock](../../examples/thread/solution/contexts/BC-001-stock/index.md) |
+| Catalogue | Supporting | It needs good book details, and customers do not choose it for them. Its model is [BC-002 Catalogue](../../examples/thread/solution/contexts/BC-002-catalogue/index.md) |
+| Payments | Generic | Every shop takes cards the same way, so it buys this in |
+
+These would be true if Harbour Books had no computers.
+
 ## Source
 
 Eric Evans, Domain-Driven Design (2003), with Vaughn Vernon's subdomain classification (2013).

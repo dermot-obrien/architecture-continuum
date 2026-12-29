@@ -1,3 +1,6 @@
 id,name,level,parent,team,realised_by_abbs,maturity,status,path
 CAP-001,Selling,L1,,Retail,,2,active,capabilities/CAP-001-selling/index.md
-CAP-002,Stock availability,L2,CAP-001,Shop Systems,ABB-001,1,active,capabilities/CAP-002-stock-availability/index.md
+CAP-002,Stock availability,L2,CAP-001,Shop Systems,ABB-001; ABB-002,1,active,capabilities/CAP-002-stock-availability/index.md
+CAP-003,Online ordering,L2,CAP-001,Digital,,3,active,capabilities/CAP-003-online-ordering/index.md
+CAP-004,Taking payment,L1,,Finance,,3,active,capabilities/CAP-004-taking-payment/index.md
+CAP-005,Running systems,L1,,Infrastructure,,2,active,capabilities/CAP-005-running-systems/index.md

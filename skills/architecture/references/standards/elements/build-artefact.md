@@ -11,6 +11,10 @@ It answers: what exactly is running, and what code was it built from.
 
 ![Build artefact at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](build-artefact.svg)
 
+## Example
+
+[BA-001 Stock image](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/artefacts.csv) is one container image that both [SV-001 Stock API](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-001-stock-api/index.md) and [SV-002 Till import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-002-till-import/index.md) run, each with its own command. The record stands for every build of it. The build running today is named by its digest, such as `sha256:9f2c...`, never by a tag such as `latest`.
+
 ## Source
 
 ArchiMate 3.2, artifact, and the OCI image specification.

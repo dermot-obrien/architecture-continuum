@@ -11,6 +11,10 @@ It answers: what does this architecture belong to.
 
 ![Enterprise at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](enterprise.svg)
 
+## Example
+
+[EN-001 Harbour Books](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/EN-001-harbour-books/index.md) is a bookshop with one website and four branches. It is one enterprise because the branches and the website share a goal and an owner. If it bought a publisher and ran it separately, the publisher would be a second enterprise with its own identifiers and bands.
+
 ## Source
 
 TOGAF Standard, 10th Edition, which defines an enterprise the same way.

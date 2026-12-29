@@ -11,7 +11,7 @@ position: target
 scope: [PL-001]
 follows: AST-001
 changes:
-  - { id: AST-002-C1, element: SBB-001, change: change, title: "Take each sale as it happens", capability: CAP-002, to_version: "2.0.0" }
+  - { id: AST-002-C1, element: SBB-002, change: change, title: "Take each sale as it happens", capability: CAP-002, to_version: "2.0.0" }
   - { id: AST-002-C2, element: PRD-001, change: change, title: "Counts right to within a minute", capability: CAP-002, to_version: "2.0.0", after: [AST-002-C1] }
 ---
 # AST-002 Counted as sold

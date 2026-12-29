@@ -11,6 +11,18 @@ It answers: how is the code inside a deployable organised.
 
 ![Module and component at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](module.svg)
 
+## Example
+
+The code behind the two Harbour Books services has three modules:
+
+| Module | Holds | Used by |
+|---|---|---|
+| `stock.ledger` | What a movement is, and how a count is worked out | [SV-001 Stock API](../../examples/thread/runtime/services/SV-001-stock-api/index.md), [SV-002 Till import](../../examples/thread/runtime/services/SV-002-till-import/index.md) |
+| `stock/api` | The requests the API answers | [SV-001 Stock API](../../examples/thread/runtime/services/SV-001-stock-api/index.md) |
+| `stock.imports` | Reading a till's file | [SV-002 Till import](../../examples/thread/runtime/services/SV-002-till-import/index.md) |
+
+`stock.ledger` is used by both and deployed on its own by neither, so it is a module and not a service.
+
 ## Source
 
 The C4 model, component, with Alistair Cockburn's ports and adapters (2005).

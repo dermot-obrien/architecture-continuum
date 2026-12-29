@@ -1,2 +1,3 @@
 id,name,status,part_of,realises,realised_by_services,technologies,cloud_provider,deployment_model,path
-SBB-001,Stock ledger on PostgreSQL,active,,ABB-001,stock-api,PostgreSQL 17; Python 3.13,none,self-hosted,sbbs/SBB-001-stock-ledger-postgresql/index.md
+SBB-001,Stock ledger on PostgreSQL,active,BC-001,ABB-001,stock-api,PostgreSQL 17; Python 3.13,none,self-hosted,sbbs/SBB-001-stock-ledger-postgresql/index.md
+SBB-002,Nightly sales import,active,BC-001,ABB-002,till-import,Python 3.13,none,self-hosted,sbbs/SBB-002-nightly-sales-import/index.md

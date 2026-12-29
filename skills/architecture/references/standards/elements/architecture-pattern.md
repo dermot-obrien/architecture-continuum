@@ -11,6 +11,10 @@ It answers: how is this kind of problem solved, in a form others can build from.
 
 ![Architecture pattern at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](architecture-pattern.svg)
 
+## Example
+
+[AP-001 Count from movements](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/AP-001-count-from-movements/index.md): never store a count, record every movement and add them up when asked. It arranges [ABB-001 Stock ledger](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-001-stock-ledger/index.md) and [ABB-002 Sale intake](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-002-sale-intake/index.md), and names no technology, so it would do as well for a wine merchant with a different database.
+
 ## Source
 
 Bass, Clements and Kazman, Software Architecture in Practice, and the design patterns literature behind it.

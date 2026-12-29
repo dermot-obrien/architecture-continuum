@@ -11,6 +11,17 @@ It answers: which technologies realise it.
 
 ![Solution building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](sbb.svg)
 
+## Example
+
+Harbour Books has one for each of its architecture building blocks:
+
+| Solution building block | Realises | Built with |
+|---|---|---|
+| [SBB-001 Stock ledger on PostgreSQL](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/sbbs/SBB-001-stock-ledger-postgresql/index.md) | [ABB-001 Stock ledger](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-001-stock-ledger/index.md) | PostgreSQL 17 and Python |
+| [SBB-002 Nightly sales import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/sbbs/SBB-002-nightly-sales-import/index.md) | [ABB-002 Sale intake](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-002-sale-intake/index.md) | A Python job that reads a file from each till |
+
+The second is to be replaced by something that takes each sale as it happens. That will be a new solution building block for the same architecture building block.
+
 ## Source
 
 TOGAF Standard, 10th Edition, building blocks and the Solutions Continuum.

@@ -4,7 +4,7 @@ Worked examples that ship with this repository, and what each one shows. Paths a
 
 ## Start here: from an outcome to a running service
 
-[examples/thread/](thread/README.md) is one small architecture followed all the way down, from a business outcome to the service that meets it, with two products, a decision and the states before and after. It passes the architecture check.
+[examples/thread/](thread/README.md) is one small architecture followed all the way down, from a business outcome to the service that meets it, with the business around it: four bands of platforms, three products, its decisions and the states before and after. Every element of the standard has an instance here, and each element's page takes its example from it. It passes the architecture check.
 
 ## Artefacts written to the standards
 

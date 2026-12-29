@@ -29,14 +29,16 @@ depends_on:
   - { product: PRD-002, version: "2.3.0", port: P03 }
 parts:
   - { name: ledger, role: "Holds every movement of stock and answers how many are left", elements: [SBB-001, stock-api] }
+  - { name: intake, role: "Turns what the tills sold into movements", elements: [SBB-002, till-import] }
   - { name: screen, role: "Lets a branch correct a count" }
 connectors:
   - { from: ledger, to: P01, carries: "Counts by branch" }
   - { from: screen, to: P02, carries: "The correction form" }
   - { from: screen, to: ledger, carries: "Corrections" }
+  - { from: intake, to: ledger, carries: "Sales, as movements" }
   - { from: P03, to: screen, carries: "Title and edition" }
 requires: [CAP-002]
-runs: [stock-api]
+runs: [stock-api, till-import]
 features: [FE-001]
 ---
 # PRD-001 Stock Availability

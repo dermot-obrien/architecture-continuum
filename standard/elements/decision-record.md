@@ -11,6 +11,17 @@ It answers: why is it like this.
 
 ![Decision record at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](decision-record.svg)
 
+## Example
+
+Harbour Books has two:
+
+| Decision | Because | Accepting |
+|---|---|---|
+| [ADR-001 No charge for stock answers](../../examples/thread/decisions/ADR-001-no-charge-for-stock-answers.md) | Charging would lead channels to keep their own counts | The online margin pays for the branches |
+| [ADR-002 Import sales nightly for now](../../examples/thread/decisions/ADR-002-import-sales-nightly.md) | Replacing the tills would take a year | Counts that are hours old, recorded as [TD-001 Counts are hours old by the afternoon](../../examples/thread/decisions/TD-001-counts-hours-old/index.md) |
+
+The first settles [CN-001 Should other channels pay for stock answers](../../examples/thread/decisions/CN-001-charge-for-stock-answers/index.md).
+
 ## Source
 
 Michael Nygard, Documenting Architecture Decisions (2011), and MADR.

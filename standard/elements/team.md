@@ -11,6 +11,19 @@ It answers: who do I ask.
 
 ![Team at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](team.svg)
 
+## Example
+
+Four of the teams at Harbour Books, as other elements name them:
+
+| Team | Answers for |
+|---|---|
+| Shop Systems | [PL-001 Bookselling](../../examples/thread/enterprise/platforms/PL-001-bookselling/index.md), [PRD-001 Stock Availability](../../examples/thread/demand/products/PRD-001-stock-availability/index.md) and its two services |
+| Catalogue | [PRD-002 Book Catalogue](../../examples/thread/demand/products/PRD-002-book-catalogue/index.md) |
+| Digital | [PL-004 Website and Tills](../../examples/thread/enterprise/platforms/PL-004-website-and-tills/index.md), [PRD-003 Online Shop](../../examples/thread/demand/products/PRD-003-online-shop/index.md) |
+| Infrastructure | [PL-003 Hosting and Sign-in](../../examples/thread/enterprise/platforms/PL-003-hosting-and-sign-in/index.md) |
+
+Digital depends on Shop Systems. Nobody records that: it follows from Online Shop depending on Stock Availability.
+
 ## Source
 
 Team Topologies (2nd edition, 2025), whose four team types it uses.

@@ -11,6 +11,17 @@ It answers: how is it built for this consumer.
 
 ![Solution architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](solution-architecture.svg)
 
+## Example
+
+[SA-001 Stock for the online shop](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/SA-001-stock-for-the-online-shop/index.md) applies [RA-001 Movements on PostgreSQL](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/RA-001-movements-on-postgresql/index.md) for one consumer, and settles what that left open:
+
+| Left open | Chosen here | Why |
+|---|---|---|
+| How often sales arrive | Once a night | The tills can already do it |
+| How long movements are kept | Seven years | The accounts need them that long |
+
+A gift-card balance would have its own solution architecture, and the same reference architecture.
+
 ## Source
 
 TOGAF Standard, 10th Edition, solution architecture.

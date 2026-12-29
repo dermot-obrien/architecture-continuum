@@ -11,6 +11,17 @@ It answers: where are we, where are we going, and what has to differ.
 
 ![Architecture state and change at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](architecture-state.svg)
 
+## Example
+
+Harbour Books describes two states of its stock counts:
+
+| State | Position | What is true |
+|---|---|---|
+| [AST-001 Counted overnight](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/states/AST-001-counted-overnight/index.md) | Baseline | Branches send their sales once a night |
+| [AST-002 Counted as sold](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/states/AST-002-counted-as-sold/index.md) | Target | Each till sends a sale as it is made |
+
+The second lists two changes from the first: `AST-002-C1` changes [SBB-002 Nightly sales import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/sbbs/SBB-002-nightly-sales-import/index.md) to take each sale as it happens, and `AST-002-C2`, which comes after it, makes [PRD-001 Stock Availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-001-stock-availability/index.md) right to within a minute. Neither says when, or who will do it. A plan does.
+
 ## Source
 
 ArchiMate 3.2, plateau and gap, and TOGAF's Baseline, Transition and Target Architectures.

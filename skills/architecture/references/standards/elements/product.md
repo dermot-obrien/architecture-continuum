@@ -13,6 +13,19 @@ It answers: what is someone offered, and who answers for it running.
 
 ![Product at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](product.svg)
 
+## Example
+
+[PRD-001 Stock Availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-001-stock-availability/index.md) tells anyone at Harbour Books how many copies of a book there are, and where. A consumer can take it, use it and stop, without asking anyone else.
+
+| Part of the definition | Here |
+|---|---|
+| What is offered | Counts by branch, right to within five minutes, at no charge |
+| What it runs | [SV-001 Stock API](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-001-stock-api/index.md) and [SV-002 Till import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-002-till-import/index.md) |
+| Its boundary | Three ports: the counts, the screen staff correct a count on, and the book details it needs |
+| What it depends on | [PRD-002 Book Catalogue](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-002-book-catalogue/index.md), by the version of its contract |
+
+The correction screen is a part and not a product: nobody would take it on its own. In turn, [PRD-003 Online Shop](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-003-online-shop/index.md) depends on Stock Availability.
+
 ## Source
 
 The Open Group, IT4IT Standard 3.0.1, [digital product](https://pubs.opengroup.org/it4it/3.0/standard/Digital_Product.html). A product here matches that definition and its criteria. This is a statement about the definition only, not a claim of certified conformance to IT4IT.

@@ -1,1 +1,3 @@
 id,name,subdomain_kind,realises_capabilities,contains,owner,relationships,stores_owned,status,path
+BC-001,Stock,core,CAP-002,SBB-001; SBB-002,Shop Systems,BC-002 (customer-supplier),ST-001,active,contexts/BC-001-stock/index.md
+BC-002,Catalogue,supporting,,,Catalogue,BC-001 (customer-supplier),,active,contexts/BC-002-catalogue/index.md

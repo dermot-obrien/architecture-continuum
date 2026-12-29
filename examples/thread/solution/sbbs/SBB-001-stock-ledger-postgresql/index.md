@@ -7,7 +7,9 @@ status: active
 created: 2026-12-29
 last_modified: 2026-12-29
 owner: "Shop Systems"
+part_of: BC-001
 realises: [ABB-001]
+composed_by: [RA-001, CL-001]
 realised_by_services: [stock-api]
 technologies:
   - { name: "PostgreSQL 17" }

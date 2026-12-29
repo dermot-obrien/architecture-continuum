@@ -11,6 +11,17 @@ It answers: how does it run.
 
 ![Service at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](service.svg)
 
+## Example
+
+Harbour Books describes two:
+
+| Service | How it runs | Realises |
+|---|---|---|
+| [SV-001 Stock API](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-001-stock-api/index.md) | All the time, answering requests | [SBB-001 Stock ledger on PostgreSQL](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/sbbs/SBB-001-stock-ledger-postgresql/index.md) |
+| [SV-002 Till import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-002-till-import/index.md) | Once a night, then stops | [SBB-002 Nightly sales import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/sbbs/SBB-002-nightly-sales-import/index.md) |
+
+Both are run by [PRD-001 Stock Availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-001-stock-availability/index.md) and operated by the Shop Systems team. They are two services because each starts, stops and fails without the other.
+
 ## Source
 
 The C4 model, container.

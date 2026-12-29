@@ -11,6 +11,10 @@ It answers: where is the data, and who alone may write it.
 
 ![Store at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](store.svg)
 
+## Example
+
+[ST-001 Stock movements](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/stores.csv) is a PostgreSQL database on [DN-001 Shop server](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/nodes.csv). [SV-001 Stock API](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-001-stock-api/index.md) owns it and is the only service that may write to it, so [SV-002 Till import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-002-till-import/index.md) sends its sales to that service and never to the database.
+
 ## Source
 
 The Backstage system model, resource.

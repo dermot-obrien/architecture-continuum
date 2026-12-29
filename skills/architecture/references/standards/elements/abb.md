@@ -11,6 +11,10 @@ It answers: how is it structured, independent of product.
 
 ![Architecture building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](abb.svg)
 
+## Example
+
+[ABB-001 Stock ledger](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-001-stock-ledger/index.md) is something that records every movement of stock and works out from them how many copies are left. [ABB-002 Sale intake](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-002-sale-intake/index.md) is something that takes what the tills have sold and passes it to the ledger. Neither names a technology. "PostgreSQL" would not be an architecture building block: it is a choice about how to build one.
+
 ## Source
 
 TOGAF Standard, 10th Edition, building blocks.

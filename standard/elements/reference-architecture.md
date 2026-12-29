@@ -11,6 +11,10 @@ It answers: how is this kind of thing built here.
 
 ![Reference architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](reference-architecture.svg)
 
+## Example
+
+[RA-001 Movements on PostgreSQL](../../examples/thread/solution/patterns/RA-001-movements-on-postgresql/index.md) is how Harbour Books builds [AP-001 Count from movements](../../examples/thread/solution/patterns/AP-001-count-from-movements/index.md). The products are chosen: [SBB-001 Stock ledger on PostgreSQL](../../examples/thread/solution/sbbs/SBB-001-stock-ledger-postgresql/index.md) and [SBB-002 Nightly sales import](../../examples/thread/solution/sbbs/SBB-002-nightly-sales-import/index.md). Two things are left open for whoever applies it: how often sales arrive, and how long movements are kept. A gift-card balance could be built from it too.
+
 ## Source
 
 Kruchten; Angelov, Grefen and Greefhorst (2012); and the reference architectures the AWS and Azure architecture centres publish.
