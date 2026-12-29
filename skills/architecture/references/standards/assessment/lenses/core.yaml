@@ -503,10 +503,10 @@ criteria:
     sources: [ladder, iso42030]
 
 sources:
-  continuum: This bundle, docs/continuum.md
-  ladder: This bundle, standards/capabilities/standard-definition-ladder.md
-  calibration: This bundle, standards/building-blocks/standard-building-block-calibration.md
-  operating-model: This bundle, standards/agent-native/operating-model.md
+  continuum: This bundle, standard/continuum.md
+  ladder: This bundle, standard/capabilities/standard-definition-ladder.md
+  calibration: This bundle, standard/building-blocks/standard-building-block-calibration.md
+  operating-model: This bundle, standard/agent-native/operating-model.md
   iso42010: ISO/IEC/IEEE 42010:2022, Architecture description
   iso42030: ISO/IEC/IEEE 42030:2019, Architecture evaluation framework
   iso25010: ISO/IEC 25010:2023, Product quality model

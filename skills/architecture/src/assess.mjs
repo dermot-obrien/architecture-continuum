@@ -4,7 +4,7 @@
 /**
  * The assessment's check depth, as a tool: applies every criterion decided by `tool`, and the
  * presence half of every criterion decided by `both`, to a design specification, exactly as
- * the lenses write their rules (standards/assessment/lenses/). Every shipped criterion is coded here; an
+ * the lenses write their rules (standard/assessment/lenses/). Every shipped criterion is coded here; an
  * organisation's criterion is checked by the declarative `check` its lens gives it (src/criteria.mjs),
  * and one with neither is reported as `manual`, never guessed. With a previous version of the
  * specification, it also lists the criteria a change must re-check: those whose `reads` touch a

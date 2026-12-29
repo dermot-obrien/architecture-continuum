@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "triage.schema.json",
   "title": "Assessment triage record (draft 0.1.0)",
-  "description": "The record of triaging one subject before it is assessed: the answers to the triage questions, the tier each risk driver gives, the resulting assessment type and risk tier (the highest any driver gives), any override, and the assessment plan that follows. The tier is derived again from the design specification once it is complete, and the derived tier wins. Draft: see standards/assessment/standard-assessment-triage.md.",
+  "description": "The record of triaging one subject before it is assessed: the answers to the triage questions, the tier each risk driver gives, the resulting assessment type and risk tier (the highest any driver gives), any override, and the assessment plan that follows. The tier is derived again from the design specification once it is complete, and the derived tier wins. Draft: see standard/assessment/standard-assessment-triage.md.",
   "type": "object",
   "required": ["schema", "triage", "answers", "result"],
   "additionalProperties": false,

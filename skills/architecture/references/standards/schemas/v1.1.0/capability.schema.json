@@ -57,7 +57,7 @@
         },
         "required_by_outcomes":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
         "realised_by_abbs":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "uniqueItems": true, "description": "Derived from realises_capabilities on the architecture building block, which is the stored direction. A page may still list the blocks; when it does, the list agrees. An L3 capability names exactly one, its primary. An L3 capability with no block is a gap, not a validation error, so the field is not required." },
-        "served_by_roles":       { "type": "array", "items": { "type": "string", "pattern": "^RL-\\d{3}$" }, "uniqueItems": true, "description": "The roles that serve the capability's people side, the way realised_by_abbs names the blocks that realise its technology. A role is RL-NNN, defined in a product's operating model (standards/platforms/standard-product-operating-model.md), which names the capability back from the role with its responsibility: accountable, realises, operates or provides. Derived from the roles, which are the stored direction; a page that lists them agrees with them." },
+        "served_by_roles":       { "type": "array", "items": { "type": "string", "pattern": "^RL-\\d{3}$" }, "uniqueItems": true, "description": "The roles that serve the capability's people side, the way realised_by_abbs names the blocks that realise its technology. A role is RL-NNN, defined in a product's operating model (standard/platforms/standard-product-operating-model.md), which names the capability back from the role with its responsibility: accountable, realises, operates or provides. Derived from the roles, which are the stored direction; a page that lists them agrees with them." },
         "gaps":                  { "type": "array", "items": { "type": "string" } },
 
         "demand_assumption": {
@@ -73,7 +73,7 @@
 
         "flows": {
           "type": "array",
-          "description": "Optional. Named paths through the capability that someone would recognise as a job being done. Each carries its definition stage on the definition ladder (standards/capabilities/standard-definition-ladder.md). The capability sits at the stage of its lowest flow. A recorded stage is a claim; a derived stage (/architecture stage) wins where available.",
+          "description": "Optional. Named paths through the capability that someone would recognise as a job being done. Each carries its definition stage on the definition ladder (standard/capabilities/standard-definition-ladder.md). The capability sits at the stage of its lowest flow. A recorded stage is a claim; a derived stage (/architecture stage) wins where available.",
           "items": {
             "type": "object",
             "required": ["id", "name"],

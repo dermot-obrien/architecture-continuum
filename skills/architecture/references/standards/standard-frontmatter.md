@@ -22,9 +22,9 @@ This standard is the prose form. The machine-validatable form lives at [`schemas
 
 > **Cross-references:**
 > - [Traceability & Hierarchy Standard](./standard-traceability.md) — the relationship semantics this standard implements.
-> - [Architectural Framework](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/architectural-framework.md) — the conceptual hierarchy this standard formalises.
+> - [Architectural Framework](https://github.com/dermot-obrien/architecture-continuum/blob/main/guidance/background/architectural-framework.md) — the conceptual hierarchy this standard formalises.
 > - [`schemas/v1.1.0/`](./schemas/v1.1.0/) — JSON Schemas (machine validators).
-> - [`standards/standards-index.md`](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/standards-index.md) — discovery and precedence.
+> - [`standard/standards-index.md`](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/standards-index.md) — discovery and precedence.
 
 ---
 
@@ -32,7 +32,7 @@ This standard is the prose form. The machine-validatable form lives at [`schemas
 
 Two distinct frontmatter shapes coexist:
 
-- **Standards documents** (the `standards/.../*.md` files themselves) keep their existing shape: `document_type: standards`, `title`, `classification`, `version`, `status`, `created`, `last_modified`, `owner`, `triggers`. **This file follows that convention.**
+- **Standards documents** (the `standard/.../*.md` files themselves) keep their existing shape: `document_type: standards`, `title`, `classification`, `version`, `status`, `created`, `last_modified`, `owner`, `triggers`. **This file follows that convention.**
 - **Catalog artefacts** (every `index.md` under `outcomes/`, `use-cases/`, `platforms/`, `capabilities/`, `contexts/`, `building-blocks/architecture-building-blocks/`, `building-blocks/solution-building-blocks/`, `apis/`, `events/`, `views/`, `decisions/`, `considerations/`, `runtime/services/`, `deployment-nodes/`, and the pages of enterprises, bands, organisation units, products, features, stores, technical debt and any deprecated landscape where a repository keeps them) **adopt the envelope defined below**.
 
 This standard concerns the *artefact* shape. Standards documents are unaffected.
@@ -878,7 +878,7 @@ written_by: []                       # another writer is a finding against the o
 
 ### 6.21 Platform landscape (`LS-NNN`), deprecated
 
-Deprecated in favour of an enterprise and its bands (6.24, 6.25), with platform dependencies derived ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)). The kind still validates so that existing catalogues keep working, and leaves the schema in a later major version. Do not write a new one: give each platform its `band` and `order` instead of `landscape` and `layer`.
+Deprecated in favour of an enterprise and its bands (6.24, 6.25), with platform dependencies derived ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md)). The kind still validates so that existing catalogues keep working, and leaves the schema in a later major version. Do not write a new one: give each platform its `band` and `order` instead of `landscape` and `layer`.
 
 ```yaml
 kind: landscape                      # deprecated
@@ -939,7 +939,7 @@ portfolio: { priority: medium, target_quarter: "2027-Q2" }
 
 **Schema:** [`schemas/v1.1.0/candidate.schema.json`](./schemas/v1.1.0/candidate.schema.json).
 
-The kinds and their relationships are drawn, generated from these schemas, in [the schema picture](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md).
+The kinds and their relationships are drawn, generated from these schemas, in [the schema picture](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/schema.md).
 
 ### 6.24 Enterprise (`EN-NNN`)
 
@@ -1033,7 +1033,7 @@ After migrating, validate the result with [`scripts/validate-frontmatter.mjs`](h
 
 ### 7.3 Standards documents are unchanged
 
-The `standards/.../*.md` files keep their existing frontmatter (`document_type: standards`, `triggers`, etc.). They are *definitions*, not catalog artefacts. This standard formalises that distinction: a file with `document_type: standards` is governed by the v1.0.0 standards-document convention, not the v1.1.0 artefact envelope.
+The `standard/.../*.md` files keep their existing frontmatter (`document_type: standards`, `triggers`, etc.). They are *definitions*, not catalog artefacts. This standard formalises that distinction: a file with `document_type: standards` is governed by the v1.0.0 standards-document convention, not the v1.1.0 artefact envelope.
 
 ---
 
@@ -1112,9 +1112,9 @@ classDiagram
 
 ### 8.2 Relations and Golden Thread
 
-![The kinds of the schemas and the identifier fields between them, laid out where the continuum puts them: demand space, solution space and runtime](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.svg)
+![The kinds of the schemas and the identifier fields between them, laid out where the continuum puts them: demand space, solution space and runtime](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/schema.svg)
 
-The picture is generated from the schemas by `scripts/generate-schema-diagram.mjs`, which fails in CI when a schema field has no line or the picture and the continuum's own diagram differ in a way it does not explain. [The schema page](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) lists every line with its fields and every difference from the continuum picture.
+The picture is generated from the schemas by `scripts/generate-schema-diagram.mjs`, which fails in CI when a schema field has no line or the picture and the continuum's own diagram differ in a way it does not explain. [The schema page](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/schema.md) lists every line with its fields and every difference from the continuum picture.
 
 ### 8.3 Lifecycle
 

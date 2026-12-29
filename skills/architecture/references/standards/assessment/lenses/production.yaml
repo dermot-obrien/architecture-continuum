@@ -209,9 +209,9 @@ criteria:
     sources: [operating-model, aws-agentic, imda-agentic]
 
 sources:
-  standard: This bundle, standards/assessment/standard-architecture-assessment.md, section 8.1
-  ladder: This bundle, standards/capabilities/standard-definition-ladder.md
-  operating-model: This bundle, standards/agent-native/operating-model.md
+  standard: This bundle, standard/assessment/standard-architecture-assessment.md, section 8.1
+  ladder: This bundle, standard/capabilities/standard-definition-ladder.md
+  operating-model: This bundle, standard/agent-native/operating-model.md
   togaf-compliance: The Open Group, TOGAF Standard 10th Edition, Enterprise Architecture Capability and Governance, chapter 6, Architecture Compliance
   togaf-phase-g: The Open Group, TOGAF Standard 10th Edition, ADM, Phase G, Implementation Governance
   togaf-risk: The Open Group, TOGAF Standard 10th Edition, ADM Techniques, chapter 8, Risk Management

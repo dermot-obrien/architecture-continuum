@@ -63,7 +63,7 @@
       "extra-files": [
         {
           "type": "generic",
-          "path": "docs/quick-install.md"
+          "path": "guidance/getting-started/quick-install.md"
         },
         {
           "type": "generic",
@@ -71,7 +71,7 @@
         },
         {
           "type": "generic",
-          "path": "docs/installation.md"
+          "path": "guidance/getting-started/installation.md"
         }
       ]
     }

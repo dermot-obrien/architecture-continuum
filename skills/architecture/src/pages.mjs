@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const SHIPPED_SOURCE = "https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/assessment";
+const SHIPPED_SOURCE = "https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/assessment";
 const ORDER = ["core", "ai-solution", "ai-agent", "privacy", "production"];
 const DECIDER = { tool: "A tool, by its rule", both: "A tool checks presence; a reviewer judges", reviewer: "A reviewer" };
 

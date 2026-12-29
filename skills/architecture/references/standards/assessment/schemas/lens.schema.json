@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "lens.schema.json",
   "title": "Assessment lens (draft 0.2.0)",
-  "description": "A set of criteria an assessment applies to a design specification. The core lens applies to every design; further lenses apply when a design declares, or is found to have, a profile. Each criterion says what it asks, why, what in the specification it reads, whether a tool can decide it or a reviewer must, how severe a failure is by default, and where it comes from. A criterion decided by tool or both may carry a declarative check, so an organisation's own criteria are machine-checked without code. Draft: see standards/assessment/standard-architecture-assessment.md.",
+  "description": "A set of criteria an assessment applies to a design specification. The core lens applies to every design; further lenses apply when a design declares, or is found to have, a profile. Each criterion says what it asks, why, what in the specification it reads, whether a tool can decide it or a reviewer must, how severe a failure is by default, and where it comes from. A criterion decided by tool or both may carry a declarative check, so an organisation's own criteria are machine-checked without code. Draft: see standard/assessment/standard-architecture-assessment.md.",
   "type": "object",
   "required": ["schema", "lens", "criteria"],
   "additionalProperties": false,

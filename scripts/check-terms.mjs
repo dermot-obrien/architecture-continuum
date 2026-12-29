@@ -4,7 +4,7 @@
 
 /**
  * Check for retired terms: words, identifiers and links that the structuring ontology
- * (docs/structuring-ontology.md) or a rename replaced, still used as if current.
+ * (standard/structuring-ontology.md) or a rename replaced, still used as if current.
  *
  * The layering check (check-layering.mjs) asks whether a lower framework names a higher
  * one. This check asks a different question: whether any page, diagram, schema, script or

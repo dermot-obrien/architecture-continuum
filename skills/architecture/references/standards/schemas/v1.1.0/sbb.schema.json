@@ -44,7 +44,7 @@
           }
         },
         "author":   { "type": "string" },
-        "delivers": { "type": "array", "items": { "type": "string" }, "description": "The capability increments, planned in Delivery Planning, that move this block (standards/aaw-work-seam.md)." },
+        "delivers": { "type": "array", "items": { "type": "string" }, "description": "The capability increments, planned in Delivery Planning, that move this block (guidance/how-to/aaw-work-seam.md)." },
         "model": {
           "type": "object",
           "required": ["diagram"],

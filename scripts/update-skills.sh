@@ -104,7 +104,7 @@ if [ ! -f "$DECLARATION" ]; then
   rm -rf "$temp"
   [ "$status" = 0 ] || { echo "workspace init stopped (exit $status); its output says why." >&2; exit "$status"; }
   echo
-  echo "Installed. Bind the skills to folders next: see docs/quick-install.md, step 4."
+  echo "Installed. Bind the skills to folders next: see guidance/getting-started/quick-install.md, step 4."
   echo "Commit .agents/skills.json, .agents/skills.lock.json, scripts/, .gitignore and any package.json change."
   exit 0
 fi
@@ -161,7 +161,7 @@ if [ -f scripts/architecture.mjs ]; then
 elif [ -f scripts/skills.mjs ]; then
   node scripts/skills.mjs sync --copy || status=$?
 else
-  echo "This repository has no installer yet. Run workspace init once: see docs/quick-install.md, step 3." >&2
+  echo "This repository has no installer yet. Run workspace init once: see guidance/getting-started/quick-install.md, step 3." >&2
   exit 2
 fi
 [ "$status" = 0 ] || { echo "The reinstall stopped (exit $status); its output says why." >&2; exit "$status"; }

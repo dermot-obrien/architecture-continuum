@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Generates docs/views/continuum-*.svg, one view of the continuum per tradition, from one table.
+# Generates standard/mappings/views/continuum-*.svg, one view of the continuum per tradition, from one table.
 # Run from the repository root: python scripts/generate-continuum-views.py
 from xml.sax.saxutils import escape
 ROWS=["Enterprise and band","Organisation unit and team","Platform","Product","Product feature","Domain and subdomain","Capability","Bounded context","Architecture building block","Solution building block","Architecture pattern and reference architecture","Service, the deployable unit","Module and component","Deployment node","Store","Contracts","Outcome and use case","Consideration and decision"]
@@ -169,7 +169,7 @@ for key,(title,subtitle,accent,rows) in VIEWS.items():
     out.append(f'<rect x="40" y="{ly+14}" width="56" height="16" fill="#FFFFFF" stroke="{accent}" stroke-width="1.4" rx="3"/><text x="104" y="{ly+26}" font-size="11" fill="#3A4A66">the tradition defines this level</text>')
     out.append(f'<rect x="330" y="{ly+14}" width="56" height="16" fill="#FFFFFF" stroke="{accent}" stroke-width="1.4" rx="3" stroke-dasharray="5 3"/><text x="394" y="{ly+26}" font-size="11" fill="#3A4A66">the tradition has a near concept, mapped with a loss stated in the note</text>')
     out.append(f'<text x="860" y="{ly+26}" font-size="11" fill="#8A94A6" font-style="italic">not a concept here: the tradition does not cover this level</text>')
-    out.append(f'<text x="40" y="{ly+52}" font-size="11" fill="#3A4A66">Left, the continuum\'s levels, grouped as demand space, solution space, runtime and the kinds beside the thread. Right, what this tradition calls each one. The full mapping, with references, is in docs/continuum-views.md.</text>')
+    out.append(f'<text x="40" y="{ly+52}" font-size="11" fill="#3A4A66">Left, the continuum\'s levels, grouped as demand space, solution space, runtime and the kinds beside the thread. Right, what this tradition calls each one. The full mapping, with references, is in standard/mappings/continuum-views.md.</text>')
     out.append('</svg>')
-    open(f'docs/views/continuum-{key}.svg','w',encoding='utf-8').write('\n'.join(out)+'\n')
+    open(f'standard/mappings/views/continuum-{key}.svg','w',encoding='utf-8').write('\n'.join(out)+'\n')
     print('wrote',key)

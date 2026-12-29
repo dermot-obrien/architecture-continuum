@@ -29,7 +29,7 @@ import * as yaml from "js-yaml";
 import { INVERSES, RELATION_FIELDS, SCHEME_KIND } from "../skills/architecture/src/continuum.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SCHEMAS = path.join(ROOT, "standards", "schemas", "v1.1.0");
+const SCHEMAS = path.join(ROOT, "standard", "schemas", "v1.1.0");
 const read = (rel) => readFileSync(path.join(ROOT, rel), "utf8").replaceAll("\r\n", "\n");
 const json = (abs) => JSON.parse(readFileSync(abs, "utf8"));
 
@@ -120,7 +120,7 @@ const kindNode = deref(fieldsOf.get("envelope").get("kind")[0][0], envelope)[0];
 const KINDS = new Set(kindNode.enum);
 const ownSchema = new Set([...schemas].filter(([, s]) => fieldsOf.get([...schemas].find(([, x]) => x === s)[0]).get("kind")?.some(([n]) => n.const)).map(([k]) => k));
 same("the schemas and their placeholders", KINDS, new Set([...ownSchema, ...ALLOWED.placeholderKinds]));
-const ontology = json(path.join(ROOT, "ontology", "architecture.schema.json"));
+const ontology = json(path.join(ROOT, "standard", "ontology", "architecture.schema.json"));
 same("the ontology's ArtefactKind", KINDS, new Set(ontology.$defs.ArtefactKind.enum));
 same("the kinds the architecture skill reads", KINDS, new Set(Object.values(SCHEME_KIND)));
 
@@ -178,7 +178,7 @@ function checkExample(where, fm) {
 }
 /** YAML keeps a choice written a | b | c as its first value, so an example of choices parses. */
 const firstChoice = (t) => t.split("\n").map((l) => l.replace(/^(\s*[\w-]+:\s*)([^#\n]*?)(\s+\|\s+[^#\n]+)(#.*)?$/, "$1$2")).join("\n");
-const standard = read("standards/standard-frontmatter.md");
+const standard = read("standard/standard-frontmatter.md");
 for (const m of standard.matchAll(/```yaml\n([\s\S]*?)```/g)) {
   const line = standard.slice(0, m.index).split("\n").length;
   const text = firstChoice(m[1].replace(/^---\n/, "").replace(/\n---[\s\S]*$/, "\n"));
@@ -209,7 +209,7 @@ function* blockWords() {
       else if (e.name.endsWith(".md")) yield path.join(dir, e.name);
     }
   };
-  for (const base of ["standards", "skills/architecture/assets", "foundation"]) for (const abs of walk(path.join(ROOT, base))) {
+  for (const base of ["standard", "examples", "skills/architecture/assets"]) for (const abs of walk(path.join(ROOT, base))) {
     const m = readFileSync(abs, "utf8").replaceAll("\r\n", "\n").match(/^building_block:\n\s+type: "?<?([^">\n]+?)>?"?\n\s+abstraction: "?<?([^">#\n]+?)>?"?\s*(?:#.*)?$/m);
     if (m) yield [path.relative(ROOT, abs).replaceAll("\\", "/"), m[1], m[2]];
   }
@@ -229,11 +229,11 @@ const collect = (node) => {
 };
 for (const s of schemas.values()) collect(s);
 collect(ontology);
-collect(json(path.join(ROOT, "standards", "ontology", "ontology-schema.json")));
-for (const f of readdirSync(path.join(ROOT, "standards", "assessment", "schemas"))) collect(json(path.join(ROOT, "standards", "assessment", "schemas", f)));
+collect(json(path.join(ROOT, "standard", "ontology", "ontology-schema.json")));
+for (const f of readdirSync(path.join(ROOT, "standard", "assessment", "schemas"))) collect(json(path.join(ROOT, "standard", "assessment", "schemas", f)));
 const flows = "skills/architecture/references/flows";
 const prose = [...readdirSync(path.join(ROOT, flows)).map((f) => `${flows}/${f}`), "skills/architecture/SKILL.md", "skills/architecture/references/traceability.md",
-  "standards/standard-traceability.md", "standards/contexts/standard-bounded-context.md", "docs/continuum.md", "docs/structuring-ontology.md"];
+  "standard/standard-traceability.md", "standard/contexts/standard-bounded-context.md", "standard/continuum.md", "standard/structuring-ontology.md"];
 for (const rel of prose) {
   const seen = new Set();
   for (const m of read(rel).matchAll(/`([a-z]+(?:_[a-z]+)+)(?:\[\])?(?:[.:][^`]*)?`/g)) {

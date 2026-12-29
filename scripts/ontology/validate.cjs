@@ -13,7 +13,7 @@ const FRAMEWORK_SCHEMA = path.resolve(
   __dirname,
   '..',
   '..',
-  'standards',
+  'standard',
   'ontology',
   'ontology-schema.json'
 );

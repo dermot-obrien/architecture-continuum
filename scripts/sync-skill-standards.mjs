@@ -7,13 +7,14 @@
  *
  * A skill installed on its own, with no framework clone beside it, still needs the
  * standards its method follows. So each skill carries a copy in references/standards/,
- * and this script writes those copies from the framework's standards/ so they cannot
+ * and this script writes those copies from the framework's standard/ so they cannot
  * drift: CI runs it with --check.
  *
  * The manifest, skill-standards.json at the repository root, maps each skill to a list:
- *   - "standards/<path>"   copied to skills/<skill>/references/standards/<path>
- *   - "standards/<dir>/"   every file under that folder, the same way
- *   - { "from": "<repo path>", "to": "<path inside the skill>" }   a file outside standards/
+ *   - "standard/<path>"   copied to skills/<skill>/references/standards/<path>
+ *   - "standard/<dir>/"   every file under that folder, the same way
+ *   - { "from": "<repo path>", "to": "<path inside the skill>" }   a file, or a folder when
+ *     both end in /, less any subfolder named in "except"
  *
  * Markdown files are rewritten as they are copied; every other file is copied byte for byte.
  *   - An image a copied file embeds (![..](x) or <img src="x">) is copied too.
@@ -43,7 +44,7 @@ const args = process.argv.slice(2);
 if (args.some((a) => a === "-h" || a === "--help")) {
   console.log(`usage: node scripts/sync-skill-standards.mjs [--check]
 
-Write skills/<skill>/references/standards/ from standards/, as ${MANIFEST} lists.
+Write skills/<skill>/references/standards/ from standard/, as ${MANIFEST} lists.
 
   --check      Write nothing; exit 1 if any copy differs from what would be written
   -h, --help   Show this help`);
@@ -82,8 +83,8 @@ function expand(skill, entries) {
     files.set(from, to);
   };
   const intoCopy = (from) => {
-    if (!from.startsWith("standards/")) throw new Error(`${skill}: ${from} is outside standards/; give it as {from, to}`);
-    return posix.join(COPY_DIR, from.slice("standards/".length));
+    if (!from.startsWith("standard/")) throw new Error(`${skill}: ${from} is outside standard/; give it as {from, to}`);
+    return posix.join(COPY_DIR, from.slice("standard/".length));
   };
   for (const entry of entries) {
     if (typeof entry === "string" && entry.endsWith("/")) {
@@ -92,6 +93,11 @@ function expand(skill, entries) {
       for (const f of walk(dir)) add(f, intoCopy(f));
     } else if (typeof entry === "string") {
       add(entry, intoCopy(entry));
+    } else if (entry && typeof entry.from === "string" && typeof entry.to === "string" && entry.from.endsWith("/")) {
+      const dir = entry.from.slice(0, -1);
+      if (!isDir(dir)) throw new Error(`${skill}: ${entry.from} is not a folder`);
+      const left = (entry.except ?? []).map((d) => posix.join(dir, d) + "/");
+      for (const f of walk(dir)) if (!left.some((d) => f.startsWith(d))) add(f, posix.join(entry.to, posix.relative(dir, f)));
     } else if (entry && typeof entry.from === "string" && typeof entry.to === "string") {
       add(entry.from, entry.to);
     } else {
@@ -104,7 +110,7 @@ function expand(skill, entries) {
     for (const link of links(readFileSync(abs(from), "utf8"))) {
       if (!link.image) continue;
       const target = resolveLink(from, link.target);
-      if (target && isFile(target.path) && !files.has(target.path) && target.path.startsWith("standards/")) {
+      if (target && isFile(target.path) && !files.has(target.path) && target.path.startsWith("standard/")) {
         files.set(target.path, intoCopy(target.path));
       }
     }
@@ -187,6 +193,17 @@ function resolveLink(from, target) {
   return { path: joined.replace(/\/$/, ""), raw: decoded, dir: raw.endsWith("/"), fragment };
 }
 
+/** Where a copied folder landed, or null when its files did not land together. */
+function landedFolder(landed, dir) {
+  const homes = new Set();
+  for (const [src, dest] of landed) {
+    if (!src.startsWith(dir + "/")) continue;
+    const rest = src.slice(dir.length);
+    homes.add(dest.endsWith(rest) ? dest.slice(0, -rest.length) : null);
+  }
+  return homes.size === 1 ? [...homes][0] : null;
+}
+
 /** Rewrite one copied Markdown file's relative links for where it lands in the skill. */
 function rewrite(from, to, text, files, warnings) {
   const landed = new Map([...files].map(([src, dest]) => [src, dest]));
@@ -201,8 +218,9 @@ function rewrite(from, to, text, files, warnings) {
       const rel = posix.relative(posix.dirname(to), landed.get(r.path)) || posix.basename(to);
       return same(rel) ? null : rel + r.fragment;
     }
-    if (dirs.has(r.path) && r.path.startsWith("standards/")) {
-      const rel = posix.relative(posix.dirname(to), posix.join(COPY_DIR, r.path.slice("standards/".length))) || ".";
+    const folder = dirs.has(r.path) ? landedFolder(landed, r.path) : null;
+    if (folder) {
+      const rel = posix.relative(posix.dirname(to), folder) || ".";
       return same(rel) ? null : rel + "/" + r.fragment;
     }
     if (r.path.startsWith("..")) {

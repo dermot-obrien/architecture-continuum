@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "agent-profile.schema.json",
   "title": "Agent Profile (v1.1.0)",
-  "description": "Vendor-neutral specification of an AI agent (builder or runtime), attached to a service/Component artefact. Composes verified sub-schemas: tools from MCP (modelcontextprotocol.io, rev 2025-11-25), skills from A2A AgentSkill (a2a-protocol.org), packaged skills from Anthropic SKILL.md (platform.claude.com), extensibility from OASF Modules (docs.agntcy.org/oasf). See standards/agent-native/agent-specification.md.",
+  "description": "Vendor-neutral specification of an AI agent (builder or runtime), attached to a service/Component artefact. Composes verified sub-schemas: tools from MCP (modelcontextprotocol.io, rev 2025-11-25), skills from A2A AgentSkill (a2a-protocol.org), packaged skills from Anthropic SKILL.md (platform.claude.com), extensibility from OASF Modules (docs.agntcy.org/oasf). See standard/agent-native/agent-specification.md.",
   "type": "object",
   "required": ["agent_kind", "identity", "model"],
 

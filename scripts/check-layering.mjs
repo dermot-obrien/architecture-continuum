@@ -5,12 +5,12 @@
 /**
  * Check the layering of the three frameworks: Architecture Continuum depends only on
  * Delivery Planning, Delivery Planning only on AI-Assisted Work, and a lower framework
- * names nothing of a higher one (docs/structuring-ontology.md, "Three frameworks, one direction of dependency").
+ * names nothing of a higher one (standard/structuring-ontology.md, "Three frameworks, one direction of dependency").
  *
  * Always, from this repository alone:
  *   1. bundle.json extends only the delivery ontology, and the vendored copy in
  *      scripts/vendor/ satisfies the range.
- *   2. Every $ref from ontology/architecture.schema.json to another framework goes to
+ *   2. Every $ref from standard/ontology/architecture.schema.json to another framework goes to
  *      the delivery ontology, never to the work ontology, and names a $defs entry the
  *      vendored copy has.
  *   3. Every $ref from the vendored delivery ontology to the work ontology names a

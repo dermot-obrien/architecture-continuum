@@ -26,9 +26,9 @@ path = [
   "**.pptx",
   "**.txt",
   "skills/**",
-  "docs/**",
-  "foundation/**",
-  "standards/**",
+  "guidance/**",
+  "examples/**",
+  "standard/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Dermot O'Brien"

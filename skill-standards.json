@@ -1,78 +1,107 @@
 {
-  "$comment": "The standards each skill carries a copy of. A path under standards/ is copied to skills/<skill>/references/standards/<the rest of the path>; a path ending in / copies that folder; {from, to} copies a file outside standards/ to a path inside the skill. Images a copied Markdown file embeds are copied too. Written by node scripts/sync-skill-standards.mjs, checked in CI with --check.",
+  "$comment": "The standards each skill carries a copy of. A path under standard/ is copied to skills/<skill>/references/standards/<the rest of the path>; a path ending in / copies that folder; {from, to} copies a file or folder to a path inside the skill, leaving out the folders named in except. Images a copied Markdown file embeds are copied too. Written by node scripts/sync-skill-standards.mjs, checked in CI with --check.",
   "skills": {
     "architecture": [
-      "standards/aaw-work-seam.md",
-      "standards/delivery-planning-seam.md",
-      "standards/agent-native/agent-specification.md",
-      "standards/agent-native/agent-types.md",
-      "standards/agent-native/operating-model.md",
-      "standards/agent-native/principles.md",
-      "standards/agent-native/provenance.md",
-      "standards/assessment/",
-      "standards/building-blocks/architecture-building-blocks/standard-abb-diagram.md",
-      "standards/building-blocks/architecture-building-blocks/standard-abb-document.md",
-      "standards/building-blocks/solution-building-blocks/example-composite/",
-      "standards/building-blocks/solution-building-blocks/standard-sbb-diagram.md",
-      "standards/building-blocks/solution-building-blocks/standard-sbb-document.md",
-      "standards/building-blocks/standard-building-block-calibration.md",
-      "standards/building-blocks/standard-building-block-document.md",
-      "standards/building-blocks/standard-code-profiles.md",
-      "standards/exemplars/",
-      "standards/building-blocks/standard-c4-context-diagram.md",
-      "standards/capabilities/standard-capability-diagram.md",
-      "standards/capabilities/standard-capability-document.md",
-      "standards/capabilities/standard-definition-ladder.md",
-      "standards/contexts/standard-bounded-context.md",
-      "standards/ontology/README.md",
-      "standards/ontology/ontology-schema.json",
-      "standards/platforms/platform-standard.md",
-      "standards/platforms/standard-product-operating-model.md",
-      "standards/runtime/standard-service.md",
-      "standards/runtime/standard-deployment-traceability.md",
-      "standards/schemas/v1.1.0/",
-      "standards/schemas/v1.1.0/agent-profile.schema.json",
-      "standards/standard-frontmatter.md",
-      "standards/standard-release-evidence.md",
-      "standards/standard-risk-control.md",
-      "standards/standard-traceability.md",
-      "standards/strategy/standard-strategy.md",
-      "standards/visual-design/visual-design-standard.md",
-      "standards/workspace/aaa-config.yaml",
+      {
+        "from": "guidance/how-to/aaw-work-seam.md",
+        "to": "references/standards/aaw-work-seam.md"
+      },
+      {
+        "from": "guidance/how-to/delivery-planning-seam.md",
+        "to": "references/standards/delivery-planning-seam.md"
+      },
+      "standard/agent-native/agent-specification.md",
+      "standard/agent-native/agent-types.md",
+      "standard/agent-native/operating-model.md",
+      "standard/agent-native/principles.md",
+      "standard/agent-native/provenance.md",
+      {
+        "from": "standard/assessment/",
+        "to": "references/standards/assessment/",
+        "except": [
+          "criteria",
+          "visuals"
+        ]
+      },
+      {
+        "from": "examples/assessment/",
+        "to": "references/standards/assessment/examples/"
+      },
+      "standard/building-blocks/architecture-building-blocks/standard-abb-diagram.md",
+      "standard/building-blocks/architecture-building-blocks/standard-abb-document.md",
+      {
+        "from": "examples/elements/sbb/example-composite/",
+        "to": "references/standards/building-blocks/solution-building-blocks/example-composite/"
+      },
+      "standard/building-blocks/solution-building-blocks/standard-sbb-diagram.md",
+      "standard/building-blocks/solution-building-blocks/standard-sbb-document.md",
+      "standard/building-blocks/standard-building-block-calibration.md",
+      "standard/building-blocks/standard-building-block-document.md",
+      "standard/building-blocks/standard-code-profiles.md",
+      {
+        "from": "examples/elements/",
+        "to": "references/standards/exemplars/",
+        "except": [
+          "abb/example",
+          "abb/example-requires",
+          "sbb/example",
+          "sbb/example-composite"
+        ]
+      },
+      "standard/building-blocks/standard-c4-context-diagram.md",
+      "standard/capabilities/standard-capability-diagram.md",
+      "standard/capabilities/standard-capability-document.md",
+      "standard/capabilities/standard-definition-ladder.md",
+      "standard/contexts/standard-bounded-context.md",
+      "standard/ontology/README.md",
+      "standard/ontology/ontology-schema.json",
+      "standard/platforms/platform-standard.md",
+      "standard/platforms/standard-product-operating-model.md",
+      "standard/runtime/standard-service.md",
+      "standard/runtime/standard-deployment-traceability.md",
+      "standard/schemas/v1.1.0/",
+      "standard/schemas/v1.1.0/agent-profile.schema.json",
+      "standard/standard-frontmatter.md",
+      "standard/standard-release-evidence.md",
+      "standard/standard-risk-control.md",
+      "standard/standard-traceability.md",
+      "standard/strategy/standard-strategy.md",
+      "standard/visual-design/visual-design-standard.md",
+      "standard/workspace/aaa-config.yaml",
       {
         "from": "scripts/ontology/validate.cjs",
         "to": "references/scripts/ontology/validate.cjs"
       },
       {
-        "from": "docs/continuum.md",
+        "from": "standard/continuum.md",
         "to": "references/continuum.md"
       },
       {
-        "from": "docs/engineering-principles.md",
+        "from": "guidance/how-to/engineering-principles.md",
         "to": "references/engineering-principles.md"
       },
       {
-        "from": "docs/playbook.md",
+        "from": "guidance/playbooks/playbook.md",
         "to": "references/playbook.md"
       },
       {
-        "from": "docs/playbook-architect.md",
+        "from": "guidance/playbooks/playbook-architect.md",
         "to": "references/playbook-architect.md"
       },
       {
-        "from": "docs/playbook-builder.md",
+        "from": "guidance/playbooks/playbook-builder.md",
         "to": "references/playbook-builder.md"
       },
       {
-        "from": "docs/organisation-criteria.md",
+        "from": "guidance/how-to/organisation-criteria.md",
         "to": "references/organisation-criteria.md"
       },
       {
-        "from": "docs/architect-and-builder.md",
+        "from": "guidance/playbooks/architect-and-builder.md",
         "to": "references/architect-and-builder.md"
       },
       {
-        "from": "docs/opencode.example.json",
+        "from": "guidance/getting-started/opencode.example.json",
         "to": "references/opencode.example.json"
       }
     ]

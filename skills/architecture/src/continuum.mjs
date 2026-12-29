@@ -11,7 +11,7 @@
  * cites). `check` reads all of that and reports what disagrees. `scaffold` writes the layout
  * for a new repository.
  *
- * The front matter schemas are the continuum's (standards/schemas/v1.1.0), carried in this
+ * The front matter schemas are the continuum's (standard/schemas/v1.1.0), carried in this
  * skill's references/standards/. Validating against them needs ajv, ajv-formats and js-yaml,
  * which `npm install` in the skill directory or the workspace provides; without them the check
  * stops with the install command and exit 2.
@@ -803,7 +803,7 @@ const quote = (v) => (/[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
 function readmeMap(name) {
   return `# The architecture of ${name}
 
-The architecture of ${name}, expressed with the [architecture continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/continuum.md): the demand space (what must be possible and for whom), the solution space (what realises it) and the runtime (what runs where), with the decisions that shaped them. A register (CSV) is the index of each kind; a page is the record of each element. Identifiers are this catalogue's, in the series the schemes register lists.
+The architecture of ${name}, expressed with the [architecture continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/continuum.md): the demand space (what must be possible and for whom), the solution space (what realises it) and the runtime (what runs where), with the decisions that shaped them. A register (CSV) is the index of each kind; a page is the record of each element. Identifiers are this catalogue's, in the series the schemes register lists.
 
 ## The map
 
