@@ -56,7 +56,7 @@ export default function Home() {
         </div>
 
         <h2>Architecture only</h2>
-        <p className={styles.frameworks}>
+        <p>
           The continuum describes the target: an architecture in its current, transitional or target state.{' '}
           <Link to="https://github.com/dermot-obrien/delivery-planning">Delivery Planning</Link> covers the delivery that
           moves it from one state to the next, and{' '}
