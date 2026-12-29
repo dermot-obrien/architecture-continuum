@@ -73,6 +73,7 @@ const KIND_SCHEMA = {
   'decision-record': 'decision-record.schema.json',
   consideration: 'consideration.schema.json',
   'technical-debt': 'technical-debt.schema.json',
+  'architecture-state': 'architecture-state.schema.json',
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });

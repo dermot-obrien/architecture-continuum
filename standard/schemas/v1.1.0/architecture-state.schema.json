@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "architecture-state.schema.json",
+  "title": "Architecture State Artefact (v1.1.0)",
+  "description": "One whole state of an architecture: what is there now (baseline), a state worth stopping at on the way (transitional) or where it is going (target). States are ordered by `follows`, never by date. Each lists the changes that turn the state before it into this one. ArchiMate's plateau, with its gaps held as the changes; TOGAF's Baseline, Transition and Target Architectures. When a state is reached, and by which work, is planned outside the continuum. See standard/states/standard-architecture-state.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "architecture-state" },
+        "id":   { "$ref": "envelope.schema.json#/$defs/architectureStateId" },
+        "position": {
+          "type": "string",
+          "enum": ["baseline", "transitional", "target"],
+          "description": "baseline: the current state. transitional: a stable state between the current one and a target. target: where the architecture is going."
+        },
+        "follows": { "$ref": "envelope.schema.json#/$defs/architectureStateId", "description": "The state this one comes after, which its changes start from. Absent only on a baseline nothing came before." },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "envelope.schema.json#/$defs/anyId" },
+          "description": "Optional. The enterprise, platforms, products or capabilities the state covers. Absent, it covers the whole catalogue."
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "One element added, changed or removed between two states. ArchiMate's gap, one entry per element.",
+            "required": ["id", "element", "change"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^AST-\\d{3}-C\\d+$", "description": "The state's identifier, then C and a number unique in the state. Plans outside the continuum name a change by this." },
+              "element": { "$ref": "envelope.schema.json#/$defs/anyId", "description": "The element: a product, capability, building block, service or any other kind. An added element may have no page yet." },
+              "change": { "type": "string", "enum": ["add", "change", "remove"], "description": "add: not in the state followed. change: in both, and different. remove: in the state followed and not in this one." },
+              "title": { "type": "string", "minLength": 1, "description": "What the change is, in a few words." },
+              "capability": { "$ref": "envelope.schema.json#/$defs/capabilityId", "description": "Optional. The capability the change serves, where the element is not itself a capability." },
+              "to_version": { "type": "string", "minLength": 1, "description": "Optional. The element's version in this state." },
+              "after": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "string", "pattern": "^AST-\\d{3}-C\\d+$" },
+                "description": "Optional. The changes that must come first, in this state or an earlier one. A change in an earlier state always comes first, so list only what is not already plain from the order of the states."
+              },
+              "replaced_by": { "$ref": "envelope.schema.json#/$defs/anyId", "description": "On a removal: the element that takes its place, if any." },
+              "decided_by": { "$ref": "envelope.schema.json#/$defs/drId", "description": "Optional. The decision record behind the change." }
+            },
+            "additionalProperties": false
+          },
+          "description": "What turns the state it follows into this one, one entry per element."
+        }
+      },
+      "required": ["position"]
+    },
+    {
+      "$comment": "A state other than the baseline is reached from another state, by at least one change.",
+      "if":   { "properties": { "position": { "enum": ["transitional", "target"] } }, "required": ["position"] },
+      "then": { "required": ["follows", "changes"], "properties": { "changes": { "minItems": 1 } } }
+    },
+    {
+      "$comment": "Changes start from the state followed, so a state with changes names one.",
+      "if":   { "required": ["changes"] },
+      "then": { "required": ["follows"] }
+    }
+  ]
+}
