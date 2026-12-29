@@ -8,7 +8,7 @@ Whichever route you take, you need:
 |---|---|
 | The `architecture` skill folder (and `workspace`, if you use it) where your agent reads skills | The skills themselves |
 | `.agents/skill-bindings.toml` | Where each flow writes, in one `[suite.architecture]` table; see [Configuration](configuration.md#skill-bindings) |
-| Node.js 18 or later | The installer, the architecture skill's `bin/check.mjs`, and the ontology validator |
+| Node.js 18 or later | The installer, the architecture skill's `bin/check.mjs` |
 | Python 3.11 or later | The stage flow |
 | ajv, ajv-formats and js-yaml (`npm install` in the skill folder, or in the workspace) | `/architecture check` |
 | git | Fetching the bundle |
@@ -84,16 +84,6 @@ Installed skills are installer output. Ignore them, and re-run the installer aft
 .claude/skills/
 .agents/.skill-sources/
 ```
-
-## Optional: .aaa-config.yaml
-
-The create flows work without a `.aaa-config.yaml`; their check prints a warning and carries on. Add one only to set a workspace ontology schema. The architecture skill carries the template at `references/standards/workspace/aaa-config.yaml`:
-
-```bash
-cp .agents/skills/architecture/references/standards/workspace/aaa-config.yaml .aaa-config.yaml
-```
-
-Then set `ontology.schema` to a path that exists; see [Configuration](configuration.md#aaa-configyaml).
 
 ## Optional: the foundation seed
 

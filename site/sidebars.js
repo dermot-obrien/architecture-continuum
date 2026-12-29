@@ -47,10 +47,9 @@ export default {
     },
     auto('Agents', 'standard/agent-native'),
     auto('Diagrams', 'standard/visual-design'),
-    auto('Ontology', 'standard/ontology'),
     {
       type: 'category', label: 'Reference',
-      items: [doc('standard/standards-index', 'Standards index for agents'), doc('standard/standard-metamodel', 'Metamodel (draft)')],
+      items: [doc('standard/standards-index', 'Standards index for agents'), doc('standard/ontology/architecture-ontology', 'Types for other tools')],
     },
   ],
   mappings: [doc('standard/mappings/README', 'Overview'), doc('standard/mappings/continuum-views', 'Views of the continuum')],
@@ -95,7 +94,6 @@ export default {
       items: [
         doc('guidance/background/architectural-framework', 'Architectural framework'),
         doc('guidance/background/architecture-assessment', 'Research on assessment'),
-        doc('guidance/background/ontology', 'The modernisation ontology'),
       ],
     },
     doc('CONTRIBUTING', 'Contributing'),

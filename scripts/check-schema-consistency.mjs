@@ -229,7 +229,6 @@ const collect = (node) => {
 };
 for (const s of schemas.values()) collect(s);
 collect(ontology);
-collect(json(path.join(ROOT, "standard", "ontology", "ontology-schema.json")));
 for (const f of readdirSync(path.join(ROOT, "standard", "assessment", "schemas"))) collect(json(path.join(ROOT, "standard", "assessment", "schemas", f)));
 const flows = "skills/architecture/references/flows";
 const prose = [...readdirSync(path.join(ROOT, flows)).map((f) => `${flows}/${f}`), "skills/architecture/SKILL.md", "skills/architecture/references/traceability.md",

@@ -2,8 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@4.0.0",
   "title": "Architecture ontology",
-  "description": "The architecture layer's types. It depends on nothing outside this bundle: other tools, such as the ones that plan and run the work that changes an architecture, point at these types, and nothing here points at theirs (standard/structuring-ontology.md, \"What depends on what\"). It names the architecture concepts of this bundle's base ontology (standard/ontology/ontology-schema.json) by $ref, so they have one definition; the identifiers other tools cite; the states of an architecture and the changes between them (ArchitectureState, ArchitectureChange); and the team, its derived dependencies, and a product's roles and who holds them (Team, TeamDependency, Role, RoleAssignment).",
-  "$comment": "The base ontology's Initiative, Programme, InitiativePhase, Milestone, Criterion, Commitment, DeliveryGate, ScheduleConstraint, DeliveryStatus, Slip, Stakeholder, ExternalReference and Notes are deliberately not named here: they describe work and its delivery, which this bundle does not define. Its Change and Transition carry delivery status and dates; ArchitectureChange and ArchitectureState replace them, and they go with the base ontology's next major version.",
+  "description": "The architecture layer's types. It depends on nothing outside this bundle: other tools, such as the ones that plan and run the work that changes an architecture, point at these types, and nothing here points at theirs (standard/structuring-ontology.md, \"What depends on what\"). It holds the identifiers other tools cite; the states of an architecture and the changes between them (ArchitectureState, ArchitectureChange); and the team, its derived dependencies, and a product's roles and who holds them (Team, TeamDependency, Role, RoleAssignment).",
   "$defs": {
     "ArtefactKind": {
       "description": "The kind of an architecture artefact, as its front matter's kind names it (standard/schemas/v1.1.0/envelope.schema.json).",
@@ -489,69 +488,6 @@
           }
         }
       ]
-    },
-    "Platform": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Platform"
-    },
-    "Capability": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Capability"
-    },
-    "IndustryReferenceDomain": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IndustryReferenceDomain"
-    },
-    "Component": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Component"
-    },
-    "Interface": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Interface"
-    },
-    "Integration": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Integration"
-    },
-    "IntegrationDependencyDomain": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IntegrationDependencyDomain"
-    },
-    "IntegrationDependencyLink": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/IntegrationDependencyLink"
-    },
-    "Change": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Change"
-    },
-    "Driver": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Driver"
-    },
-    "Theme": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Theme"
-    },
-    "Transition": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Transition"
-    },
-    "UseCase": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/UseCase"
-    },
-    "Decision": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Decision"
-    },
-    "Pattern": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Pattern"
-    },
-    "Standard": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Standard"
-    },
-    "QualityAttribute": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/QualityAttribute"
-    },
-    "Risk": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Risk"
-    },
-    "Control": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Control"
-    },
-    "Viewpoint": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/Viewpoint"
-    },
-    "View": {
-      "$ref": "https://github.com/dermot-obrien/ai-assisted-architecture/standards/ontology/ontology-schema.json#/$defs/View"
     }
   }
 }

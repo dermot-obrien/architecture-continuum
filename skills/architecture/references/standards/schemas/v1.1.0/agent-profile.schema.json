@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "agent-profile.schema.json",
   "title": "Agent Profile (v1.1.0)",
-  "description": "Vendor-neutral specification of an AI agent (builder or runtime), attached to a service/Component artefact. Composes verified sub-schemas: tools from MCP (modelcontextprotocol.io, rev 2025-11-25), skills from A2A AgentSkill (a2a-protocol.org), packaged skills from Anthropic SKILL.md (platform.claude.com), extensibility from OASF Modules (docs.agntcy.org/oasf). See standard/agent-native/agent-specification.md.",
+  "description": "Vendor-neutral specification of an AI agent (builder or runtime), kept as agent-profile.yaml beside the page of the service that runs it. Composes verified sub-schemas: tools from MCP (modelcontextprotocol.io, rev 2025-11-25), skills from A2A AgentSkill (a2a-protocol.org), packaged skills from Anthropic SKILL.md (platform.claude.com), extensibility from OASF Modules (docs.agntcy.org/oasf). See standard/agent-native/agent-specification.md.",
   "type": "object",
   "required": ["agent_kind", "identity", "model"],
 
@@ -53,12 +53,70 @@
     },
     "guardrailRef": {
       "type": "object",
-      "description": "Reference to a platform_guardrail Standard, with the agent-native reversibility tier.",
-      "required": ["standard_id", "tier"],
+      "description": "A run-time limit on what the agent may do, with its reversibility tier. It states the limit, names the control that holds it in the register of risks and controls, or both.",
+      "required": [
+        "tier"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "limit"
+          ]
+        },
+        {
+          "required": [
+            "control"
+          ]
+        },
+        {
+          "required": [
+            "standard_id"
+          ]
+        }
+      ],
       "properties": {
-        "standard_id": { "type": "string", "description": "ontology Standard id (standard_type: platform_guardrail)." },
-        "tier":        { "type": "string", "enum": ["T0", "T1", "T2", "T3"] },
-        "applies_to":  { "type": "string", "enum": ["input", "output", "action", "memory"], "description": "where the check runs." }
+        "limit": {
+          "type": "string",
+          "description": "The limit in words, such as the most it may spend in a day."
+        },
+        "control": {
+          "type": "string",
+          "pattern": "^(?:[a-z][a-z0-9-]*:)?C-\\d{3}$",
+          "description": "The control that holds the limit, C-NNN in the register of risks and controls."
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "description": "Who can change the limit and how reversibly (standard/agent-native/operating-model.md)."
+        },
+        "change_path": {
+          "type": "string",
+          "enum": [
+            "human-only",
+            "human-approved",
+            "agent"
+          ],
+          "description": "Who may change the limit."
+        },
+        "applies_to": {
+          "type": "string",
+          "enum": [
+            "input",
+            "output",
+            "action",
+            "memory"
+          ],
+          "description": "where the check runs."
+        },
+        "standard_id": {
+          "type": "string",
+          "description": "The earlier form, still read: the id of a guardrail in the retired modernisation ontology."
+        }
       }
     },
     "oasfModule": {

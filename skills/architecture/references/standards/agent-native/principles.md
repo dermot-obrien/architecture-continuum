@@ -76,7 +76,7 @@ allowed *in addition*, never *instead*. "Convention enforced by hoping" becomes 
 enforced by a gate."
 
 - **Prevents:** rules that exist only as documentation an agent can silently ignore.
-- **Enforced by:** the JSON Schemas (`standard/schemas/`), the ontology validator, and the
+- **Enforced by:** the JSON Schemas (`standard/schemas/`), the architecture check, and the
   reconciliation loops.
 
 ## P6 — Standardize hard; uniformity over autonomy

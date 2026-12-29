@@ -134,12 +134,7 @@ description = '''Regex a decision record identifier must match in full, for a re
 [inputs.options.agentProfileSchema]
 type = "file"
 flows = ["runtime-agent"]
-description = """The agent profile JSON Schema an authored profile is validated against. Unbound means the profile is written but not schema-checked, and the flow says so rather than skipping quietly."""
-
-[inputs.options.ontologyValidator]
-type = "file"
-flows = ["runtime-agent"]
-description = """The repository's ontology validator, run over each record the runtime-agent flow writes. Unbound means the same: authored, not validated."""
+description = """The agent profile JSON Schema an authored profile is validated against. Unbound, the copy this skill carries is used, and the check flow validates an agent-profile.yaml beside a service page against the same schema."""
 
 [inputs.options.assessment]
 type = "dir"

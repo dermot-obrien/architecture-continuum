@@ -24,7 +24,7 @@ triggers:
 # Executable Contracts Standard
 
 Implements **P1** (the artefact is the source of truth) and **P5** (machine-checkable).
-Refines the catalogued `api` / `service` artefacts (and the ontology `Interface`) from a
+Refines the catalogued `api` / `service` artefacts (and the ports that name them) from a
 *described* contract into a **runnable** one that the implementation is verified against
 continuously.
 

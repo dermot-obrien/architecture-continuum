@@ -17,19 +17,18 @@ them.
 | Binding | Required | Used for |
 |---|---|---|
 | `agentProfileSchema` | no | The JSON Schema the agent profile is validated against |
-| `ontologyValidator` | no | The validator run over each record written |
 
-Both are optional. Unbound, the skill writes the records and reports them as authored but not validated, and says why. The skill carries a copy of both: `references/standards/schemas/v1.1.0/agent-profile.schema.json` and `references/scripts/ontology/validate.cjs`, which needs `js-yaml`, `ajv` and `ajv-formats` in the workspace's `node_modules`. See [Configuration](../../getting-started/configuration.md runtime-agent).
+It is optional. Unbound, the skill uses the copy it carries, `references/standards/schemas/v1.1.0/agent-profile.schema.json`. See [Configuration](../../getting-started/configuration.md#skill-bindings).
 
 Standards it loads: the agent-native standards (`agent-types.md`, `operating-model.md`,
-`provenance.md`, `agent-specification.md`), the ontology README and schema, and the service
+`provenance.md`, `agent-specification.md`), the service standard, and the risk and control
 standard.
 
 ## What it asks you
 
 1. The capability it operates. If missing, it suggests
    [/architecture capability](capability.md).
-2. The component or service that hosts it, or whether it stands alone.
+2. The service that runs it, or whether it is a service of its own.
 3. The contracts it consumes and produces.
 4. Every action it can take in the world: write, send, order, spend. The skill is exhaustive
    here, because an action not listed has no guardrail.
@@ -38,16 +37,16 @@ standard.
 
 ## What it writes
 
-Records in the [modernisation ontology](../../background/ontology.md):
-
-| Record | Holds |
+| Artefact | Holds |
 |---|---|
-| Component | `component_type: service`, usually `building_block_type: sbb`, realising the operated capability, and declared a runtime agent in `notes` |
-| Agent profile | Identity, model, instructions, tools, skills, memory, allowed and forbidden capabilities, guardrail references, workload identity, evaluation and provenance |
-| Interfaces | One per consumed or produced contract |
-| Guardrail standards | One `platform_guardrail` Standard per run-time limit, each with its tier (T0 to T3), the invariant it maps to and its change path |
+| Service page | The agent as a deployable unit: the building block it realises, and through it the capability it operates, and the team that operates it |
+| `agent-profile.yaml`, beside that page | Identity, model, instructions, tools, skills, memory, allowed and forbidden capabilities, guardrails, workload identity, evaluation and provenance |
+| Guardrails, in the profile | One per run-time limit, each with its tier (T0 to T3) and change path, and the control that holds it (`C-NNN`) where the catalogue registers controls |
+| Contracts | One row per contract it consumes or produces, named by a port |
 
-Every record carries a `provenance` envelope with `review_state: ai-raw`. The profile requires
+`/architecture check` validates the page and the profile beside it.
+
+Each artefact carries a `provenance` envelope with `review_state: ai-raw`. The profile requires
 provenance on every action the agent takes, and T0 and T1 guardrails enforced outside the
 agent's editable code.
 

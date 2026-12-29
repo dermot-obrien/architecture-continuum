@@ -27,7 +27,6 @@ The machine-readable form of the stages is [`definition-ladder.csv`](./definitio
 > **Cross-references:**
 > - [Capability Document Standard](./standard-capability-document.md): where a capability records its flows and their stages.
 > - [Frontmatter Standard](../standard-frontmatter.md): the `flows[]`, `open_questions` and `demand_assumption` fields, the `consideration` kind, and the `evidence`, `cost-model` and `runbook` reference types.
-> - [Metamodel Standard](../standard-metamodel.md): where the ladder and the consideration kind sit in the metamodel.
 > - [Planning and delivering an architecture](../../guidance/how-to/planning-and-delivery.md): what a plan reads from the stages.
 
 ## 1. The stages
@@ -115,8 +114,6 @@ It is not `lifecycle_state`. That field (baseline, in-flight, target, retired) s
 It is not `status`. An artefact's status is its own review lifecycle. The ladder is a claim about a capability that is read from the status of several artefacts together.
 
 It is not a gate. Nothing stops work on a capability at a low stage. The ladder only says what the work has and has not yet made true.
-
-The ontology's crawl, walk, run and fly maturity horizons are spans of this ladder, not a separate scale. The mapping is in the [ontology specification](../ontology/SPECIFICATION.md#42-capability).
 
 ## 5. Recording and deriving
 

@@ -407,7 +407,10 @@ function loadSchemas(dir, Ajv, addFormats) {
       problems.push(`${path.join(dir, f)}: ${e.message}`);
     }
   }
-  return { validators, kinds, problems };
+  // Not a kind of page: an agent profile sits beside the page of the service that runs the agent.
+  const profileFile = path.join(dir, "agent-profile.schema.json");
+  const agentProfile = existsSync(profileFile) ? ajv.compile(JSON.parse(readFileSync(profileFile, "utf8"))) : null;
+  return { validators, kinds, problems, agentProfile };
 }
 
 /**
@@ -451,7 +454,7 @@ export function check(config, modules) {
   const selfNamespaces = new Set([...namespaces.values()].filter((r) => /^(yes|true|self)$/i.test(r.self ?? "")).map((r) => r.namespace));
 
   // --- the schemas
-  const { validators, kinds: kindEnum, problems: schemaProblems } = loadSchemas(config.schemas, Ajv, addFormats);
+  const { validators, kinds: kindEnum, problems: schemaProblems, agentProfile } = loadSchemas(config.schemas, Ajv, addFormats);
   for (const p of schemaProblems) R.error("CONT-007", "", p);
 
   // --- the pages
@@ -496,6 +499,15 @@ export function check(config, modules) {
         R.error("FM-003", file, `${where} ${e.message}${params}`);
       }
     }
+  }
+
+  // --- a runtime agent: the profile beside the page of the service that runs it
+  for (const p of pages.filter((q) => q.kind === "service")) {
+    const file = path.join(p.dir, "agent-profile.yaml");
+    if (!agentProfile || !existsSync(file)) continue;
+    let profile;
+    try { profile = yaml.load(readFileSync(file, "utf8"), { schema: yaml.JSON_SCHEMA }); } catch (e) { R.error("AGT-001", file, `does not parse as YAML: ${e.message.split("\n")[0]}`); continue; }
+    if (!agentProfile(profile)) for (const e of agentProfile.errors) R.error("AGT-001", file, `${e.instancePath || "/"} ${e.message}`);
   }
 
   // --- identifiers against the schemes: a known series, and the page where the scheme says

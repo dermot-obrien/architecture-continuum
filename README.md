@@ -96,7 +96,7 @@ You need git, Node.js 18 or later and Python 3.11 or later. draw.io desktop is o
 
 The [install quick start](guidance/getting-started/quick-install.md) installs the continuum and every skill it works with (`pattern`, `use-case`, `cross-reference`, `model` and `markdown-deck`) into a repository with one declaration and one command, and says how to reinstall over an installation, move to a newer release, or move from the old `aaa-*` skills. Its install script, `scripts/update-skills.ps1` or `scripts/update-skills.sh`, does a fresh install or an update in one command, with every skill at its latest release tag. The rest of this section is the installer underneath.
 
-Each skill is complete on its own: `architecture` carries the standards it reads, the `.aaa-config.yaml` template and its own binding resolver, and needs no other skill. Install them with `bin/skills.mjs`, the standalone skills installer in [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), from the workspace root:
+Each skill is complete on its own: `architecture` carries the standards it reads and its own binding resolver, and needs no other skill. Install them with `bin/skills.mjs`, the standalone skills installer in [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), from the workspace root:
 
 ```bash
 git clone https://github.com/dermot-obrien/ai-assisted-work ../ai-assisted-work
@@ -170,7 +170,7 @@ standard/        The definitions (continuum.md), the schemas, the ontology, the 
 skills/          The two Agent Skills: SKILL.md, inputs.toml, references/ (the architecture skill's flows and its copy of the standard), bin/
 examples/        Single elements, assessments, and foundation/, a generic starter catalogue seeded into a workspace by scripts/seed-foundation.mjs
 guidance/        Getting started, playbooks, how-to guides, a page per skill, and background
-scripts/         The foundation seeder, validators, ontology tools and maintainer scripts
+scripts/         The foundation seeder, validators and maintainer scripts
 bundle.json      Each skill's version, purl and post-install check
 skill-standards.json   Which standards each skill carries a copy of
 ```
