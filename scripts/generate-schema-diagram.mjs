@@ -783,6 +783,12 @@ for (const id of CENTRES) {
   }
 }
 for (const f of fs.readdirSync(ELEMENTS)) if (f.endsWith('.md') && f !== 'README.md' && !CENTRES.includes(f.slice(0, -3))) problems.push(`standard/elements/${f} defines no element drawn here`);
+// The groups on standard/elements/README.md are the site's too, so each element is in exactly one.
+const groupsPage = lf(path.join(ELEMENTS, 'README.md'));
+for (const id of CENTRES) {
+  const n = groupsPage.split('\n').filter((l) => l.startsWith('| [') && l.includes(`](${id}.md) |`)).length;
+  if (n !== 1) problems.push(`standard/elements/README.md lists ${id} in ${n} groups: it belongs in one`);
+}
 defined.push([CONTINUUM_PAGE, continuumPage]);
 // Every picture is shown on the continuum's page, so none is drawn and forgotten.
 for (const id of CENTRES) if (!continuumPage.includes(`standard/elements/${id}.svg)`)) problems.push(`standard/continuum.md does not show standard/elements/${id}.svg`);
