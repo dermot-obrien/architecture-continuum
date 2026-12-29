@@ -14,8 +14,9 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
-# MkDocs
-site/
+# Documentation site build
+site/build/
+site/.docusaurus/
 
 # IDE (user-specific settings only)
 .idea/

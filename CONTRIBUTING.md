@@ -113,6 +113,10 @@ With `npm install` done, also run `node scripts/validate-frontmatter.mjs --quiet
 
 If you change anything inside a skill folder, bump that skill's version in its `SKILL.md` `metadata.version` and in `bundle.json` (version and purl): the patch for a fix, the minor for a change in what the skill does or reads, the major when a workspace must change to keep using it. Do not add a line to `CHANGELOG.md`: the pull request's title becomes that line at the next release. Changes to `guidance/` need no skill version bump.
 
+## The website
+
+The website in `site/` is built with Docusaurus from the pages under `standard/`, `guidance/` and `examples/`, in place: writing a page there publishes it, and a page in a hand-ordered part of the sidebar also needs its line in `site/sidebars.js`. A link to a file that is not a page goes to GitHub. To see it, run `npm ci` and then `npm start` in `site/`; `npm run build` is the check CI runs, and it fails on a broken link, anchor or picture.
+
 ## Releases
 
 The repository is trunk-based. `main` is the only long-lived branch and the base of every pull request, and every pull request is squash merged into it. There is no `develop` and no release branch: a release is cut from `main` whenever the release pull request below is merged.

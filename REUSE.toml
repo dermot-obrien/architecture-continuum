@@ -46,6 +46,15 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Dermot O'Brien"
 SPDX-License-Identifier = "Apache-2.0"
 
+# --- The website's code and settings ---
+[[annotations]]
+path = [
+  "site/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dermot O'Brien"
+SPDX-License-Identifier = "Apache-2.0"
+
 # --- Repository metadata files (no creative content; use CC BY 4.0 by default) ---
 [[annotations]]
 path = [

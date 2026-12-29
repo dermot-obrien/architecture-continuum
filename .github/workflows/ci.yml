@@ -218,6 +218,26 @@ jobs:
           node "$GITHUB_WORKSPACE/skills/architecture/bin/continuum.mjs" scaffold --root arch --namespace ws --name "Scratch" --bind
           cd "$GITHUB_WORKSPACE" && node skills/architecture/bin/continuum.mjs check --root /tmp/cont/arch --bindings /tmp/cont/.agents/skill-bindings.toml --strict
 
+  site:
+    name: The website builds
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+
+      # Strict (site/docusaurus.config.mjs): a broken link, anchor or picture in any page fails it.
+      - run: npm run build
+
   reuse:
     name: REUSE compliance
     runs-on: ubuntu-latest
