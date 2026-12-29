@@ -37,7 +37,7 @@ All artefacts must be linked according to the following downward and upward trac
 | **Platform** | Layer | Platform *has* its own ordered Layers; an ABB names the one it sits in. |
 | **Bounded Context**| SBB, Service, Store | Bounded Context, where one is used, *contains* the SBBs, Services and Stores that share its model (`part_of` on each). |
 | **Bounded Context**| Bounded Context | Bounded Context *relates to* others on the context map (`relationships`); Platform and Team dependencies are derived from what ABBs require, and from it. |
-| **Capability** | Team | Capability's people, process and policy *are owned by* a Team (`team`), defined by Delivery Planning. |
+| **Capability** | Team | Capability's people, process and policy *are owned by* a Team (`team`). |
 | **Capability** | Value stream stage | Capability *enables* a stage of a value stream (`enables_value_stream_stages`, optional). |
 | **ABB** | Capability | ABB *realises* the Capability's technology (`realises_capabilities`). |
 | **ABB** | SBB | SBB *is a concrete realisation* of the ABB. |

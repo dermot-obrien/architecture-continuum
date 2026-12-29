@@ -28,7 +28,7 @@ The machine-readable form of the stages is [`definition-ladder.csv`](./definitio
 > - [Capability Document Standard](./standard-capability-document.md): where a capability records its flows and their stages.
 > - [Frontmatter Standard](../standard-frontmatter.md): the `flows[]`, `open_questions` and `demand_assumption` fields, the `consideration` kind, and the `evidence`, `cost-model` and `runbook` reference types.
 > - [Metamodel Standard](../standard-metamodel.md): where the ladder and the consideration kind sit in the metamodel.
-> - [AAW Work Seam](../../guidance/how-to/aaw-work-seam.md): how planning consumes stages.
+> - [Planning and delivering an architecture](../../guidance/how-to/planning-and-delivery.md): what a plan reads from the stages.
 
 ## 1. The stages
 
@@ -133,7 +133,7 @@ The ontology's crawl, walk, run and fly maturity horizons are spans of this ladd
 |---|---|
 | A piece of architecture work | Advances one capability area, and states its movement per flow, from one stage to another |
 | A planning period | Opens with the grid of each capability area in scope, the stage it starts at, and the stage it is committed to reach |
-| Deliverable types | Each type names the artefact kind it produces and so the stage it evidences. See [AAW Work Seam](../../guidance/how-to/aaw-work-seam.md#planning-deliverables-and-definition-stages) |
+| Deliverable types | Each type names the artefact kind it produces and so the stage it evidences. See [Planning and delivering an architecture](../../guidance/how-to/planning-and-delivery.md#which-stage-a-deliverable-can-evidence) |
 | Capability document | Records its flows and their stages alongside its maturity |
 
 ## AI Agent Self-Verification Checklist

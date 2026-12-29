@@ -28,6 +28,7 @@ export default {
         auto('Building blocks', 'standard/building-blocks'),
         auto('Bounded contexts', 'standard/contexts'),
         auto('Services and runtime', 'standard/runtime'),
+        auto('Architecture states', 'standard/states'),
       ],
     },
     {
@@ -85,8 +86,7 @@ export default {
         doc('guidance/how-to/organisation-criteria', 'Use your own criteria'),
         doc('guidance/how-to/architecture-and-cybersecurity', 'Architecture and cybersecurity'),
         doc('guidance/how-to/engineering-principles', 'Engineering principles'),
-        doc('guidance/how-to/aaw-work-seam', 'Work with AI-Assisted Work'),
-        doc('guidance/how-to/delivery-planning-seam', 'Work with Delivery Planning'),
+        doc('guidance/how-to/planning-and-delivery', 'Plan and deliver an architecture'),
       ],
     },
     {
@@ -94,7 +94,6 @@ export default {
       items: [
         doc('guidance/background/architectural-framework', 'Architectural framework'),
         doc('guidance/background/architecture-assessment', 'Research on assessment'),
-        doc('guidance/background/landscape', 'The skill bundles'),
         doc('guidance/background/ontology', 'The modernisation ontology'),
       ],
     },
@@ -110,6 +109,7 @@ export default {
         auto('Solution building blocks', 'examples/elements/sbb'),
         auto('Architecture patterns', 'examples/elements/patterns'),
         auto('Solution architectures', 'examples/elements/solutions'),
+        auto('Architecture states', 'examples/elements/states'),
       ],
     },
     auto('Assessments', 'examples/assessment'),

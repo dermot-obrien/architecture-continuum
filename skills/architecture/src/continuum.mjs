@@ -72,6 +72,7 @@ export const SCHEME_KIND = {
   "deployment-node": "deployment-node",
   store: "store",
   "build-artefact": "build-artefact",
+  "architecture-state": "architecture-state",
 };
 
 /**
@@ -91,7 +92,7 @@ export const RELATION_FIELDS = new Set([
   "consequences.technical_debt", "repays_debt", "consequence_of", "repaid_by",
   "implemented_by", "composes", "composed_by", "run_by", "stores", "owned_by", "hosted_on", "hosts",
   "hosts_stores", "read_by", "written_by", "band", "landscape", "dependencies", "primary_ra", "realises_ras",
-  "federation.authoritative", "artefacts", "ships", "includes",
+  "federation.authoritative", "artefacts", "ships", "includes", "scope",
 ]);
 /** Fields whose values name services, which are listed by slug rather than by identifier. */
 const SERVICE_FIELDS = new Set(["realised_by_services", "runs", "implemented_by", "hosts", "owned_by", "read_by", "written_by", "ships"]);
@@ -737,6 +738,56 @@ export function check(config, modules) {
     }
   }
 
+  // --- architecture states: an order without a circle, and changes that start from what is there
+  const states = pages.filter((p) => p.kind === "architecture-state");
+  const stateById = new Map(states.map((p) => [p.id, p]));
+  const inForce = (p) => !/^(superseded|retired|deprecated)$/.test(p.fm.status ?? "");
+  const changesOf = (p) => list(p.fm.changes).filter((c) => c && typeof c === "object" && typeof c.id === "string");
+  /** The states a state comes after, nearest first; stops at a missing one or at a circle. */
+  const before = (p) => {
+    const out = [];
+    for (let s = stateById.get(p.fm.follows); s && s !== p && !out.includes(s); s = stateById.get(s.fm.follows)) out.push(s);
+    return out;
+  };
+  const baselines = new Map();
+  for (const s of states) {
+    const f = s.fm.follows;
+    const earlier = before(s);
+    if (f && !stateById.has(f)) R.error("STA-001", s.file, `follows ${f}, which is not a state here`);
+    else if (f && earlier.at(-1)?.fm.follows === s.id || f === s.id) R.error("STA-001", s.file, `${s.id} comes after itself: follows goes round in a circle`);
+    if (s.fm.position === "baseline" && inForce(s)) {
+      const previous = stateById.get(f);
+      if (previous && inForce(previous)) R.error("STA-002", s.file, `is the baseline, but follows ${f}, which is still in force: mark ${f} superseded by ${s.id}`);
+      const scope = list(s.fm.scope).slice().sort().join(" ") || "the whole catalogue";
+      if (baselines.has(scope)) R.error("STA-002", s.file, `is the baseline of ${scope}, and so is ${baselines.get(scope)}: one scope has one current state`);
+      else baselines.set(scope, s.id);
+    }
+    // What the states before this one added and removed, oldest first.
+    const added = new Set(), removed = new Set();
+    for (const e of earlier.slice().reverse()) for (const c of changesOf(e)) {
+      if (c.change === "add") { added.add(c.element); removed.delete(c.element); }
+      if (c.change === "remove") removed.add(c.element);
+    }
+    const own = new Map();
+    for (const c of changesOf(s)) {
+      if (!c.id.startsWith(`${s.id}-C`)) R.error("STA-003", s.file, `change ${c.id} does not start with ${s.id}-C, the state it is in`);
+      if (own.has(c.id)) R.error("STA-003", s.file, `change ${c.id} is listed twice`);
+      own.set(c.id, c);
+    }
+    const reachable = new Set([...own.keys(), ...earlier.flatMap((e) => changesOf(e).map((c) => c.id))]);
+    const circles = (id, seen = new Set()) => list(own.get(id)?.after).some((a) => own.has(a) && (seen.has(a) || circles(a, new Set([...seen, a]))));
+    const arriving = new Set([...own.values()].filter((c) => c.change === "add").map((c) => c.element));
+    const exists = (id) => known(id) || added.has(id) || arriving.has(id);
+    for (const c of own.values()) {
+      for (const a of list(c.after)) if (!reachable.has(a)) R.error("STA-004", s.file, `${c.id} comes after ${a}, which is not a change in this state or an earlier one`);
+      if (circles(c.id, new Set([c.id]))) R.error("STA-004", s.file, `${c.id} comes after itself: after goes round in a circle`);
+      if (c.change !== "add" && removed.has(c.element)) R.error("STA-005", s.file, `${c.id} would ${c.change} ${c.element}, which an earlier state removed`);
+      // A state already reached may have removed an element whose page has since gone.
+      else if (c.change !== "add" && s.fm.position !== "baseline" && inForce(s) && !known(c.element) && !added.has(c.element)) R.error("STA-005", s.file, `${c.id} would ${c.change} ${c.element}, which is not a page or a register row here, and no earlier state adds it`);
+      for (const field of ["capability", "replaced_by", "decided_by"]) if (typeof c[field] === "string" && !exists(c[field])) R.error("STA-006", s.file, `${c.id} names ${c[field]} in ${field}, which is not a page or a register row here, and no state up to this one adds it`);
+    }
+  }
+
   // --- calibration: a block in use is realised, so the ladder can reach R4 (proxy ABBs defer realisation to the master catalogue)
   for (const a of pages.filter((p) => p.kind === "abb" && !/^(retired|superseded|deprecated)$/.test(p.fm.status ?? "") && p.fm.federation?.role !== "proxy")) {
     if (!targetsOf(a.fm, "realised_by").length) R.warn("CAL-001", a.file, `no SBB realises ${a.id}: the capability it serves cannot pass R4 until one does`);
@@ -777,6 +828,7 @@ const SCHEMES_ROWS = [
   ["build-artefact", "BA", "BA-[0-9]{3}", "Build artefact", "", "runtime/artefacts.csv", "", "off", "A row of runtime/artefacts.csv: the line of builds a service ships, such as a container image; one build is named by its digest"],
   ["consideration", "CN", "CN-[0-9]{3}", "Consideration", "decisions/{id}-*/index.md", "decisions/considerations.csv", "", "linked", "An open question with more than one credible answer"],
   ["adr", "ADR", "ADR-[0-9]{3}", "Architecture decision record", "decisions/{id}-*.md", "decisions/decisions.csv", "adr", "linked", ""],
+  ["architecture-state", "AST", "AST-[0-9]{3}", "Architecture state", "states/{id}-*/index.md", "states/states.csv", "", "linked", "The current, transitional and target states, in order, each with the changes from the one before"],
   ["technical-debt", "TD", "TD-[0-9]{3}", "Technical debt item", "decisions/{id}-*/index.md", "decisions/technical-debt.csv", "", "linked", "A consequence of a decision, attached to it and to the decision that repays it"],
 ];
 const REGISTERS = {
@@ -792,11 +844,12 @@ const REGISTERS = {
   "runtime/nodes.csv": "id,name,cloud,module,hosts,sizing,optional,identity,notes",
   "runtime/stores.csv": "id,name,technology,node,owned_by,written_by,read_by,layout,retention,notes",
   "runtime/artefacts.csv": "id,name,artefact_type,built_from,build,registry,identified_by,tag_policy,ships,includes,notes",
+  "states/states.csv": "id,title,position,follows,scope,status,path",
   "decisions/decisions.csv": "id,title,status,affects,resolves,path",
   "decisions/considerations.csv": "id,title,consideration_status,resolved_by,affects,path",
   "decisions/technical-debt.csv": "id,title,debt_status,quadrant,consequence_of,repaid_by,affects,interest,principal,path",
 };
-const FOLDERS = ["demand/outcomes", "demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "decisions", "registers"];
+const FOLDERS = ["demand/outcomes", "demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "states", "decisions", "registers"];
 
 const quote = (v) => (/[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
 
@@ -813,6 +866,7 @@ The architecture of ${name}, expressed with the [architecture continuum](https:/
 | [demand/](demand/) | The demand space: [outcomes](demand/outcomes.csv), [use cases](demand/use-cases/), [capabilities](demand/capabilities/), the [product](demand/product.md) and its [features](demand/features.csv) | OC, UC, CAP, PRD, FE |
 | [solution/](solution/) | The solution space: [bounded contexts](solution/contexts/), [architecture building blocks](solution/abbs/), [solution building blocks](solution/sbbs/), [architecture patterns and reference architectures](solution/patterns/), [contracts](solution/contracts.csv) | BC, ABB, SBB, AP, RA, CT |
 | [runtime/](runtime/) | What runs where: [services](runtime/services.csv), [nodes](runtime/nodes.csv) and [stores](runtime/stores.csv) | SV, DN, ST |
+| [states/](states/) | The current, transitional and target [states](states/states.csv), in order, and the changes between them | AST |
 | [decisions/](decisions/) | Decision records and open considerations | ADR, CN |
 | [registers/](registers/) | The identifier series and the namespaces this catalogue cites | |
 
@@ -843,7 +897,7 @@ export function scaffold({ root, namespace, name, url = "", workspace }) {
   put("registers/identifier-namespaces.csv", "namespace,name,self,base_url,url_template,manifest,owner,notes\n" +
     [namespace, name, "yes", url, "", "", "", `This catalogue. Another catalogue cites its identifiers as ${namespace}:ABB-001`].map(quote).join(",") + "\n");
   for (const [f, header] of Object.entries(REGISTERS)) put(f, header + "\n");
-  for (const f of ["demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "decisions"]) {
+  for (const f of ["demand/use-cases", "demand/capabilities", "solution/contexts", "solution/abbs", "solution/sbbs", "solution/patterns", "runtime/services", "states", "decisions"]) {
     const title = f.split("/").pop().replace(/-/g, " ");
     put(`${f}/README.md`, `# ${title[0].toUpperCase()}${title.slice(1)}\n\nOne folder per element, named after its identifier, with the page at index.md.\n`);
   }
@@ -859,6 +913,7 @@ contextDir       = "${relRoot}/solution/contexts"
 abbDir           = "${relRoot}/solution/abbs"
 sbbDir           = "${relRoot}/solution/sbbs"
 serviceDir       = "${relRoot}/runtime/services"
+stateDir         = "${relRoot}/states"
 decisionDir      = "${relRoot}/decisions"
 considerationDir = "${relRoot}/decisions"
 patternDir       = "${relRoot}/solution/patterns"

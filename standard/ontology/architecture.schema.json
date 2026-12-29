@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@3.0.0",
+  "$id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@4.0.0",
   "title": "Architecture ontology",
-  "description": "The architecture layer of the layered ontology: it builds on the delivery layer, pkg:generic/dermot-obrien/delivery-planning/delivery-ontology, by $ref and allOf, and reaches the work layer of AI-Assisted Work only through it (standard/structuring-ontology.md: each framework depends only on the one directly below it). It holds every link from work and delivery elements to architecture elements, as profiles of the delivery layer's types under the field names the work layer once defined: an epic's platform, bounded contexts and controls; an activity's capability, building blocks, controls and deployable units; an increment's lane, platform and elements. It names the architecture concepts of this bundle's base ontology (standard/ontology/ontology-schema.json) by $ref, so they have one definition, and the delivery layer's Team, which the continuum links to capabilities and deployable units, and to which a product's roles are assigned (Role and RoleAssignment). The seam with delivery and work is guidance/how-to/aaw-work-seam.md: a decision deliverable becomes a Decision Record, a cross-cutting intervention creates or revises capabilities and building blocks, and a deliverable evidences a definition stage through the kind of artefact it produces.",
-  "$comment": "The base ontology's Initiative, Programme, InitiativePhase, Milestone, Criterion, Commitment, DeliveryGate, ScheduleConstraint, DeliveryStatus, Slip, Stakeholder, ExternalReference and Notes are deliberately not named here: they belong to the work and delivery layers, and they move there with the base ontology's next major version.",
+  "description": "The architecture layer's types. It depends on nothing outside this bundle: other tools, such as the ones that plan and run the work that changes an architecture, point at these types, and nothing here points at theirs (standard/structuring-ontology.md, \"What depends on what\"). It names the architecture concepts of this bundle's base ontology (standard/ontology/ontology-schema.json) by $ref, so they have one definition; the identifiers other tools cite; the states of an architecture and the changes between them (ArchitectureState, ArchitectureChange); and the team, its derived dependencies, and a product's roles and who holds them (Team, TeamDependency, Role, RoleAssignment).",
+  "$comment": "The base ontology's Initiative, Programme, InitiativePhase, Milestone, Criterion, Commitment, DeliveryGate, ScheduleConstraint, DeliveryStatus, Slip, Stakeholder, ExternalReference and Notes are deliberately not named here: they describe work and its delivery, which this bundle does not define. Its Change and Transition carry delivery status and dates; ArchitectureChange and ArchitectureState replace them, and they go with the base ontology's next major version.",
   "$defs": {
     "ArtefactKind": {
       "description": "The kind of an architecture artefact, as its front matter's kind names it (standard/schemas/v1.1.0/envelope.schema.json).",
@@ -32,7 +32,8 @@
         "band",
         "organisation-unit",
         "build-artefact",
-        "candidate"
+        "candidate",
+        "architecture-state"
       ]
     },
     "ArtefactId": {
@@ -81,213 +82,166 @@
       "pattern": "^SV-[0-9]+$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "DefinitionStage": {
-      "description": "A stage of the continuum's definition ladder, R0 Unrecognised to R6 In service (standard/capabilities/definition-ladder.csv). The continuum's typing of the delivery layer's Stage.",
+      "description": "A stage of the continuum's definition ladder, R0 Unrecognised to R6 In service (standard/capabilities/definition-ladder.csv).",
       "type": "string",
       "pattern": "^R[0-6]$"
     },
-    "ArchitectureDeliverable": {
-      "description": "A work item's deliverable that produces or revises architecture artefacts. The kind it produces decides the definition stage it evidences on the ladder.",
-      "allOf": [
-        {
-          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/Deliverable"
-        },
-        {
-          "type": "object",
-          "properties": {
-            "artefact_kind": {
-              "$ref": "#/$defs/ArtefactKind"
-            },
-            "artefact_ids": {
-              "description": "The artefacts it produced or revised, such as the Decision Record a decision deliverable became.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ArtefactId"
-              }
-            }
-          }
-        }
-      ]
+    "StateId": {
+      "description": "An architecture state id, AST-NNN.",
+      "type": "string",
+      "pattern": "^AST-[0-9]{3}$"
     },
-    "ArchitectureWork": {
-      "description": "A work item whose products are architecture artefacts, or an epic that changes architecture: the architecture work of the seam, planned through the delivery layer and executed through the work layer's lifecycle. It carries the epic's architecture fields, which the work layer deprecated in work-ontology 1.4.0 under the same names.",
-      "allOf": [
-        {
-          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/WorkItem"
-        },
-        {
-          "type": "object",
-          "properties": {
-            "advances_criterion_ids": {
-              "description": "The outcome measures this work moves.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/CriterionId"
-              }
-            },
-            "deliverables": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ArchitectureDeliverable"
-              }
-            },
-            "platform": {
-              "description": "The platform this epic changes, for reporting.",
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/PlatformId"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "context_ids": {
-              "description": "The bounded contexts this epic's flows change.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ContextShortId"
-              }
-            },
-            "changes_published_language": {
-              "description": "True when this epic changes a language another team has published.",
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "evidence_control_ids": {
-              "description": "The controls this epic must evidence.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ControlId"
-              }
-            },
-            "activities": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ArchitectureActivity"
-              }
-            }
-          }
-        }
-      ]
+    "ChangeId": {
+      "description": "A change between two architecture states, AST-NNN-C<n>. A plan names the changes it closes by this.",
+      "type": "string",
+      "pattern": "^AST-[0-9]{3}-C[0-9]+$"
     },
-    "ArchitectureActivity": {
-      "description": "An activity that changes architecture: the delivery layer's Activity with the links to what it changes. The fields the work layer deprecated in work-ontology 1.4.0 keep their names here.",
-      "allOf": [
-        {
-          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/Activity"
+    "ArchitectureChange": {
+      "description": "One element added, changed or removed between a state and the one it follows, at any level, products and capabilities included. ArchiMate's gap, one entry per element (standard/states/standard-architecture-state.md). It names no work and no date.",
+      "type": "object",
+      "required": [
+        "id",
+        "element",
+        "change"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ChangeId"
         },
-        {
-          "type": "object",
-          "properties": {
-            "capability": {
-              "description": "The capability this activity carries, at any level.",
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/CapabilityId"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "architecture_building_block": {
-              "description": "The architecture building block this activity carries.",
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ArchitectureBuildingBlockId"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "solution_building_block": {
-              "description": "The solution building block this activity carries.",
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/SolutionBuildingBlockId"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "deployable_unit_ids": {
-              "description": "The deployable units this activity changes, built, deployed and run.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/DeployableUnitId"
-              }
-            },
-            "enforcement_control_ids": {
-              "description": "The controls of the enforcement point this activity builds.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ControlId"
-              }
-            },
-            "control_ids": {
-              "description": "The controls this activity changes.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ControlId"
-              }
-            }
+        "element": {
+          "$ref": "#/$defs/ArtefactId"
+        },
+        "change": {
+          "enum": [
+            "add",
+            "change",
+            "remove"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capability": {
+          "description": "The capability the change serves, where the element is not one.",
+          "$ref": "#/$defs/CapabilityId"
+        },
+        "to_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after": {
+          "description": "The changes that must come first, in this state or an earlier one: a dependency in the architecture, not a schedule.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChangeId"
           }
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/ArtefactId"
+        },
+        "decided_by": {
+          "type": "string",
+          "pattern": "^A?DR-[0-9]+$"
         }
-      ]
+      },
+      "additionalProperties": false
     },
-    "ArchitectureIncrement": {
-      "description": "The delivery layer's CapabilityIncrement as the continuum reads it: its lane is a capability, its stages are the definition ladder's, its platform is a platform and its elements are artefacts. It is overlaid on the architecture views; plateaus and the platform roadmap are read from it, never stored.",
-      "allOf": [
-        {
-          "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/CapabilityIncrement"
+    "ArchitectureState": {
+      "description": "One whole state of an architecture: current (baseline), transitional or target. ArchiMate's plateau; TOGAF's Baseline, Transition and Target Architectures. Ordered by follows, never dated.",
+      "type": "object",
+      "required": [
+        "id",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/StateId"
         },
-        {
-          "type": "object",
-          "properties": {
-            "lane": {
-              "description": "The capability or capability area the increment moves: a capability id, or the area's name where the area has no page yet.",
-              "type": "string",
-              "minLength": 1
-            },
-            "platform": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/PlatformId"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "element_ids": {
-              "description": "The building blocks, deployable units and contexts this increment changes, beyond the lane's primary ABB.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ArtefactId"
-              }
-            },
-            "depends_on": {
-              "description": "Platforms or increments it depends on.",
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ArtefactId"
-              }
-            }
+        "position": {
+          "enum": [
+            "baseline",
+            "transitional",
+            "target"
+          ]
+        },
+        "follows": {
+          "$ref": "#/$defs/StateId"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtefactId"
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArchitectureChange"
           }
         }
-      ]
+      },
+      "if": {
+        "properties": {
+          "position": {
+            "enum": [
+              "transitional",
+              "target"
+            ]
+          }
+        },
+        "required": [
+          "position"
+        ]
+      },
+      "then": {
+        "required": [
+          "follows",
+          "changes"
+        ]
+      }
     },
     "Team": {
-      "description": "A team, as the delivery layer defines it. The continuum links it to the capabilities whose people, process and policy it owns and to the deployable units it operates, and derives the dependencies between teams from what the building blocks behind those units need, and from the context map where contexts are used.",
-      "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/Team"
+      "description": "A team: the unit that answers for products and platforms, owns the people, process and policy of capabilities and operates deployable units. Tools that plan work add its capacity to this definition. The dependencies between teams are derived from what the building blocks behind their units need, and from the context map where contexts are used.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "The kind of team, from Team Topologies.",
+          "enum": [
+            "stream-aligned",
+            "platform",
+            "enabling",
+            "complicated-subsystem",
+            null
+          ]
+        },
+        "member_ids": {
+          "description": "The people and agents in the team, by the identifiers the workspace uses.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
     },
     "TeamDependency": {
       "description": "A dependency of one team on another, derived and never stored as a link: it exists where a deployable unit one team operates realises a building block that needs one behind a unit the other team operates, or, where bounded contexts are used, sits in a context that depends upstream on one of the other team's (the reverse Conway manoeuvre, standard/structuring-ontology.md). Only its intended interaction mode is recorded.",
@@ -480,7 +434,7 @@
           "minLength": 1
         },
         "team": {
-          "description": "The Team's id, as the delivery layer defines it.",
+          "description": "The Team's id.",
           "type": "string",
           "minLength": 1
         },

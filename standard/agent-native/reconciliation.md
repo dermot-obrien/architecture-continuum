@@ -58,7 +58,7 @@ from everything gates don't see.
 ## Drift becomes work, automatically
 
 A drift finding is not a log line — it is a **provenance-stamped work item** opened against
-the owning artefact (seaming to AAW). The reconciler: (1) detects the divergence,
+the owning artefact, in whatever tool the team tracks work in. The reconciler: (1) detects the divergence,
 (2) classifies it (which reconciliation, which artefact, which guardrail tier), (3) opens a
 work item with the diff and a proposed fix, and (4) for low-tier drift, may dispatch an
 authoring agent to fix it directly — which then runs the normal author → verify loop.

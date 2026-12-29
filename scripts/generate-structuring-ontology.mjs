@@ -4,7 +4,7 @@
 //
 // generate-structuring-ontology.mjs — draw each diagram's SVG from its draw.io source, so the
 // pictures are never edited by hand: standard/structuring-ontology.svg from
-// standard/structuring-ontology.drawio, and guidance/background/landscape.svg from guidance/background/landscape.drawio.
+// standard/structuring-ontology.drawio.
 //
 //   node scripts/generate-structuring-ontology.mjs           write the SVGs
 //   node scripts/generate-structuring-ontology.mjs --check   write nothing; exit 1 if one is stale
@@ -22,7 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIAGRAMS = ['structuring-ontology', 'landscape'];
+const DIAGRAMS = ['structuring-ontology'];
 const FONT = 'Inter, Helvetica, Arial, sans-serif';
 
 const unescape = (s) =>
@@ -150,7 +150,7 @@ function draw({ page, name, cells }, base) {
 }
 
 // Each picture lives beside the page that leads with it.
-const FOLDER = { 'structuring-ontology': 'standard', landscape: 'guidance/background' };
+const FOLDER = { 'structuring-ontology': 'standard' };
 let stale = 0;
 for (const base of DIAGRAMS) {
   const src = path.join(ROOT, FOLDER[base], `${base}.drawio`), out = path.join(ROOT, FOLDER[base], `${base}.svg`);

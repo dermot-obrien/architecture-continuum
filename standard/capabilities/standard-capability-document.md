@@ -57,7 +57,7 @@ All three levels are capabilities in TOGAF's sense: an ability the organisation 
 
 An L3 capability and the ABB that realises its technology are one-to-one. The ABB is the capability's technology component, not the capability: the people, processes and policy stay with the capability, owned by its team. Where the difference matters, say business capability for this and technology capability for what an ABB provides. The roles that serve its people side, in each product that relies on it, are named in `served_by_roles`, read back from the roles that name the capability ([Product Operating Model Standard](../platforms/standard-product-operating-model.md), section 7). An L3 capability need not have a document of its own; it can be a row in the capability model's registry, named with its one ABB. Where it has a document, the document names exactly one ABB in `realised_by_abbs`. An L3 capability realised by people and processes alone has no ABB, and that is not a gap. A capability group's `realised_by_abbs` lists the ABBs of its capabilities. The level codes `L1`, `L2` and `L3` are unchanged in front matter.
 
-A capability here is never a unit of work. SAFe uses Capability for a backlog item, large solution functionality delivered within one planning interval; that is an epic or a feature in delivery planning, which advances a capability's flows but is not the capability. Team Topologies' platform capabilities are the products a platform offers, recorded through the platform's `provides_capabilities`.
+A capability here is never a unit of work. SAFe uses Capability for a backlog item, large solution functionality delivered within one planning interval; that is an epic or a feature in a plan, which advances a capability's flows but is not the capability. Team Topologies' platform capabilities are the products a platform offers, recorded through the platform's `provides_capabilities`.
 
 
 ## File Structure
@@ -117,7 +117,7 @@ A metadata table immediately after the heading:
 | **Version** | `MAJOR.MINOR.PATCH` | Semantic versioning. |
 | **Status** | `draft`| Current lifecycle status. |
 | **Platform** | Platform name | The platform this capability belongs to (e.g. `Models`, `Agents`, `Governance`). |
-| **Team** | Team name | The team that owns the capability's people, process and policy (`team` in the front matter), as Delivery Planning defines it. |
+| **Team** | Team name | The team that owns the capability's people, process and policy (`team` in the front matter). |
 
 ### Description
 

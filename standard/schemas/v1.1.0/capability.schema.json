@@ -15,7 +15,7 @@
         "level":  { "type": "string", "enum": ["L1", "L2", "L3"], "description": "L1 capability area, L2 capability group, L3 capability (TOGAF Levels 1 to 3). An L3 capability's technology is realised by exactly one ABB." },
         "parent": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/capabilityId" }, { "type": "null" }] },
 
-        "team": { "type": "string", "minLength": 1, "description": "The team that owns the capability's people, process and policy: a team as Delivery Planning defines it, by id or name. Its technology is realised by its ABB." },
+        "team": { "type": "string", "minLength": 1, "description": "The team that owns the capability's people, process and policy, by id or name. Its technology is realised by its ABB." },
 
         "components": {
           "type": "object",

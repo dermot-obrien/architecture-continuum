@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-008 Software Supply Chain Integrity"
 governance_zone: foundation
 kpi: 100% of production artifacts have verified provenance signatures and current SBOM with no critical/high vulnerabilities unresolved beyond SLA.

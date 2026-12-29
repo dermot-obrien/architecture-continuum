@@ -3,12 +3,8 @@
   "skills": {
     "architecture": [
       {
-        "from": "guidance/how-to/aaw-work-seam.md",
-        "to": "references/standards/aaw-work-seam.md"
-      },
-      {
-        "from": "guidance/how-to/delivery-planning-seam.md",
-        "to": "references/standards/delivery-planning-seam.md"
+        "from": "guidance/how-to/planning-and-delivery.md",
+        "to": "references/standards/planning-and-delivery.md"
       },
       "standard/agent-native/agent-specification.md",
       "standard/agent-native/agent-types.md",
@@ -58,6 +54,7 @@
       "standard/platforms/platform-standard.md",
       "standard/platforms/standard-product-operating-model.md",
       "standard/runtime/standard-service.md",
+      "standard/states/standard-architecture-state.md",
       "standard/runtime/standard-deployment-traceability.md",
       "standard/schemas/v1.1.0/",
       "standard/schemas/v1.1.0/agent-profile.schema.json",

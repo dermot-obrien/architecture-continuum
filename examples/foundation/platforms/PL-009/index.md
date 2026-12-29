@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "PL-009 Configuration & Secret Management Platform"
 governance_zone: foundation
 strategic_owner: Head of Platform Engineering

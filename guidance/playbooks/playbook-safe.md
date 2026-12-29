@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 For an organisation that runs the Scaled Agile Framework (SAFe) and wants to keep its architecture on the continuum. It maps SAFe's terms onto the continuum, onto [Delivery Planning](https://github.com/dermot-obrien/delivery-planning) and onto [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), so a portfolio can plan in SAFe's words and keep one architecture underneath. Nothing here renames a SAFe term inside SAFe; it says where each one lands.
 
-The three frameworks split the work in one way. The continuum holds what must be possible and how it is built: outcomes, platforms, capabilities, bounded contexts, building blocks, patterns and their evidence. Delivery Planning holds the delivery constructs: periods, epics and their slices, capability increments, capacity and priority. AAW holds the work itself, from the work item down: activities, deliverables, sprints and the branches and pull requests they produce.
+The three frameworks split the work in one way. The continuum holds what must be possible and how it is built: outcomes, platforms, products, capabilities, bounded contexts, building blocks, patterns and their evidence, and the states the architecture passes through. It depends on neither of the others. Delivery Planning holds the delivery constructs: periods, epics and their slices, capability increments, capacity and priority. AAW holds the work itself, from the work item down: activities, deliverables, sprints and the branches and pull requests they produce.
 
 SAFe is a trademark of Scaled Agile, Inc. The terms are described here in this bundle's words, from SAFe 6.0, so a reader can place them; the framework's own guidance is the authority on what each one means in SAFe.
 

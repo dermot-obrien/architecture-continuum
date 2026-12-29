@@ -23,7 +23,6 @@ platform: "<PL-NNN>"                      # ABB only: the platform it belongs to
 layer: "<layer name>"                      # ABB only: one of its platform's layers; a platform with one layer names it
 realises_capabilities: ["<CAP-NNN>"]      # ABB only: the capabilities whose technology it realises
 realises: ["<ABB-NNN>"]                   # SBB only: coverage is in ABB Traceability
-delivers: []                              # capability increments that move this block; empty when Delivery says none yet
 # SBB only, when its parts are code (Building Block Document Standard, section 7):
 # code:
 #   language: python          # the code profile: python, java
@@ -158,14 +157,6 @@ or Target may be a part or a boundary integration point. -->
 | Step | Actor | Target | Action |
 |---:|---|---|---|
 | 1 | P01 <integration point name> | 01 <Part name> | <what happens> |
-
-## Delivery
-
-<!-- The capability increments in front matter `delivers`. Where the block has none, the table says none yet and the diagram has no Delivery layer. Do not invent an increment. -->
-
-| Increment | Capability | What it moves |
-|---|---|---|
-| none yet | | |
 
 <!-- With Internals: model risks-view writes components-risks.svg. The view comes before the table: its slide
 tag sits before this section's slide tag, and its page image before the table. Delete both when

@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-012 Infrastructure Resilience & Elasticity"
 governance_zone: foundation
 kpi: Achieve 99.99% availability for core infrastructure services.

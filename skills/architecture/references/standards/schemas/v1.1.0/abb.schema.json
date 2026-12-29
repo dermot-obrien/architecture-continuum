@@ -79,7 +79,7 @@
         },
 
         "author":   { "type": "string" },
-        "delivers": { "type": "array", "items": { "type": "string" }, "description": "The capability increments, planned in Delivery Planning, that move this block (guidance/how-to/aaw-work-seam.md)." },
+        "delivers": { "type": "array", "items": { "type": "string" }, "deprecated": true, "description": "Deprecated: a plan names the block, or the change to it (AST-NNN-C<n>), and the block does not name the plan. Identifiers of the plan items that move this block; still read." },
         "model": {
           "type": "object",
           "required": ["diagram"],

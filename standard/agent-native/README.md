@@ -44,7 +44,7 @@ area only adds the parts that don't:
 | A queryable model of the architecture | the **ontology** (`standard/ontology/`) + the **frontmatter catalog** (`standard/schemas/v1.1.0/`) and `validate`/`consolidate` tooling | nothing — reuse it; it *is* the graph |
 | Traceability / golden thread | **Traceability Standard** + envelope relations | nothing — reuse it |
 | Guardrails | **ontology `Standard` with `standard_type: platform_guardrail`** | reversibility **tiers** + capability scoping (in [operating-model](operating-model.md)) |
-| Decisions / change seam | **AAW work seam** + Decision Records | nothing — reuse it |
+| Decisions / change seam | Decision Records, and architecture states for a planned change | nothing — reuse it |
 | **AI-authorship provenance** | — | the **[provenance](provenance.md)** envelope extension |
 | **Agent execution model** | — | the **[operating model](operating-model.md)** (author → verify → reconcile) |
 | **Contracts bound to running code** | `api` / `service` kinds, ontology `Interface` | the **[executable-contracts](executable-contracts.md)** discipline |

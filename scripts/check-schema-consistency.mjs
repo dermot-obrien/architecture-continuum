@@ -38,7 +38,7 @@ const ALLOWED = {
   placeholderKinds: new Set(readdirSync(path.join(SCHEMAS, "_placeholders")).map((f) => f.replace(/\.schema\.json$/, ""))),
   /** Identifier fields the skill does not resolve, and why. */
   unresolved: {
-    follows: "CAP-NNN/<flow> or UC-NNN/<scenario>: an identifier with a path, read by the stage flow and the PAT-003 check",
+    follows: "CAP-NNN/<flow> or UC-NNN/<scenario>: an identifier with a path, read by the stage flow and the PAT-003 check. On an architecture state, the state it comes after, read by STA-001",
   },
   /** Names a flow uses that are not front matter, and why. */
   names: {},
@@ -155,7 +155,7 @@ for (const [a, fa, b, fb] of INVERSES) {
 // ----------------------------------------------------------- 3. identifiers and relations
 
 const relationRoots = new Set([...RELATION_FIELDS].map((f) => f.split(".")[0]));
-const artefactId = /\^\(?\??:?(?:PL|CAP|BC|ABB|SBB|OC|UC|PRD|FE|DN|ST|BA|DR|ADR|CN|TD|AP|RA|EN|BD|OU|LS)\b/;
+const artefactId = /\^\(?\??:?(?:PL|CAP|BC|ABB|SBB|OC|UC|PRD|FE|DN|ST|BA|DR|ADR|CN|TD|AP|RA|EN|BD|OU|LS|AST)\b/;
 for (const [kind, fields] of fieldsOf) {
   for (const [name, entries] of fields) {
     if (name === "id" || name === "numeric_id") continue;

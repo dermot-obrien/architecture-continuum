@@ -1,6 +1,6 @@
 # Skills
 
-Two Agent Skills: `architecture`, with seventeen flows and a page for each, and `workspace`. Each skill's own `SKILL.md`, and for the architecture skill each flow's reference under `references/flows/`, is the definition the agent follows; these pages are for the person using it.
+Two Agent Skills: `architecture`, with eighteen flows and a page for each, and `workspace`. Each skill's own `SKILL.md`, and for the architecture skill each flow's reference under `references/flows/`, is the definition the agent follows; these pages are for the person using it.
 
 Ten of the architecture skill's flows were formerly skills of their own, `aaa-create-strategy` to `aaa-continuum`, and the skill still answers to their names.
 
@@ -14,6 +14,7 @@ Ten of the architecture skill's flows were formerly skills of their own, `aaa-cr
 | [/architecture sbb](architecture/sbb.md) | Creates a Solution Building Block that maps an ABB to technologies, simple or composite | `SBB-NNN/` |
 | [/architecture service](architecture/service.md) | Creates a runtime service that implements an SBB, with the team that operates it | `<name>.md` |
 | [/architecture runtime-agent](architecture/runtime-agent.md) | Specifies an autonomous runtime agent with guardrails, scope and provenance | Ontology records and an agent profile |
+| [/architecture state](architecture/state.md) | Writes a current, transitional or target state, with what changes from the one before | `AST-NNN/` |
 | [/architecture stage](architecture/stage.md) | Derives each capability's stage on the definition ladder and what blocks the next | Nothing: read-only |
 | [/architecture dependencies](architecture/dependencies.md) | Reports a solution architecture with what it depends on below it, by band, from the catalogue | Nothing: read-only |
 | [/architecture brief](architecture/brief.md) | Compiles a scoped packet for implementing one solution building block | Nothing: prints a brief, or writes the file named by `--out` |
@@ -25,7 +26,7 @@ Ten of the architecture skill's flows were formerly skills of their own, `aaa-cr
 | [/architecture evidence](architecture/evidence.md) | Writes a release's evidence record from the pages it releases and the evidence a pipeline found | The record, to standard output or the file named by `--out` |
 | [workspace](workspace.md) | Clears out what retired tooling left in a repository, installs the declared skills, wires a build that runs without them, and builds the site | `scripts/architecture.mjs`, the installer, npm scripts and `.gitignore` lines |
 
-## How the eight create flows work
+## How the nine create flows work
 
 The create flows share one shape, so learning one teaches you the rest.
 

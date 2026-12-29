@@ -5,7 +5,9 @@
 //
 // generate-schema-diagram.mjs — draw the front matter schemas as one picture, standard/schema.svg,
 // laid out where standard/continuum.drawio puts the same things, check the two agree, and write the
-// tables of standard/schema.md that list every line and every difference.
+// tables of standard/schema.md that list every line and every difference. It also draws one small
+// picture per element, standard/elements/<element>.svg: the element with what is one relationship
+// away, for the element's section of standard/continuum.md.
 //
 // The kinds and the relationship fields are read from standard/schemas/v1.1.0/. The layout
 // (where each box sits, how each line is routed) is declared below, because a readable picture
@@ -27,7 +29,8 @@ if (process.argv.slice(2).some((a) => a === '-h' || a === '--help')) {
 
 Draw the front matter schemas in standard/schemas/v1.1.0/ as standard/schema.svg, in the
 layout of standard/continuum.drawio, compare the two pictures relationship by relationship,
-and write the tables of standard/schema.md.
+write the tables of standard/schema.md, and draw each element with its direct relationships
+in standard/elements/.
 
   --check     Write nothing. Exit 1 if standard/schema.svg or standard/schema.md is stale, if a
               schema field has no line, or if the pictures differ in a way not explained here
@@ -221,10 +224,13 @@ for (const line of LINES) for (const f of line.fields) {
 // that leads the continuum, rather than here: each is named by its cell there, and the cell must exist.
 const STRUCTURING_SRC = path.join(ROOT, 'standard', 'structuring-ontology.drawio');
 const STRUCTURING = {
-  kinds: { enterprise: 'enterprise', 'organisation-unit': 'orgunit' },
+  kinds: { enterprise: 'enterprise', 'organisation-unit': 'orgunit', 'architecture-state': 'state' },
   fields: {
     'enterprise.bands': 'e-has-bands', 'band.part_of': 'e-has-bands', 'organisation-unit.part_of': 'e-ou-part-of',
     'organisation-unit.platforms': 'e-groups',
+    'architecture-state.follows': 'e-follows', 'architecture-state.scope': 'e-moves',
+    'architecture-state.changes.element': 'e-moves', 'architecture-state.changes.capability': 'e-moves',
+    'architecture-state.changes.replaced_by': 'e-moves', 'architecture-state.changes.decided_by': 'e-lists',
   },
 };
 const structuringCells = new Set([...fs.readFileSync(STRUCTURING_SRC, 'utf8').matchAll(/<mxCell\b[^>]*?\bid="([^"]*)"/g)].map((m) => m[1]));
@@ -376,20 +382,168 @@ const marked = /<!-- generated:[^]*?<!-- end generated -->/;
 if (!marked.test(pageNow)) problems.push('standard/schema.md has no generated section to write');
 const page = pageNow.replace(marked, () => tables);
 
+// ------------------------------------------------------------------ one picture per element
+
+// Each element at the centre with everything one relationship away, half on each side, the
+// arrows showing which way each relationship reads. Drawn from LINES above, so they agree with the schemas,
+// plus the relationships below, which the whole picture leaves out or draws in a box.
+const TITLES = {
+  ...Object.fromEntries(Object.entries(BOXES).filter(([k]) => k !== 'band').map(([k, b]) => [k, [b.title, b.kind || b.concept ? b.series.replace(', placeholder', '') : '']])),
+  patterns: ['Pattern, of any type', 'AP, RA, CL, SA'],
+  enterprise: ['Enterprise', 'EN-NNN'], band: ['Band', 'BD-NNN'], 'organisation-unit': ['Organisation unit', 'OU-NNN'],
+  'architecture-state': ['Architecture state', 'AST-NNN'], team: ['Team', 'not a page'], layer: ['Layer', 'a field'],
+  'solution-architecture': ['Solution architecture', 'SA-NNN'], collaboration: ['Collaboration', 'CL-NNN'], any: ['Any element', ''],
+};
+// [from, relationship, to, the fields that record it]. A field in no schema fails the run.
+const LOCAL = [
+  ['enterprise', 'has, in order', 'band', ['enterprise.bands', 'band.part_of']],
+  ['organisation-unit', 'part of', 'enterprise', ['organisation-unit.part_of']],
+  ['organisation-unit', 'groups', 'platform', ['organisation-unit.platforms']],
+  ['organisation-unit', 'part of', 'organisation-unit', ['organisation-unit.part_of']],
+  ['platform', 'has, in order', 'layer', ['platform.layers']],
+  ['abb', 'sits in', 'layer', ['abb.layer']],
+  ['platform', 'may contain', 'bounded-context', ['platform.contains_bounded_contexts', 'bounded-context.part_of']],
+  ['platform', 'depends on (derived)', 'platform', []],
+  ['capability', 'part of', 'capability', ['capability.parent']],
+  ['capability', 'people, process, policy owned by', 'team', ['capability.team']],
+  ['product', 'answered for by', 'team', ['product.team']],
+  ['platform', 'owned by', 'team', ['envelope.owner']],
+  ['service', 'operated by', 'team', ['service.operated_by']],
+  ['team', 'depends on (derived)', 'team', []],
+  ['bounded-context', 'relates to', 'bounded-context', ['bounded-context.relationships.with']],
+  ['bounded-context', 'realises, through its blocks', 'capability', ['bounded-context.realises_capabilities']],
+  ['abb', 'requires', 'abb', ['abb.requires.abb']],
+  ['sbb', 'has as parts', 'sbb', ['sbb.parts.sbb']],
+  ['architecture-pattern', 'composes', 'architecture-pattern', ['pattern.composes']],
+  ['reference-architecture', 'composes', 'reference-architecture', ['pattern.composes']],
+  ['solution-architecture', 'realises', 'reference-architecture', ['pattern.primary_ra', 'pattern.realises_ras']],
+  ['collaboration', 'composes', 'architecture-pattern', ['pattern.composes']],
+  ['collaboration', 'composes', 'reference-architecture', ['pattern.composes']],
+  ['build-artefact', 'includes', 'build-artefact', ['build-artefact.includes']],
+  ['deployment-node', 'inside', 'deployment-node', ['deployment-node.parent']],
+  ['consideration', 'affects', 'abb', ['consideration.affects']],
+  ['consideration', 'affects', 'sbb', ['consideration.affects']],
+  ['consideration', 'affects', 'patterns', ['consideration.affects']],
+  ['decision-record', 'affects', 'any', ['decision-record.affects_artefacts']],
+  ['technical-debt', 'carried by', 'any', ['technical-debt.affects']],
+  ['architecture-state', 'follows', 'architecture-state', ['architecture-state.follows']],
+  ['architecture-state', 'adds, changes or removes', 'any', ['architecture-state.changes.element']],
+  ['architecture-state', 'has changes that serve', 'capability', ['architecture-state.changes.capability']],
+  ['architecture-state', 'has changes decided by', 'decision-record', ['architecture-state.changes.decided_by']],
+];
+/** Whether a schema has the field, at any depth: "kind.a.b". */
+function hasField(dotted) {
+  const [kind, ...parts] = dotted.split('.');
+  const file = path.join(SCHEMA_DIR, `${kind}.schema.json`);
+  if (!fs.existsSync(file)) return false;
+  const find = (node, [head, ...rest]) => {
+    if (!node || typeof node !== 'object') return false;
+    if (Array.isArray(node)) return node.some((x) => find(x, [head, ...rest]));
+    const own = node.properties?.[head];
+    if (own && (!rest.length || find(own.items || own, rest))) return true;
+    return ['allOf', 'anyOf', 'oneOf', 'then', 'items'].some((k) => find(node[k], [head, ...rest]));
+  };
+  return find(JSON.parse(fs.readFileSync(file, 'utf8')), parts);
+}
+for (const [from, , to, fs_] of LOCAL) {
+  for (const id of [from, to]) if (!TITLES[id]) problems.push(`element pictures: ${id} has no title`);
+  for (const f of fs_) if (!hasField(f)) problems.push(`element pictures: ${from} -> ${to} names ${f}, which no schema has`);
+}
+// What each element's picture is called in the page, and the elements that share the pattern group's lines.
+const CENTRES = ['enterprise', 'band', 'organisation-unit', 'platform', 'domain', 'capability', 'product', 'bounded-context', 'abb', 'sbb',
+  'architecture-pattern', 'reference-architecture', 'solution-architecture', 'service', 'build-artefact', 'deployment-node', 'module', 'outcome', 'use-case', 'feature',
+  'store', 'team', 'consideration', 'decision-record', 'technical-debt', 'architecture-state'];
+const PATTERNS = new Set(['architecture-pattern', 'reference-architecture', 'solution-architecture']);
+const KINDS_DRAWN = new Set(CENTRES.map((c) => (PATTERNS.has(c) ? 'pattern' : c)));
+for (const k of KINDS) if (!NO_BOX[k] && !BOXES[k]?.placeholder && !KINDS_DRAWN.has(k)) problems.push(`kind ${k} has no picture of its own: add it to CENTRES`);
+
+const RELATIONS = [
+  ...LINES.map((l) => ({ from: l.from, label: l.label, to: l.to, fields: l.fields, note: l.fields.length ? '' : l.note.split('`')[1] ?? '' })),
+  ...LOCAL.map(([from, label, to, f]) => ({ from, label, to, fields: f, note: '' })),
+];
+/** The relations of one element: the lines that end on it, or on the pattern group it belongs to. */
+function neighbours(id) {
+  const me = (x) => x === id || (x === 'patterns' && PATTERNS.has(id));
+  const into = [], out = [];
+  for (const r of RELATIONS) {
+    // Realising a use case and composing building blocks are said once each, in the words of the subject.
+    if (me(r.from)) out.push({ ...r, other: r.to, outward: true });
+    else if (me(r.to)) into.push({ ...r, other: r.from });
+  }
+  // What points at the element first, so it reads left to right wherever the two sides allow it.
+  const all = [...into, ...out], half = Math.ceil(all.length / 2);
+  return { left: all.slice(0, half), right: all.slice(half) };
+}
+const short = (r) => {
+  if (!r.fields.length) return r.note;
+  const own = r.fields.find((f) => f.startsWith(`${r.from}.`)) ?? r.fields[0];
+  return own.replace(/^envelope\./, '');
+};
+function elementSvg(id) {
+  const { left, right } = neighbours(id);
+  const [BW, GAP, CW, ROW, BH, PAD] = [214, 240, 216, 62, 44, 16];
+  const rows = Math.max(left.length, right.length, 1);
+  const width = 2 * PAD + 2 * BW + 2 * GAP + CW, H2 = 2 * PAD + rows * ROW;
+  const cx = PAD + BW + GAP, top = PAD + (ROW - BH) / 2, ch = (rows - 1) * ROW + BH;
+  const [title, series] = TITLES[id];
+  const cell = (x, y, w, h, t, s, cls) => {
+    const mid = y + h / 2, size = cls === 'centre' ? 15 : 13;
+    return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`
+      + `<text class="t" x="${x + w / 2}" y="${s ? mid - 3 : mid + 5}" text-anchor="middle" font-size="${size}">${esc(t)}</text>`
+      + (s ? `<text class="s" x="${x + w / 2}" y="${mid + 14}" text-anchor="middle">${esc(s)}</text>` : '');
+  };
+  const side = (rels, isLeft) => rels.map((r, i) => {
+    const y = top + ((rows - rels.length) * ROW) / 2 + i * ROW, mid = y + BH / 2;
+    const x = isLeft ? PAD : cx + CW + GAP;
+    const ends = isLeft ? [cx, PAD + BW] : [cx + CW, x];
+    const [x1, x2] = r.outward ? ends : ends.reverse();
+    const [t, s] = TITLES[r.other];
+    const derived = /derived/.test(r.label);
+    return `<polyline class="r${derived ? ' d' : ''}" points="${x1},${mid} ${x2},${mid}" marker-end="url(#a)"/>`
+      + `<text class="l" x="${(x1 + x2) / 2}" y="${mid - 6}" text-anchor="middle">${esc(r.label.replace(' a pattern (serves)', ''))}</text>`
+      + (short(r) ? `<text class="f" x="${(x1 + x2) / 2}" y="${mid + 13}" text-anchor="middle">${esc(short(r))}</text>` : '')
+      + cell(x, y, BW, BH, r.other === id ? `Another ${({ abb: 'ABB', sbb: 'SBB' })[id] ?? title.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}` : t, s, 'n');
+  }).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H2}" viewBox="0 0 ${width} ${H2}" font-family="Helvetica, Arial, sans-serif">
+<!-- Generated by scripts/generate-schema-diagram.mjs from the schemas. Do not edit by hand. -->
+<title>${esc(title)} and what it relates to directly</title>
+<style>
+  svg { --bg: #FFFFFF; --ink: #1B2A4A; --muted: #5A6A86; --series: #2F55D4; --line: #3A4A6B; --centre: #E3EAFB; }
+  @media (prefers-color-scheme: dark) { svg { --bg: #121212; --ink: #BECBE6; --muted: #8F9CB8; --series: #8FA8FF; --line: #9AA8C4; --centre: #22304F; } }
+  .bg { fill: var(--bg); } .centre { fill: var(--centre); stroke: var(--ink); stroke-width: 1.8; } .n { fill: var(--bg); stroke: var(--muted); stroke-width: 1.2; }
+  .t { fill: var(--ink); font-weight: bold; } .s { fill: var(--series); font-size: 11px; font-family: 'Courier New', monospace; }
+  .r { fill: none; stroke: var(--line); stroke-width: 1.3; } .d { stroke-dasharray: 5 4; } .l { fill: var(--ink); font-size: 12px; } .f { fill: var(--muted); font-size: 10px; font-family: 'Courier New', monospace; } .h { fill: var(--line); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="${width}" height="${H2}"/>
+${[side(left, true), side(right, false)].filter(Boolean).join('\n')}
+${cell(cx, top, CW, ch, title, series, 'centre')}
+</svg>
+`;
+}
+const ELEMENTS = path.join(ROOT, 'standard', 'elements');
+const elementSvgs = problems.length ? [] : CENTRES.map((id) => [path.join(ELEMENTS, `${id}.svg`), elementSvg(id)]);
+// Every picture is shown on the continuum's page, so none is drawn and forgotten.
+const continuumPage = fs.readFileSync(path.join(ROOT, 'standard', 'continuum.md'), 'utf8');
+for (const id of CENTRES) if (!continuumPage.includes(`standard/elements/${id}.svg)`)) problems.push(`standard/continuum.md does not show standard/elements/${id}.svg`);
+
 if (problems.length) {
   for (const p of problems) console.error(`schema diagram: ${p}`);
   process.exit(1);
 }
 if (CHECK) {
   const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-  const stale = [current !== svg && 'standard/schema.svg', page !== pageNow && 'standard/schema.md'].filter(Boolean);
+  const stale = [current !== svg && 'standard/schema.svg', page !== pageNow && 'standard/schema.md',
+    ...elementSvgs.filter(([f, t]) => !fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== t).map(([f]) => path.relative(ROOT, f).split(path.sep).join('/'))].filter(Boolean);
   if (stale.length) {
-    console.error(`schema diagram: ${stale.join(' and ')} not what the schemas draw; run node scripts/generate-schema-diagram.mjs`);
+    console.error(`schema diagram: ${stale.join(', ')} not what the schemas draw; run node scripts/generate-schema-diagram.mjs`);
     process.exit(1);
   }
   console.log(`schema diagram: ${LINES.length} lines over ${fields.size} fields agree with the schemas and with continuum.drawio`);
 } else {
   fs.writeFileSync(OUT, svg);
   fs.writeFileSync(PAGE, page);
-  console.log(`schema diagram: wrote standard/schema.svg and the tables of standard/schema.md (${LINES.length} lines, ${fields.size} fields)`);
+  fs.mkdirSync(ELEMENTS, { recursive: true });
+  for (const [f, t] of elementSvgs) fs.writeFileSync(f, t);
+  console.log(`schema diagram: wrote standard/schema.svg and the tables of standard/schema.md (${LINES.length} lines, ${fields.size} fields), and ${elementSvgs.length} pictures in standard/elements/`);
 }

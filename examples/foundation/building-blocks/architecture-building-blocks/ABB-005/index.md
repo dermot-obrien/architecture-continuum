@@ -5,7 +5,7 @@ version: "0.2.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-12-17"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "ABB-005 Event Streaming & Messaging"
 sidebar_label: "ABB-005 Event Streaming & Messaging"
 sidebar_position: 5

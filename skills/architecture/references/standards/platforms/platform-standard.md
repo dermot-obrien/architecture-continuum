@@ -192,7 +192,7 @@ platforms/
 | **Platform ID** | `PL-NNN` | Unique identifier (e.g., `PL-001`). |
 | **Name** | Platform Name | e.g., "Security", "Observability". |
 | **Strategic Owner** | Role | The executive accountable for outcomes (e.g., CISO). |
-| **Owner Team** | Team Name | The team that owns and operates the platform, as Delivery Planning defines a team. |
+| **Owner Team** | Team Name | The team that owns and operates the platform. |
 | **Band** | `BD-NNN` | The band that holds the platform, with its **order** within the band. |
 | **Layers** | Names, bottom first | The layers inside the platform that its ABBs sit in. |
 | **Status** | `draft` / `proposed` / `accepted` / `active` / `deprecated` / `superseded` / `retired` | Lifecycle status, one of the envelope's values. |

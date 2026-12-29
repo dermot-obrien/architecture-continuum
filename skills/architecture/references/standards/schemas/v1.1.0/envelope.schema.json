@@ -84,13 +84,14 @@
         "enterprise",
         "band",
         "organisation-unit",
-        "build-artefact"
+        "build-artefact",
+        "architecture-state"
       ]
     },
     "anyId": {
-      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
+      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|DR|ADR|EV|DN|ST|CN|TD|AST followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
       "type": "string",
-      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|A?DR|EV|DN|ST|CN|TD|AST)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "platformId": {
       "type": "string",
@@ -230,6 +231,11 @@
       "type": "string",
       "pattern": "^TD-\\d{3}$",
       "description": "A technical debt item: TD-NNN, a shortfall knowingly or unknowingly taken on, a consequence of a decision."
+    },
+    "architectureStateId": {
+      "type": "string",
+      "pattern": "^AST-\\d{3}$",
+      "description": "An architecture state: AST-NNN, the baseline, a transitional or a target state of an architecture. AST rather than ST, which is a store."
     },
     "serviceId": {
       "type": "string",

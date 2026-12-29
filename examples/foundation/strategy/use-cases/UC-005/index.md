@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "UC-005 Automated Workload Scheduling"
 governance_zone: foundation
 primary_actor: Deployment Pipeline

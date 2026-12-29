@@ -4,11 +4,10 @@
 
 /**
  * Test standard/ontology/architecture.schema.json: the base ontology's worked example still
- * validates through it, entity by entity, and its profiles of the delivery layer accept a
- * work item, activity and increment that change architecture and refuse what they should.
+ * validates through it, entity by entity; its states, changes, teams and roles accept and
+ * refuse what they should; and it refers to nothing outside this repository.
  *
- * Zero dependencies: it uses scripts/validate-bundle.mjs, which resolves the work layer
- * and the delivery layer from scripts/vendor/ and the base ontology from standard/ontology/.
+ * Zero dependencies: it uses scripts/validate-bundle.mjs.
  *
  * Usage: node scripts/test-architecture-ontology.mjs
  */
@@ -20,7 +19,6 @@ import { Registry, validate } from "./validate-bundle.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registry = new Registry();
-registry.addDir(path.join(ROOT, "scripts", "vendor"));
 const BASE = registry.addFile(path.join(ROOT, "standard", "ontology", "ontology-schema.json"));
 const MODULE = registry.addFile(path.join(ROOT, "standard", "ontology", "architecture.schema.json"));
 
@@ -63,67 +61,24 @@ for (const [key, def] of Object.entries(entities)) {
   (example[key] ?? []).forEach((item, i) => expect(`example ${key}[${i}] is an architecture ${def}`, item, `${MODULE}#/$defs/${def}`, true));
 }
 
-// Architecture work on the work layer.
-const work = {
-  schema_version: 3,
-  version: 1,
-  work_item_id: "WI-010",
-  title: "Decide the identity broker",
-  type: "architecture",
-  status: "in_progress",
-  work_item_level: "epic",
-  advances_criterion_ids: ["OC-001-M1"],
-  deliverables: [
-    { id: "WI-010-D1", name: "Broker decision", state: "accepted", artefact_kind: "decision-record", artefact_ids: ["DR-004"] },
-    { id: "WI-010-D2", name: "Broker building block", state: "drafted", artefact_kind: "abb", artefact_ids: ["ABB-012"] },
-  ],
-  activities: [
-    { id: "WI-010-A1", title: "Record the decision", produces: "WI-010-D1", status: "completed" },
-    { id: "WI-010-A2", title: "Specify the building block", produces: "WI-010-D2", status: "in_progress" },
-  ],
-};
-const ARCH = `${MODULE}#/$defs/ArchitectureWork`;
-const clone = () => JSON.parse(JSON.stringify(work));
-expect("a work item producing a Decision Record and an ABB is ArchitectureWork", work, ARCH, true);
+// It stands alone: bundle.json extends no ontology, and every reference stays in this repository.
+const bundle = JSON.parse(readFileSync(path.join(ROOT, "bundle.json"), "utf8"));
+const outside = [...readFileSync(path.join(ROOT, bundle.ontology.path), "utf8").matchAll(/"\$ref":\s*"([^"#]+)/g)].map((m) => m[1]).filter((r) => r !== BASE);
+const alone = !bundle.ontology.extends?.length && outside.length === 0;
+console.log(`${alone ? "  ok  " : " FAIL "} the ontology extends nothing and refers to nothing outside this repository`);
+if (!alone) { failed++; console.log(`        ${JSON.stringify({ extends: bundle.ontology.extends, outside })}`); }
 
-let x = clone();
-x.deliverables[0].artefact_kind = "memo";
-expect("an artefact kind the metamodel does not name is refused", x, ARCH, false);
-x = clone();
-x.advances_criterion_ids = ["OC-001"];
-expect("a criterion that is not an outcome measure is refused", x, ARCH, false);
-x = clone();
-delete x.activities[1].produces;
-expect("the work layer still applies: a schema version 3 activity must name what it produces", x, ARCH, false);
-x = clone();
-x.deliverables[1].state = "done";
-expect("the work layer still applies: a product state it does not know is refused", x, ARCH, false);
-
-// The architecture fields the work layer deprecated, held here as profiles of the delivery layer.
-x = clone();
-x.platform = "PL-003";
-x.context_ids = ["orders", "BC-001"];
-x.evidence_control_ids = ["C-12"];
-x.activities[1].capability = "CAP-021";
-x.activities[1].architecture_building_block = "ABB-012";
-x.activities[1].solution_building_block = "SBB-004";
-x.activities[1].deployable_unit_ids = ["identity-broker", "SV-002"];
-x.activities[1].control_ids = ["C-3"];
-expect("an epic and activity carrying their architecture fields are ArchitectureWork", x, ARCH, true);
-x.platform = "Identity";
-expect("an epic's platform that is not PL-NNN is refused", x, ARCH, false);
-x = clone();
-x.activities[1].capability = "identity";
-expect("an activity's capability that is not CAP-NNN is refused", x, ARCH, false);
-x = clone();
-x.activities[1].deployable_unit_ids = ["Identity Broker"];
-expect("a deployable unit that is neither a slug nor SV-NNN is refused", x, ARCH, false);
-const INC = `${MODULE}#/$defs/ArchitectureIncrement`;
-const increment = { id: "CI-2027-Q1-1", lane: "CAP-021", period: "2027-Q1", platform: "PL-003", epic_ids: ["WI-010"], initiative_ids: ["IN-002"], element_ids: ["ABB-012", "identity-broker"] };
-expect("an increment with a capability lane, a platform and elements is an ArchitectureIncrement", increment, INC, true);
-expect("an increment's platform that is not PL-NNN is refused", { ...increment, platform: "Identity" }, INC, false);
-expect("the delivery layer still applies: an increment needs a period", (({ period, ...rest }) => rest)(increment), INC, false);
-expect("a team, as the delivery layer defines it", { id: "TM-1", name: "Identity", type: "platform" }, `${MODULE}#/$defs/Team`, true);
+const STATE = `${MODULE}#/$defs/ArchitectureState`;
+const change = { id: "AST-002-C1", element: "SBB-004", change: "add", title: "Managed identity provider", capability: "CAP-001" };
+const state = { id: "AST-002", title: "One identity provider", position: "transitional", follows: "AST-001", scope: ["PL-001"], changes: [change, { id: "AST-002-C2", element: "PRD-001", change: "change", to_version: "2.0.0", after: ["AST-002-C1"] }] };
+expect("a transitional state with a block added and a product changed is an ArchitectureState", state, STATE, true);
+expect("a position outside the three is refused", { ...state, position: "planned" }, STATE, false);
+expect("a state's id that is not AST-NNN is refused", { ...state, id: "2027-Q1" }, STATE, false);
+const CHANGE = `${MODULE}#/$defs/ArchitectureChange`;
+expect("a change names one element", (({ element, ...rest }) => rest)(change), CHANGE, false);
+expect("a change is add, change or remove", { ...change, change: "migrate" }, CHANGE, false);
+expect("a change's id carries its state's", { ...change, id: "C1" }, CHANGE, false);
+expect("a team with a Team Topologies type", { id: "TM-1", name: "Identity", type: "platform" }, `${MODULE}#/$defs/Team`, true);
 expect("a team type outside Team Topologies is refused", { id: "TM-1", name: "Identity", type: "tribe" }, `${MODULE}#/$defs/Team`, false);
 
 const ROLE = `${MODULE}#/$defs/Role`;

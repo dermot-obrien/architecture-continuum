@@ -121,9 +121,9 @@ default":
 The default is *no human*. Reserving review for the irreversible keeps it sharp exactly
 where it matters.
 
-## Relationship to the AAW work seam
+## What a change leaves behind
 
-This model governs *how a change is executed*; the [AAW work seam](../../guidance/how-to/aaw-work-seam.md)
-governs *how it is classified and recorded*. A T0/T1 change produces a **Decision Record**;
-a cross-cutting change revises a Capability/ABB/SBB. The operating model's human-approval
-step and the work seam's Decision Record are the same governance event seen from two sides.
+This model governs *how a change is executed*. What the change leaves in the architecture is in
+[Planning and delivering an architecture](../../guidance/how-to/planning-and-delivery.md): a T0 or T1 change
+produces a **Decision Record**, and a cross-cutting change revises a capability, an ABB or an SBB. The
+human approval step here and the Decision Record are the same governance event seen from two sides.
