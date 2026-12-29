@@ -70,6 +70,7 @@
         "sbb",
         "pattern",
         "api",
+        "interface",
         "service",
         "view",
         "decision-record",
@@ -90,9 +91,9 @@
       ]
     },
     "anyId": {
-      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|PF|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|DR|ADR|EV|DN|ST|CN|TD|AST followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
+      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|PF|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|CT|API|SV|BA|VW|DR|ADR|EV|DN|ST|CN|TD|AST followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
       "type": "string",
-      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|PF|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|A?DR|EV|DN|ST|CN|TD|AST)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|PF|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|CT|API|SV|BA|VW|A?DR|EV|DN|ST|CN|TD|AST)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "platformId": {
       "type": "string",
@@ -172,10 +173,15 @@
       "type": "string",
       "pattern": "^SBB-\\d{3}$"
     },
+    "interfaceId": {
+      "type": "string",
+      "pattern": "^CT-\\d{3}$",
+      "description": "An interface: CT-NNN, for contract. It replaces API-NNN, which is still read."
+    },
     "apiId": {
       "type": "string",
       "pattern": "^API-\\d{3}$",
-      "description": "An API: API-NNN. The series was AP-NNN until architecture patterns took the AP series."
+      "description": "The earlier form of an interface, API-NNN, still read. The series was AP-NNN until architecture patterns took the AP series."
     },
     "architecturePatternId": {
       "type": "string",

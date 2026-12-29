@@ -60,11 +60,13 @@ The portfolio's pages (the standard's §2.9 and §6.23) are read the same way, w
 | `STA-006` | A change's capability, replacement and decision record exist |
 | `PROD-001` | A port or a part is listed once, and a connector joins ports and parts the product has |
 | `PROD-002` | Dependencies between products have no circle |
-| `PROD-003` | Each dependency fills a needed port, and the supplier offers that contract at the same major version. A needed port that nothing supplies is a warning |
+| `PROD-003` | Each dependency fills a required port, and the supplier provides that contract at the same major version. A required port that nothing supplies is a warning |
 | `PROD-004` | A product that is available states an offering (a warning) |
+| `IFC-001` | A port that names an interface, `CT-NNN`, names one with a page or a register row |
+| `IFC-002` | Each port a realised ABB provides has an answer in the SBB, unless its coverage is partial (a warning) |
 | `CAL-001` | A block in use is realised by an SBB, so its capability can reach R4 |
 
-Warnings are `REL-002`, `MOD-003` to `MOD-005`, the warnings of `MOD-006`, `CTL-001`, `DEC-00n`, `CAL-001`, a placeholder kind, a status that disagrees between a page and its register, and a missing map, folder or register of identifiers. Everything else is an error.
+Warnings are `REL-002`, `MOD-003` to `MOD-005`, the warnings of `MOD-006`, `CTL-001`, `DEC-00n`, `IFC-002`, `CAL-001`, a placeholder kind, a status that disagrees between a page and its register, and a missing map, folder or register of identifiers. Everything else is an error.
 
 ## Reporting back
 

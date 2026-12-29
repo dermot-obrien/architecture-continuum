@@ -18,8 +18,8 @@ requires:
 domains: [application]
 mandatory_subabbs: [iam, observability, governance]
 ports:
-  - { id: P01, name: sales, direction: provided, type: event, contract: "till-sales", description: "What each till has sold" }
-  - { id: P02, name: movements, direction: required, type: request, contract: "stock-movement", description: "Record each sale as a movement" }
+  - { id: P01, name: sales, direction: provided, type: event, contract: CT-003, description: "What each till has sold" }
+  - { id: P02, name: movements, direction: required, type: request, contract: CT-002, description: "Record each sale as a movement" }
 ---
 # ABB-002 Sale intake
 

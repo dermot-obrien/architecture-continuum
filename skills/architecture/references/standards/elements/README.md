@@ -53,6 +53,7 @@ How it is structured, and what it is built from.
 | [Bounded context](bounded-context.md) | Which code shares this model, and who alone may write this data |
 | [Architecture building block](abb.md) | How is it structured, independent of product |
 | [Solution building block](sbb.md) | Which technologies realise it |
+| [Interface](interface.md) | What can we rely on from each other, whatever is behind it |
 | [Architecture pattern](architecture-pattern.md) | How is this kind of problem solved, in a form others can build from |
 | [Reference architecture](reference-architecture.md) | How is this kind of thing built here |
 | [Solution architecture](solution-architecture.md) | How is it built for this consumer |

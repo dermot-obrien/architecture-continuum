@@ -1,1 +1,6 @@
 id,name,kind,provider,consumers,definition,versioning,notes
+CT-001,Stock availability,API,PRD-001,PRD-003,"Ask for a book and get the copies held, by branch, right to within five minutes",1.2.0,OpenAPI
+CT-002,Stock movement,API,SBB-001,SBB-002,"Send a sale, a delivery or a correction once and it is counted once",1.0.0,OpenAPI
+CT-003,Till sales,File,SBB-002,The tills,"Every sale a till made in a day, with the ISBN and the time",1.0.0,A CSV file from each till
+CT-004,Book details,API,PRD-002,PRD-001,"Ask for an ISBN and get the title, the author and the edition",2.1.0,OpenAPI
+CT-005,Online shop,Screens,PRD-003,Customers,"Find a book, see whether it can be sent today, and buy it",4.0.0,The website

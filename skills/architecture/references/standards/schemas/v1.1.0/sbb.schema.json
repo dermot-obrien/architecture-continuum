@@ -122,7 +122,7 @@
 
         "ports": {
           "type": "array",
-          "description": "The SBB's ports (UML ports): on every SBB, the realised ABB's port ids kept unchanged (id), with the concrete protocol; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one.",
+          "description": "The SBB's ports (UML ports): on every SBB, the contracts it provides and requires, each with its concrete protocol and version; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one.",
           "uniqueItems": true,
           "items": {
             "type": "object",
@@ -130,12 +130,13 @@
             "anyOf": [{ "required": ["id"] }, { "required": ["name"] }],
             "additionalProperties": false,
             "properties": {
-              "id":        { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$", "description": "The realised ABB's port id, unchanged; an added port is numbered after the ABB's highest." },
+              "id":        { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$", "description": "The port's id, unique within the SBB. Keeping the realised ABB's id is the simplest way to say which of its ports this one answers." },
               "name":      { "type": "string", "description": "Port name, unique within the SBB. Kebab-case on a composite, where connectors reference it." },
               "type":      { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
               "direction": { "type": "string", "enum": ["provided", "required"], "description": "'provided' = ball (lollipop) interface offered; 'required' = socket interface consumed." },
               "protocol":  { "type": "string", "description": "Concrete wire protocol, e.g. 'REST/HTTP', 'pub-sub', 'gRPC'." },
-              "contract":  { "type": "string", "description": "Contract identifier or media type, e.g. 'openapi/v3', 'cloudevents/v1', or an API-NNN api id." },
+              "contract":  { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/interfaceId" }, { "type": "string", "minLength": 1 }], "description": "The interface, as CT-NNN, or what the port is for in words." },
+              "version":   { "type": "string", "pattern": "^\\d+(\\.\\d+){0,2}$", "description": "The version of the contract provided or required." },
               "abb_interface": { "type": "string", "description": "ID of the parent ABB Interface this port realises, e.g. 'I1'. Establishes port -> ABB service-contract traceability." },
               "description": { "type": "string" }
             }

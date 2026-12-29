@@ -21,8 +21,8 @@ offerings:
     terms: "Open at all hours; an order can be cancelled until it is sent"
     price: { amount: 0, reason: "The customer pays for the book, not for the shop" }
 ports:
-  - { id: P01, direction: offered, contract: "online-shop", version: "4.0.0", interface: human, description: "The website" }
-  - { id: P02, direction: needed, contract: "stock-availability", version: "1.0.0", description: "Whether a book can be sent today" }
+  - { id: P01, direction: provided, contract: CT-005, version: "4.0.0", used_by: human, description: "The website" }
+  - { id: P02, direction: required, contract: CT-001, version: "1.0.0", description: "Whether a book can be sent today" }
 depends_on:
   - { product: PRD-001, version: "1.2.0", port: P02 }
 requires: [CAP-003]

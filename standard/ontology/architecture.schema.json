@@ -17,6 +17,7 @@
         "sbb",
         "pattern",
         "api",
+        "interface",
         "service",
         "view",
         "decision-record",

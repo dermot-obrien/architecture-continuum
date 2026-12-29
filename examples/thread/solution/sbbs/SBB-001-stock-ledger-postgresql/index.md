@@ -19,8 +19,8 @@ product_mapping:
 cloud_provider: none
 deployment_model: self-hosted
 ports:
-  - { id: P01, direction: provided, protocol: "REST/HTTP", contract: "stock-availability" }
-  - { id: P02, direction: provided, protocol: "REST/HTTP", contract: "stock-movement" }
+  - { id: P01, direction: provided, protocol: "REST/HTTP", contract: CT-001 }
+  - { id: P02, direction: provided, protocol: "REST/HTTP", contract: CT-002 }
 ---
 # SBB-001 Stock ledger on PostgreSQL
 

@@ -83,10 +83,9 @@ running block is called or calls out. Things done to the block at deployment or 
 (registration, admission, runtime binding) are not its integration points. An integration point names a contract, never a
 counterpart. Ids are P and two digits, P01 onward, offered integration points first; the diagram square shows
 the digits only. Direction is provided or required. Type is request, event, stream, callback or
-query. An SBB keeps its ABB's integration point ids; an integration point it adds follows the ABB's highest. Ids carry no
-meaning beyond identity, never compounds such as P02.1: where several concrete integration points realise one
-ABB integration point, one keeps its id and the others follow the ABB's highest, and an SBB adds an ABB integration point
-column naming the ABB integration point each realises. -->
+query. An SBB answers each integration point its ABB offers, most simply by keeping its id; otherwise
+an ABB integration point column says which it answers. It may add its own. Ids carry no meaning beyond
+identity, never compounds such as P02.1. -->
 
 | Integration point | Name | Direction | Type | <Protocol (SBB)> | Contract | Delegates to | <ABB integration point (SBB)> |
 |---|---|---|---|---|---|---|---|

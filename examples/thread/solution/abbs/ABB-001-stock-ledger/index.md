@@ -16,8 +16,8 @@ composed_by: [AP-001]
 domains: [data, application]
 mandatory_subabbs: [iam, observability, governance]
 ports:
-  - { id: P01, name: availability, direction: provided, type: request, contract: "stock-availability", description: "How many copies are where" }
-  - { id: P02, name: movements, direction: provided, type: request, contract: "stock-movement", description: "Record a sale, a delivery or a correction" }
+  - { id: P01, name: availability, direction: provided, type: request, contract: CT-001, description: "How many copies are where" }
+  - { id: P02, name: movements, direction: provided, type: request, contract: CT-002, description: "Record a sale, a delivery or a correction" }
 ---
 # ABB-001 Stock ledger
 

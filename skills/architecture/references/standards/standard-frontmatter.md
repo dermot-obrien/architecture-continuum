@@ -48,7 +48,7 @@ Every catalog artefact's `index.md` begins with a YAML frontmatter block carryin
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `id` | string | * | Canonical ID. Format: `<TYPE>-NNN` (zero-padded 3 digits) for every kind except `service` (kebab-case slug). MUST match the folder name. Immutable. |
-| `kind` | enum | * | One of: `outcome`, `use-case`, `enterprise`, `band`, `organisation-unit`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `build-artefact`, `consideration`, `technical-debt`, `landscape` (deprecated, §6.21), and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
+| `kind` | enum | * | One of: `outcome`, `use-case`, `enterprise`, `band`, `organisation-unit`, `platform`, `product`, `feature`, `capability`, `bounded-context`, `abb`, `sbb`, `pattern`, `interface`, `api`, `service`, `view`, `decision-record`, `event`, `deployment-node`, `store`, `build-artefact`, `consideration`, `technical-debt`, `landscape` (deprecated, §6.21), and `candidate`, a possible pattern that is not yet an artefact (§6.23). |
 | `title` | string | * | Human-readable title. Convention: `"<ID> <Name>"` for visual artefacts. |
 | `short_name` | string | recommended | Acronym used in diagrams (e.g. `"IAM"` for ABB-001). |
 | `description` | string | recommended | One- to two-sentence summary. Used by the agent retrieval index (`llms.txt`). |
@@ -577,7 +577,7 @@ ports:                               # interaction points on the SBB boundary
   - name: order-api                  # kebab-case, unique within the SBB
     direction: provided              # provided (ball/lollipop) | required (socket)
     protocol: REST/HTTP
-    contract: openapi/v3             # contract id or media type; may be an API-NNN api id
+    contract: CT-001                 # the interface, or what the port is for in words
     abb_interface: I1                # the parent ABB Interface this port realises (traceability)
   - name: market-data-feed
     direction: required
@@ -629,9 +629,19 @@ connectors:                          # links wiring ports and parts
 
 A **simple** (non-composite) SBB omits all four fields and keeps the flat `product_mapping`. See [§ When to use composite vs simple SBBs](./building-blocks/solution-building-blocks/standard-sbb-document.md#composite-vs-simple-sbbs) in the SBB document standard.
 
-### 6.8 API (`API-NNN`)
+### 6.8 Interface (`CT-NNN`)
 
-Reserved in v1.1.0; full per-kind extensions forthcoming. Schema placeholder: [`schemas/v1.1.0/_placeholders/api.schema.json`](./schemas/v1.1.0/_placeholders/api.schema.json).
+```yaml
+kind: interface
+id: CT-001
+title: "CT-001 Support answers"
+version: "2.1.0"                     # the contract's version
+
+what: "Ask a question in any language and get an answer with its sources"   # required
+specification: "https://example.com/support-answers/openapi.yaml"           # where the full contract is
+```
+
+An interface is normally a row of `solution/contracts.csv` and needs a page only where there is more to say than its specification does. Ports name it in `contract`. The kind `api`, `API-NNN`, was reserved for this and is still read.
 
 ### 6.9 Service (kebab-case slug, optional `numeric_id: SV-NNN`)
 
@@ -647,8 +657,8 @@ composes_contexts: []                # optional: the other contexts it runs, whe
 runtime_type: container | serverless | jvm | native | managed-service   # required
 operated_by: "Identity Platform Team"   # the team that runs it and resources running it
 
-provides_apis: [API-001]             # multi
-consumes_apis: [API-005]
+provides_apis: [CT-001]              # the interfaces it provides
+consumes_apis: [CT-005]              # the interfaces it requires
 
 # Source-code linkage (forthcoming)
 repo: { url: "https://github.com/example/repo", path: "orders-platform" }
@@ -843,8 +853,8 @@ offerings:                                # at least one, once it is available
     terms: "99.5% of requests answered; support in business hours"
     price: { amount: 0, reason: "Funded centrally, so that every channel uses it" }
 ports:
-  - { id: P01, direction: offered, contract: "support-answers", version: "2.1.0", interface: machine }
-  - { id: P02, direction: needed, contract: "customer-profile", version: "1.4.0" }   # never the supplier
+  - { id: P01, direction: provided, contract: CT-001, version: "2.1.0", used_by: machine }
+  - { id: P02, direction: required, contract: CT-002, version: "1.4.0" }              # never the supplier
 depends_on:
   - { product: PRD-002, version: "3.0.0", port: P02 }                                # the supplier, pinned
 parts:
@@ -1132,7 +1142,7 @@ classDiagram
     class DecisionRecord { DR-NNN }
     class Consideration { CN-NNN }
     class TechnicalDebt { TD-NNN }
-    class API { API-NNN ~placeholder~ }
+    class Interface { CT-NNN }
     class View { VW-NNN ~placeholder~ }
     class Event { EV-NNN ~placeholder~ }
     class DeploymentNode { DN-NNN }
@@ -1158,7 +1168,7 @@ classDiagram
     Envelope <|-- DecisionRecord
     Envelope <|-- Consideration
     Envelope <|-- TechnicalDebt
-    Envelope <|-- API
+    Envelope <|-- Interface
     Envelope <|-- View
     Envelope <|-- Event
     Envelope <|-- DeploymentNode

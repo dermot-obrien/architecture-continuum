@@ -57,8 +57,8 @@ Kind `service`, checked by [`service.schema.json`](../schemas/v1.1.0/service.sch
 | `part_of` |  | an identifier, `BC-NNN` | Optional. The bounded context the service runs, where its product or platform uses contexts. |
 | `composes_contexts` |  | a list: an identifier, `BC-NNN` | Optional. The other contexts a service that composes several runs, recorded so the finding is visible. |
 | `runtime_type` | Yes | one of `container`, `serverless`, `jvm`, `native`, `managed-service` | What kind of process the service is. |
-| `provides_apis` |  | a list: an identifier, `API-NNN` | The APIs the service offers. |
-| `consumes_apis` |  | a list: an identifier, `API-NNN` | The APIs the service calls. |
+| `provides_apis` |  | a list: an identifier, `CT-NNN`, or an identifier, `API-NNN` | The interfaces the service provides, as CT-NNN. |
+| `consumes_apis` |  | a list: an identifier, `CT-NNN`, or an identifier, `API-NNN` | The interfaces the service requires, as CT-NNN. |
 | `repo` |  | `url` (optional), `path` (optional) | Source-code repository pointer (finalised by WI-003). |
 | `module_path` |  | text | Repo-relative path to this service's entry module. |
 | `packages` |  | a list: text | The code packages the service is built from. |
@@ -83,7 +83,7 @@ Kind `service`, checked by [`service.schema.json`](../schemas/v1.1.0/service.sch
 | [Service](service.md) | contains | [Code module](module.md) | `module_path` |
 | [Service](service.md) | ships | [Build artefact](build-artefact.md) | `service.artefacts`, `build-artefact.ships` |
 | [Service](service.md) | deployed by | IaC root, e.g. Terraform | `deployed_by` |
-| [Service](service.md) | provides, consumes | API | `service.provides_apis`, `service.consumes_apis` |
+| [Service](service.md) | provides, requires | [Interface](interface.md) | `service.provides_apis`, `service.consumes_apis` |
 | [Service](service.md) | owns | [Store](store.md) | `service.stores`, `store.owned_by`, `store.read_by`, `store.written_by` |
 | [Service](service.md) | operated by | [Team](team.md) | `service.operated_by` |
 

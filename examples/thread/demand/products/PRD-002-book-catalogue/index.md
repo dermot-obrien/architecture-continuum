@@ -20,7 +20,7 @@ offerings:
     terms: "Corrections published within a day"
     price: { amount: 40, currency: GBP, per: "consuming product, each month" }
 ports:
-  - { id: P01, direction: offered, contract: "book-details", version: "2.1.0", interface: machine }
+  - { id: P01, direction: provided, contract: CT-004, version: "2.1.0", used_by: machine }
 ---
 # PRD-002 Book Catalogue
 
