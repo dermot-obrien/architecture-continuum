@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.25.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.24.0...v0.25.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ontology:** retire the modernisation ontology and the draft metamodel, and record runtime agents on the continuum ([#172](https://github.com/dermot-obrien/architecture-continuum/issues/172))
+* **standard:** the continuum stands alone, with architecture states and a picture for each element ([#170](https://github.com/dermot-obrien/architecture-continuum/issues/170))
+
+### Added
+
+* **architecture:** make bounded contexts optional and link building blocks to capabilities and platforms ([#167](https://github.com/dermot-obrien/architecture-continuum/issues/167)) ([eb28170](https://github.com/dermot-obrien/architecture-continuum/commit/eb281708d75dbf7097ab4cffb53e546f9a66cc7d))
+* **ontology:** product operating model, with roles that serve capabilities and are assigned to teams ([#164](https://github.com/dermot-obrien/architecture-continuum/issues/164)) ([bb9b5eb](https://github.com/dermot-obrien/architecture-continuum/commit/bb9b5eb758b5eed6e7c820821204105791b25738))
+* **schemas:** build artefact kind, service deployment links and the deployment traceability standard ([#163](https://github.com/dermot-obrien/architecture-continuum/issues/163)) ([b2dd912](https://github.com/dermot-obrien/architecture-continuum/commit/b2dd912bf788bfed5c67c3d68be28e5eaecab3be))
+* **site:** a website for the standard, the skills, the guidance and the examples ([#169](https://github.com/dermot-obrien/architecture-continuum/issues/169)) ([40e84d6](https://github.com/dermot-obrien/architecture-continuum/commit/40e84d683ebe9a1a3defd01edafbf9f44d02deba))
+* **site:** open any picture full screen, and group the elements ([#174](https://github.com/dermot-obrien/architecture-continuum/issues/174)) ([6603b31](https://github.com/dermot-obrien/architecture-continuum/commit/6603b3175a3ebd3a0b210ca7ab9d5101f10c0ba9))
+* **standard:** define each element once, with a full product, portfolios and an example from outcome to service ([#171](https://github.com/dermot-obrien/architecture-continuum/issues/171)) ([9efca6c](https://github.com/dermot-obrien/architecture-continuum/commit/9efca6c594fa6a883646999cdc1f3b9b6ff68ec1))
+* **standard:** make interface an element that ports provide or require ([#177](https://github.com/dermot-obrien/architecture-continuum/issues/177)) ([13a399f](https://github.com/dermot-obrien/architecture-continuum/commit/13a399fc97693e62a049d38f72d104ba3e7a647f))
+* **standard:** the continuum stands alone, with architecture states and a picture for each element ([#170](https://github.com/dermot-obrien/architecture-continuum/issues/170)) ([ce86c63](https://github.com/dermot-obrien/architecture-continuum/commit/ce86c63116942d8d9e59eaea6387ba5a9f58187a))
+
+
+### Fixed
+
+* **deps:** update fast-uri past its security advisories ([#176](https://github.com/dermot-obrien/architecture-continuum/issues/176)) ([7ea6dfb](https://github.com/dermot-obrien/architecture-continuum/commit/7ea6dfb1963c6ebe7ebc0205b491c992534e0217))
+
+
+### Changed
+
+* **ontology:** retire the modernisation ontology and the draft metamodel, and record runtime agents on the continuum ([#172](https://github.com/dermot-obrien/architecture-continuum/issues/172)) ([c35eab5](https://github.com/dermot-obrien/architecture-continuum/commit/c35eab5a0e8edfd3eb4e4fb1db888721c4121bb5))
+
+
+### Documentation
+
+* **standard:** give every element an example from one worked business ([#173](https://github.com/dermot-obrien/architecture-continuum/issues/173)) ([b16a835](https://github.com/dermot-obrien/architecture-continuum/commit/b16a83519629c375739d8088e4c8ef8df66b53cf))
+
 ## [0.24.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.23.0...v0.24.0) (2026-12-20)
 
 
