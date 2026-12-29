@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From 0.4.1 on, releases are made by Release Please from the pull requests merged to `main`: a pull request's title is its line here, and the release pull request adds the next section, bumps the version and, when merged, tags `vX.Y.Z` and publishes the GitHub Release. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). Do not add lines here by hand. The skills' own versions, in each `SKILL.md` and in `bundle.json`, stay separate and are bumped in the pull request that changes the skill.
 
+## [0.25.1](https://github.com/dermot-obrien/architecture-continuum/compare/v0.25.0...v0.25.1) (2026-12-29)
+
+
+### Fixed
+
+* **deps:** update the website's build tools past their security advisories ([#184](https://github.com/dermot-obrien/architecture-continuum/issues/184)) ([0510fa2](https://github.com/dermot-obrien/architecture-continuum/commit/0510fa21c3e094c80d33dc722d402f6f6341a213))
+* **site:** let the home page's title and opening text use the full width ([#183](https://github.com/dermot-obrien/architecture-continuum/issues/183)) ([3d65bad](https://github.com/dermot-obrien/architecture-continuum/commit/3d65bad9ca8ac4de01221abb9c3730e13e9de505))
+* **site:** open a linked diagram instead of a missing page ([#181](https://github.com/dermot-obrien/architecture-continuum/issues/181)) ([646022d](https://github.com/dermot-obrien/architecture-continuum/commit/646022dd32c186b9a7fe3083de378e3280ddafdf))
+* **site:** show the left navigation on the home page ([#185](https://github.com/dermot-obrien/architecture-continuum/issues/185)) ([5b9295e](https://github.com/dermot-obrien/architecture-continuum/commit/5b9295e8d847aab140e857909de6a57183a3ecb1))
+
 ## [0.25.0](https://github.com/dermot-obrien/architecture-continuum/compare/v0.24.0...v0.25.0) (2026-12-29)
 
 
