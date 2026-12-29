@@ -1,0 +1,48 @@
+/* The three spaces of the continuum picture, demand, solution and runtime, are the site's colours. */
+:root {
+  --ifm-color-primary: #2f4fc4;
+  --ifm-color-primary-dark: #2a47b0;
+  --ifm-color-primary-darker: #2843a7;
+  --ifm-color-primary-darkest: #213789;
+  --ifm-color-primary-light: #4161d3;
+  --ifm-color-primary-lighter: #4c6ad6;
+  --ifm-color-primary-lightest: #6f87de;
+  --ifm-font-family-base: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-code-font-size: 92%;
+  --ac-demand: #eef2fa;
+  --ac-solution: #eaf5f0;
+  --ac-runtime: #fdf3e7;
+  --ac-demand-edge: #5b7bd5;
+  --ac-solution-edge: #3e9c7b;
+  --ac-runtime-edge: #d9893a;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #9db1f5;
+  --ifm-color-primary-dark: #7d97f1;
+  --ifm-color-primary-darker: #6d8aef;
+  --ifm-color-primary-darkest: #3d64ea;
+  --ifm-color-primary-light: #bdcbf9;
+  --ifm-color-primary-lighter: #cdd8fb;
+  --ifm-color-primary-lightest: #fdfdff;
+  --ac-demand: #1c2437;
+  --ac-solution: #18291f;
+  --ac-runtime: #30251a;
+}
+
+/* Many pages are tables: give them the column, and let a wide one scroll by itself. */
+.markdown table { display: block; overflow-x: auto; }
+.markdown img[src$='.svg'] { background: #fff; border-radius: 6px; }
+
+/* An element's page has a wide picture: give it the width the contents list would take, so its text can be read.
+   Two ids, because Docusaurus gives its own rule for the column the weight of two. */
+[class*='docs-doc-id-standard/elements/'] main .row > .col--3 { display: none; }
+[class*='docs-doc-id-standard/elements/'] #__docusaurus #__docusaurus_skipToContent_fallback main .row > .col { max-width: 100% !important; }
+
+/* Click a picture to open it full screen: src/client/zoom.js. */
+.markdown :not(a) > img { cursor: zoom-in; }
+.markdown img:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 3px; }
+.zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 3.5rem 1rem 1rem; border: 0; background: #fff; cursor: zoom-out; overflow: hidden; }
+.zoom img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.zoom button { position: fixed; top: 0.75rem; right: 0.75rem; padding: 0.4rem 0.9rem; border: 1px solid var(--ifm-color-emphasis-400); border-radius: 6px; background: #fff; color: #1c1e21; font: inherit; cursor: pointer; }
+[data-theme='dark'] .zoom, [data-theme='dark'] .zoom button { background: #121212; color: #e3e3e3; }

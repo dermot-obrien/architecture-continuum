@@ -4,7 +4,7 @@
 // Part of the architecture-continuum framework: https://github.com/dermot-obrien/architecture-continuum
 //
 // validate-frontmatter.mjs — validate catalog-artefact frontmatter against the
-// v1.1.0 JSON Schemas (standards/schemas/v1.1.0/).
+// v1.1.0 JSON Schemas (standard/schemas/v1.1.0/).
 //
 // Walks index.md files under a root, extracts the YAML frontmatter, and validates
 // each against its per-kind schema (resolved from the `kind` field), with the
@@ -14,7 +14,7 @@
 // Usage:
 //   node scripts/validate-frontmatter.mjs [--root <dir>] [--quiet]
 //
-//   --root    Root to walk (default: foundation)
+//   --root    Root to walk (default: examples/foundation)
 //   --quiet   Only print failures and the summary
 
 import fs from 'fs';
@@ -28,9 +28,9 @@ if (process.argv.slice(2).some((a) => a === '-h' || a === '--help')) {
   console.log(`usage: node scripts/validate-frontmatter.mjs [--root <dir>] [--quiet]
 
 Validate the YAML front matter of every index.md under a root against the v1.1.0
-per-kind JSON Schemas in standards/schemas/v1.1.0/, chosen by each file's kind.
+per-kind JSON Schemas in standard/schemas/v1.1.0/, chosen by each file's kind.
 
-  --root <dir>  Root to walk (default: foundation)
+  --root <dir>  Root to walk (default: examples/foundation)
   --quiet       Print only failures and the summary
   -h, --help    Show this help
 
@@ -40,14 +40,14 @@ framework folder (ajv, ajv-formats, js-yaml).`);
 }
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SCHEMA_DIR = path.resolve(__dirname, '..', 'standards', 'schemas', 'v1.1.0');
+const SCHEMA_DIR = path.resolve(__dirname, '..', 'standard', 'schemas', 'v1.1.0');
 
 const argv = process.argv.slice(2);
 function arg(name, fallback) {
   const i = argv.indexOf(name);
   return i !== -1 && argv[i + 1] ? argv[i + 1] : fallback;
 }
-const ROOT = path.resolve(arg('--root', 'foundation'));
+const ROOT = path.resolve(arg('--root', 'examples/foundation'));
 const QUIET = argv.includes('--quiet');
 
 // Per-kind schema files. (Placeholders under _placeholders/ are not validated.)
@@ -73,6 +73,7 @@ const KIND_SCHEMA = {
   'decision-record': 'decision-record.schema.json',
   consideration: 'consideration.schema.json',
   'technical-debt': 'technical-debt.schema.json',
+  'architecture-state': 'architecture-state.schema.json',
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });

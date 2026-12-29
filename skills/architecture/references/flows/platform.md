@@ -41,10 +41,10 @@ Gather from the user:
 5. **Outcomes**: which Strategic Outcomes (`OC-NNN`) this platform owns.
 6. **Band**: which of the enterprise's bands (`BD-NNN`) holds the platform, and its `order` within the band. A platform may depend only on platforms in its own band or a lower one.
 7. **Capabilities**: the capabilities (`CAP-NNN`) the platform provides, at least one. The schema requires `provides_capabilities`.
-8. **Bounded contexts**: the bounded contexts (`BC-NNN`) the platform contains, at least one. The schema requires `contains_bounded_contexts`. A context that does not exist yet is proposed and created only with the user's agreement, by the context flow.
+8. **Bounded contexts**: optional. Ask only whether distinct models meet inside the platform. If they do, propose the contexts, created only with the user's agreement, by the context flow; `contains_bounded_contexts` is read from `part_of` on each and need not be written.
 9. **Layers**: the platform's own layers, bottom first, always at least one. A platform with one layer names it. Each of its architecture building blocks sits in one of them.
 
-Its dependencies on other platforms are not asked for: they are read from the context map of its bounded contexts ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
+Its dependencies on other platforms are not asked for: they are read from what its building blocks require of blocks on other platforms, and from any context map ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md)).
 
 If the named platform sounds like a technology or a system rather than a business area, say so.
 A platform called "Kafka" is a building block that has been mislabelled.
@@ -59,7 +59,7 @@ Load the platform, traceability and frontmatter standards.
 
 Create the Platform folder and `index.md`, using the next available identifier. Link to the
 parent Strategic Outcome folders using folder-relative paths with no `/index.md` suffix. Set
-`band`, `order`, `layers`, `provides_capabilities` and `contains_bounded_contexts`.
+`band`, `order`, `layers` and `provides_capabilities`.
 
 ### Step 2: the enterprise and its bands, when there are none
 

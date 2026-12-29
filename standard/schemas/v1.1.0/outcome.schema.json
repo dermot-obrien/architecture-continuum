@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "outcome.schema.json",
+  "title": "Outcome Artefact (v1.1.0)",
+  "description": "An outcome is a measurable business result. One platform owns it, and capabilities make it possible. Defined in standard/elements/outcome.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "outcome" },
+        "id":   { "type": "string", "pattern": "^OC-\\d{3}$" },
+
+        "kpi": { "description": "The headline measure of the outcome, in words.", "type": "string", "minLength": 1 },
+        "kpi_target": {
+          "description": "The value of the measure to reach.",
+          "type": "object",
+          "required": ["value", "unit"],
+          "properties": {
+            "value":       { "type": ["number", "string"] },
+            "unit":        { "type": "string" },
+            "measurement": { "type": "string", "description": "How / where the metric is measured." }
+          }
+        },
+        "target_date":        { "type": "string", "format": "date", "description": "Recommended. The date by which the Outcome's KPI target should be met. Optional because catalogued/seed Outcomes are frequently undated until a Platform commits to a horizon — leave unset rather than fabricate a date." },
+        "business_rationale": { "description": "Why the result matters to the business.", "type": "string", "minLength": 1 },
+        "time_horizon":       { "description": "How far off the outcome is.", "type": "string", "enum": ["short", "medium", "long"] },
+
+        "measures": {
+          "type": "array",
+          "description": "Optional. The outcome's measures, each with an id that planning cites as a criterion and that a consideration may list in its criteria. kpi and kpi_target remain the headline measure; measures[] makes each measure addressable.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["id", "measure"],
+            "properties": {
+              "id":      { "type": "string", "pattern": "^OC-\\d{3}-M\\d+$", "description": "<outcome id>-M<n>, e.g. OC-001-M1. Stable once cited; never renumbered." },
+              "measure": { "type": "string", "minLength": 1, "description": "What is measured." },
+              "target":  { "type": ["number", "string"], "description": "The value that counts as achieved." },
+              "unit":    { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "owned_by_platform":      { "description": "The platform that owns the outcome. The inverse of owns_outcomes.", "$ref": "envelope.schema.json#/$defs/platformId" },
+        "requires_capabilities":  { "description": "The capabilities the outcome needs.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "uniqueItems": true },
+        "supported_by_use_cases": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/useCaseId" }, "uniqueItems": true, "description": "The use cases that support the outcome. The inverse of supports_outcome on the use case." }
+      },
+      "required": ["kpi", "business_rationale", "owned_by_platform"]
+    }
+  ]
+}

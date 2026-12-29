@@ -145,5 +145,5 @@ test("the pages show the organisation's severity, its checks and none for an exc
   assert.match(pages.get("core-cst-01.md"), /minor \(the organisation's; the lens says major: Cost is governed/);
   assert.match(pages.get("acme-dat-01.md"), /## Check[\s\S]*for_each: data/);
   assert.match(pages.get("acme-dat-01.md"), /\]\(\.\.\/lenses\/acme-data\.yaml\)/);
-  assert.match(pages.get("core-qa-01.md"), /github\.com\/dermot-obrien\/architecture-continuum\/blob\/main\/standards\/assessment\/lenses\/core\.yaml/);
+  assert.match(pages.get("core-qa-01.md"), /github\.com\/dermot-obrien\/architecture-continuum\/blob\/main\/standard\/assessment\/lenses\/core\.yaml/);
 });

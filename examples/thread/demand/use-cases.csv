@@ -1,0 +1,2 @@
+id,name,actor,outcome,requires_capabilities,realised_by,fulfilled_by_features,frequency,status,path
+UC-001,See whether a book can be sent today,Online customer,OC-001,CAP-002,AP-001,FE-001,,active,use-cases/UC-001-see-if-a-book-can-be-sent/index.md

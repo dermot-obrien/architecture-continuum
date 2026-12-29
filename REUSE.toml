@@ -26,9 +26,9 @@ path = [
   "**.pptx",
   "**.txt",
   "skills/**",
-  "docs/**",
-  "foundation/**",
-  "standards/**",
+  "guidance/**",
+  "examples/**",
+  "standard/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Dermot O'Brien"
@@ -41,6 +41,15 @@ path = [
   "scripts/**.cjs",
   "scripts/**.mjs",
   "scripts/**.js",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dermot O'Brien"
+SPDX-License-Identifier = "Apache-2.0"
+
+# --- The website's code and settings ---
+[[annotations]]
+path = [
+  "site/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Dermot O'Brien"

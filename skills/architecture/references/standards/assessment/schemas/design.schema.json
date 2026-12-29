@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "design.schema.json",
   "title": "Design specification (draft 0.1.0)",
-  "description": "A design written as data so that it can be assessed: what the design is, which part of the continuum it sits on, what drives it, the elements and connectors it is made of (each typed by a continuum kind), the scenarios it must satisfy, the decisions and open questions it carries, how it is operated, and the evidence behind it. AI and agent characteristics are facets on elements, never kinds of their own: a model is a technology or SBB with an ai facet, and a runtime agent is a service with an agent facet, as the agent-native standards already say. Identifiers of catalogued artefacts use the envelope's patterns, so a design can cite the catalogue without copying it. Draft: see standards/assessment/standard-architecture-assessment.md.",
+  "description": "A design written as data so that it can be assessed: what the design is, which part of the continuum it sits on, what drives it, the elements and connectors it is made of (each typed by a continuum kind), the scenarios it must satisfy, the decisions and open questions it carries, how it is operated, and the evidence behind it. AI and agent characteristics are facets on elements, never kinds of their own: a model is a technology or SBB with an ai facet, and a runtime agent is a service with an agent facet, as the agent-native standards already say. Identifiers of catalogued artefacts use the envelope's patterns, so a design can cite the catalogue without copying it. Draft: see standard/assessment/standard-architecture-assessment.md.",
   "type": "object",
   "required": ["schema", "design", "context", "drivers", "elements", "connectors", "scenarios"],
   "additionalProperties": false,
@@ -162,7 +162,7 @@
           "protocol": { "type": "string", "description": "For example https, grpc, amqp, mcp/2026-07-28, a2a/1.0." },
           "contract": {
             "anyOf": [ { "$ref": "envelope.schema.json#/$defs/apiId" }, { "$ref": "envelope.schema.json#/$defs/eventId" }, { "type": "string" } ],
-            "description": "The versioned contract the connector carries: API-NNN, EV-NNN, or a reference to a schema."
+            "description": "The versioned contract the connector carries: CT-NNN, EV-NNN, or a reference to a schema."
           },
           "context_relationship": { "enum": ["published-language", "open-host-service", "customer-supplier", "conformist", "anti-corruption-layer", "shared-kernel", "partnership", "separate-ways"] },
           "data": { "type": "array", "items": { "$ref": "#/$defs/localId" } },
@@ -449,7 +449,7 @@
           ],
           "description": "The catalogued artefact the box is, when it is catalogued."
         },
-        "part_of": { "$ref": "envelope.schema.json#/$defs/bcId", "description": "The bounded context the element lives in. Every abb, sbb, service and store lives in exactly one." },
+        "part_of": { "$ref": "envelope.schema.json#/$defs/bcId", "description": "The bounded context the element lives in, where the design uses contexts. An sbb, service or store lives in at most one." },
         "realises": { "type": "array", "items": { "$ref": "#/$defs/localId" }, "description": "The elements of the abstraction above that this one realises: an sbb realises abbs, a service realises sbbs." },
         "deployed_to": { "type": "array", "items": { "$ref": "#/$defs/localId" } },
         "trust_zone": { "$ref": "#/$defs/localId" },

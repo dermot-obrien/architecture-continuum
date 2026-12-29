@@ -7,7 +7,7 @@ A release shows the evidence for the design-stage controls of what it releases, 
 ```bash
 python <skills>/architecture/bin/evidence.py --release 1.4.0 path/to/SBB-004/index.md path/to/SA-101/index.md
 python <skills>/architecture/bin/evidence.py --release 1.4.0 --evidence C-055=TEST-12 --out evidence.yaml path/to/SBB-004/index.md
-python <skills>/architecture/bin/evidence.py --release 1.4.0 --evidence-file found.json --register foundation/risks-and-controls/controls.csv path/to/SBB-004/index.md
+python <skills>/architecture/bin/evidence.py --release 1.4.0 --evidence-file found.json --register examples/foundation/risks-and-controls/controls.csv path/to/SBB-004/index.md
 ```
 
 It needs no bindings: the pipeline names the pages. `--evidence-file` is a JSON object of control id to evidence id, such as `{"C-055": "TEST-12"}`, the way a pipeline step writes what it found.

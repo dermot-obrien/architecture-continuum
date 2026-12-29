@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "api.schema.json",
+  "title": "API Artefact (deprecated: use interface)",
+  "description": "Replaced by the interface kind, CT-NNN. The kind and its id are still read, so that a catalogue that has one stays valid.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "../envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "api" },
+        "id":   { "type": "string", "pattern": "^API-\\d{3}$" }
+      }
+    }
+  ]
+}

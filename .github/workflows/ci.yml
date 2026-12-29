@@ -24,18 +24,14 @@ jobs:
       - name: Validate skills against the agentskills.io spec
         run: node scripts/validate-skills.mjs skills
 
-      # The validator and the bundle and work schemas are copies from AAW in
-      # scripts/vendor/; the base ontology the architecture module names is this repo's.
+      # The validator and the bundle schema are copies from AAW in scripts/vendor/: the
+      # packaging format. bundle.json declares no ontology it extends, so a reference from
+      # the ontology to anything outside this repository fails here.
       - name: Validate bundle.json against the bundle schema and the skills
-        run: node scripts/validate-bundle.mjs --schemas standards/ontology .
+        run: node scripts/validate-bundle.mjs --schemas standard/ontology .
 
-      - name: The architecture ontology module builds on the delivery layer and the base
+      - name: The architecture ontology accepts and refuses what it should
         run: node scripts/test-architecture-ontology.mjs
-
-      # The continuum extends Delivery Planning only, and the vendored lower ontologies
-      # name nothing of the continuum (docs/structuring-ontology.md).
-      - name: The ontology chain holds in this repository
-        run: node scripts/check-layering.mjs
 
       # No page, diagram, schema or skill still uses a term the structuring ontology or a
       # rename retired, outside what scripts/terms-allowlist.json keeps and says why.
@@ -48,17 +44,20 @@ jobs:
         run: node scripts/check-risk-control-register.mjs
 
       # Each skill carries its own copy of the standards it reads, so it works installed on its
-      # own. The copies are written from standards/ by the script; this fails when one differs.
-      - name: Each skill's copy of the standards matches standards/
+      # own. The copies are written from standard/ by the script; this fails when one differs.
+      - name: Each skill's copy of the standards matches standard/
         run: node scripts/sync-skill-standards.mjs --check
 
-      # docs/schema.svg and the tables of docs/schema.md are drawn from the schemas, and compared
-      # with docs/continuum.drawio. This fails when a schema field has no line, when either file
+      # standard/schema.svg and the tables of standard/schema.md are drawn from the schemas, and compared
+      # with standard/continuum.drawio. This fails when a schema field has no line, when either file
       # is stale, or when the two pictures differ in a way the script does not explain.
       - name: The schema picture matches the schemas and the continuum picture
         run: node scripts/generate-schema-diagram.mjs --check
 
-      # docs/structuring-ontology.svg is drawn from docs/structuring-ontology.drawio, its only
+      - name: Each element's example picture agrees with the worked business
+        run: node scripts/generate-example-diagrams.mjs --check
+
+      # standard/structuring-ontology.svg is drawn from standard/structuring-ontology.drawio, its only
       # source. This fails when the SVG is stale or the draw.io file uses a shape it cannot draw.
       - name: The structuring ontology picture matches its draw.io source
         run: node scripts/generate-structuring-ontology.mjs --check
@@ -156,7 +155,7 @@ jobs:
       # An installer runs each skill's check after installing it; this runs them the same way.
       - name: Each skill's post-install check fails unbound and passes bound
         run: |
-          CHECK="node $GITHUB_WORKSPACE/aaa/scripts/validate-bundle.mjs --schemas $GITHUB_WORKSPACE/aaa/standards/ontology --run-checks /tmp/ws"
+          CHECK="node $GITHUB_WORKSPACE/aaa/scripts/validate-bundle.mjs --schemas $GITHUB_WORKSPACE/aaa/standard/ontology --run-checks /tmp/ws"
           if $CHECK "$GITHUB_WORKSPACE/aaa"; then
             echo "::error::the checks passed with nothing bound"; exit 1
           fi
@@ -196,7 +195,18 @@ jobs:
       - name: The foundation validates against the schemas
         run: node scripts/validate-frontmatter.mjs --quiet
 
-      # docs/assessment-criteria/ is generated from standards/assessment/lenses/ (it needs
+      - name: Validate the worked example of architecture states
+        run: node scripts/validate-frontmatter.mjs --quiet --root examples/elements/states
+
+      - name: The thread from an outcome to a service passes the architecture check
+        run: node skills/architecture/bin/continuum.mjs check --root examples/thread --strict
+
+      # The skills write what the schemas define: kinds, relation fields, inverses, examples,
+      # templates and the field names in prose (it needs js-yaml, so it runs after npm ci).
+      - name: The schemas, the ontology, the skills and the standards agree
+        run: node scripts/check-schema-consistency.mjs
+
+      # standard/assessment/criteria/ is generated from standard/assessment/lenses/ (it needs
       # js-yaml, so it runs after npm ci): one page per criterion, each with a stable URL.
       - name: The criteria pages match the lenses
         run: node scripts/generate-criteria-pages.mjs --check
@@ -213,37 +223,29 @@ jobs:
           node "$GITHUB_WORKSPACE/skills/architecture/bin/continuum.mjs" scaffold --root arch --namespace ws --name "Scratch" --bind
           cd "$GITHUB_WORKSPACE" && node skills/architecture/bin/continuum.mjs check --root /tmp/cont/arch --bindings /tmp/cont/.agents/skill-bindings.toml --strict
 
+  site:
+    name: The website builds
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+
+      # Strict (site/docusaurus.config.mjs): a broken link, anchor or picture in any page fails it.
+      - run: npm run build
+
   reuse:
     name: REUSE compliance
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: fsfe/reuse-action@v6
-
-  layering:
-    name: The lower bundles name nothing of the higher ones
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/checkout@v7
-        with:
-          repository: dermot-obrien/delivery-planning
-          path: .layering/delivery-planning
-
-      - uses: actions/checkout@v7
-        with:
-          repository: dermot-obrien/ai-assisted-work
-          path: .layering/ai-assisted-work
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-
-      # Fails when delivery-planning or ai-assisted-work adds a use of a higher framework's
-      # terms beyond scripts/layering-baseline.json, which says why each accepted use stays.
-      - name: Check the two lower bundles against the baseline
-        run: node scripts/check-layering.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work
-
-      - name: Check all three bundles for retired terms
-        run: node scripts/check-terms.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work

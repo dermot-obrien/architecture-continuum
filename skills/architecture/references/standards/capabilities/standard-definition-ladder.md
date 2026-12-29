@@ -22,13 +22,12 @@ The ladder is the unit of progress for architecture work. A planning period can 
 
 A definition stage measures how far a capability has been defined and built towards service. It is not a stage of a delivery lifecycle, which moves a piece of work rather than a capability; where the two could be confused, say definition stage. The stages are identified R0 to R6. They were called rungs before version 0.2.0 of this standard, and tools still read the former `rung` keys and column.
 
-The machine-readable form of the stages is [`definition-ladder.csv`](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/capabilities/definition-ladder.csv), with the columns `stage,name,description`. Tools read that file rather than this one.
+The machine-readable form of the stages is [`definition-ladder.csv`](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/capabilities/definition-ladder.csv), with the columns `stage,name,description`. Tools read that file rather than this one.
 
 > **Cross-references:**
 > - [Capability Document Standard](./standard-capability-document.md): where a capability records its flows and their stages.
 > - [Frontmatter Standard](../standard-frontmatter.md): the `flows[]`, `open_questions` and `demand_assumption` fields, the `consideration` kind, and the `evidence`, `cost-model` and `runbook` reference types.
-> - [Metamodel Standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/standard-metamodel.md): where the ladder and the consideration kind sit in the metamodel.
-> - [AAW Work Seam](../aaw-work-seam.md): how planning consumes stages.
+> - [Planning and delivering an architecture](../planning-and-delivery.md): what a plan reads from the stages.
 
 ## 1. The stages
 
@@ -116,8 +115,6 @@ It is not `status`. An artefact's status is its own review lifecycle. The ladder
 
 It is not a gate. Nothing stops work on a capability at a low stage. The ladder only says what the work has and has not yet made true.
 
-The ontology's crawl, walk, run and fly maturity horizons are spans of this ladder, not a separate scale. The mapping is in the [ontology specification](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/ontology/SPECIFICATION.md#42-capability).
-
 ## 5. Recording and deriving
 
 | Where | What |
@@ -133,7 +130,7 @@ The ontology's crawl, walk, run and fly maturity horizons are spans of this ladd
 |---|---|
 | A piece of architecture work | Advances one capability area, and states its movement per flow, from one stage to another |
 | A planning period | Opens with the grid of each capability area in scope, the stage it starts at, and the stage it is committed to reach |
-| Deliverable types | Each type names the artefact kind it produces and so the stage it evidences. See [AAW Work Seam](../aaw-work-seam.md#planning-deliverables-and-definition-stages) |
+| Deliverable types | Each type names the artefact kind it produces and so the stage it evidences. See [Planning and delivering an architecture](../planning-and-delivery.md#which-stage-a-deliverable-can-evidence) |
 | Capability document | Records its flows and their stages alongside its maturity |
 
 ## AI Agent Self-Verification Checklist

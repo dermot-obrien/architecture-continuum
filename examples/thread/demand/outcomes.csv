@@ -1,0 +1,2 @@
+id,name,kpi,target,owned_by,required_capabilities,status
+OC-001,Customers order only what we can send,Orders cancelled for lack of stock,under 1%,PL-001,CAP-002,active

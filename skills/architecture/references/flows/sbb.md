@@ -36,6 +36,7 @@ when `status` is `error`. Do not proceed on an error and do not guess a path.
 |---|---|
 | `sbbDir` | Where a new SBB folder is created, composites included |
 | `abbDir` (optional) | The logical ABB a physical SBB realises |
+| `contextDir` (optional) | The Bounded Context it belongs to, where contexts are used |
 
 The contract is declared in the skill's `inputs.toml`. The repository answers it in
 `[suite.architecture]` of its `.agents/skill-bindings.toml`. An optional binding that is not
@@ -46,10 +47,10 @@ declared means the step that needs it is reported as not done, never quietly ski
 1. **Parent ABB**: which ABB (`ABB-NNN`) does this SBB realise? If missing, suggest a plausible
    logical ABB name based on the technology, for example "If you are implementing PostgreSQL, I
    suggest we first create a 'Structured Data Store' ABB".
-2. **Bounded context**: if the parent ABB is also missing, suggest the context that should own
-   this SBB, for example "I suggest this lives in the 'Data Persistence' Bounded Context".
-3. **The proposal**: "To maintain the hierarchy, I suggest we create the parent ABB and Bounded
-   Context before finalising this SBB. Would you like me to generate this vertical slice?"
+2. **Bounded context**: only where the product or platform already uses contexts, ask which one
+   this SBB belongs to (`part_of`). Otherwise leave it out.
+3. **The proposal**: "To maintain the hierarchy, I suggest we create the parent ABB before
+   finalising this SBB. Would you like me to generate this vertical slice?"
 4. **Technology details**: once agreed, ask for specific technologies, hosting platforms and cloud providers.
 
 ### Simple or composite?
@@ -87,13 +88,10 @@ Every component from the parent ABB must be mapped to a technology or service in
 unmapped ABB component is a gap: name it as one rather than leaving it silently absent.
 Include `sidebar_position` in the frontmatter, conventionally matching the SBB number.
 
-Keep the parent ABB's integration point ids unchanged in the Integration Points table, adding the
-protocol; number any integration point the SBB adds after the ABB's highest. Integration point ids are `P` and two digits
-and carry no meaning: where several concrete integration points realise one ABB integration point, one keeps its id, the
-others follow the ABB's highest, and an ABB integration point column names the ABB integration point each realises; never
-use compounds such as `P02.1`. Where the SBB realises only
-some of an ABB's integration points, write `realises: [{ abb: ABB-NNN, coverage: partial, ports: [...] }]`
-and show the uncovered integration points in ABB Traceability.
+Give each integration point the parent ABB offers an answer in the Integration Points table, with its
+protocol. Keep the ABB's id where one answers one. Where the ids differ, or several answer one, an ABB
+integration point column says which is answered. The SBB may add integration points of its own. Ids are `P`
+and two digits and carry no meaning beyond identity.
 
 Write the `## Summary` directly after the description: one overview paragraph naming the
 technologies and the ABB realised, and at most five points of note, no tables, per the building

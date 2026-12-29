@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -367,6 +367,45 @@ test("an omitted derived side is not a disagreement, and a present one that diff
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
 
+test("a catalogue with no bounded contexts passes: the building block names its platform", () => {
+  const { ws, root } = workspace();
+  try {
+    const edit = (rel, ...pairs) => {
+      const f = path.join(root, rel);
+      let t = readFileSync(f, "utf8");
+      for (const [a, b] of pairs) { assert.ok(t.includes(a), `${rel}: ${a}`); t = t.replace(a, b); }
+      writeFileSync(f, t);
+    };
+    rmSync(path.join(root, "solution/contexts/BC-001-answering"), { recursive: true });
+    edit("solution/contexts.csv", ["BC-001,Answering,core,CAP-001,ABB-001,Team,,,active,contexts/BC-001-answering/index.md\n", ""]);
+    edit("platform.md", ["contains_bounded_contexts: [BC-001]\n", ""]);
+    edit("solution/abbs/ABB-001-agent/index.md", ["part_of: BC-001\n", "platform: PL-001\n"]);
+    edit("solution/abbs.csv", ["Application,BC-001,", "Application,PL-001,"]);
+    edit("runtime/services/SV-001-api/index.md", ["part_of: BC-001\n", ""]);
+    edit("runtime/services.csv", ["function,BC-001,", "function,,"]);
+    const r = run(ws);
+    assert.deepEqual(r.findings.map((f) => `${f.code} ${f.file} ${f.message}`), []);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("a bounded context may sit inside a product and hold solution building blocks", () => {
+  const { ws, root } = workspace();
+  try {
+    const bc = path.join(root, "solution/contexts/BC-001-answering/index.md");
+    const sbb = path.join(root, "solution/sbbs/SBB-001-agent-on-lambda/index.md");
+    const abb = path.join(root, "solution/abbs/ABB-001-agent/index.md");
+    const pl = path.join(root, "platform.md");
+    writeFileSync(bc, readFileSync(bc, "utf8").replace("part_of: PL-001\n", "part_of: PRD-001\n").replace("contains: [ABB-001]", "contains: [SBB-001]"));
+    writeFileSync(abb, readFileSync(abb, "utf8").replace("part_of: BC-001\n", "platform: PL-001\n"));
+    writeFileSync(pl, readFileSync(pl, "utf8").replace("contains_bounded_contexts: [BC-001]\n", ""));
+    let r = run(ws);
+    assert.ok(r.findings.some((f) => f.code === "REL-002" && f.message.includes("SBB-001")), codes(r).join("\n"));
+    writeFileSync(sbb, readFileSync(sbb, "utf8").replace("realises: [ABB-001]\n", "part_of: BC-001\nrealises: [ABB-001]\n"));
+    r = run(ws);
+    assert.deepEqual(r.findings.filter((f) => f.code === "REL-002" || f.code.startsWith("FM")).map((f) => `${f.code} ${f.message}`), []);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
 test("federated proxy ABBs and SBBs validate without duplicated internals and check their master namespace", () => {
   const { ws, root } = workspace();
   try {
@@ -442,5 +481,96 @@ federation:
     writeFileSync(badPath, readFileSync(badPath, "utf8").replace("ext:SBB-SEC-002", "nope:SBB-SEC-002"));
     r = run(ws);
     assert.ok(r.findings.some((f) => f.code === "REL-003" && f.file.includes("SBB-002")), JSON.stringify(r.findings, null, 1));
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("architecture states: a good order passes, and each STA rule names what is wrong", () => {
+  const { ws } = workspace();
+  try {
+    const root = path.join(ws, "docs", "architecture");
+    const put = (id, fields, { status = "active" } = {}) => {
+      const dir = path.join(root, "states", `${id}-s`);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(path.join(dir, "index.md"), `---\nkind: architecture-state\nid: ${id}\ntitle: "${id} State"\n${common().replace("status: active", `status: ${status}`)}${fields}---\n\n# ${id} State\n`);
+    };
+    const register = path.join(root, "states/states.csv");
+    const empty = readFileSync(register, "utf8");
+    writeFileSync(register, empty + "AST-001,State,baseline,,,active,AST-001-s/index.md\nAST-002,State,target,AST-001,,active,AST-002-s/index.md\n");
+    const good = `position: target\nfollows: AST-001\nchanges:\n  - { id: AST-002-C1, element: SBB-009, change: add, title: "New block", capability: CAP-001 }\n  - { id: AST-002-C2, element: SBB-001, change: remove, replaced_by: SBB-009, after: [AST-002-C1] }\n`;
+    put("AST-001", "position: baseline\n");
+    const codes = (fields) => { put("AST-002", fields); return run(ws).findings.filter((f) => f.level === "error").map((f) => f.code); };
+    assert.deepEqual(codes(good), []);
+    for (const [code, from, to] of [
+      ["STA-001", "follows: AST-001", "follows: AST-002"],
+      ["STA-002", "position: target", "position: baseline"],
+      ["STA-003", "id: AST-002-C2", "id: AST-003-C2"],
+      ["STA-004", "after: [AST-002-C1]", "after: [AST-002-C7]"],
+      ["STA-005", "element: SBB-001", "element: SBB-077"],
+      ["STA-006", "capability: CAP-001", "capability: CAP-077"],
+    ]) assert.ok(codes(good.replace(from, to)).includes(code), `${code} is reported`);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("products: one may depend on another by contract, and each PROD rule names what is wrong", () => {
+  const { ws, root } = workspace();
+  try {
+    const home = path.join(root, "registers", "identifier-schemes.csv");
+    writeFileSync(home, readFileSync(home, "utf8").replace("Product,demand/product.md", "Product,demand/{id}.md"));
+    rmSync(path.join(root, "demand", "product.md"));
+    const put = (id, fields) => writeFileSync(path.join(root, "demand", `${id}.md`), `---\nkind: product\nid: ${id}\ntitle: "${id} Example"\n${common()}platform: PL-001\n${fields}---\n\n# ${id}\n`);
+    const user = `runs: [api]\nproduct_state: available\nofferings:\n  - { name: "Standard", outcome: "An answer", terms: "None", price: { amount: 0, reason: "A trial" } }\nports:\n  - { id: P01, direction: offered, contract: "answers", version: "1.0.0" }\n  - { id: P02, direction: needed, contract: "books", version: "2.0.0" }\ndepends_on:\n  - { product: PRD-002, version: "2.3.0", port: P02 }\nparts:\n  - { name: core, role: "Answers", elements: [SBB-001, api] }\nconnectors:\n  - { from: core, to: P01 }\n`;
+    const supplier = `ports:\n  - { id: P01, direction: offered, contract: "books", version: "2.1.0" }\n`;
+    const codes = (a, b) => { put("PRD-001", a); put("PRD-002", b); return run(ws).findings.map((f) => `${f.level} ${f.code}`); };
+    assert.deepEqual(codes(user, supplier).filter((c) => /PROD|REL|FM/.test(c)), []);
+    const now = (t) => t.replaceAll("direction: offered", "direction: provided").replaceAll("direction: needed", "direction: required");
+    assert.deepEqual(codes(now(user), now(supplier)).filter((c) => /PROD|REL|FM/.test(c)), [], "provided and required are the words now");
+    assert.deepEqual(codes(now(user), supplier).filter((c) => /PROD|REL|FM/.test(c)), [], "and either product may use the earlier ones");
+    for (const [want, a, b] of [
+      ["error PROD-001", user.replace("from: core", "from: shell"), supplier],
+      ["error PROD-001", user.replace("id: P02", "id: P01"), supplier],
+      ["error PROD-002", user, supplier.replace("ports:\n", "ports:\n  - { id: P02, direction: needed, contract: \"answers\", version: \"1.0.0\" }\n") + "depends_on:\n  - { product: PRD-001, version: \"1.0.0\", port: P02 }\n"],
+      ["error PROD-003", user.replace("port: P02", "port: P01"), supplier],
+      ["error PROD-003", user, supplier.replace('"books"', '"films"')],
+      ["error PROD-003", user, supplier.replace("2.1.0", "3.0.0")],
+      ["warn PROD-003", user.replace(/depends_on:\n.*\n/, ""), supplier],
+      ["warn PROD-004", user.replace(/offerings:\n.*\n/, ""), supplier],
+      ["error REL-001", user.replace("SBB-001, api", "SBB-077"), supplier],
+      ["error REL-001", user.replace("product: PRD-002", "product: PRD-077"), supplier],
+      ["error FM-003", user.replace(', reason: "A trial"', ""), supplier],
+      ["error FM-003", user.replace("amount: 0", "amount: 5"), supplier],
+    ]) assert.ok(codes(a, b).includes(want), `${want} is reported`);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("interfaces: a port names one that exists, and an SBB answers what its ABB provides", () => {
+  const { ws, root } = workspace();
+  try {
+    const page = (dir) => path.join(root, dir, readdirSync(path.join(root, dir)).find((d) => d.startsWith("SBB-001") || d.startsWith("ABB-001")), "index.md");
+    const [abb, sbb] = [page("solution/abbs"), page("solution/sbbs")];
+    const [a0, s0] = [abb, sbb].map((f) => readFileSync(f, "utf8"));
+    const withPorts = (text, ports) => text.replace(/^(ports|interfaces):\n(?:[ ]+.*\n)+/gm, "").replace(/\n---\n/, `\nports:\n${ports}\n---\n`);
+    writeFileSync(path.join(root, "solution", "contracts.csv"), "id,name\nCT-001,Answers\n");
+    const codes = (a, s) => { writeFileSync(abb, withPorts(a0, a)); writeFileSync(sbb, withPorts(s0, s)); return run(ws).findings.map((f) => `${f.level} ${f.code}`).filter((c) => /IFC|FM-003/.test(c)); };
+    const offer = "  - { id: P01, name: answers, direction: provided, contract: CT-001 }";
+    assert.deepEqual(codes(offer, offer), []);
+    assert.deepEqual(codes(offer, offer.replace("P01", "P07")), [], "the same contract on another port is an answer");
+    assert.deepEqual(codes(offer, "  - { id: P07, direction: provided, contract: other, abb_interface: P01 }"), [], "so is a port that names the ABB's");
+    assert.deepEqual(codes(offer.replace("provided", "required"), offer.replace("P01", "P07").replace("CT-001", "other")), [], "an SBB may need less");
+    assert.deepEqual(codes(offer, "  - { id: P07, direction: provided, contract: other }"), ["warn IFC-002"]);
+    assert.deepEqual(codes(offer, offer.replace("CT-001", "CT-009")), ["error IFC-001"]);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});
+
+test("a runtime agent's profile beside its service page is validated", () => {
+  const { ws, root } = workspace();
+  try {
+    const file = path.join(root, "runtime/services/SV-001-api/agent-profile.yaml");
+    const good = `agent_kind: runtime\nidentity: { id: api, name: "Answering agent" }\nmodel: { model: "any" }\nguardrails:\n  - { control: C-001, limit: "No more than 5 messages an hour", tier: T1, applies_to: action, change_path: human-approved }\n`;
+    const codes = (text) => { writeFileSync(file, text); return run(ws).findings.filter((f) => f.code === "AGT-001").length; };
+    assert.equal(codes(good), 0);
+    assert.equal(codes(good.replace("control: C-001, limit: \"No more than 5 messages an hour\"", "standard_id: standard_P301_rate")), 0, "the earlier form is still read");
+    assert.ok(codes(good.replace("tier: T1, ", "")) > 0);
+    assert.ok(codes(good.replace("control: C-001, limit: \"No more than 5 messages an hour\", ", "")) > 0);
+    assert.ok(codes("agent_kind: [") > 0);
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });

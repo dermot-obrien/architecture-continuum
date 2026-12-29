@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capability.schema.json",
+  "title": "Capability Artefact (v1.1.0)",
+  "description": "A capability is what the organisation must be able to do, expressed in business terms and independent of how it is done. It is delivered by people, process, policy and technology, and survives a change of any of them. Defined in standard/elements/capability.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "capability" },
+        "id":   { "type": "string", "pattern": "^CAP-\\d{3}$" },
+
+        "level":  { "type": "string", "enum": ["L1", "L2", "L3"], "description": "L1 capability area, L2 capability group, L3 capability (TOGAF Levels 1 to 3). An L3 capability's technology is realised by exactly one ABB." },
+        "parent": { "description": "The capability one level up. Required below L1.", "anyOf": [{ "$ref": "envelope.schema.json#/$defs/capabilityId" }, { "type": "null" }] },
+
+        "team": { "type": "string", "minLength": 1, "description": "The team that owns the capability's people, process and policy, by id or name. Its technology is realised by its ABB." },
+
+        "components": {
+          "description": "The people, process, policy and technology that deliver the capability, and the organisation that governs it.",
+          "type": "object",
+          "required": ["organisation", "people", "processes", "technology"],
+          "properties": {
+            "organisation": { "type": "string", "minLength": 1 },
+            "people":       { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "processes":    { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "information":  { "type": "array", "items": { "type": "string" }, "description": "The business information the capability needs or produces, in business terms: TOGAF's fourth element beside people, processes and resources. Not data stores or schemas, which belong to its building blocks." },
+            "technology":   { "type": "string", "minLength": 1 },
+            "policy":       { "type": "array", "items": { "type": "string" }, "description": "The policies the capability works under. With people and processes, owned by the capability's team." }
+          }
+        },
+
+        "maturity": {
+          "description": "How well the capability operates, 0 to 5, now and as intended.",
+          "type": "object",
+          "required": ["current", "target"],
+          "properties": {
+            "current":         { "type": "integer", "minimum": 0, "maximum": 5 },
+            "target":          { "type": "integer", "minimum": 0, "maximum": 5 },
+            "assessment_date": { "type": "string", "format": "date" },
+            "assessor":        { "type": "string" }
+          }
+        },
+
+        "provided_by_platform":  { "$ref": "envelope.schema.json#/$defs/platformId", "description": "Optional, and not required. The platform is derived from the primary architecture building block: its platform or, on a block in the earlier form, the platform of the context its part_of names. Record this only when that derivation cannot be made. A page that already records it stays valid." },
+        "enables_value_stream_stages": {
+          "type": "array",
+          "description": "Optional. The value stream stages this capability enables, so planning can start from the value delivered. A value stream is VS-NNN and needs no page.",
+          "items": {
+            "type": "object",
+            "required": ["value_stream"],
+            "additionalProperties": false,
+            "properties": {
+              "value_stream": { "$ref": "envelope.schema.json#/$defs/valueStreamId" },
+              "stage":        { "type": "string", "minLength": 1, "description": "The stage, as the use case's value_stream_stage names it. Omit it when it is not known." }
+            }
+          }
+        },
+        "required_by_outcomes":  { "description": "The outcomes that need the capability. The inverse of requires_capabilities.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
+        "realised_by_abbs":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "uniqueItems": true, "description": "Derived from realises_capabilities on the architecture building block, which is the stored direction. A page may still list the blocks; when it does, the list agrees. An L3 capability names exactly one, its primary. An L3 capability with no block is a gap, not a validation error, so the field is not required." },
+        "served_by_roles":       { "type": "array", "items": { "type": "string", "pattern": "^RL-\\d{3}$" }, "uniqueItems": true, "description": "The roles that serve the capability's people side, the way realised_by_abbs names the blocks that realise its technology. A role is RL-NNN, defined in a product's operating model (standard/platforms/standard-product-operating-model.md), which names the capability back from the role with its responsibility: accountable, realises, operates or provides. Derived from the roles, which are the stored direction; a page that lists them agrees with them." },
+        "gaps":                  { "description": "What is missing between the capability as it is and as it needs to be.", "type": "array", "items": { "type": "string" } },
+
+        "demand_assumption": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. The demand this capability answers, recorded as an explicit assumption where no outcome is linked yet. Satisfies the demand part of definition stage R1 in place of required_by_outcomes."
+        },
+
+        "open_questions": {
+          "const": "none",
+          "description": "Optional marker. States that the capability has no open question with more than one credible answer, so no consideration is expected to affect it. Satisfies the consideration part of definition stage R2. Omit it when considerations exist."
+        },
+
+        "flows": {
+          "type": "array",
+          "description": "Optional. Named paths through the capability that someone would recognise as a job being done. Each carries its definition stage on the definition ladder (standard/capabilities/standard-definition-ladder.md). The capability sits at the stage of its lowest flow. A recorded stage is a claim; a derived stage (/architecture stage) wins where available.",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id":          { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "Kebab-case identifier, unique within the capability." },
+              "name":        { "type": "string", "minLength": 1 },
+              "description": { "type": "string" },
+              "stage":       { "type": "string", "pattern": "^R[0-6]$", "description": "Recorded definition stage on the ladder, R0 to R6." },
+              "rung":        { "type": "string", "pattern": "^R[0-6]$", "description": "The former name of stage, still read. Record one of the two, not both." }
+            },
+            "not": { "required": ["stage", "rung"] },
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["level", "components", "maturity"]
+    },
+    {
+      "$comment": "L1 capabilities have no parent; L2/L3 must have one.",
+      "if":   { "properties": { "level": { "enum": ["L2", "L3"] } } },
+      "then": {
+        "required": ["parent"],
+        "properties": { "parent": { "type": "string", "pattern": "^CAP-\\d{3}$" } }
+      },
+      "else": {
+        "$comment": "L1 parent should be null or omitted. provided_by_platform is never required: the platform is derived from the primary architecture building block when that block is known."
+      }
+    }
+  ]
+}

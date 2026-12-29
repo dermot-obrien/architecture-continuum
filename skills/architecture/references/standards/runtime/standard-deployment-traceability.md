@@ -32,7 +32,7 @@ Read from what runs back up to the catalogue.
 
 Infrastructure as code (Terraform, OpenTofu, Pulumi, Bicep, a script) is a reference on this chain, not an artefact: the service's `deployed_by` names the root and module that create its resources, and the deployment record names the run.
 
-The [playbook for tracing a running resource](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/playbook-trace-a-running-resource.md) walks this chain from a cloud console, and specifies a crawl that does it for a whole account.
+The [playbook for tracing a running resource](https://github.com/dermot-obrien/architecture-continuum/blob/main/guidance/playbooks/playbook-trace-a-running-resource.md) walks this chain from a cloud console, and specifies a crawl that does it for a whole account.
 
 ## 2. Build artefacts
 

@@ -20,7 +20,7 @@ requires_any = true
 # [suite.architecture] is read from them for one release, with a warning.
 legacy_suites = ["aaa-create-platform", "aaa-create-strategy", "aaa-create-capability", "aaa-create-context", "aaa-create-abb", "aaa-create-sbb", "aaa-create-service", "aaa-create-runtime-agent", "aaa-rung", "aaa-continuum"]
 # evidence reads no binding: the pipeline names the pages it releases.
-flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "stage", "dependencies", "brief", "check", "specify", "triage", "assess", "report", "evidence"]
+flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "state", "stage", "dependencies", "brief", "check", "specify", "triage", "assess", "report", "evidence"]
 
 # A flow's former name, which still selects it.
 [inputs.flow_aliases]
@@ -49,9 +49,9 @@ description = """A folder of the continuum's front matter schemas (envelope.sche
 
 [inputs.options.platformDir]
 type = "dir"
-flows = ["platform", "capability", "context", "stage", "dependencies"]
+flows = ["platform", "capability", "context", "abb", "stage", "dependencies"]
 required_by = ["platform", "capability", "context"]
-description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability and context flows for the parent link, and read by the stage flow for the platforms a flow crosses and the band of each, and by the dependencies command for what a solution architecture depends on. The enterprise's bands (kind band, BD-NNN) are kept beside the platforms, and so is any deprecated landscape. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
+description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability, context and ABB flows for the parent link, and read by the stage flow for the platforms a flow crosses and the band of each, and by the dependencies command for what a solution architecture depends on. The enterprise's bands (kind band, BD-NNN) are kept beside the platforms, and so is any deprecated landscape. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
 
 [inputs.options.outcomeDir]
 type = "dir"
@@ -73,9 +73,9 @@ description = """Where capability folders are created, one per CAP-NNN (or capab
 
 [inputs.options.contextDir]
 type = "dir"
-flows = ["context", "abb", "service", "stage", "dependencies"]
+flows = ["context", "sbb", "service", "stage", "dependencies"]
 required_by = ["context"]
-description = """Where bounded context folders are created, one per BC-NNN; read by the ABB and service flows for the parent link, and by the stage flow for the contexts a flow crosses and the relationship at each crossing. Unset, the stage flow still reads a block's part_of when the block is loaded."""
+description = """Where bounded context folders are created, one per BC-NNN; read by the SBB and service flows for the parent link where contexts are used, and by the stage flow for the contexts a flow crosses and the relationship at each crossing. Unset, the stage flow still reads a block's platform from its platform field."""
 
 [inputs.options.abbDir]
 type = "dir"
@@ -94,6 +94,12 @@ type = "dir"
 flows = ["service"]
 required_by = ["service"]
 description = """Where service documents are created, one per deployable unit."""
+
+[inputs.options.stateDir]
+type = "dir"
+flows = ["state"]
+required_by = ["state"]
+description = """Where architecture states are created, one folder per AST-NNN: the current, transitional and target states, each with the changes from the one before."""
 
 [inputs.options.decisionDir]
 type = "dir"
@@ -128,12 +134,7 @@ description = '''Regex a decision record identifier must match in full, for a re
 [inputs.options.agentProfileSchema]
 type = "file"
 flows = ["runtime-agent"]
-description = """The agent profile JSON Schema an authored profile is validated against. Unbound means the profile is written but not schema-checked, and the flow says so rather than skipping quietly."""
-
-[inputs.options.ontologyValidator]
-type = "file"
-flows = ["runtime-agent"]
-description = """The repository's ontology validator, run over each record the runtime-agent flow writes. Unbound means the same: authored, not validated."""
+description = """The agent profile JSON Schema an authored profile is validated against. Unbound, the copy this skill carries is used, and the check flow validates an agent-profile.yaml beside a service page against the same schema."""
 
 [inputs.options.assessment]
 type = "dir"
@@ -143,7 +144,7 @@ description = """The organisation's assessment criteria, such as ../governance/a
 [inputs.options.criteriaUrl]
 type = "str"
 flows = ["triage", "report"]
-description = """The URL prefix where the assessment criteria are published, one page per criterion named by its id in lower case, as written by assess.mjs pages (the shipped ones are in this bundle's docs/assessment-criteria/), such as https://architecture.example.com/docs/assessment-criteria/. The report and triage flows link each criterion identifier (CORE-QA-01) to <prefix>core-qa-01. Unset, criterion identifiers are written as plain text."""
+description = """The URL prefix where the assessment criteria are published, one page per criterion named by its id in lower case, as written by assess.mjs pages (the shipped ones are in this bundle's standard/assessment/criteria/), such as https://architecture.example.com/docs/assessment-criteria/. The report and triage flows link each criterion identifier (CORE-QA-01) to <prefix>core-qa-01. Unset, criterion identifiers are written as plain text."""
 
 [inputs.options.catalogueUrl]
 type = "str"

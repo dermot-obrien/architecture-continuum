@@ -10,6 +10,11 @@ updates:
     cooldown: { default-days: 3 }
     groups: { actions: { patterns: ["*"] } }
   - package-ecosystem: npm
+    directory: "/site"
+    schedule: { interval: weekly }
+    cooldown: { default-days: 3 }
+    groups: { site: { patterns: ["*"] } }
+  - package-ecosystem: npm
     directory: "/"
     schedule: { interval: weekly }
     cooldown: { default-days: 3 }

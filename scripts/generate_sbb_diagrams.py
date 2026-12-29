@@ -4,7 +4,7 @@
 
 usage: python scripts/generate_sbb_diagrams.py
 
-Writes foundation/building-blocks/solution-building-blocks/SBB-00{1,2,3}/components.drawio
+Writes examples/foundation/building-blocks/solution-building-blocks/SBB-00{1,2,3}/components.drawio
 from the component definitions in this file. Run from the framework root. Takes no options.
 """
 
@@ -139,13 +139,13 @@ sb3_edges = [
 ]
 
 # Write files
-with open("foundation/building-blocks/solution-building-blocks/SBB-001/components.drawio", "w", encoding="utf-8") as f:
+with open("examples/foundation/building-blocks/solution-building-blocks/SBB-001/components.drawio", "w", encoding="utf-8") as f:
     f.write(create_sbb_drawio("SBB-001", "Identity Lifecycle Service (Entra)", "Microsoft Entra ID", "#4B5BAA", sb1_comps, sb1_edges))
 
-with open("foundation/building-blocks/solution-building-blocks/SBB-002/components.drawio", "w", encoding="utf-8") as f:
+with open("examples/foundation/building-blocks/solution-building-blocks/SBB-002/components.drawio", "w", encoding="utf-8") as f:
     f.write(create_sbb_drawio("SBB-002", "Observability Ingestion Service (OTel)", "OpenTelemetry & Azure", "#4A90D9", sb2_comps, sb2_edges))
 
-with open("foundation/building-blocks/solution-building-blocks/SBB-003/components.drawio", "w", encoding="utf-8") as f:
+with open("examples/foundation/building-blocks/solution-building-blocks/SBB-003/components.drawio", "w", encoding="utf-8") as f:
     f.write(create_sbb_drawio("SBB-003", "Policy Decision Service (OPA)", "Open Policy Agent", "#C4724E", sb3_comps, sb3_edges))
 
 print("Regenerated SBB diagrams with high fidelity and valid XML.")

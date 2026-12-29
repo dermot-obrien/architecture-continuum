@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision-record.schema.json",
+  "title": "Decision Record Artefact (v1.1.0)",
+  "description": "A decision record is one architectural decision: what was decided, why, what else was considered and what follows from it. Defined in standard/elements/decision-record.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "decision-record" },
+        "id":   { "type": "string", "pattern": "^A?DR-\\d{3}$" },
+
+        "y_statement": {
+          "type": "string",
+          "minLength": 50,
+          "description": "One-sentence summary in Y-statement form: 'In the context of <X>, facing <Y>, we decided for <A> over <B>, to achieve <Q>, accepting <Z>.'"
+        },
+
+        "decision_drivers":   { "description": "What the decision had to satisfy.", "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "considered_options": { "description": "The options that were weighed.", "type": "array", "items": { "type": "string" }, "minItems": 2 },
+        "decision_outcome":   { "description": "The option chosen, and why.", "type": "string", "minLength": 1 },
+
+        "consequences": {
+          "description": "What follows from the decision: positive, negative, neutral, and any technical debt taken on.",
+          "type": "object",
+          "properties": {
+            "positive": { "type": "array", "items": { "type": "string" } },
+            "negative": { "type": "array", "items": { "type": "string" } },
+            "neutral":  { "type": "array", "items": { "type": "string" } },
+            "technical_debt": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/technicalDebtId" }, "uniqueItems": true, "description": "The technical debt that is a consequence of the decision. The inverse of consequence_of on the debt item." }
+          }
+        },
+
+        "change_type": {
+          "description": "What the decision does to the architecture.",
+          "type": "string",
+          "enum": ["introduce", "modify", "retire", "replace", "principle"]
+        },
+
+        "resolves": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/considerationId" }, "uniqueItems": true, "description": "The considerations the decision settles; the inverse of resolved_by." },
+        "affects_artefacts": {
+          "type": "array",
+          "items": { "$ref": "envelope.schema.json#/$defs/anyId" },
+          "uniqueItems": true,
+          "description": "Artefacts whose state is changed by this DR. Empty allowed only when change_type=principle."
+        },
+
+        "repays_debt": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/technicalDebtId" }, "uniqueItems": true, "description": "The technical debt the decision repays. The inverse of repaid_by on the debt item." }
+      },
+      "required": ["y_statement", "decision_drivers", "considered_options", "decision_outcome", "change_type"]
+    },
+    {
+      "$comment": "If change_type is not 'principle', at least one affected artefact is required.",
+      "if":   { "properties": { "change_type": { "not": { "const": "principle" } } } },
+      "then": {
+        "required": ["affects_artefacts"],
+        "properties": { "affects_artefacts": { "minItems": 1 } }
+      }
+    }
+  ]
+}

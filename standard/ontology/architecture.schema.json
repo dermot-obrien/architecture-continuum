@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology@4.0.0",
+  "title": "Architecture ontology",
+  "description": "The architecture layer's types. It depends on nothing outside this bundle: other tools, such as the ones that plan and run the work that changes an architecture, point at these types, and nothing here points at theirs (standard/structuring-ontology.md, \"What depends on what\"). It holds the identifiers other tools cite; the states of an architecture and the changes between them (ArchitectureState, ArchitectureChange); and the team, its derived dependencies, and a product's roles and who holds them (Team, TeamDependency, Role, RoleAssignment).",
+  "$defs": {
+    "ArtefactKind": {
+      "description": "The kind of an architecture artefact, as its front matter's kind names it (standard/schemas/v1.1.0/envelope.schema.json).",
+      "enum": [
+        "outcome",
+        "use-case",
+        "platform",
+        "product",
+        "capability",
+        "bounded-context",
+        "abb",
+        "sbb",
+        "pattern",
+        "api",
+        "interface",
+        "service",
+        "view",
+        "decision-record",
+        "event",
+        "deployment-node",
+        "consideration",
+        "technical-debt",
+        "landscape",
+        "feature",
+        "store",
+        "enterprise",
+        "band",
+        "organisation-unit",
+        "build-artefact",
+        "candidate",
+        "architecture-state",
+        "product-portfolio"
+      ]
+    },
+    "ArtefactId": {
+      "description": "An architecture artefact's identifier, such as CAP-012 or DR-004, or a service's kebab-case slug.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*-[0-9]+$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "CriterionId": {
+      "description": "An outcome measure, OC-NNN-M<n> (standard/strategy/standard-strategy.md).",
+      "type": "string",
+      "pattern": "^OC-[0-9]+-M[0-9]+$"
+    },
+    "PlatformId": {
+      "description": "A platform id, PL-NNN.",
+      "type": "string",
+      "pattern": "^PL-[0-9]+$"
+    },
+    "CapabilityId": {
+      "description": "A capability id, CAP-NNN, at any level.",
+      "type": "string",
+      "pattern": "^CAP-[0-9]+$"
+    },
+    "ArchitectureBuildingBlockId": {
+      "description": "An architecture building block id, ABB-NNN.",
+      "type": "string",
+      "pattern": "^ABB-[0-9]+$"
+    },
+    "SolutionBuildingBlockId": {
+      "description": "A solution building block id, SBB-NNN.",
+      "type": "string",
+      "pattern": "^SBB-[0-9]+$"
+    },
+    "ControlId": {
+      "description": "A control id, C-NNN, in the risk and control register.",
+      "type": "string",
+      "pattern": "^C-[0-9]+$"
+    },
+    "ContextShortId": {
+      "description": "A bounded context's short id: a letter, then up to 31 letters, digits or hyphens, or BC-NNN.",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9-]{0,31}$"
+    },
+    "DeployableUnitId": {
+      "description": "A deployable unit (kind service): its kebab-case slug or SV-NNN.",
+      "type": "string",
+      "pattern": "^SV-[0-9]+$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "DefinitionStage": {
+      "description": "A stage of the continuum's definition ladder, R0 Unrecognised to R6 In service (standard/capabilities/definition-ladder.csv).",
+      "type": "string",
+      "pattern": "^R[0-6]$"
+    },
+    "StateId": {
+      "description": "An architecture state id, AST-NNN.",
+      "type": "string",
+      "pattern": "^AST-[0-9]{3}$"
+    },
+    "ChangeId": {
+      "description": "A change between two architecture states, AST-NNN-C<n>. A plan names the changes it closes by this.",
+      "type": "string",
+      "pattern": "^AST-[0-9]{3}-C[0-9]+$"
+    },
+    "ArchitectureChange": {
+      "description": "One element added, changed or removed between a state and the one it follows, at any level, products and capabilities included. ArchiMate's gap, one entry per element (standard/states/standard-architecture-state.md). It names no work and no date.",
+      "type": "object",
+      "required": [
+        "id",
+        "element",
+        "change"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ChangeId"
+        },
+        "element": {
+          "$ref": "#/$defs/ArtefactId"
+        },
+        "change": {
+          "enum": [
+            "add",
+            "change",
+            "remove"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capability": {
+          "description": "The capability the change serves, where the element is not one.",
+          "$ref": "#/$defs/CapabilityId"
+        },
+        "to_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after": {
+          "description": "The changes that must come first, in this state or an earlier one: a dependency in the architecture, not a schedule.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChangeId"
+          }
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/ArtefactId"
+        },
+        "decided_by": {
+          "type": "string",
+          "pattern": "^A?DR-[0-9]+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArchitectureState": {
+      "description": "One whole state of an architecture: current (baseline), transitional or target. ArchiMate's plateau; TOGAF's Baseline, Transition and Target Architectures. Ordered by follows, never dated.",
+      "type": "object",
+      "required": [
+        "id",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/StateId"
+        },
+        "position": {
+          "enum": [
+            "baseline",
+            "transitional",
+            "target"
+          ]
+        },
+        "follows": {
+          "$ref": "#/$defs/StateId"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtefactId"
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArchitectureChange"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "position": {
+            "enum": [
+              "transitional",
+              "target"
+            ]
+          }
+        },
+        "required": [
+          "position"
+        ]
+      },
+      "then": {
+        "required": [
+          "follows",
+          "changes"
+        ]
+      }
+    },
+    "Team": {
+      "description": "A team: the unit that answers for products and platforms, owns the people, process and policy of capabilities and operates deployable units. Tools that plan work add its capacity to this definition. The dependencies between teams are derived from what the building blocks behind their units need, and from the context map where contexts are used.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "The kind of team, from Team Topologies.",
+          "enum": [
+            "stream-aligned",
+            "platform",
+            "enabling",
+            "complicated-subsystem",
+            null
+          ]
+        },
+        "member_ids": {
+          "description": "The people and agents in the team, by the identifiers the workspace uses.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "TeamDependency": {
+      "description": "A dependency of one team on another, derived and never stored as a link: it exists where a deployable unit one team operates realises a building block that needs one behind a unit the other team operates, or, where bounded contexts are used, sits in a context that depends upstream on one of the other team's (the reverse Conway manoeuvre, standard/structuring-ontology.md). Only its intended interaction mode is recorded.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "description": "The intended interaction mode, from Team Topologies.",
+          "enum": [
+            "x-as-a-service",
+            "collaboration",
+            "facilitating",
+            null
+          ]
+        }
+      }
+    },
+    "Role": {
+      "description": "A role in a product's operating model (standard/platforms/standard-product-operating-model.md): a set of accountabilities in one of ten areas, with the decisions it takes and the artefacts it owns. Roles, not teams, describe a product's organisation; a role is assigned to a team by a RoleAssignment, and serves capabilities, as an ABB realises them, so a capability can be read to its roles as it is read to its technology.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "product",
+        "area",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "description": "RL-NNN, unique in the workspace.",
+          "type": "string",
+          "pattern": "^RL-[0-9]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product": {
+          "description": "The product the role serves, as PRD-NNN.",
+          "type": "string",
+          "pattern": "^PRD-[0-9]+$"
+        },
+        "area": {
+          "description": "One of the ten areas every product covers.",
+          "enum": [
+            "strategy",
+            "architecture",
+            "design",
+            "build",
+            "deploy",
+            "operate",
+            "cost-maintenance",
+            "finops",
+            "revenue-collection",
+            "account-management"
+          ]
+        },
+        "kind": {
+          "description": "The kind of role, after Team Topologies' team types: product (stream-aligned, inside the product boundary), platform, specialist (complicated subsystem), enabling, or enterprise (governance outside the four types).",
+          "enum": [
+            "product",
+            "platform",
+            "specialist",
+            "enabling",
+            "enterprise"
+          ]
+        },
+        "accountable_for": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decides": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "owns": {
+          "description": "The artefacts the role owns.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtefactId"
+          }
+        },
+        "capabilities": {
+          "description": "The capabilities the role serves, each with its responsibility: accountable (answers for the capability working as the product needs), realises (builds the technology that realises it), operates (runs what realises it) or provides (provides it to the product from outside the product's boundary). The capability's served_by_roles is the other direction.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "capability",
+              "responsibility"
+            ],
+            "properties": {
+              "capability": {
+                "$ref": "#/$defs/CapabilityId"
+              },
+              "responsibility": {
+                "enum": [
+                  "accountable",
+                  "realises",
+                  "operates",
+                  "provides"
+                ]
+              }
+            }
+          }
+        },
+        "reliance": {
+          "description": "How the product relies on a role outside its boundary. A product role is owned.",
+          "enum": [
+            "owned",
+            "contracted",
+            "shared-service",
+            "licensed",
+            "governed"
+          ]
+        },
+        "finops_persona": {
+          "description": "The FinOps Foundation core persona the role plays, if any.",
+          "enum": [
+            "finops-practitioner",
+            "engineering",
+            "finance",
+            "product",
+            "procurement",
+            "leadership",
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "product"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reliance": {
+                "const": "owned"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reliance": {
+                "not": {
+                  "const": "owned"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RoleAssignment": {
+      "description": "A role given to a team for a period (standard/platforms/standard-product-operating-model.md). Exactly one team is accountable for a role at a time; other teams, and agents, may be responsible for work in it. An agent is never accountable.",
+      "type": "object",
+      "required": [
+        "role",
+        "accountability",
+        "from"
+      ],
+      "properties": {
+        "role": {
+          "description": "The Role's id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "team": {
+          "description": "The Team's id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "agent": {
+          "description": "An agent responsible for work in the role, governed by the role's accountable team.",
+          "type": "string",
+          "minLength": 1
+        },
+        "accountability": {
+          "enum": [
+            "accountable",
+            "responsible"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "format": "date"
+        },
+        "to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "team"
+          ],
+          "not": {
+            "required": [
+              "agent"
+            ]
+          }
+        },
+        {
+          "required": [
+            "agent"
+          ],
+          "not": {
+            "required": [
+              "team"
+            ]
+          },
+          "properties": {
+            "accountability": {
+              "const": "responsible"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

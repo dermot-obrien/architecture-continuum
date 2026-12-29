@@ -70,6 +70,7 @@
         "sbb",
         "pattern",
         "api",
+        "interface",
         "service",
         "view",
         "decision-record",
@@ -84,13 +85,15 @@
         "enterprise",
         "band",
         "organisation-unit",
-        "build-artefact"
+        "build-artefact",
+        "architecture-state",
+        "product-portfolio"
       ]
     },
     "anyId": {
-      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|DR|ADR|EV|DN|ST|CN|TD followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
+      "description": "Any valid artefact ID. Per-kind ID patterns: EN|BD|OU|OC|UC|LS|PL|PRD|PF|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|CT|API|SV|BA|VW|DR|ADR|EV|DN|ST|CN|TD|AST followed by '-NNN' (3-digit zero-padded), OR a kebab-case slug for Service kind.",
       "type": "string",
-      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|API|SV|BA|VW|A?DR|EV|DN|ST|CN|TD)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      "pattern": "^(EN|BD|OU|OC|UC|LS|PL|PRD|PF|FE|CAP|BC|ABB|SBB|AP|RA|SA|CL|CT|API|SV|BA|VW|A?DR|EV|DN|ST|CN|TD|AST)-\\d{3}$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "platformId": {
       "type": "string",
@@ -151,7 +154,7 @@
     "productId": {
       "type": "string",
       "pattern": "^PRD-\\d{3}$",
-      "description": "A product: PRD-NNN, a consumable offering of one platform."
+      "description": "A product: PRD-NNN (standard/elements/product.md)."
     },
     "featureId": {
       "type": "string",
@@ -170,10 +173,15 @@
       "type": "string",
       "pattern": "^SBB-\\d{3}$"
     },
+    "interfaceId": {
+      "type": "string",
+      "pattern": "^CT-\\d{3}$",
+      "description": "An interface: CT-NNN, for contract. It replaces API-NNN, which is still read."
+    },
     "apiId": {
       "type": "string",
       "pattern": "^API-\\d{3}$",
-      "description": "An API: API-NNN. The series was AP-NNN until architecture patterns took the AP series."
+      "description": "The earlier form of an interface, API-NNN, still read. The series was AP-NNN until architecture patterns took the AP series."
     },
     "architecturePatternId": {
       "type": "string",
@@ -231,6 +239,11 @@
       "pattern": "^TD-\\d{3}$",
       "description": "A technical debt item: TD-NNN, a shortfall knowingly or unknowingly taken on, a consequence of a decision."
     },
+    "architectureStateId": {
+      "type": "string",
+      "pattern": "^AST-\\d{3}$",
+      "description": "An architecture state: AST-NNN, the baseline, a transitional or a target state of an architecture. AST rather than ST, which is a store."
+    },
     "serviceId": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
@@ -283,7 +296,7 @@
     },
     "provenance": {
       "type": "object",
-      "description": "Agent-native AI-authorship lineage (optional). See standards/agent-native/provenance.md. Records how an artefact was produced and verified. Backward-compatible: absent on v1.0.0/v1.1.0 artefacts that predate it.",
+      "description": "Agent-native AI-authorship lineage (optional). See standard/agent-native/provenance.md. Records how an artefact was produced and verified. Backward-compatible: absent on v1.0.0/v1.1.0 artefacts that predate it.",
       "properties": {
         "origin": {
           "type": "string",
@@ -475,12 +488,18 @@
     "federation": {
       "type": "object",
       "description": "How an artefact relates to an authoritative artefact in another catalogue (cited by W3C CURIE `ns:ID`): a thin proxy carrying a summary and the boundary ports local designs assume while the master does not yet declare formal ports, or an extension that specifies in full what this catalogue adds on top of the master.",
-      "required": ["role", "authoritative"],
+      "required": [
+        "role",
+        "authoritative"
+      ],
       "additionalProperties": false,
       "properties": {
         "role": {
           "type": "string",
-          "enum": ["proxy", "extends"],
+          "enum": [
+            "proxy",
+            "extends"
+          ],
           "description": "proxy: local boundary facade pointing to an authoritative master in another catalogue; it omits what the master holds. extends: a full local specification of what this catalogue adds on top of the master; it keeps every required field."
         },
         "authoritative": {
@@ -492,10 +511,18 @@
           "type": "string",
           "minLength": 1
         },
-        "owning_domain": { "type": "string" },
-        "owning_architect": { "type": "string" },
-        "enterprise_domain": { "type": "string" },
-        "enterprise_ea": { "type": "string" },
+        "owning_domain": {
+          "type": "string"
+        },
+        "owning_architect": {
+          "type": "string"
+        },
+        "enterprise_domain": {
+          "type": "string"
+        },
+        "enterprise_ea": {
+          "type": "string"
+        },
         "master_has_ports": {
           "type": "boolean",
           "default": false,
@@ -503,7 +530,12 @@
         },
         "port_alignment": {
           "type": "string",
-          "enum": ["assumed", "in-discussion", "agreed", "adopted-in-master"],
+          "enum": [
+            "assumed",
+            "in-discussion",
+            "agreed",
+            "adopted-in-master"
+          ],
           "default": "assumed",
           "description": "Agreement state of the assumed boundary ports with the master artefact's owner."
         },
@@ -539,17 +571,24 @@
     },
     "execution": {
       "type": "object",
-      "description": "Optional handoff from the Architect role to the Builder role. See docs/architect-and-builder.md. Absent, /architecture brief derives the boundary from realises, ports and composed_by.",
+      "description": "Optional handoff from the Architect role to the Builder role. See guidance/playbooks/architect-and-builder.md. Absent, /architecture brief derives the boundary from realises, ports and composed_by.",
       "additionalProperties": false,
       "properties": {
         "authoring_role": {
           "type": "string",
-          "enum": ["architect", "builder"],
+          "enum": [
+            "architect",
+            "builder"
+          ],
           "description": "The role authorised to author this artefact. An architecture page stays with the architect. The builder writes code inside the boundary the page names."
         },
         "recommended_tier": {
           "type": "string",
-          "enum": ["frontier", "standard", "budget"],
+          "enum": [
+            "frontier",
+            "standard",
+            "budget"
+          ],
           "description": "Suggested model tier for the role that authors or implements this artefact."
         },
         "context_scope": {
@@ -559,25 +598,39 @@
           "properties": {
             "ports": {
               "type": "array",
-              "items": { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$" },
+              "items": {
+                "type": "string",
+                "pattern": "^(P\\d{2}|I\\d+)$"
+              },
               "uniqueItems": true,
               "description": "Port identifiers on this block the Builder may treat as its contract. Empty means every port on the page."
             },
             "patterns": {
               "type": "array",
-              "items": { "type": "string", "minLength": 1 },
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
               "uniqueItems": true,
               "description": "Pattern identifiers the Builder may load, such as AP-NNN or RA-NNN. Empty means composed_by."
             },
             "allowed_paths": {
               "type": "array",
-              "items": { "type": "string", "minLength": 1 },
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
               "uniqueItems": true,
               "description": "Repository path globs the Builder may write."
             }
           }
         }
       }
+    },
+    "productPortfolioId": {
+      "type": "string",
+      "pattern": "^PF-\\d{3}$",
+      "description": "A product portfolio: PF-NNN, the products funded and prioritised together."
     }
   },
   "properties": {

@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sbb.schema.json",
+  "title": "Solution Building Block (v1.1.0)",
+  "description": "A solution building block is a concrete realisation of one or more architecture building blocks using named technologies: products bought, services subscribed to or components built. It says what we chose to build or buy. Defined in standard/elements/sbb.md.",
+  "type": "object",
+
+  "$defs": {
+    "endpointRef": {
+      "type": "string",
+      "description": "A connector endpoint. Either a boundary port name ('api-gateway') or a part-scoped point in dotted form ('order-handler.input'). The validator script checks every endpoint resolves to a declared port or a declared part.",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)?$"
+    }
+  },
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "sbb" },
+        "id":   { "type": "string", "pattern": "^SBB-\\d{3}$" },
+
+        "part_of": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/bcId" }, { "$ref": "envelope.schema.json#/$defs/sbbId" }], "description": "Optional. The bounded context whose model the block's code belongs to, where its product or platform uses contexts; or, on a part of a composite, the composite block, whose context it shares. Stored: contains on the other side is derived from it." },
+
+        "realises": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "The ABBs this SBB realises. A bare id is full coverage; an object states coverage, and for partial coverage the ABB ports it covers. See the Building Block Document Standard, section 3.1.",
+          "items": {
+            "anyOf": [
+              { "$ref": "envelope.schema.json#/$defs/abbId" },
+              {
+                "type": "object",
+                "required": ["abb"],
+                "additionalProperties": false,
+                "properties": {
+                  "abb":      { "$ref": "envelope.schema.json#/$defs/abbId" },
+                  "coverage": { "type": "string", "enum": ["full", "partial"], "default": "full" },
+                  "ports":    { "type": "array", "items": { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$" }, "uniqueItems": true }
+                }
+              }
+            ]
+          }
+        },
+        "author":   { "description": "Who wrote the page.", "type": "string" },
+        "delivers": { "type": "array", "items": { "type": "string" }, "deprecated": true, "description": "Deprecated: a plan names the block, or the change to it (AST-NNN-C<n>), and the block does not name the plan. Identifiers of the plan items that move this block; still read." },
+        "model": {
+          "description": "Where the page's diagram is, and what kind it is.",
+          "type": "object",
+          "required": ["diagram"],
+          "additionalProperties": true,
+          "properties": {
+            "diagram": { "type": "string", "description": "The draw.io diagram the model skill keeps in step with the document's tables, relative to the document." },
+            "kind":    { "type": "string", "description": "The kind of model the diagram draws, such as composite-structure." }
+          }
+        },
+        "one_pager": { "type": "object", "description": "What the one-pager skill picks from the document: picks only, no prose." },
+
+        "building_block": {
+          "description": "Settings the building-block page's diagram is generated from.",
+          "type": "object",
+          "properties": {
+            "type":        { "const": "SBB" },
+            "abstraction": { "const": "physical" }
+          }
+        },
+        "code": {
+          "type": "object",
+          "description": "Where this SBB's parts live in code, read with the Parts table's Kind, Realises, Code and Tests columns. See the Building Block Document Standard, section 7, and the Code Profiles Standard.",
+          "required": ["language"],
+          "additionalProperties": false,
+          "properties": {
+            "language":   { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "The code profile its Code references follow, e.g. 'python' or 'java'." },
+            "repository": { "type": "string", "description": "The repository holding the code, as a URL or '.' for the one holding this document. Default '.'." },
+            "root":       { "type": "string", "description": "The source root inside the repository, e.g. 'src' or 'src/main/java'. Default from the profile." },
+            "level":      { "type": "integer", "minimum": 1, "maximum": 3, "description": "The conformance level this SBB claims (section 7.4). A workspace may require a minimum." }
+          }
+        },
+        "realised_by_services":  { "description": "The services that run the block. The inverse of realises on the service.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
+        "composed_by":           { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/collaborationId" } ] }, "uniqueItems": true, "description": "The patterns that name this SBB among their boxes: a reference architecture or a collaboration. The inverse of composes on that pattern. An SBB is atomic and composes nothing; a composite SBB's internal structure is its parts, not composes." },
+
+        "technologies": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The vendors' offerings that realise the SBB: products bought, services subscribed to, components built. The word product is kept for a digital product (kind product).",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name":      { "type": "string", "minLength": 1 },
+              "vendor":    { "type": "string" },
+              "licensing": { "type": "string" }
+            }
+          }
+        },
+
+        "product_mapping": {
+          "description": "Which technology realises each component of the architecture building block.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["abb_component", "technology"],
+            "properties": {
+              "abb_component": { "type": "string", "minLength": 1 },
+              "technology":    { "type": "string", "minLength": 1, "description": "The technology that realises the ABB component." },
+              "notes":         { "type": "string" }
+            }
+          }
+        },
+
+        "cloud_provider":   { "description": "The cloud the block runs in, or none.", "type": "string", "enum": ["azure", "aws", "gcp", "onprem", "multi", "none"] },
+        "variants":         { "description": "Other forms of the same block, in words.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "deployment_model": { "description": "Whether the block is bought as a managed service, run by us, or both.", "type": "string", "enum": ["managed", "self-hosted", "hybrid"] },
+
+        "composite": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when this SBB is an assembly of sub-SBBs described as a UML composite structure. When true, 'parts' and 'connectors' are required."
+        },
+
+        "ports": {
+          "type": "array",
+          "description": "The SBB's ports (UML ports): on every SBB, the contracts it provides and requires, each with its concrete protocol and version; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["direction"],
+            "anyOf": [{ "required": ["id"] }, { "required": ["name"] }],
+            "additionalProperties": false,
+            "properties": {
+              "id":        { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$", "description": "The port's id, unique within the SBB. Keeping the realised ABB's id is the simplest way to say which of its ports this one answers." },
+              "name":      { "type": "string", "description": "Port name, unique within the SBB. Kebab-case on a composite, where connectors reference it." },
+              "type":      { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
+              "direction": { "type": "string", "enum": ["provided", "required"], "description": "'provided' = ball (lollipop) interface offered; 'required' = socket interface consumed." },
+              "protocol":  { "type": "string", "description": "Concrete wire protocol, e.g. 'REST/HTTP', 'pub-sub', 'gRPC'." },
+              "contract":  { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/interfaceId" }, { "type": "string", "minLength": 1 }], "description": "The interface, as CT-NNN, or what the port is for in words." },
+              "version":   { "type": "string", "pattern": "^\\d+(\\.\\d+){0,2}$", "description": "The version of the contract provided or required." },
+              "abb_interface": { "type": "string", "description": "ID of the parent ABB Interface this port realises, e.g. 'I1'. Establishes port -> ABB service-contract traceability." },
+              "description": { "type": "string" }
+            }
+          }
+        },
+
+        "parts": {
+          "type": "array",
+          "description": "The building blocks inside the composite (UML parts, called building blocks in the standards). Each is normally played by a sub-SBB, making this SBB a composite-of-composites.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["name", "role"],
+            "additionalProperties": false,
+            "properties": {
+              "name":         { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Kebab-case role name (the part's role within this composite), unique within the SBB. UML role-name, not the type name." },
+              "sbb":          { "$ref": "envelope.schema.json#/$defs/sbbId", "description": "The sub-SBB that plays this role (SBB-NNN). Present for composite-of-composite parts." },
+              "role":         { "type": "string", "minLength": 1, "description": "What this part does within the composite." },
+              "multiplicity": { "type": "string", "pattern": "^(\\d+|\\d+\\.\\.(\\d+|\\*)|\\*)$", "default": "1", "description": "UML multiplicity, e.g. '1', '0..1', '1..*', '*'." },
+              "ports":        {
+                "type": "array",
+                "description": "Optional declaration of the part's own interaction points, referenced by connectors as 'part-name.port-name'.",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "direction"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name":      { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                    "direction": { "type": "string", "enum": ["provided", "required"] }
+                  }
+                }
+              }
+            }
+          }
+        },
+
+        "connectors": {
+          "type": "array",
+          "description": "Links wiring ports and parts (UML connectors). A 'delegation' connector forwards a boundary port to a part's matching port; an 'assembly' connector wires one part's required interface to another part's provided interface.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "type"],
+            "additionalProperties": false,
+            "properties": {
+              "from":        { "$ref": "#/$defs/endpointRef" },
+              "to":          { "$ref": "#/$defs/endpointRef" },
+              "type":        { "type": "string", "enum": ["delegation", "assembly"], "description": "'delegation' = boundary port <-> internal part port; 'assembly' = part-to-part (required socket meets provided ball)." },
+              "protocol":    { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["realises"]
+    },
+
+    {
+      "$comment": "Authoritative (non-proxy) SBBs MUST declare technologies and product_mapping; federated proxy SBBs defer product internals to the owning master catalogue.",
+      "if": {
+        "not": {
+          "properties": {
+            "federation": {
+              "properties": { "role": { "const": "proxy" } },
+              "required": ["role"]
+            }
+          },
+          "required": ["federation"]
+        }
+      },
+      "then": {
+        "required": ["technologies", "product_mapping"]
+      }
+    },
+
+    {
+      "$comment": "Composite SBBs MUST declare their internal structure: at least one part and at least one connector. Endpoint-resolution (every connector endpoint maps to a declared port or part, and delegation endpoints pair a boundary port with a part port) is enforced by the validator script, not expressible in pure JSON Schema.",
+      "if": {
+        "properties": { "composite": { "const": true } },
+        "required": ["composite"]
+      },
+      "then": {
+        "required": ["parts", "connectors"],
+        "properties": {
+          "parts":      { "minItems": 1 },
+          "connectors": { "minItems": 1 }
+        }
+      }
+    }
+  ]
+}

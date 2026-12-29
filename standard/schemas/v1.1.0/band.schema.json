@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "band.schema.json",
+  "title": "Band Artefact (v1.1.0)",
+  "description": "A band is one level in the order of an enterprise's platforms, from what everything else runs on, at 0, up to what customers touch. A platform depends only on platforms in its own band or a lower one, and only through their contracts. Defined in standard/elements/band.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind":    { "const": "band" },
+        "id":      { "$ref": "envelope.schema.json#/$defs/bandId" },
+        "part_of": { "$ref": "envelope.schema.json#/$defs/enterpriseId", "description": "Stored. The enterprise the band belongs to." },
+        "order":   { "type": "integer", "minimum": 0, "description": "The band's place in its enterprise, 0 at the bottom." },
+        "adapts":  { "type": "string", "description": "Optional. The reference band this one adapts, by name, so a business can rename or split a reference band without losing the link." }
+      },
+      "required": ["part_of", "order"]
+    }
+  ]
+}

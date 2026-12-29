@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "platform.schema.json",
   "title": "Platform Artefact (v1.1.0)",
-  "description": "A team-owned, self-service unit of ownership. It sits in one band, with an order within the band, contains one or more bounded contexts, provides capabilities and owns outcomes. Domain stays as demand-space subject matter; see docs/structuring-ontology.md.",
+  "description": "A platform is a team-owned, boundary-defined, self-service unit of capability. It owns outcomes, provides capabilities, holds the building blocks that realise them and offers products to consumers outside it. Defined in standard/elements/platform.md.",
   "type": "object",
 
   "allOf": [
@@ -12,7 +12,7 @@
         "kind": { "const": "platform" },
         "id":   { "type": "string", "pattern": "^PL-\\d{3}$" },
 
-        "strategic_owner": { "type": "string", "minLength": 1 },
+        "strategic_owner": { "description": "The executive accountable for the platform.", "type": "string", "minLength": 1 },
 
         "band":      { "$ref": "envelope.schema.json#/$defs/bandId", "description": "The band that holds the platform. A platform depends only on platforms in its own band or a lower one, through their contracts; dependencies are read from the context map." },
         "order":     { "type": "integer", "minimum": 0, "description": "The platform's place within its band, 0 first." },
@@ -20,11 +20,12 @@
         "landscape": { "$ref": "envelope.schema.json#/$defs/landscapeId", "deprecated": true, "description": "Deprecated: use band. The platform landscape the platform belongs to." },
         "layer":     { "$ref": "envelope.schema.json#/$defs/layerId", "deprecated": true, "description": "Deprecated: use band and order. The landscape layer that holds the platform, as declared in the landscape's layers." },
 
-        "owns_outcomes":              { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
-        "provides_capabilities":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "uniqueItems": true, "minItems": 1 },
-        "contains_bounded_contexts":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/bcId" }, "uniqueItems": true, "minItems": 1 },
+        "owns_outcomes":              { "description": "The outcomes the platform owns.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
+        "provides_capabilities":      { "description": "The capabilities the platform provides.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" }, "uniqueItems": true, "minItems": 1 },
+        "contains_bounded_contexts":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/bcId" }, "uniqueItems": true, "minItems": 1, "description": "Optional. The bounded contexts the platform uses inside it. Derived from part_of on the context: omit it, or keep it agreeing." },
 
         "slos": {
+          "description": "The service levels the platform commits to, each with its target.",
           "type": "array",
           "items": {
             "type": "object",
@@ -35,11 +36,11 @@
             }
           }
         },
-        "self_service_interfaces": { "type": "array", "items": { "type": "string" } },
-        "consuming_teams":         { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-        "tier": { "type": ["string", "null"], "enum": ["solo", "growth", "scale", null] }
+        "self_service_interfaces": { "description": "The ways a consumer uses the platform without asking anyone.", "type": "array", "items": { "type": "string" } },
+        "consuming_teams":         { "description": "The teams outside the platform that use it.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "tier": { "description": "How large the platform is, where the business sizes them.", "type": ["string", "null"], "enum": ["solo", "growth", "scale", null] }
       },
-      "required": ["strategic_owner", "provides_capabilities", "contains_bounded_contexts"]
+      "required": ["strategic_owner", "provides_capabilities"]
     }
   ]
 }

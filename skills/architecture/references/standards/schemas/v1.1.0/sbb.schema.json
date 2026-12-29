@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "sbb.schema.json",
   "title": "Solution Building Block (v1.1.0)",
-  "description": "A concrete realisation of one or more ABBs using named technologies: products bought, services subscribed to or components built (TOGAF). Realised at runtime by one or more Services. May be a composite assembled from sub-SBBs (UML composite structure: parts + ports + connectors).",
+  "description": "A solution building block is a concrete realisation of one or more architecture building blocks using named technologies: products bought, services subscribed to or components built. It says what we chose to build or buy. Defined in standard/elements/sbb.md.",
   "type": "object",
 
   "$defs": {
@@ -19,6 +19,8 @@
       "properties": {
         "kind": { "const": "sbb" },
         "id":   { "type": "string", "pattern": "^SBB-\\d{3}$" },
+
+        "part_of": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/bcId" }, { "$ref": "envelope.schema.json#/$defs/sbbId" }], "description": "Optional. The bounded context whose model the block's code belongs to, where its product or platform uses contexts; or, on a part of a composite, the composite block, whose context it shares. Stored: contains on the other side is derived from it." },
 
         "realises": {
           "type": "array",
@@ -41,7 +43,22 @@
             ]
           }
         },
+        "author":   { "description": "Who wrote the page.", "type": "string" },
+        "delivers": { "type": "array", "items": { "type": "string" }, "deprecated": true, "description": "Deprecated: a plan names the block, or the change to it (AST-NNN-C<n>), and the block does not name the plan. Identifiers of the plan items that move this block; still read." },
+        "model": {
+          "description": "Where the page's diagram is, and what kind it is.",
+          "type": "object",
+          "required": ["diagram"],
+          "additionalProperties": true,
+          "properties": {
+            "diagram": { "type": "string", "description": "The draw.io diagram the model skill keeps in step with the document's tables, relative to the document." },
+            "kind":    { "type": "string", "description": "The kind of model the diagram draws, such as composite-structure." }
+          }
+        },
+        "one_pager": { "type": "object", "description": "What the one-pager skill picks from the document: picks only, no prose." },
+
         "building_block": {
+          "description": "Settings the building-block page's diagram is generated from.",
           "type": "object",
           "properties": {
             "type":        { "const": "SBB" },
@@ -60,13 +77,13 @@
             "level":      { "type": "integer", "minimum": 1, "maximum": 3, "description": "The conformance level this SBB claims (section 7.4). A workspace may require a minimum." }
           }
         },
-        "realised_by_services":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
+        "realised_by_services":  { "description": "The services that run the block. The inverse of realises on the service.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
         "composed_by":           { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/collaborationId" } ] }, "uniqueItems": true, "description": "The patterns that name this SBB among their boxes: a reference architecture or a collaboration. The inverse of composes on that pattern. An SBB is atomic and composes nothing; a composite SBB's internal structure is its parts, not composes." },
 
         "technologies": {
           "type": "array",
           "minItems": 1,
-          "description": "The vendors' offerings that realise the SBB: products bought, services subscribed to, components built. The word product is kept for the consumable offering of a platform (kind product).",
+          "description": "The vendors' offerings that realise the SBB: products bought, services subscribed to, components built. The word product is kept for a digital product (kind product).",
           "items": {
             "type": "object",
             "required": ["name"],
@@ -79,6 +96,7 @@
         },
 
         "product_mapping": {
+          "description": "Which technology realises each component of the architecture building block.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -92,9 +110,9 @@
           }
         },
 
-        "cloud_provider":   { "type": "string", "enum": ["azure", "aws", "gcp", "onprem", "multi", "none"] },
-        "variants":         { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-        "deployment_model": { "type": "string", "enum": ["managed", "self-hosted", "hybrid"] },
+        "cloud_provider":   { "description": "The cloud the block runs in, or none.", "type": "string", "enum": ["azure", "aws", "gcp", "onprem", "multi", "none"] },
+        "variants":         { "description": "Other forms of the same block, in words.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "deployment_model": { "description": "Whether the block is bought as a managed service, run by us, or both.", "type": "string", "enum": ["managed", "self-hosted", "hybrid"] },
 
         "composite": {
           "type": "boolean",
@@ -104,7 +122,7 @@
 
         "ports": {
           "type": "array",
-          "description": "The SBB's ports (UML ports): on every SBB, the realised ABB's port ids kept unchanged (id), with the concrete protocol; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one.",
+          "description": "The SBB's ports (UML ports): on every SBB, the contracts it provides and requires, each with its concrete protocol and version; on a composite, also the boundary through which its building blocks are reached. A provided port offers a contract; a required port consumes one.",
           "uniqueItems": true,
           "items": {
             "type": "object",
@@ -112,12 +130,13 @@
             "anyOf": [{ "required": ["id"] }, { "required": ["name"] }],
             "additionalProperties": false,
             "properties": {
-              "id":        { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$", "description": "The realised ABB's port id, unchanged; an added port is numbered after the ABB's highest." },
+              "id":        { "type": "string", "pattern": "^(P\\d{2}|I\\d+)$", "description": "The port's id, unique within the SBB. Keeping the realised ABB's id is the simplest way to say which of its ports this one answers." },
               "name":      { "type": "string", "description": "Port name, unique within the SBB. Kebab-case on a composite, where connectors reference it." },
               "type":      { "type": "string", "enum": ["request", "event", "stream", "callback", "query"] },
               "direction": { "type": "string", "enum": ["provided", "required"], "description": "'provided' = ball (lollipop) interface offered; 'required' = socket interface consumed." },
               "protocol":  { "type": "string", "description": "Concrete wire protocol, e.g. 'REST/HTTP', 'pub-sub', 'gRPC'." },
-              "contract":  { "type": "string", "description": "Contract identifier or media type, e.g. 'openapi/v3', 'cloudevents/v1', or an API-NNN api id." },
+              "contract":  { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/interfaceId" }, { "type": "string", "minLength": 1 }], "description": "The interface, as CT-NNN, or what the port is for in words." },
+              "version":   { "type": "string", "pattern": "^\\d+(\\.\\d+){0,2}$", "description": "The version of the contract provided or required." },
               "abb_interface": { "type": "string", "description": "ID of the parent ABB Interface this port realises, e.g. 'I1'. Establishes port -> ABB service-contract traceability." },
               "description": { "type": "string" }
             }

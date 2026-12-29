@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "enterprise.schema.json",
   "title": "Enterprise Artefact (v1.1.0)",
-  "description": "One business, in TOGAF's sense of any collection of organisations that has a common set of goals: the context the other artefacts belong to. It owns the identifier space and holds the bands, in order. How many a repository holds is the business's choice, usually one. See docs/structuring-ontology.md.",
+  "description": "An enterprise is one business: any collection of organisations that has a common set of goals. It owns the identifier space and holds the bands, in order. Defined in standard/elements/enterprise.md.",
   "type": "object",
 
   "allOf": [

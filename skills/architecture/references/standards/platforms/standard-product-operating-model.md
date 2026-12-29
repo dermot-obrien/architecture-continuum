@@ -22,13 +22,13 @@ triggers:
 
 This standard describes the people side of a product: every role the product needs, from strategy to account management, which team holds each one, which capabilities each role serves, and how the product relies on what sits outside it. It joins four things the continuum already has or now gains: the product, the team, the capability, and the role between them. Its aim is that each product operates as an independent and coherent unit. Independent means it can be funded, staffed, priced, changed, run, measured and switched off on its own. Coherent means everything it needs to deliver its outcomes is either inside its boundary or reached through a contract, and one accountable lead answers for all of it.
 
-The [Platform Standard](./platform-standard.md) makes the platform the unit of ownership and says a platform offers products (`PRD-NNN`), each with its own team. This standard is how that product's own organisation is written down. Teams are Delivery Planning's (see the [structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)); this standard adds roles and the assignment of roles to teams.
+The [Platform Standard](./platform-standard.md) makes the platform the unit of ownership and says a platform offers products (`PRD-NNN`), each with its own team. This standard is how that product's own organisation is written down. A team is an element of its own (see the [structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md)); this standard adds roles and the assignment of roles to teams.
 
 ## 1. Terms
 
 | Term | Meaning |
 | :--- | :--- |
-| Product | A consumable offering of a platform (`PRD-NNN`), with its own users, plans, backlog and outcomes |
+| Product | As [defined for the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.md) (`PRD-NNN`) |
 | Product boundary | What the product owns: its deployable units and their stores, its runtime boundary (a cloud account, subscription, project or cell), its cost and revenue labels, its public contract and documentation, its customers' data, its legal terms and its backlog |
 | Role | A set of accountabilities in one area, with the decisions it may take, the things it owns and the capabilities it serves. A role is defined once per product and identified `RL-NNN`, unique in the workspace |
 | Role assignment | A role given to a team for a period. Exactly one team is accountable for a role at a time; others, and agents, may be responsible for work in it |
@@ -166,7 +166,7 @@ The organisation view holds, in order:
 7. The independence and coherence check's result.
 8. The decisions left to the product's owner.
 
-The capability pages name their roles in `served_by_roles` and in a section beside the one that names their ABBs. The ontology carries roles and assignments as `Role` and `RoleAssignment` (`ontology/architecture.schema.json`), for a workspace that keeps them as data as well as on the page.
+The capability pages name their roles in `served_by_roles` and in a section beside the one that names their ABBs. The ontology carries roles and assignments as `Role` and `RoleAssignment` (`standard/ontology/architecture.schema.json`), for a workspace that keeps them as data as well as on the page.
 
 ## 10. Sources
 

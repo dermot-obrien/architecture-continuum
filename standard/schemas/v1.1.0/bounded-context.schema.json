@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bounded-context.schema.json",
+  "title": "Bounded Context Artefact (v1.1.0)",
+  "description": "A bounded context is the boundary within which one domain model and one ubiquitous language hold. It is optional. A product or platform uses contexts where several models meet inside it, and each context sits inside exactly one product or platform, around the solution building blocks, services and data stores that share its model. Defined in standard/elements/bounded-context.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "bounded-context" },
+        "id":   { "type": "string", "pattern": "^BC-\\d{3}$" },
+
+        "part_of":  { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/platformId" }, { "$ref": "envelope.schema.json#/$defs/productId" }], "description": "Stored. The one product or platform this context is inside." },
+        "contains": { "type": "array", "items": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/sbbId" }, { "$ref": "envelope.schema.json#/$defs/abbId" }] }, "minItems": 1, "uniqueItems": true, "description": "Derived. The solution building blocks whose part_of is this context; architecture building blocks are the earlier form, still read. part_of on the block is the stored direction. A page may still list the blocks; when it does, the list agrees with those blocks." },
+
+        "realises_capabilities": {
+          "type": "array",
+          "description": "Derived. The capabilities realised by the blocks this context contains. realises_capabilities on each block is the stored direction. A page may still list them; when it does, the list agrees with those blocks.",
+          "items": { "$ref": "envelope.schema.json#/$defs/capabilityId" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+
+        "ubiquitous_language": {
+          "description": "The terms the context uses, each with its meaning here.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["term", "definition"],
+            "properties": {
+              "term":       { "type": "string", "minLength": 1 },
+              "definition": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+
+        "relationships": {
+          "description": "The other contexts this one relates to, each with its context map pattern and which side this one is on.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["with", "pattern"],
+            "properties": {
+              "with":    { "$ref": "envelope.schema.json#/$defs/bcId" },
+              "pattern": {
+                "type": "string",
+                "enum": [
+                  "anti-corruption-layer", "open-host-service", "published-language",
+                  "conformist", "customer-supplier", "partnership",
+                  "shared-kernel", "separate-ways"
+                ]
+              },
+              "role": { "type": "string", "enum": ["upstream", "downstream", "peer", "customer", "supplier"] },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+
+        "subdomain_kind": { "description": "How much the subdomain it covers sets the business apart: core, supporting or generic.", "type": "string", "enum": ["core", "supporting", "generic"] },
+        "c4_levels": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["container", "component"] },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "$comment": "`contains` (the building blocks inside this context) is recommended but NOT required: a Bounded Context may be catalogued before its blocks are authored (a placeholder context awaiting realisation). An empty context is an architecture GAP surfaced by gap analysis, not a structural-validity error.",
+      "required": ["part_of", "ubiquitous_language", "owner"]
+    }
+  ]
+}

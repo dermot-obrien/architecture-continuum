@@ -27,7 +27,7 @@ Every directory is optional. A repository that does not keep a kind of artefact 
 | `considerationDir` | Considerations (`CN-NNN`) |
 | `patternDir` | Patterns, with `realises: [CAP-NNN]` in their front matter |
 | `platformDir` | Platforms and the bands beside them, read for the platforms a flow crosses and the band of each. Unset, crossings are reported from the blocks and contexts that are loaded |
-| `contextDir` | Bounded contexts, read for the relationship at each crossing. Unset, a block's `part_of` is still read when the block is loaded |
+| `contextDir` | Bounded contexts, read for the relationship at each crossing. Unset, a block's platform is still read from its `platform` |
 | `localPattern` | The regex for a local box id such as `07`. Falls back to `[model] local_pattern`, then `[0-9]{1,3}` |
 | `capabilityIdPattern` | The regex a capability id matches in full, default `^CAP-\d{3}$`. A capability page with no `id` takes it from its folder name, then the first word of its title or H1 |
 | `decisionIdPattern` | The regex a decision record id matches in full, default `^DR-\d{3}$`, such as `^ADR-\d{3}$` for a repository that numbers its decision records `ADR-NNN`. A decision record or SBB status counts as accepted or active in any case |
@@ -64,17 +64,17 @@ Flows. R1 and R2 belong to the capability. From R3 up, a flow counts only the re
 
 Latent evidence. A stage whose own check passes above the stage held is reported as latent and never counted. Running code for a capability with no document is R0, whatever else exists.
 
-Crossings. For each flow, and for a capability that declares no flows, the report lists the contexts the flow's blocks sit in, in step order, and the relationship at each crossing when a context records it. The context is the `part_of` of the architecture building block a step needs. It is not stored on the step. The platforms are those contexts' `part_of`. A flow that depends on a platform in a higher band than the capability's own platform is a warning; a platform that names no band is read from its deprecated landscape layer. The capability's platform is derived from its primary architecture building block, and a stored `provided_by_platform` that disagrees is a warning too. `none yet` on a control is a warning and the stage still holds. A control with neither evidence nor `none yet` blocks R4 and R5. An architecture pattern is not asked for evidence.
+Crossings. For each flow, and for a capability that declares no flows, the report lists the contexts the flow's blocks sit in, in step order, and the relationship at each crossing when a context records it. The context, where contexts are used, is that of the solution building blocks realising the architecture building block a step needs, or that block's own `part_of` in the earlier form. It is not stored on the step. The platforms are those contexts' `part_of`. A flow that depends on a platform in a higher band than the capability's own platform is a warning; a platform that names no band is read from its deprecated landscape layer. The capability's platform is derived from its primary architecture building block, and a stored `provided_by_platform` that disagrees is a warning too. `none yet` on a control is a warning and the stage still holds. A control with neither evidence nor `none yet` blocks R4 and R5. An architecture pattern is not asked for evidence.
 
 ## Reporting back
 
 Give the stage for each capability asked about, per flow where it has flows, and quote the blocker for the next stage exactly as the tool printed it, because it names the artefact to create or fix. Say which create flow authors that artefact where one does (`/architecture capability`, `/architecture abb`, `/architecture sbb`, `/pattern`). Report any recorded stage marked `claimed` as a claim without evidence, not as the capability's stage. Report latent evidence as work that will count once the stages below it exist. Never state a stage the tool did not derive.
 
-When the output feeds planning, pass `--json`. An epic's starting stage is the derived stage now, and the stage reached at the end of a period is the derived stage then. The seam is described in the AAW work seam standard; this skill's copy is [references/standards/aaw-work-seam.md](../standards/aaw-work-seam.md).
+When the output feeds planning, pass `--json`. An epic's starting stage is the derived stage now, and the stage reached at the end of a period is the derived stage then. What else a plan can read is in [Planning and delivering an architecture](../standards/planning-and-delivery.md).
 
 ## Related flows
 
 - `/architecture capability` authors the capability document, its flows and its demand.
 - `/architecture abb` and `/architecture sbb` author the building blocks R2 and R4 need.
 - `/pattern` authors the pattern that realises the capability, with `realises`, `flows` and its `cost-model` and `evidence` references.
-- `quarter-planning` (Delivery Planning) plans stage movements and reads this skill's `--json` output.
+- A planning tool, such as Delivery Planning's `quarter-planning`, plans stage movements and reads this skill's `--json` output.

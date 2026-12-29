@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -213,13 +214,88 @@ class Dependencies(unittest.TestCase):
         self.assertIn("PL-003 consumes PL-002 through BC-110 to BC-020", text)
 
 
-class Warnings(unittest.TestCase):
-    def test_an_undeclared_platform_dependency_is_named(self):
+PLATFORM_OF = {"BC-110": "PL-003", "BC-020": "PL-002", "BC-001": "PL-001", "BC-100": "PL-010"}
+
+
+def without_contexts(root):
+    """The same catalogue with no bounded contexts: each ABB names its platform."""
+    build(root)
+    shutil.rmtree(os.path.join(root, "contexts"))
+    ab = os.path.join(root, "building-blocks", "abbs")
+    for name in os.listdir(ab):
+        path = os.path.join(ab, name, "index.md")
+        with open(path, encoding="utf-8") as fh:
+            body = fh.read()
+        for bc, pl in PLATFORM_OF.items():
+            body = body.replace(f"part_of: {bc}\n", f"platform: {pl}\n")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(body)
+    return derive.Workspace({"abbDir": ab, "sbbDir": os.path.join(root, "building-blocks", "sbbs"),
+                             "patternDir": os.path.join(root, "patterns"),
+                             "platformDir": os.path.join(root, "platforms")})
+
+
+class WithoutContexts(unittest.TestCase):
+    def test_platforms_and_their_dependencies_come_from_the_blocks(self):
         with tempfile.TemporaryDirectory() as root:
-            ws = build(root, relationships=(("BC-110", "BC-020"), ("BC-020", "BC-001")))
-            sa = solution.derive_solution(ws, "SA-101")
-            self.assertTrue(any("PL-010" in w and "context map records no dependency" in w for w in sa["warnings"]),
-                            sa["warnings"])
+            sa = solution.derive_solution(without_contexts(root), "SA-101")
+            self.assertEqual(sa["platforms"], ["PL-003"])
+            self.assertEqual({d["block"]: (d["platform"], d["band"], d["context"]) for d in sa["dependencies"]},
+                             {"ABB-021": ("PL-002", "BD-001", None), "ABB-009": ("PL-010", "BD-001", None),
+                              "ABB-001": ("PL-001", "BD-000", None)})
+            for cons, prov, through in (("PL-003", "PL-002", "ABB-102 to ABB-021"),
+                                        ("PL-003", "PL-010", "ABB-102 to ABB-009"),
+                                        ("PL-002", "PL-001", "ABB-021 to ABB-001")):
+                self.assertIn({"consumer": cons, "provider": prov, "through": [through]},
+                              sa["platform_dependencies"])
+            self.assertEqual(sa["warnings"], [])
+
+    def test_a_named_platform_wins_over_the_context(self):
+        with tempfile.TemporaryDirectory() as root:
+            build(root)
+            path = os.path.join(root, "building-blocks", "abbs", "ABB-009", "index.md")
+            with open(path, encoding="utf-8") as fh:
+                body = fh.read()
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(body.replace("part_of: BC-100\n", "part_of: BC-100\nplatform: PL-001\n"))
+            ws = _rest(root)
+            self.assertEqual(derive._platform_of_block(ws, "ABB-009"), "PL-001")
+            self.assertEqual(derive._platform_of_block(ws, "SBB-004"), "PL-001")
+
+    def test_a_context_inside_a_product_holds_blocks_and_gives_no_platform(self):
+        with tempfile.TemporaryDirectory() as root:
+            build(root)
+            _page(root, "contexts", "BC-200", "---\nkind: bounded-context\nid: BC-200\ntitle: \"BC-200\"\npart_of: PRD-001\n---\n# BC-200\n")
+            path = os.path.join(root, "building-blocks", "sbbs", "SBB-102", "index.md")
+            with open(path, encoding="utf-8") as fh:
+                body = fh.read()
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(body.replace("status: active\n", "status: active\npart_of: BC-200\n"))
+            ws = _rest(root)
+            self.assertEqual(derive._context_of(ws, "SBB-102"), "BC-200")
+            self.assertEqual(derive._platform_of_context(ws, "BC-200"), "")
+            self.assertEqual(derive._platform_of_block(ws, "SBB-102"), "PL-003")
+
+    def test_a_block_with_no_context_reads_it_from_the_solution_blocks(self):
+        with tempfile.TemporaryDirectory() as root:
+            without_contexts(root)
+            sbbs = os.path.join(root, "building-blocks", "sbbs")
+            path = os.path.join(sbbs, "SBB-102", "index.md")
+            with open(path, encoding="utf-8") as fh:
+                body = fh.read()
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(body.replace("status: active\n", "status: active\npart_of: BC-200\n"))
+            # A part shares its composite's context, and a block that names itself has none.
+            for sid, whole in (("SBB-900", "SBB-102"), ("SBB-901", "SBB-901")):
+                _page(sbbs, "", sid, f"---\nkind: sbb\nid: {sid}\ntitle: \"{sid}\"\npart_of: {whole}\nrealises: [ABB-021]\n---\n# {sid}\n")
+            ws = _rest(root)
+            self.assertEqual(derive._context_of(ws, "ABB-102"), "BC-200")
+            self.assertEqual(derive._context_of(ws, "SBB-900"), "BC-200")
+            self.assertEqual(derive._context_of(ws, "SBB-901"), "BC-200")
+            self.assertEqual(derive._sbb_own_context(ws, ws.sbbs["SBB-901"]), "")
+
+
+class Warnings(unittest.TestCase):
 
     def test_a_dependency_above_the_solution_is_named(self):
         with tempfile.TemporaryDirectory() as root:

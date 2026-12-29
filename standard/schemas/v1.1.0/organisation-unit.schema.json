@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "organisation-unit.schema.json",
+  "title": "Organisation Unit Artefact (v1.1.0)",
+  "description": "An organisation unit is a part of the business as it is managed. It groups platforms by membership only, so a reorganisation moves platforms between units and renames nothing else. Defined in standard/elements/organisation-unit.md.",
+  "type": "object",
+
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "properties": {
+        "kind":      { "const": "organisation-unit" },
+        "id":        { "$ref": "envelope.schema.json#/$defs/organisationUnitId" },
+        "part_of":   { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/enterpriseId" }, { "$ref": "envelope.schema.json#/$defs/organisationUnitId" } ], "description": "Stored. The enterprise, or the unit this one is part of." },
+        "unit_type": { "type": "string", "description": "A label for the kind of unit, such as division, segment or team of teams. Not a type the schema checks." },
+        "platforms": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/platformId" }, "uniqueItems": true, "description": "Stored. The platforms this unit groups. Membership only." }
+      },
+      "required": ["part_of"]
+    }
+  ]
+}

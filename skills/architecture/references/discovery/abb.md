@@ -4,7 +4,7 @@ This skill ships its own copy of the standards it reads, in
 [references/standards/](../standards/), so it works installed on its own, with no framework
 clone beside it. That copy is the default. A workspace that governs its own standards
 overrides it: a standard the workspace holds always wins over the skill's copy. The copy is
-written from the framework's `standards/` and checked against it in CI, so it does not drift
+written from the framework's `standard/` and checked against it in CI, so it does not drift
 from the release the skill shipped in. It holds the standards in the table below and the
 images they embed; a link in it to a framework file it does not hold goes to that file on
 GitHub.
@@ -20,7 +20,7 @@ For each standard below, take the first hit:
    skills directory): the `references/standards/` folders there are skill copies, not
    workspace standards.
 3. This skill's own copy, at the path the table gives under
-   [references/standards/](../standards/). It keeps the layout of the framework's `standards/`,
+   [references/standards/](../standards/). It keeps the layout of the framework's `standard/`,
    so links between the copied standards resolve.
 
 If a standard cannot be found by any of these, stop and tell the user which one is missing.
@@ -57,5 +57,6 @@ Which standard governs which artefact, for when a request turns out to need anot
 | ABB narrative and content | `standard-abb-document.md` | `/architecture abb` |
 | SBB narrative and content | `standard-sbb-document.md` | `/architecture sbb` |
 | Runtime services | `standard-service.md` | `/architecture service` |
+| Architecture states and the changes between them | `standard-architecture-state.md` | `/architecture state` |
 | Links between all layers | `standard-traceability.md` | every skill |
 | YAML frontmatter on every catalog artefact | `standard-frontmatter.md` | every skill |

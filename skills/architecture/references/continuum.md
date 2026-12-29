@@ -1,10 +1,10 @@
 # The continuum: from the enterprise to deployable units
 
-The definitions this bundle is built on, in one place, each anchored in current practice and each stated with the intention behind it. The skills, the standards, the schemas and the metamodel conform to this page. Where one of them says something different, this page is the authority and the other is the thing to fix. [Architectural Framework](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/architectural-framework.md) gives the longer reasoning behind the hierarchy; this page fixes the words.
+The definitions this bundle is built on, in one place, each anchored in current practice and each stated with the intention behind it. The skills, the standards, the schemas and the metamodel conform to this page. Each definition is held on the element's own page in [elements](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/README.md) and copied here. Where a skill, a standard or a schema says something different, those pages are the authority and the other is the thing to fix. [Architectural Framework](https://github.com/dermot-obrien/architecture-continuum/blob/main/guidance/background/architectural-framework.md) gives the longer reasoning behind the hierarchy; this page fixes the words.
 
 The page also records how three working repositories use the words today, where they disagree, and what the bundle does about each disagreement.
 
-[The structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md) leads this page. It places every element in a business (enterprise, band, organisation unit, platform, team) and in the change that moves it (capability increment to task), and says which of ai-assisted-work, delivery-planning and this bundle defines each. This page defines the levels in depth, in the same terms.
+[The structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md) leads this page. It places every element in a business (enterprise, band, organisation unit, platform, team) and in the states an architecture passes through. This page defines the levels in depth, in the same terms.
 
 ## Why this page exists
 
@@ -14,157 +14,395 @@ The intention is a single continuum that an architect, an engineer and an agent 
 
 ## The continuum in one picture
 
-![The continuum from the enterprise and its bands through platform, capability, bounded context, architecture building block, solution building block and service to deployment node, with outcomes, use cases, domains and products on the left, and architecture patterns, reference architectures, considerations and contracts on the right](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/continuum.svg)
+![The continuum from the enterprise and its bands through platform, capability, architecture building block, solution building block and service to deployment node, with outcomes, use cases, domains, the optional bounded context and products on the left, and architecture patterns, reference architectures, considerations and contracts on the right](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/continuum.svg)
 
 The picture is `continuum.svg`; `continuum.drawio` beside it is the same diagram as an editable, uncompressed draw.io source, to redraw from when a level or a relationship changes, and the SVG is exported from it.
 
-[Views of the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/continuum-views.md) shows the same continuum in the words of C4, TOGAF, domain-driven design, ArchiMate, platform engineering, Team Topologies and the Well-Architected frameworks, one diagram each.
+[Views of the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/mappings/continuum-views.md) shows the same continuum in the words of C4, TOGAF, domain-driven design, ArchiMate, platform engineering, Team Topologies and the Well-Architected frameworks, one diagram each.
 
-Three spaces run across the picture. The demand space (enterprise and band, platform, capability) says who owns what and what must be possible; it is demand rather than problem because what asks for architecture is as often an opportunity as a problem. The solution space (bounded context, architecture building block, solution building block) says how it is structured and built. The runtime (service, deployment node) says what runs where. Architecture patterns and reference architectures sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
+Three spaces run across the picture. The demand space (enterprise and band, platform, capability) says who owns what and what must be possible; it is demand rather than problem because what asks for architecture is as often an opportunity as a problem. The solution space (architecture building block, solution building block, and a bounded context where a product or platform needs one) says how it is structured and built. The runtime (service, deployment node) says what runs where. Architecture patterns and reference architectures sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
 
 ## The levels
 
-Each level below gives the definition the bundle adopts, the practice it is taken from, the question it answers, and how it appears in the bundle. The relationships are summarised in [one table](#the-relationships) after the levels.
+Each element has one page, which holds its definition, where the definition comes from, where we differ from that source, the nearest ArchiMate element, its fields and its relationships. The definitions below are copied from those pages, and so are the ones in the schemas, so there is one place to change each. The relationships are summarised in [one table](#the-relationships) after the levels.
 
-### Enterprise, band and organisation unit
+Each picture shows the element and everything one relationship away from it, drawn from the schemas. The orange lines are the relationships those surrounding elements have with each other. An arrow reads from subject to object, and the small text is the front matter field that records the link: a field of the element the arrow leaves, unless it names another. A dashed line is derived and never stored.
 
-An enterprise is one business, in TOGAF's sense: any collection of organisations that has a common set of goals. It owns the identifier space and the bands. A band is a stratum of the enterprise's platforms, ordered from 0 at the bottom, so that a platform depends only on platforms in its own band or a lower one, and only through their contracts. An organisation unit is how the business is managed: it groups platforms by membership only, so a reorganisation moves platforms between units and renames nothing else. They answer: what platforms exist, which may depend on which, and who manages them.
+### Enterprise
 
-In practice this is TOGAF's Enterprise Continuum applied to an organisation's own estate, and the platform-of-platforms shape that platform engineering describes: higher platforms are customers of lower ones, consumption is self-service and contract-mediated, and a platform with no consumers is retired rather than maintained. A typical set of bands puts foundation and infrastructure at the bottom, shared services above it, data and domain platforms above those, and products and experiences at the top; the names are the business's own. Bands and organisation units are kept apart because they answer different questions: a band says what may depend on what, a unit says who manages and funds it, and mixing them means every reorganisation rewrites the architecture.
+<!-- definition: enterprise -->
+An enterprise is one business: any collection of organisations that has a common set of goals. It owns the identifier space and holds the bands, in order.
 
-In the bundle an enterprise is `EN-NNN`, a band `BD-NNN` with its `part_of` enterprise and its `order`, and an organisation unit `OU-NNN` with its `part_of` and the `platforms` it groups ([frontmatter standard §6.24 to §6.26](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/standard-frontmatter.md)). A platform names its `band` and its `order` within it. Which platform depends on which is not written by hand: it is read from the context map of the platforms' bounded contexts and checked against band order. The rules are in [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md).
+It answers: what does this architecture belong to.
 
-The platform landscape (`LS-NNN`, with `LY-n` layers and a platform's `landscape` and `layer`) that this level replaced is deprecated. It still validates, and the stage and dependencies flows still read it for a platform that names no band, so an existing repository keeps working until it moves its platforms into bands.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/enterprise.md)
+<!-- end definition -->
+
+![Enterprise at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/enterprise.svg)
+
+### Band
+
+<!-- definition: band -->
+A band is one level in the order of an enterprise's platforms, from what everything else runs on, at 0, up to what customers touch. A platform depends only on platforms in its own band or a lower one, and only through their contracts.
+
+It answers: which platforms may depend on which.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/band.md)
+<!-- end definition -->
+
+![Band at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/band.svg)
+
+### Organisation unit
+
+<!-- definition: organisation-unit -->
+An organisation unit is a part of the business as it is managed. It groups platforms by membership only, so a reorganisation moves platforms between units and renames nothing else.
+
+It answers: who manages and funds these platforms.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/organisation-unit.md)
+<!-- end definition -->
+
+![Organisation unit at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/organisation-unit.svg)
 
 ### Platform
 
-A platform is a team-owned, boundary-defined, self-service unit of capability: the unit of ownership that owns outcomes, provides capabilities, contains one or more bounded contexts and offers products to consumers outside it. It answers: who owns and provides it.
+<!-- definition: platform -->
+A platform is a team-owned, boundary-defined, self-service unit of capability. It owns outcomes, provides capabilities, holds the building blocks that realise them and offers products to consumers outside it.
 
-The definition is platform engineering's. Evan Bottcher's digital platform is "a foundation of self-service APIs, tools, services, knowledge and support which are arranged as a compelling internal product"; Team Topologies (second edition, 2025) gives the platform team, the Thinnest Viable Platform and the interaction modes; the CNCF Platforms White Paper (2023) gives the attributes a platform should show and the CNCF Platform Engineering Maturity Model (2023 onward) measures a platform on investment, adoption, interfaces, operations and measurement; Gregor Hohpe's Platform Strategy (2024) argues that a platform drives innovation through harmonisation and warns that in-house platforms fail when they restrict rather than enable. The bundle keeps the executive owner and the owning team as required fields because ownership is the point of the level.
+It answers: who owns and provides it.
 
-In the bundle a platform is `PL-NNN`, authored by `/architecture platform` to the [platform standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/platforms/platform-standard.md), with `owns_outcomes`, `provides_capabilities` and `contains_bounded_contexts`. It sits in one `band`, with an `order` within it, and has its own `layers` inside it, such as infrastructure, data, domain, application and experience; an architecture building block names the layer it sits in. The team that runs it is a team as Delivery Planning defines it. The front matter is in the [frontmatter standard §6.3](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/standard-frontmatter.md).
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/platform.md)
+<!-- end definition -->
+
+![Platform at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/platform.svg)
 
 ### Domain and subdomain
 
-A domain is the sphere of knowledge and activity a system is about: the demand space, before any decision about how it is met. A subdomain is a part of a domain, classified as core (where the business differentiates), supporting (needed, not differentiating) or generic (bought or borrowed). A domain answers: what is this about.
+<!-- definition: domain -->
+A domain is the sphere of knowledge and activity a system is about, before any decision about how it is met. A subdomain is a part of a domain: core where the business differentiates, supporting where it is needed but does not, or generic where it is bought or borrowed.
 
-This is Eric Evans's definition in Domain-Driven Design, with Vaughn Vernon's subdomain classification from Implementing Domain-Driven Design. Vernon also gives the rule that joins the two spaces: a subdomain in the demand space (Vernon's problem space) maps to a bounded context in the solution space, ideally one to one, and a context that spans subdomains, or a subdomain split across contexts, is a sign that a boundary is in the wrong place. Nick Tune's Architecture Modernization (2024) is the current treatment: domains and subdomains found by listening tours and EventStorming, a product taxonomy over them, and independent value streams aligned to domains, outcomes and teams. Vlad Khononov's Learning Domain-Driven Design (2021) gives the subdomain kinds their modern reading, and AWS Prescriptive Guidance's decompose-by-subdomain pattern makes the same move for a monolith being taken apart. The bundle's framework document argued that platform replaces domain as the grouping unit, and that holds for ownership. It does not hold for meaning: a platform is an ownership and consumption boundary, a domain is a boundary of subject matter, and the two usually coincide without being the same thing. Patternode's target state groups its contexts into trading, data, knowledge and platform; LifeGuide divides its contexts into core and supporting. Both are domain language, and both are useful beside the platform language.
+It answers: what is this about.
 
-In the bundle a domain is not a folder or an identifier. It is recorded in two places: the subdomain classification of each bounded context, `subdomain_kind: core | supporting | generic`, and the domain a platform serves, named in the platform's purpose. A domain is realised by one or more platforms and is never owned by more than one.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/domain.md)
+<!-- end definition -->
+
+![Domain and subdomain at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/domain.svg)
 
 ### Capability
 
-A capability is what the organisation must be able to do, expressed in business terms and independent of how it is done. Its facets are people, process, policy and technology, with organisation naming who governs it, and it survives a change of implementation. Its team (`team`) owns the people, process and policy; an ABB realises the technology. It answers: what must be possible.
+<!-- definition: capability -->
+A capability is what the organisation must be able to do, expressed in business terms and independent of how it is done. It is delivered by people, process, policy and technology, and survives a change of any of them.
 
-The source is TOGAF's Business Architecture work on business capabilities, with BIZBOK's capability mapping behind it. The bundle adds two measures a capability carries: maturity, 0 to 5, which measures a capability once it operates, and the stage on the definition ladder, R0 Unrecognised to R6 In service, which measures how far it has been defined and is derived from the artefacts beneath it rather than asserted. The two are separate axes.
+It answers: what must be possible.
 
-In the bundle a capability is `CAP-NNN`, authored by `/architecture capability` to the [capability standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/capabilities/standard-capability-document.md), with three levels, the capability area (L1), the capability group (L2) and the capability (L3), `realised_by_abbs`, `team`, which owns its people, process and policy, `components.policy`, optional `flows[]` and the stage read by `/architecture stage`. All three levels are capabilities in TOGAF's sense; capability without a level means L3. An L3 capability's technology is realised by exactly one ABB, so an L3 capability often needs no document of its own, only a row in the capability model with that ABB. Patternode's `capabilities/` has one area, AI Operations, with thirteen capability groups (L2) at R1, and its capabilities (L3) listed inline without identifiers.
+On its own the word means a business capability. The technology that realises one is an architecture building block.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/capability.md)
+<!-- end definition -->
+
+![Capability at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/capability.svg)
+
+### Product portfolio
+
+<!-- definition: product-portfolio -->
+A product portfolio is a set of products that are funded, prioritised and reviewed together. It has one owner, a purpose and an order of investment priorities.
+
+It answers: which products get the money, and why.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product-portfolio.md)
+<!-- end definition -->
+
+![Product portfolio at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product-portfolio.svg)
 
 ### Product
 
-A product is a consumable offering of one platform: what a consumer asks for, stated in the consumer's terms, and what a named team runs. It has one owner, a state (backlog or available), a runbook, a measure and a known operating cost. It requires capabilities, and it runs services. It answers: what is someone offered, and who answers for it running.
+<!-- definition: product -->
+A product is a digital product as defined by the IT4IT Standard 3.0.1. It gives a consumer an agreed, specific outcome, needs software to do so, and is actively managed by its provider throughout its life. It is used through a human or machine interface, and has at least one formal offering that states the outcome, the terms and an explicit price. A price of zero is a deliberate, recorded choice.
 
-The definition is the author's own, written in Patternode's [product and capability model](https://github.com/patternode/patternode-architecture/blob/main/governance/product-capability-model.md), and it resolves a word that had three meanings. A product is the consumable offering. A vendor's offering that realises a building block is a technology. A named output of an epic is a deliverable. Platform engineering's "platform as a product" is re-expressed as: a platform offers products.
+We add three rules. A consumer can install or subscribe to it, use it and stop it on its own. One boundary holds its architecture, deployment, data, cost and ownership. Everything it needs from outside, including other products, is a declared dependency on a published, versioned contract, with no cycles.
 
-In the bundle a product is `PRD-NNN`, kind `product`, with the relationships Patternode already records: `platform` names the platform that offers it, `requires` and `requires_flows` the capabilities it needs, `runs` the services it runs, and `team` who answers for it. Its features are rows of a register beside it, `FE-NNN`, each fulfilling use cases and implemented by services. Patternode registers products as `PRD-NNN` in `products/products.csv`.
+It answers: what is someone offered, and who answers for it running.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.md)
+<!-- end definition -->
+
+![Product at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.svg)
 
 ### Bounded context
 
-A bounded context is the boundary within which one domain model and one ubiquitous language hold. It belongs to exactly one platform, is owned by one team, realises one or more capabilities, and contains the architecture building blocks that structure its model. It is a boundary of meaning and ownership, not a deployment. It answers: where does this model and this language apply.
+<!-- definition: bounded-context -->
+A bounded context is the boundary within which one domain model and one ubiquitous language hold. It is optional. A product or platform uses contexts where several models meet inside it, and each context sits inside exactly one product or platform, around the solution building blocks, services and data stores that share its model.
 
-The source is Evans, with Martin Fowler's summary that DDD "deals with large models by dividing them into different Bounded Contexts and being explicit about their interrelationships". The relationships between contexts are the context map patterns: published language, conformist, customer and supplier, open host service, shared kernel and anti-corruption layer. The cloud vendors now teach the same boundary: the Azure Architecture Center splits strategic DDD (map the domain, set the bounded contexts) from tactical DDD (model inside one context) and sizes a microservice "no smaller than an aggregate and no larger than a bounded context"; AWS's Well-Architected reliability pillar asks for services focused on specific business domains and recommends a bubble context behind an anti-corruption layer for legacy code; the Open Group's O-AA standard (2020) brings bounded contexts and EventStorming into enterprise architecture practice. Team Topologies' Independent Service Heuristics are the lightweight test for a candidate boundary: could this part run as its own product. Inside a context the bundle expects a hexagonal layout: a domain that imports no framework, ports it declares, adapters that implement them, and one composition root per deployable.
+It answers: which code shares this model, and who alone may write this data.
 
-In the bundle a bounded context is `BC-NNN`, authored by `/architecture context` to the [bounded context standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/contexts/standard-bounded-context.md), with `part_of` the platform, `realises_capabilities`, `contains` ABBs, `ubiquitous_language`, `relationships` and `subdomain_kind`. Both patternode-platform and LifeGuide lay out their code as `bounded-contexts/<name>/`; Patternode's target state names ten contexts with their kind, record, published contract and where each runs.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/bounded-context.md)
+<!-- end definition -->
+
+![Bounded context at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/bounded-context.svg)
 
 ### Architecture building block
 
-An architecture building block is a package of functionality defined at the logical level, technology-agnostic, with published and reasonably stable interfaces, that realises part of a capability. It says what must exist. It answers: how is it structured, independent of product.
+<!-- definition: abb -->
+An architecture building block is a package of functionality defined at the logical level, technology-agnostic, with published and reasonably stable interfaces, that realises part of a capability. It says what must exist.
 
-The source is TOGAF's building blocks: a building block is a package of functionality defined to meet business needs, with a defined boundary recognisable as a thing by domain experts, interfaces that are published and stable, and the properties of being reusable, replaceable and well specified. TOGAF describes the early, functional-level block as an architecture building block and the later, product-level block as a solution building block. TOGAF 10 (2022) keeps the definition, and its Business Capabilities guide (version 2, 2022) is where capabilities and the blocks that realise them are joined. The bundle makes one deliberate addition from DDD: an architecture building block lives inside one bounded context, so that its logical model is governed by that context's language. Reuse across contexts happens through a pattern that names it, or through a cross-cutting platform whose block is consumed through an adapter, never by sharing the block's model.
+It answers: how is it structured, independent of product.
 
-In the bundle an architecture building block is `ABB-NNN`, authored by `/architecture abb` to the [ABB document](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/building-blocks/architecture-building-blocks/standard-abb-document.md) and [diagram](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/building-blocks/architecture-building-blocks/standard-abb-diagram.md) standards, with `part_of` the context, `layer`, the layer of its platform it sits in, `realises_capabilities`, `realised_by` SBBs, `requires` other ABBs, `interfaces` and `composed_by`, the architecture patterns that name it. Patternode's `building-blocks/abbs/` is a placeholder, so every box in its patterns is a local role today. LifeGuide uses ABB-001 to ABB-006 only for persistence technology.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/abb.md)
+<!-- end definition -->
+
+![Architecture building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/abb.svg)
 
 ### Solution building block
 
-A solution building block is a concrete realisation of one or more architecture building blocks using named technologies: products bought, services subscribed to or components built. It records which technology realises which component of the block, the cloud and the deployment model, and, when composite, its parts, ports, key implementing classes and connectors. It says what we chose to build or buy. It answers: which technologies realise it.
+<!-- definition: sbb -->
+A solution building block is a concrete realisation of one or more architecture building blocks using named technologies: products bought, services subscribed to or components built. It says what we chose to build or buy.
 
-The source is again TOGAF: the solution building block sits in the Solutions Continuum, specifies the products and components that implement the functionality, and maps to the architecture building blocks it satisfies. The bundle's composite form draws on UML composite structure, and its outside view on the C4 system context diagram. Its code alignment follows [Engineering Principles](engineering-principles.md): every SBB port maps to an explicit code interface (`Protocol`/`ABC`/`interface`), implemented by key classes inside named modules and packaged into one or more deployable services.
+It answers: which technologies realise it.
 
-In the bundle a solution building block is `SBB-NNN`, authored by `/architecture sbb`, with `realises` ABBs, `technologies` (formerly `products`), `product_mapping`, `cloud_provider`, `deployment_model`, `realised_by_services` and `composed_by`, the reference architectures that name it. Patternode's `building-blocks/sbbs/` is a placeholder. Patternode's word for a vendor's offering is technology, and the bundle adopts it.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/sbb.md)
+<!-- end definition -->
 
-### Architecture pattern and reference architecture
+![Solution building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/sbb.svg)
 
-The continuum has four kinds of pattern document, and never a pattern on its own. An architecture pattern is technology-agnostic: a reusable arrangement of building blocks, the interfaces between them and the scenarios that walk across them, at any scope from one recurring problem to a whole platform, with every box a local role, an architecture building block, or an architecture pattern. A reference architecture is technology-specific: the same arrangement with products chosen, every box a local role, a solution building block, or a reference architecture. `implements` is legacy and not required, and a reference architecture reuses others by `composes`. A solution design instantiates a reference architecture for one consumer; that document is a solution architecture. Between them they answer: how is this kind of problem solved, in a form others can build from, and how is it built here. Collaboration (`CL`) is the third kind and solution architecture (`SA`) the fourth. A collaboration is an arrangement of architecture building blocks, solution building blocks, named technologies, or any pattern type.
+### Interface
 
-The word comes from Alexander through the design patterns literature: a solution to a recurring problem in a context, with the forces it balances. Len Bass and colleagues add the distinction that matters here: an architectural pattern is a set of constraints on element types and their interactions, not itself an architecture. These kinds are authored by the `pattern` skill in [architecture-pattern](https://github.com/dermot-obrien/architecture-pattern), whose construct has two independent axes:
+<!-- definition: interface -->
+An interface is a contract for an interaction: what may be asked or announced, what is given back, and what is guaranteed. It belongs to no single element. Products, building blocks and services provide it or require it.
 
-| Axis | Values | Set how |
-|---|---|---|
-| Scope | `problem`; `domain`, `capability-area`, `platform`, `application`, `epic` | Declared in front matter as `pattern_scope` |
-| Abstraction | `conceptual`, `logical`, `physical`, `mixed` | Derived by `model validate` from the kinds of box, never declared |
+It answers: what can we rely on from each other, whatever is behind it.
 
-On the continuum the type decides the abstraction a document may have: an architecture pattern is conceptual or logical, a reference architecture is physical, and a collaboration is where those types are mixed. A document whose boxes do not fit its type is still being written. Every document declares its type as `pattern_type` (`architecture-pattern`, `reference-architecture`, `collaboration` or `solution-architecture`), takes its identifier from that type's series (`AP-NNN`, `RA-NNN`, `CL-NNN` or `SA-NNN`), so that the kind is read from the identifier alone. `implements` is legacy and not required, and a reference architecture reuses others by `composes`. A repository binds each type in `[suite.pattern.types.*]` of its binding file, each with its label, series and how physical it must be, and `model validate` warns when a document's boxes do not fit its type. Each names the capabilities it realises, and the definition ladder reads them: an architecture pattern at logical abstraction, every box an architecture building block, is what R3 Decided needs; a reference architecture with a cost model, every box a solution building block or technology, is what R4 Buildable needs.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/interface.md)
+<!-- end definition -->
 
-The practice literature does not agree on the words, and the bundle does not pretend otherwise. Philippe Kruchten defines a reference architecture as a predefined architectural pattern, or set of patterns, possibly partially or completely instantiated, designed and proven for use in particular business and technical contexts. Bass defines it as a reference model mapped onto software elements. Angelov, Grefen and Greefhorst list what one contains: domain rules, standards, software and hardware elements, styles and patterns, and best practice. What the definitions share is that a reference architecture is an architecture pattern instantiated towards technology, which is exactly the abstraction axis above. The clearest contemporary evidence is the cloud vendors' own catalogues: the AWS Architecture Center and the Azure Architecture Center publish reference architectures that are physical by construction, every box a named service, each applying architecture patterns the same centres publish separately, and the Well-Architected lenses and perspectives (serverless, SaaS, machine learning, generative AI) are the same idea at the hosting-profile scope. TOGAF's Architecture Continuum adds a second axis, generality: foundation, common systems, industry and organisation-specific architectures. The bundle keeps generality separate from abstraction: generality is a property of the catalogue a document is published in, abstraction is derived from its boxes.
+![Interface at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/interface.svg)
 
-The `pattern` skill itself leaves its documents untyped unless a repository binds types. The continuum does not: a document with no type is not yet on it, because its readers cannot tell whether it is a design to reason from or a build to follow.
+### Architecture pattern
 
-A solution architecture (`SA-NNN`, `pattern_type: solution-architecture`) is the solution design that instantiates reference architectures for one consumer: it is to a reference architecture what a solution building block is to an architecture building block. It names the reference architectures it realises in `realises_ras`, which is required. `primary_ra` is optional, and when set the continuum check requires that id to appear in `realises_ras`. It binds each of their variation points to a choice, and gives a disposition for every control it inherits from them. An architecture pattern composes local roles, architecture building blocks, and architecture patterns. A reference architecture composes local roles, solution building blocks, and reference architectures. A solution architecture's `composes`, when present, lists reference architectures only. A collaboration composes architecture building blocks, solution building blocks, and any pattern type. Named technologies are written in the document. Local roles and named technologies are not `composes` identifiers. Architecture building blocks and solution building blocks are atomic and compose nothing.
+<!-- definition: architecture-pattern -->
+An architecture pattern is a reusable, technology-agnostic arrangement of building blocks, the interfaces between them and the scenarios that walk across them, at any scope from one recurring problem to a whole platform.
+
+It answers: how is this kind of problem solved, in a form others can build from.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-pattern.md)
+<!-- end definition -->
+
+![Architecture pattern at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-pattern.svg)
+
+### Reference architecture
+
+<!-- definition: reference-architecture -->
+A reference architecture is a technology-specific arrangement of building blocks, their interfaces and scenarios, with the products chosen, designed to be built from more than once.
+
+It answers: how is this kind of thing built here.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/reference-architecture.md)
+<!-- end definition -->
+
+![Reference architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/reference-architecture.svg)
+
+### Solution architecture
+
+<!-- definition: solution-architecture -->
+A solution architecture is the design that applies one or more reference architectures for one consumer. It binds each of their variation points to a choice and says what happens to every control it inherits from them.
+
+It answers: how is it built for this consumer.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/solution-architecture.md)
+<!-- end definition -->
+
+![Solution architecture at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/solution-architecture.svg)
+
+### Collaboration
+
+<!-- definition: collaboration -->
+A collaboration is an arrangement of architecture building blocks, solution building blocks, named technologies and pattern documents of any type, drawn together to show how they work with each other.
+
+It answers: how do these things, at different levels, work together.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/collaboration.md)
+<!-- end definition -->
+
+![Collaboration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/collaboration.svg)
 
 ### Service, the deployable unit
 
-A service is the unit of execution: a runtime boundary around code that runs as its own process, separately built, versioned, released and deployed, that realises one or more solution building blocks and lives inside one bounded context. It is run by a product, operated by one team (`operated_by`) and deployed to zero or more deployment nodes. It answers: how does it run.
+<!-- definition: service -->
+A service is the unit of execution: a runtime boundary around code that runs as its own process, separately built, versioned, released and deployed, that realises one or more solution building blocks. It is run by a product, operated by one team and deployed to deployment nodes.
 
-The definition is the C4 model's container, which Simon Brown describes as "a runtime boundary around some code that is being executed or some data that is being stored", with the examples he lists: a server-side web application, a serverless function, a console application, a mobile app, a database. He is explicit that JAR files, assemblies and modules organise code inside a container and are not containers, and that deployment is a separate concern from the container itself. Sam Newman's test for a microservice, that it is independently deployable, is the same test, and Richards and Ford's architecture quantum in Fundamentals of Software Architecture (second edition, 2025), an independently deployable artefact with high functional cohesion, is its formal statement. ArchiMate calls the logical thing an application component and the deployed thing an artifact on a node. Backstage, the catalogue most platform teams run, calls it a component of type service, with its APIs and the resources it depends on, and patternode-platform already describes one service that way in a `catalog-info.yaml`.
+It answers: how does it run.
 
-The word service is overloaded, and the bundle says so rather than pretending otherwise. In ArchiMate and in TOGAF a service is behaviour exposed to a consumer, not a deployable, and C4 chose container precisely to avoid the words service, process and application. The bundle keeps service because its skills, schemas and the microservices literature use it for the deployable, and uses deployable as the plain-language word where the ArchiMate sense could be read.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/service.md)
+<!-- end definition -->
 
-The bundle narrows C4's container in one way. A service executes code. A data store (a named database, a bucket, a table) is a resource owned by one bounded context and recorded on the service that owns it and on the node that hosts it, not as a service of its own. Backstage draws the same line: a component is software, a resource is the infrastructure it needs to run, and a database is a resource. Whether to keep that narrowing is one of the [decisions](#decisions-for-the-owner) below.
-
-In the bundle a service is the `service` kind, authored by `/architecture service` to the [service standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/runtime/standard-service.md), with a kebab-case id, an optional `numeric_id: SV-NNN`, `realises` SBBs, `part_of` one context, `operated_by`, the team that runs it, `runtime_type`, `repo` and `module_path`, and `deployed_to` nodes. Patternode calls these deployables and lists fourteen on GCP and six on AWS as built, and eleven in its target state. LifeGuide's are Cloud Run services, Cloud Functions and one MCP server per context. In both, the as-built mapping breaks the one-context rule in places: Patternode's strategy engine composes three target contexts in one process, and its Segmentation context runs only as a library inside its callers. The catalogue records those as findings against the target, not as exceptions to the definition.
+![Service at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/service.svg)
 
 ### Module and component
 
-A module (or package; the two words are used interchangeably across Python, Java and TypeScript) is a unit of code inside a deployable service: a Gradle module, a Python package, a TypeScript workspace package or an assembly. It is built and versioned, and may be shared or packaged inside one or more services rather than deployed 1:1 on its own. In the bundle's hexagonal layout a bounded context's modules separate its contracts (the published types and ports other consumers may use), its domain (entities, rules and port interfaces, with no framework), its adapters (the classes implementing those ports) and its service composition root (use cases, wiring and exposed endpoints). It answers: how is the code inside a deployable organised.
+<!-- definition: module -->
+A module is a unit of code inside a deployable service, such as a Python package, a Gradle module or a TypeScript workspace package. It is built and versioned, and may be packaged into one or more services rather than deployed on its own.
 
-The source is Alistair Cockburn's ports and adapters, with the C4 component as the level of description. A module is not an architecture building block: the ABB is the logical boundary, the SBB is its concrete technology realisation (which maps explicitly to its implementing modules and deployable services), and the code classes implement the SBB's ports and behaviour ([Engineering Principles](engineering-principles.md)). The bundle records modules on the SBB's parts/code references and on the service (`module_path` and `packages`).
+It answers: how is the code inside a deployable organised.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/module.md)
+<!-- end definition -->
+
+![Module and component at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/module.svg)
 
 ### Build artefact
 
-A build artefact is what a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The catalogue records the line of builds, one record per thing that is built and published, and a single build is named by its content digest. It answers: what exactly is running, and what code was it built from.
+<!-- definition: build-artefact -->
+A build artefact is what a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The catalogue records the line of builds, one record per thing that is built and published, and a single build is named by its content digest.
 
-The source is ArchiMate's artifact, the deployed thing assigned to a node and realising an application component, and the OCI image specification, which names an image by the digest of its content and carries its source and revision as annotations. SLSA's provenance and the software bill of materials practice rest on the same idea: the digest is the identity of what runs, and a tag or version is only an alias for it. C4 leaves the artefact to the deployment diagram; the bundle records it because without it the thread stops at the service and nothing links a running resource to the code, or a cloud bill to the solution building block.
+It answers: what exactly is running, and what code was it built from.
 
-In the bundle a build artefact is `BA-NNN`, kind `build-artefact`, with `artefact_type`, `built_from`, `registry`, `identified_by`, `tag_policy`, `labels`, the services that ship it in `ships` (the inverse of `artefacts` on the service) and the artefacts built into it in `includes`. Two things sit beside it and are not kinds. Infrastructure as code (Terraform, OpenTofu, Pulumi) is a reference: the service names the root and module that deploy it in `deployed_by`. A deployment record, written for each apply that changes what runs, names the node, the run of the root and the digest of each build it ran, and is release evidence. The [Deployment Traceability Standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/runtime/standard-deployment-traceability.md) sets the record's shape and the tags every running resource carries, so that a resource, and its cost, reaches its service and solution building block.
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/build-artefact.md)
+<!-- end definition -->
+
+![Build artefact at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/build-artefact.svg)
 
 ### Deployment node
 
-A deployment node is where a service runs: a cloud account and region, a runtime such as Cloud Run or Lambda, a virtual machine, a hosting service, a device. It carries the properties that matter to operating the service: the account, the region, the scaling model, the identity the service runs as. It answers: where does it run, and under whose account.
+<!-- definition: deployment-node -->
+A deployment node is where a service runs: a cloud account and region, a runtime such as Cloud Run or Lambda, a virtual machine, a hosting service, a device. It carries what matters to operating the service: the account, the region, the scaling model and the identity the service runs as.
 
-The source is ArchiMate's node and C4's deployment diagram, and TOGAF's technology architecture behind both. In the bundle a deployment node is `DN-NNN`, kind `deployment-node`, with `node_type`, `runtime`, `cloud_provider`, `account`, `region`, `scaling_model`, `run_as`, the services it `hosts` and the stores it hosts in `hosts_stores`. It is defined because the deployable register Patternode needs cannot be written without it: the same service has run on a GCE VM and is proposed as four containers on one node, and that difference is a node property, not a service property.
+It answers: where does it run, and under whose account.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/deployment-node.md)
+<!-- end definition -->
+
+![Deployment node at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/deployment-node.svg)
+
+### Architecture state and change
+
+<!-- definition: architecture-state -->
+An architecture state is one whole architecture at one point on the way: the current state (baseline), a stable state between it and a target (transitional), or the target. A change is one element added, changed or removed between a state and the one it follows, at any level, products and capabilities included.
+
+It answers: where are we, where are we going, and what has to differ.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-state.md)
+<!-- end definition -->
+
+![Architecture state and change at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/architecture-state.svg)
 
 ### Beside the continuum
 
-Four kinds sit beside the thread rather than on it. An outcome (`OC-NNN`) is a measurable business result a platform owns and a capability serves. A use case (`UC-NNN`) is a set of behaviours that gives an actor an observable result of value, in the UML sense, with owned scenarios. It is not isolated. It supports an outcome, it requires the capabilities that make it possible (which is how demand justifies a capability), it is fulfilled by the features of a product, and it is realised by an architecture pattern, whose scenarios walk the use case's scenarios across the building blocks the use case named as participants, and made concrete by the reference architecture that applies it. A feature (`FE-NNN`) is something a product does that its users value, stated in the product's own terms and small enough that one story can deliver it; it is the product's unit of behaviour, the thing a use case needs and the thing a change (an improvement) adds or alters, and it is implemented by services in bounded contexts. [From a use case to a solution](#from-a-use-case-to-a-solution) says why the feature is the hinge. The `use-case` skill in architecture-pattern writes it before any design, with participants and interactions in the same model form a pattern uses, so the two can be checked against each other. A use case names the capability flow it follows in `follows`, written `CAP-NNN/<flow id>`. A pattern scenario names the use case scenario it realises in the same field, written `UC-NNN/<scenario id>`. A use case step may name the architecture building block it needs in `steps[].needs`, written `ABB-NNN`. The context, the platform, the layer and the solution building block are read from that block: `part_of`, the platform whose `contains_bounded_contexts` includes that context, the block's own `layer` (one of its platform's `layers`), and the solution building blocks whose `realises` lists the block. A consideration (`CN-NNN`) is an open question with more than one credible answer, affecting any artefact on the thread, and a decision record (`DR-NNN`, or `ADR-NNN` where a repository keeps that series) settles it. A technical debt item (`TD-NNN`) is a consequence of a decision: a shortfall the decision knowingly took on, or accepted once found, with the interest it costs to carry and the principal it would cost to put right. The decision lists it among its consequences, the item names the decision, and a later decision that repays it is recorded on both, so a debt is never separated from the reasoning that made it acceptable. Interfaces, APIs and events are the contracts between contexts, declared on the building blocks and published as versioned artefacts from the owning context's contract module.
+These elements sit beside the thread rather than on it: why it exists, who needs it, what it does for them, who runs it, and what was decided along the way. An [interface](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/interface.md) is the contract between any two of them.
+
+#### Outcome
+
+<!-- definition: outcome -->
+An outcome is a measurable business result. One platform owns it, and capabilities make it possible.
+
+It answers: why does any of this exist, and how will we know.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/outcome.md)
+<!-- end definition -->
+
+![Outcome at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/outcome.svg)
+
+#### Use case
+
+<!-- definition: use-case -->
+A use case is a set of behaviours that gives an actor an observable result of value, with the scenarios that are the paths through it.
+
+It answers: who needs to do what, and what do they get.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/use-case.md)
+<!-- end definition -->
+
+![Use case at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/use-case.svg)
+
+#### Feature
+
+<!-- definition: feature -->
+A feature is something a product does that its users value, stated in the product's own terms and small enough that one story can deliver it.
+
+It answers: which part of the product meets this need.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/feature.md)
+<!-- end definition -->
+
+![Feature at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/feature.svg)
+
+#### Store
+
+<!-- definition: store -->
+A store is a named database, bucket, table, index, queue or secret. One service owns it, and a deployment node hosts it.
+
+It answers: where is the data, and who alone may write it.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/store.md)
+<!-- end definition -->
+
+![Store at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/store.svg)
+
+#### Team
+
+<!-- definition: team -->
+A team is the unit that answers for products and platforms, owns the people, process and policy of capabilities, and operates services.
+
+It answers: who do I ask.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/team.md)
+<!-- end definition -->
+
+![Team at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/team.svg)
+
+#### Consideration
+
+<!-- definition: consideration -->
+A consideration is an open question about the architecture with more than one credible answer. It records the options, the criteria that decide between them and what the question affects.
+
+It answers: what have we not decided yet.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/consideration.md)
+<!-- end definition -->
+
+![Consideration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/consideration.svg)
+
+#### Decision record
+
+<!-- definition: decision-record -->
+A decision record is one architectural decision: what was decided, why, what else was considered and what follows from it.
+
+It answers: why is it like this.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/decision-record.md)
+<!-- end definition -->
+
+![Decision record at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/decision-record.svg)
+
+#### Technical debt
+
+<!-- definition: technical-debt -->
+Technical debt is a shortfall in the architecture or its build, taken on deliberately or accepted once found, that costs something to carry (the interest) and something to put right (the principal).
+
+It answers: what are we living with, and what does it cost.
+
+[Where this comes from, its fields and its relationships](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/technical-debt.md)
+<!-- end definition -->
+
+![Technical debt at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/technical-debt.svg)
 
 ## The relationships
 
-The golden thread the bundle has always drawn, Outcome to Service, extended with the kinds this page adds. Read each row as subject, relationship, object. [The schema on the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) draws the same relationships from the front matter schemas, in this page's layout, with each field named.
+The golden thread the bundle has always drawn, Outcome to Service, extended with the kinds this page adds. Read each row as subject, relationship, object. [The schema on the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/schema.md) draws the same relationships from the front matter schemas, in this page's layout, with each field named.
 
 | From | Relationship | To | Where it is recorded |
 |---|---|---|---|
 | Enterprise | has, in order | Band | Band `part_of` and `order` |
 | Band | holds | Platform | Platform `band` and `order` |
 | Organisation unit | groups | Platform | Unit `platforms`; unit `part_of` an enterprise or another unit |
-| Platform | depends on, in its own band or lower and through contracts only | Platform | Derived from the context map: a context's `relationships` to contexts on another platform |
+| Platform | depends on, in its own band or lower and through contracts only | Platform | Derived from ABB `requires` between blocks on different platforms, and from the context map where contexts are used |
 | Platform | has, in order | Layer | Platform `layers` |
 | Architecture building block | sits in | Layer of its platform | ABB `layer` |
-| Capability | has its people, process and policy owned by | Team, as Delivery Planning defines it | Capability `team` |
-| Service | is operated by | Team, as Delivery Planning defines it | Service `operated_by` |
-| Team | depends on | Team | Derived from the context map, between the contexts of the services each team operates |
+| Capability | has its people, process and policy owned by | Team | Capability `team` |
+| Service | is operated by | Team | Service `operated_by` |
+| Team | depends on | Team | Derived from the blocks behind the services each team operates and what those blocks require, and from the context map where contexts are used |
 | Platform | owns | Outcome | Platform `owns_outcomes` |
 | Platform | provides | Capability | Platform `provides_capabilities` |
-| Platform | contains | Bounded context | Platform `contains_bounded_contexts`, context `part_of` |
+| Platform or product | contains, optionally | Bounded context | Stored as context `part_of`. Platform `contains_bounded_contexts` is the derived reading |
+| Architecture building block | belongs to | Platform | ABB `platform` |
 | Platform | offers | Product | Product `platform` |
 | Domain | is realised by | Platform | Platform purpose; context `subdomain_kind` |
 | Subdomain | maps to, ideally one to one | Bounded context | Context `subdomain_kind` |
@@ -174,7 +412,7 @@ The golden thread the bundle has always drawn, Outcome to Service, extended with
 | Use case | is fulfilled by | Feature, of one or more products | Feature `fulfils`, use case `fulfilled_by_features` |
 | Use case | is realised by | Architecture pattern, through its scenarios | Use case `realised_by`, pattern `serves`; the pattern's scenarios walk the use case's |
 | Use case | follows | Capability flow | Use case `follows`, as `CAP-NNN/<flow id>` |
-| Use case step | needs | Architecture building block | Use case `steps[].needs`, as `ABB-NNN`. Context, platform, band and solution building block are read from that block |
+| Use case step | needs | Architecture building block | Use case `steps[].needs`, as `ABB-NNN`. Platform, band and solution building block, and any context, are read from that block |
 | Use case | sits on | Value stream | Optional `value_stream` as `VS-NNN`, and `value_stream_stage`. No value stream page is required |
 | Pattern scenario | realises | Use case scenario | Pattern `scenarios[].follows`, the same field, as `UC-NNN/<scenario id>` |
 | Pattern scenario step | crosses | Integration point | Optional `crosses`, a P-id. The step stores no context, increment or period |
@@ -182,14 +420,18 @@ The golden thread the bundle has always drawn, Outcome to Service, extended with
 | Product | has | Feature | Feature `part_of`, product `features` |
 | Feature | is implemented by | Service, in one or more bounded contexts | Feature `implemented_by` |
 | Team | owns | Product, Platform, Bounded context | Platform `owner`, context `owner`, product `team` |
+| Product | depends on, through a published contract and with no cycles | Product | Product `depends_on`, each filling one of its required `ports` |
+| Product, building block | provides or requires | Interface | `ports`, each naming its interface in `contract` |
+| Service | provides or requires | Interface | Service `provides_apis`, `consumes_apis` |
+| Product | is funded and prioritised in | Product portfolio | Product `product_portfolio` |
 | Product | requires | Capability, optionally some flows | Product `requires`, `requires_flows` |
 | Product | runs | Service | Product `runs`; service `run_by` |
-| Capability | is realised by | Bounded context | Context `realises_capabilities` |
+| Capability | enables | Value stream stage | Optional: capability `enables_value_stream_stages`. No value stream page is required |
 | Capability | is realised by | Architecture building block | Stored as ABB `realises_capabilities`. Capability `realised_by_abbs` is the derived reading |
-| Capability | is served by | Role | Stored as the role's `capabilities`, each with its responsibility. Capability `served_by_roles` is the derived reading ([Product Operating Model Standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/platforms/standard-product-operating-model.md)) |
+| Capability | is served by | Role | Stored as the role's `capabilities`, each with its responsibility. Capability `served_by_roles` is the derived reading ([Product Operating Model Standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/platforms/standard-product-operating-model.md)) |
 | Role | is assigned to | Team | Role assignment: one accountable team at a time; agents responsible only |
 | Capability | is realised by | Architecture pattern, reference architecture | `realises` on either, read by `/architecture stage` |
-| Bounded context | contains | Architecture building block | Stored as ABB `part_of`. Context `contains` is the derived reading |
+| Bounded context | contains | Solution building block | Stored as SBB `part_of`. Context `contains` is the derived reading. An ABB `part_of` is the earlier form, still read |
 | Bounded context | relates to | Bounded context | Context `relationships`, with the context map pattern |
 | Architecture building block | requires | Architecture building block | ABB `requires` |
 | Architecture building block | is realised by | Solution building block | SBB `realises`, ABB `realised_by` |
@@ -199,14 +441,16 @@ The golden thread the bundle has always drawn, Outcome to Service, extended with
 | Solution architecture | realises, one or more | Reference architecture | Solution architecture `primary_ra` and `realises_ras` |
 | Collaboration | composes | Architecture building block, solution building block, named technology, or any pattern type | Pattern `composes`; `composed_by` on the block or pattern. A named technology is written in the document and is not a `composes` identifier |
 | Solution building block | is realised by | Service | Service `realises`, SBB `realised_by_services` |
-| Service | is part of | Bounded context | Service `part_of` |
+| Service | is part of, optionally | Bounded context | Service `part_of` |
 | Service | owns | Store | Service `stores`, store `owned_by` |
 | Service | is deployed to | Deployment node | Service `deployed_to`, node `hosts` |
 | Service | ships | Build artefact | Service `artefacts`, artefact `ships` |
 | Service | is deployed by | Infrastructure as code root and module | Service `deployed_by`, a reference, not an artefact |
 | Build artefact | includes | Build artefact | Artefact `includes` |
 | Running resource | carries, as tags | Service, node, solution building block, build artefact | The resource's tags, as the Deployment Traceability Standard sets them; a deployment record names the build it runs |
-| Store | is part of, and hosted on | Bounded context, deployment node | Store `part_of` and `hosted_on`, node `hosts_stores` |
+| Store | is part of (optional), and hosted on | Bounded context, deployment node | Store `part_of` and `hosted_on`, node `hosts_stores` |
+| Architecture state | follows | Architecture state | State `follows`; absent on the first baseline |
+| Architecture state | adds, changes or removes | Any element | State `changes[].element`, with `change` |
 | Consideration | affects | Capability, ABB, SBB, architecture pattern, reference architecture | Consideration `affects` |
 | Consideration | is resolved by | Decision record | Consideration `resolved_by` |
 | Decision record | has as a consequence | Technical debt | Decision record `consequences.technical_debt`, debt `consequence_of` |
@@ -235,7 +479,7 @@ Three alternatives were considered and set aside.
 | Link it only through capabilities | Right for design, silent on delivery: a capability says what must be possible, not which product offers it or who runs it. The team and the runbook would have no place |
 | Introduce a solution entity between use case and services | TOGAF's solution is the set of solution building blocks that realise a design, which the continuum already has as the SBBs and the services; a product's implementation is that set. A second word for it adds a level with nothing of its own to say |
 
-The feature is the right joint because three traditions already put something there. Team Topologies defines the stream a team is aligned to as the flow of change through a product, service, journey or persona, and features are what flows. Patternode's product model defines a feature as what a product does and an improvement as a change to one, with the pull requests that cite the improvement as its delivery record. Tune's product taxonomy places products over subdomains and features over products. None of them names a solution; all of them name the product and what it does. The consequence for the bundle is a `feature` kind beside `product`, with `fulfils` to use cases and `implemented_by` to services, which the service register in a repository like Patternode's can then answer in both directions: which features a service implements, and which services a feature needs.
+The feature is the right joint because three traditions already put something there. Team Topologies defines the stream a team is aligned to as the flow of change through a product, service, journey or persona, and features are what flows. Product management uses the word for what a product does, and plans improvements as changes to one. Tune's product taxonomy places products over subdomains and features over products. None of them names a solution; all of them name the product and what it does. The consequence for the bundle is a `feature` kind beside `product`, with `fulfils` to use cases and `implemented_by` to services, which a service register can then answer in both directions: which features a service implements, and which services a feature needs.
 
 ## What is industry practice and what is this bundle's choice
 
@@ -245,7 +489,7 @@ The diagram is meant to be read as current practice, so each element is marked h
 |---|---|---|
 | Enterprise in bands of platforms, dependencies down and through contracts | Practice | TOGAF Enterprise Continuum; Team Topologies platform teams; the CNCF Platforms White Paper (2023); Hohpe, Platform Strategy (2024); Backstage's Domain and System groupings |
 | Bands kept apart from organisation units | Choice | Conway (1968); the reverse Conway manoeuvre (LeRoy and Simons, 2010); Team Topologies: structure follows the technology, so a reorganisation moves platforms between units without redrawing the bands |
-| Team dependencies derived from the context map | Choice | Team Topologies interaction modes; Evans's context map patterns |
+| Team dependencies derived from the technology, meaning block requirements and any context map | Choice | Team Topologies interaction modes; Evans's context map patterns |
 | Platform as the owning, self-service unit of capability | Practice | Bottcher; Team Topologies (2nd edition, 2025); the CNCF white paper and maturity model; Hohpe (2024) |
 | Platform offers products | Practice | Team Topologies "platform as a product"; O-AA's product-centric organisation; Tune's product taxonomy (2024); the Well-Architected frameworks' workload, which is what a product runs |
 | Outcome, driver, goal | Standard | ArchiMate 3.2 motivation elements; TOGAF Architecture Vision |
@@ -257,17 +501,21 @@ The diagram is meant to be read as current practice, so each element is marked h
 | Bounded context, ubiquitous language, context map relationships | Standard | Evans; the context map patterns are Evans's; O-AA (2020) adopts them into Open Group practice; AWS Well-Architected REL03-BP02 and the bubble context |
 | Hexagonal layout inside a context | Practice | Cockburn; AWS Prescriptive Guidance, Building hexagonal architectures on AWS; the Azure Architecture Center's tactical DDD |
 | ABB and SBB, the building block properties, ABB before SBB | Standard | TOGAF 10 (2022) building blocks and the Solutions Continuum |
-| An ABB lives inside one bounded context | Choice | This bundle, at the DDD and TOGAF intersection. TOGAF leaves a building block enterprise-wide |
+| An ABB realises a capability's technology directly and belongs to one platform | Choice | TOGAF joins capabilities and building blocks and leaves a block enterprise-wide; the platform as its owner is this bundle's |
+| A bounded context is optional, and sits inside one product or platform | Choice | Evans defines the boundary of a model and says nothing of products or platforms; tying it to one is this bundle's |
 | Architecture pattern and reference architecture as building blocks, interfaces and scenarios | Practice | arc42 building block and runtime views; C4 component and dynamic diagrams; Kruchten's 4+1; ISO/IEC/IEEE 42010:2022 on views, decisions and rationale |
 | Scope and abstraction as two axes | Choice | This bundle, mapping TOGAF's generality axis and the conceptual, logical, physical levels |
 | Architecture pattern and reference architecture as abstract and instantiated | Practice | Bass; Kruchten; Angelov, Grefen and Greefhorst; the AWS and Azure Architecture Centers' reference architectures and the Well-Architected lenses, which are physical by construction. The literature agrees on the direction and not on the words |
 | Consideration as an artefact | Choice | This bundle. Industry records the decision (Nygard's ADR, MADR, the AWS Prescriptive Guidance ADR process) and leaves the open question informal |
 | Technical debt as a consequence of a decision | Choice, with support | Cunningham's debt metaphor and Fowler's technical debt quadrant; Nygard's ADR records consequences. Industry keeps debt in a backlog; this bundle attaches each item to the decision whose consequence it is |
-| Product requires capability; product runs service | Choice | This bundle, from Patternode's product and capability model. Service ownership by a product team is practice; the recorded relationship is not |
+| Product as an agreed outcome with a formal offering and an explicit price | Standard | IT4IT 3.0.1, digital product |
+| A product stands alone inside one boundary, and depends on others only through published, versioned contracts with no cycles | Choice | The boundary follows UML composite structure, with ports and parts |
+| Product portfolio | Standard | IT4IT 3.0.1 |
+| Product requires capability; product runs service | Choice | This bundle. Service ownership by a product team is practice; the recorded relationship is not |
 | Service as the deployable unit | Standard, under another name | C4's container; ArchiMate's artifact assigned to a node; Newman's independently deployable service; Richards and Ford's architecture quantum (2025); Backstage's component of type service |
 | Use case requires capability | Practice | TOGAF capability-based planning and BIZBOK: demand justifies a capability |
 | Use case realised by an architecture pattern | Standard | UML 2.5.1: a use case may be realised by a collaboration (18.1.3), and a pattern is a parameterised collaboration applied through a collaboration use (11.7); the Unified Process calls that collaboration a use-case realization. The bundle collapses the realization and the pattern it applies into one document: the pattern's participants and interactions are the collaboration, its scenarios are the realization's interaction diagrams |
-| The feature as the hinge between a use case and the services that fulfil it | Choice, with support | Patternode's product model (a feature is what a product does, an improvement changes one); Team Topologies' stream of change; Tune's product taxonomy |
+| The feature as the hinge between a use case and the services that fulfil it | Choice, with support | Product management practice (a feature is what a product does); Team Topologies' stream of change; Tune's product taxonomy |
 | Store as a resource of a service, not a service | Choice, with support | This bundle, decision D1. C4 counts a database as a container; Backstage counts it as a resource, which is the side this bundle takes |
 | Module and component inside a deployable | Standard | C4 component; ArchiMate application component; the Azure Architecture Center's aggregate as the lower bound of a service |
 | Deployment node | Standard | ArchiMate 3.2 node and device; C4 deployment node; the Well-Architected frameworks' account, region and runtime guidance |
@@ -289,6 +537,7 @@ The frameworks a working architect is measured against today, and where each lan
 | Google Cloud Well-Architected Framework | Renamed from the Architecture Framework; pillars with sustainability added; perspectives for AI and ML and for industries | Core principles, the first "design for change", with DORA's delivery metrics as the measure | Quality attributes; the product's measures |
 | TOGAF Standard, 10th edition (2022) | Modular: the fundamental content plus Series Guides, including Business Capabilities version 2 (2022) | Building blocks, the Enterprise Continuum, capabilities and the capability map | Capability, ABB, SBB, the generality axis of patterns |
 | Open Agile Architecture, O-AA (2020) | The Open Group's standard for agile and digital transformation | Product-centric architecture that adopts domain-driven design, bounded contexts and EventStorming into Open Group practice | Product, domain, bounded context: the Open Group's own endorsement of the DDD and TOGAF intersection this bundle sits on |
+| IT4IT Standard 3.0.1 | Current | The digital product, its offering and its portfolio, across the whole life of a product | Product, product portfolio |
 | ArchiMate 3.2 (2022) | Current | Motivation elements; application component and service; artifact, node and device | Outcome; the logical and deployed halves of a service; deployment node |
 | ISO/IEC/IEEE 42010:2022 | Second edition | Architecture descriptions of an entity of interest, with views, decisions and rationale | Why every architecture pattern and reference architecture carries decisions and risks |
 | The C4 model | Living site | Container, component, deployment node; dynamic diagrams | Service, module, node; scenarios |
@@ -301,51 +550,32 @@ The frameworks a working architect is measured against today, and where each lan
 | Richards and Ford, Fundamentals of Software Architecture, 2nd edition (2025) | Current | Architecture characteristics; the architecture quantum; components; governance | Quality attributes; the service as quantum; module |
 | Nygard's ADR and MADR | Living | The decision record | Decision record |
 
-Two things in this table shaped the bundle's choices rather than merely confirming them. Backstage's split of component and resource is why a store is a resource of a service here. And O-AA's adoption of bounded contexts into Open Group practice is why putting a building block inside a context is treated as a choice within current practice, not against it.
+Two things in this table shaped the bundle's choices rather than merely confirming them. Backstage's split of component and resource is why a store is a resource of a service here. And O-AA's adoption of bounded contexts into Open Group practice is why a context may hold solution building blocks within current practice, not against it.
 
 ### Workloads and the Well-Architected frameworks
 
 The cloud frameworks do not define platforms, capabilities or building blocks, and they do not need to. They define the workload: the set of services, stores and nodes that together serve a business goal, judged against pillars. On the continuum a workload is what a product runs, so the pillars attach at two points. On a product, as the measures its state is judged by and the review a workload gets. On an architecture pattern or a reference architecture, as its Quality Attributes section, where each pillar becomes a scenario with a response measure, and where a hosting-profile pattern is the bundle's equivalent of a lens.
 
-## What the repositories say today
+## Where usage disagrees, and what the bundle does
 
-The same words, as each repository used them on 16 October 2026, before the structuring ontology replaced the landscape and its layers with the enterprise and its bands. The table is kept as the record of that survey.
+The same words mean different things in the traditions above and in the organisations that use them. Each disagreement below has a resolution this page adopts. An organisation can keep its own words where they already work, and map them to these.
 
-| Word | This bundle | architecture-pattern | patternode-architecture | LifeGuide |
-|---|---|---|---|---|
-| Landscape, layer | `LY-0` upwards on `LS-NNN`, not a capability level | Not in scope | Platform of platforms, L0 to L4, still in patternode-platform | Platform architecture, L0 to L4, PL-01 to PL-08 |
-| Platform | `PL-NNN`, replaces domain as the grouping | Not in scope; `platform` is a pattern scope | No platform page yet; products name a platform "not yet in the topology" | PL-01 to PL-08 in layers, each holding contexts |
-| Domain | Replaced by platform | `domain` is a pattern scope | Four groups of contexts: trading, data, knowledge, platform | Core and supporting contexts |
-| Capability | `CAP-NNN`, L1 to L3, maturity and stage | `realises: [CAP-NNN]` on an architecture pattern or a reference architecture | One area, thirteen L2 at R1, L3 inline | Not used |
-| Product | Vendor offering on an SBB; "platform as a product" | Product is a kind of box | `PRD-NNN`, the consumable offering; technology; deliverable | Three products over one core platform |
-| Bounded context | `BC-NNN`, one platform, contains ABBs | Not in scope | Ten target contexts; eight as built; no `BC-NNN` pages | Sixteen contexts, the authoritative master document |
-| ABB | `ABB-NNN` inside a BC, with `requires` | A kind of box, catalogue level logical | Placeholder; every box local | Six, for persistence technology only |
-| SBB | `SBB-NNN`, products, mapping, composite form | A kind of box, catalogue level physical | Placeholder | Six, for persistence technology only |
-| Architecture pattern | `AP-NNN`, conceptual or logical, realises capabilities | The `architecture-pattern` type, bound by the repository, series `AP` | `AP-NNN`, two documents | Not used |
-| Reference architecture | `RA-NNN`, physical, applies architecture patterns | The `reference-architecture` type, bound by the repository, series `RA` | `RA-NNN`, six documents | Not used |
-| Service | `service` kind, one SBB, one BC, kebab id | Not in scope | "Deployable", in prose tables as built and target | Cloud Run services, Cloud Functions, MCP servers, no registry |
-| Deployment node | `DN-NNN` reserved, undefined | Not in scope | Prose: GCE VM, Cloud Run, AWS accounts | Prose and Terraform |
-
-## Where they disagree, and what the bundle does
-
-Each disagreement below is real, and each has a resolution this page adopts. The resolutions change the bundle; they do not ask a repository to change its words where those words already work.
-
-1. Domain against platform. The framework document says platform replaces domain. Patternode and LifeGuide both still need a word for subject matter. Resolution: both words stay, with different jobs. Platform is the unit of ownership and consumption. Domain is the demand space, recorded as the subdomain kind on each context and in a platform's purpose, never as a folder.
-2. Reusable blocks against blocks inside a context. TOGAF's building blocks are reusable across the enterprise; the bundle puts each architecture building block inside one bounded context. Resolution: the context rule stays, because a block shared across languages is the coupling DDD exists to prevent. Reuse is through patterns, which name blocks from several contexts, and through cross-cutting platforms consumed through an adapter.
-3. Architecture pattern against reference architecture. The bundle's metamodel had no entity for either; architecture-pattern makes every model a pattern with optional types; Patternode bound no types. Resolution: the continuum names kinds of pattern document and no bare pattern; this resolution settled the first two of the four. An architecture pattern is conceptual or logical and technology-agnostic. A reference architecture is physical and technology-specific: it is made of building blocks (solution building blocks, local roles and other reference architectures) and may cite the architecture patterns it follows; `implements` is legacy and not required. Every document declares its type and takes that type's identifier series. The `pattern` skill remains the one tool that authors both, and its construct's two axes, scope and abstraction, are unchanged. The metamodel's Guidance grouping records this.
-4. Product with three meanings. The bundle's SBB front matter said `products` for vendor offerings and the platform standard says "platform as a product". Patternode has settled the words. Resolution: adopt Patternode's. Product is the consumable offering, a new kind. Technology is the vendor's offering, and the SBB field is now `technologies`. A platform offers products.
-5. Service against deployable. The bundle says service; Patternode says deployable; LifeGuide's services include functions and MCP servers. Resolution: service is the catalogue kind, deployable is its plain-language synonym, and the definition is C4's container narrowed to units that execute code. A unit that composes several contexts is recorded with that finding against it.
-6. Which capability level maps to blocks. The capability standard says only L3 maps to building blocks; Patternode maps L2 and lists L3 inline. Resolution: the levels are named capability area, capability group and capability. An L3 capability's technology is realised by exactly one ABB, so blocks are listed on the capability group, and an L3 capability document is optional.
+1. Domain against platform. The framework document says platform replaces domain. An organisation still needs a word for subject matter. Resolution: both words stay, with different jobs. Platform is the unit of ownership and consumption. Domain is the demand space, recorded as the subdomain kind on each context and in a platform's purpose, never as a folder.
+2. Reusable blocks against blocks inside a context. TOGAF's building blocks are reusable across the enterprise; the bundle once put each architecture building block inside one bounded context. Resolution, revised in December 2026: it does not. In practice a context repeated the capability group above its blocks and said nothing new, so a block now realises its capability directly and names its platform. A context is optional and holds the solution building blocks, services and stores that share a model, which is where the coupling DDD exists to prevent can happen.
+3. Architecture pattern against reference architecture. The bundle's metamodel had no entity for either; the `pattern` skill makes every model a pattern with optional types. Resolution: the continuum names kinds of pattern document and no bare pattern; this resolution settled the first two of the four. An architecture pattern is conceptual or logical and technology-agnostic. A reference architecture is physical and technology-specific: it is made of building blocks (solution building blocks, local roles and other reference architectures) and may cite the architecture patterns it follows; `implements` is legacy and not required. Every document declares its type and takes that type's identifier series. The `pattern` skill remains the one tool that authors both, and its construct's two axes, scope and abstraction, are unchanged. The metamodel's Guidance grouping records this.
+4. Product with three meanings. The bundle's SBB front matter said `products` for vendor offerings and the platform standard says "platform as a product". Resolution: a product is a digital product in IT4IT's sense, a new kind. Technology is the vendor's offering, and the SBB field is now `technologies`. A platform offers products.
+5. Service against deployable. The bundle says service; others say deployable, component or container, and some count functions and MCP servers. Resolution: service is the catalogue kind, deployable is its plain-language synonym, and the definition is C4's container narrowed to units that execute code. A unit that composes several contexts is recorded with that finding against it.
+6. Which capability level maps to blocks. Some catalogues map building blocks at L3 only, others at L2 with L3 listed inline. Resolution: the levels are named capability area, capability group and capability. An L3 capability's technology is realised by exactly one ABB, so blocks are listed on the capability group, and an L3 capability document is optional.
 7. Deployment node undefined. Resolution: define `DN-NNN` with account, region, runtime, scaling model and run-as identity, and make `deployed_to` on a service resolve to it.
-8. No landscape or layer. Resolution, superseded on 19 December 2026 by the structuring ontology: an enterprise holds ordered bands, a platform names its band and has its own layers inside it, organisation units group platforms, and platform dependencies are read from the context map.
-9. Stores. C4 counts a database as a container; the bundle's service executes code. Resolution proposed, not settled: a store is a resource owned by one context, recorded on the owning service and on its node. See the decisions below.
+8. No landscape or layer. Resolution, superseded on 19 December 2026 by the structuring ontology: an enterprise holds ordered bands, a platform names its band and has its own layers inside it, organisation units group platforms, and platform dependencies are derived, from what building blocks require and from any context map.
+9. Stores. C4 counts a database as a container; the bundle's service executes code. Resolution proposed, not settled: a store is a resource owned by one service, recorded on the owning service and on its node. See the decisions below.
 10. Problem space against demand space. Domain-driven design calls the side before any solution the problem space, and most of the literature follows it. Resolution: the bundle calls it the demand space, because what asks for architecture is as often an opportunity as a problem, and a capability or an outcome is demand whichever it is. Where a tradition is cited, its own word is kept beside the bundle's.
 
 ## Decisions for the owner
 
 | # | Decision | Options | Recommended |
 |---|---|---|---|
-| D1 | A data store is a service, or a resource of one | A service in its own right, as C4 does; a resource recorded on the owning service and its node | A resource. A store has no code to release, and the ownership rule (one context, one store) is what matters |
+| D1 | A data store is a service, or a resource of one | A service in its own right, as C4 does; a resource recorded on the owning service and its node | A resource. A store has no code to release, and the ownership rule (one owning service, inside one context where contexts are used) is what matters |
 | D2 | The SBB field for vendor offerings | Keep `products`; rename to `technologies` with an alias | Rename. Done: `technologies`; `products` is removed |
 | D3 | Service identifiers | Kebab-case slug only; slug with `numeric_id: SV-NNN`; `SV-NNN` as the primary id | Slug with `numeric_id`, so a repository whose prose links identifiers can link `SV-NNN` while code keeps the slug |
 | D4 | Where blocks attach | L3 only; the lowest defined level; L3 one-to-one with an ABB, listed on the group | An L3 capability's technology realised by exactly one ABB, listed on the capability group. Decided: the levels are capability area, capability group and capability |
@@ -356,11 +586,10 @@ Each disagreement below is real, and each has a resolution this page adopts. The
 
 In the order the work should be done.
 
-1. The metamodel. Consolidate groupings 2 (Organisation and Platform, with Enterprise, Band, Organisation unit and Product), 5 (Solution Boundary), 6 (Runtime, with Service, Store and Deployment Node) and 8 (Guidance, with Architecture pattern and Reference architecture) against this page.
-2. The frontmatter standard and schemas. Done: `DN-NNN` is defined; the `product`, `feature`, `store`, `enterprise`, `band` and `organisation-unit` kinds exist, and `landscape` is deprecated; the platform has `band`, `order` and `layers`, the ABB `layer`, the capability `team`, the service `operated_by`, `run_by` and `stores`, the SBB `technologies`; the use case links its capabilities, features and realising pattern; and patterns list the blocks they compose. [The schema on the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/schema.md) draws the schemas in this page's layout and is checked against its picture.
+1. The metamodel. Done: each element is defined once, in [elements](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/README.md), and the draft metamodel and the older modernisation ontology are retired.
+2. The frontmatter standard and schemas. Done: `DN-NNN` is defined; the `product`, `feature`, `store`, `enterprise`, `band` and `organisation-unit` kinds exist, and `landscape` is deprecated; the platform has `band`, `order` and `layers`, the ABB `layer`, the capability `team`, the service `operated_by`, `run_by` and `stores`, the SBB `technologies`; the use case links its capabilities, features and realising pattern; and patterns list the blocks they compose. [The schema on the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/schema.md) draws the schemas in this page's layout and is checked against its picture.
 3. The skills. `/architecture service` writes a folder per service as every other skill does, and links the product that runs it; a new `/architecture product` writes a product with its state and required capabilities and checks the state against the stages. Done: `/architecture platform` records the band, order and layers, `/architecture capability` the team, `/architecture abb` the layer, `/architecture context` the relationships and `/architecture service` the team that operates it.
 4. The documents. The concepts page and the framework document point here for definitions; the traceability standard carries the relationships table above.
-5. The exemplar. Patternode's architecture repository applies the runtime level first: a register of its services and nodes as built and as targeted, each service carrying its context, its code path and its findings against the target, and one service traced back through solution building block, architecture building block, bounded context and capability to the platform that owns it.
 
 ## Sources
 
@@ -368,6 +597,7 @@ Standards and frameworks, current editions.
 
 - The Open Group, [TOGAF Standard, 10th Edition](https://www.opengroup.org/togaf) (2022), with the Series Guide: Business Capabilities, version 2 (2022). The public introduction to building blocks is the older [Introduction to Building Blocks](https://pubs.opengroup.org/architecture/togaf7-doc/arch/p4/bbs/bbs_intro.htm); the definitions are unchanged in substance.
 - The Open Group, [Open Agile Architecture, O-AA](https://pubs.opengroup.org/architecture/o-aa-standard-single) (2020).
+- The Open Group, [IT4IT Standard, Version 3.0.1](https://pubs.opengroup.org/it4it/3.0/standard/Digital_Product.html).
 - The Open Group, ArchiMate 3.2 Specification (2022); the [3.1 technology layer](https://pubs.opengroup.org/architecture/archimate31-doc/chap10.html) is public.
 - OMG, [Unified Modeling Language 2.5.1](https://www.omg.org/spec/UML/2.5.1) (2017), clauses 11.7 (collaborations and collaboration uses) and 18.1 (use cases, realised by collaborations); Jacobson, Booch and Rumbaugh, The Unified Software Development Process (1999), the use-case realization.
 - [ISO/IEC/IEEE 42010:2022](https://committee.iso.org/standard/74393.html), Software, systems and enterprise, Architecture description.
@@ -389,4 +619,3 @@ Books and articles.
 - Len Bass, Paul Clements and Rick Kazman, Software Architecture in Practice, [Architectural Patterns, Reference Models, and Reference Architectures](https://people.ece.ubc.ca/matei/EECE417/BASS/ch02lev1sec3.html).
 - Philippe Kruchten on reference architectures, and Angelov, Grefen and Greefhorst (2012), as surveyed in [Towards suitable description of reference architectures](https://peerj.com/articles/cs-392); Robert Cloutier and colleagues, The Concept of Reference Architectures, Systems Engineering (2010).
 - Alistair Cockburn, Hexagonal Architecture (2005); Sam Newman, Building Microservices (2nd edition, 2021); Michael Nygard, Documenting Architecture Decisions (2011), and MADR.
-- Patternode: [Product and Capability Model](https://github.com/patternode/patternode-architecture/blob/main/governance/product-capability-model.md), Target State, Platform Components and Pattern Specification. LifeGuide: Bounded Contexts and Platform Architecture.

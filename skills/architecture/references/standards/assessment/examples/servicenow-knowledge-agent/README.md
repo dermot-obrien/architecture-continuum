@@ -1,6 +1,6 @@
 # Exemplar: the ServiceNow knowledge agent in Teams
 
-A worked example of the [Architecture Assessment Standard](../../standard-architecture-assessment.md), kept in this one folder so that it can be deleted as a whole. Nothing outside this folder links to it or depends on it: delete `standards/assessment/examples/servicenow-knowledge-agent/` and run `node scripts/sync-skill-standards.mjs` to remove the skill's copy. The design, its catalogue identifiers and its target-state positions are illustrative.
+A worked example of the [Architecture Assessment Standard](../../standard-architecture-assessment.md), kept in this one folder so that it can be deleted as a whole. Nothing outside this folder links to it or depends on it: delete `examples/assessment/servicenow-knowledge-agent/` and run `node scripts/sync-skill-standards.mjs` to remove the skill's copy. The design, its catalogue identifiers and its target-state positions are illustrative.
 
 | Folder | What it holds |
 |---|---|

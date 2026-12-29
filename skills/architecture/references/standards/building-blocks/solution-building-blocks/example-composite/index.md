@@ -88,21 +88,21 @@ connectors:
 
 # --- Products realising each part / boundary concern ---
 products:
-  - { name: "Patternode Bar Service", vendor: "Patternode", licensing: "internal" }
-  - { name: "Patternode Strategy Runtime", vendor: "Patternode", licensing: "internal" }
-  - { name: "Patternode Order Router", vendor: "Patternode", licensing: "internal" }
+  - { name: "Acme Bar Service", vendor: "Acme", licensing: "internal" }
+  - { name: "Acme Strategy Runtime", vendor: "Acme", licensing: "internal" }
+  - { name: "Acme Order Router", vendor: "Acme", licensing: "internal" }
   - { name: "Apache Kafka", vendor: "Apache", licensing: "Apache-2.0" }
   - { name: "Microsoft Entra Workload ID", vendor: "Microsoft" }
   - { name: "OpenTelemetry + Grafana", vendor: "CNCF / Grafana Labs" }
   - { name: "Open Policy Agent", vendor: "CNCF" }
 
 product_mapping:
-  - { abb_component: "Market Data Ingestion", sbb_product: "Patternode Bar Service (SBB-310)", notes: "Subscribes to the Kafka tick topic." }
-  - { abb_component: "Bar Aggregation",       sbb_product: "Patternode Bar Service (SBB-310)" }
-  - { abb_component: "Strategy Evaluation",   sbb_product: "Patternode Strategy Runtime (SBB-311)" }
-  - { abb_component: "Signal Generation",     sbb_product: "Patternode Strategy Runtime (SBB-311)" }
-  - { abb_component: "Pre-trade Risk Check",  sbb_product: "Patternode Order Router (SBB-312)" }
-  - { abb_component: "Order Routing",         sbb_product: "Patternode Order Router (SBB-312)" }
+  - { abb_component: "Market Data Ingestion", sbb_product: "Acme Bar Service (SBB-310)", notes: "Subscribes to the Kafka tick topic." }
+  - { abb_component: "Bar Aggregation",       sbb_product: "Acme Bar Service (SBB-310)" }
+  - { abb_component: "Strategy Evaluation",   sbb_product: "Acme Strategy Runtime (SBB-311)" }
+  - { abb_component: "Signal Generation",     sbb_product: "Acme Strategy Runtime (SBB-311)" }
+  - { abb_component: "Pre-trade Risk Check",  sbb_product: "Acme Order Router (SBB-312)" }
+  - { abb_component: "Order Routing",         sbb_product: "Acme Order Router (SBB-312)" }
   - { abb_component: "Identity & Access (cross-cutting)", sbb_product: "Microsoft Entra Workload ID" }
   - { abb_component: "Observability (cross-cutting)",     sbb_product: "OpenTelemetry + Grafana" }
   - { abb_component: "Governance & Policy (cross-cutting)", sbb_product: "Open Policy Agent" }
@@ -127,11 +127,11 @@ provenance:
 
 > **Worked example** — the canonical reference for a **composite SBB**. It demonstrates the
 > UML composite-structure pattern (parts, ports, connectors) in frontmatter and the matching
-> Mermaid composite diagram. The trading domain (Patternode) is illustrative; the *structure*
-> is the point. For a simple SBB, see [`../example/`](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/example/).
+> Mermaid composite diagram. The trading domain (Acme) is illustrative; the *structure*
+> is the point. For a simple SBB, see [`../example/`](https://github.com/dermot-obrien/architecture-continuum/tree/main/examples/elements/sbb/example/).
 >
 > **Zoom-out companion:** this composite shows the **inside** of the Strategy Engine. For the
-> **outside** view — the actors and external systems of the wider Patternode platform — see the
+> **outside** view — the actors and external systems of the wider Acme platform — see the
 > [C4 System Context diagram](./c4-context.md). Read the two as a pair: context (elevator pitch)
 > first, then this composite (the wiring). See the [C4 System Context standard](../../standard-c4-context-diagram.md).
 
@@ -193,12 +193,12 @@ flowchart LR
 
 | ABB Component | SBB Product / Service | Notes |
 |---------------|----------------------|-------|
-| Market Data Ingestion | Patternode Bar Service (SBB-310) | Subscribes to the Kafka tick topic. |
-| Bar Aggregation | Patternode Bar Service (SBB-310) | OHLCV windows. |
-| Strategy Evaluation | Patternode Strategy Runtime (SBB-311) | Strategy plug-ins. |
-| Signal Generation | Patternode Strategy Runtime (SBB-311) | Emits trade signals. |
-| Pre-trade Risk Check | Patternode Order Router (SBB-312) | Position and exposure limits. |
-| Order Routing | Patternode Order Router (SBB-312) | Routes to the execution gateway. |
+| Market Data Ingestion | Acme Bar Service (SBB-310) | Subscribes to the Kafka tick topic. |
+| Bar Aggregation | Acme Bar Service (SBB-310) | OHLCV windows. |
+| Strategy Evaluation | Acme Strategy Runtime (SBB-311) | Strategy plug-ins. |
+| Signal Generation | Acme Strategy Runtime (SBB-311) | Emits trade signals. |
+| Pre-trade Risk Check | Acme Order Router (SBB-312) | Position and exposure limits. |
+| Order Routing | Acme Order Router (SBB-312) | Routes to the execution gateway. |
 | **Identity & Access (cross-cutting)** | Microsoft Entra Workload ID | Federated workload identity per part. |
 | **Observability (cross-cutting)** | OpenTelemetry + Grafana | Traces span the part pipeline. |
 | **Governance & Policy (cross-cutting)** | Open Policy Agent | Pre-trade policy decisions. |
@@ -272,8 +272,8 @@ This SBB is composite. It assembles three sub-SBBs behind a two-port boundary.
 
 | SBB Dependency | Product / Service | Interface |
 |----------------|------------------|-----------|
-| SBB-301 → SBB-310 | Patternode Bar Service | (delegation) market-data-feed |
-| SBB-301 → SBB-312 | Patternode Order Router | (delegation) order-api |
+| SBB-301 → SBB-310 | Acme Bar Service | (delegation) market-data-feed |
+| SBB-301 → SBB-312 | Acme Order Router | (delegation) order-api |
 | SBB-310 → SBB-311 | Bars assembly | bars-out → bars-in |
 | SBB-311 → SBB-312 | Signals assembly | signals-out → signals-in |
 

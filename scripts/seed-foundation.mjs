@@ -95,7 +95,7 @@ function copySeedItem(src, dest, { force, dryRun }) {
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   const frameworkRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const foundationRoot = path.join(frameworkRoot, "foundation");
+  const foundationRoot = path.join(frameworkRoot, "examples", "foundation");
   const workspaceRoot = path.resolve(opts.workspace);
 
   if (!existsSync(foundationRoot)) throw new Error(`Foundation folder not found at: ${foundationRoot}`);

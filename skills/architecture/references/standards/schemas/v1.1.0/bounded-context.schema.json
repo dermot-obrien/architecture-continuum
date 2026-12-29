@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bounded-context.schema.json",
   "title": "Bounded Context Artefact (v1.1.0)",
-  "description": "A linguistic and structural boundary where a specific domain model is valid. Belongs to exactly one Platform; contains one or more ABBs; realises one or more Capabilities.",
+  "description": "A bounded context is the boundary within which one domain model and one ubiquitous language hold. It is optional. A product or platform uses contexts where several models meet inside it, and each context sits inside exactly one product or platform, around the solution building blocks, services and data stores that share its model. Defined in standard/elements/bounded-context.md.",
   "type": "object",
 
   "allOf": [
@@ -12,8 +12,8 @@
         "kind": { "const": "bounded-context" },
         "id":   { "type": "string", "pattern": "^BC-\\d{3}$" },
 
-        "part_of":  { "$ref": "envelope.schema.json#/$defs/platformId", "description": "Stored. The one platform this context belongs to." },
-        "contains": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "minItems": 1, "uniqueItems": true, "description": "Derived. The architecture building blocks whose part_of is this context. part_of on the block is the stored direction. A page may still list the blocks; when it does, the list agrees with those blocks." },
+        "part_of":  { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/platformId" }, { "$ref": "envelope.schema.json#/$defs/productId" }], "description": "Stored. The one product or platform this context is inside." },
+        "contains": { "type": "array", "items": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/sbbId" }, { "$ref": "envelope.schema.json#/$defs/abbId" }] }, "minItems": 1, "uniqueItems": true, "description": "Derived. The solution building blocks whose part_of is this context; architecture building blocks are the earlier form, still read. part_of on the block is the stored direction. A page may still list the blocks; when it does, the list agrees with those blocks." },
 
         "realises_capabilities": {
           "type": "array",
@@ -24,6 +24,7 @@
         },
 
         "ubiquitous_language": {
+          "description": "The terms the context uses, each with its meaning here.",
           "type": "array",
           "minItems": 3,
           "maxItems": 50,
@@ -38,6 +39,7 @@
         },
 
         "relationships": {
+          "description": "The other contexts this one relates to, each with its context map pattern and which side this one is on.",
           "type": "array",
           "items": {
             "type": "object",
@@ -58,7 +60,7 @@
           }
         },
 
-        "subdomain_kind": { "type": "string", "enum": ["core", "supporting", "generic"] },
+        "subdomain_kind": { "description": "How much the subdomain it covers sets the business apart: core, supporting or generic.", "type": "string", "enum": ["core", "supporting", "generic"] },
         "c4_levels": {
           "type": "array",
           "items": { "type": "string", "enum": ["container", "component"] },
@@ -66,7 +68,7 @@
           "minItems": 1
         }
       },
-      "$comment": "`contains` (the ABBs inside this context) is recommended but NOT required: a Bounded Context may be catalogued before its ABBs are authored (a placeholder context awaiting realisation). An empty context is an architecture GAP surfaced by gap analysis, not a structural-validity error.",
+      "$comment": "`contains` (the building blocks inside this context) is recommended but NOT required: a Bounded Context may be catalogued before its blocks are authored (a placeholder context awaiting realisation). An empty context is an architecture GAP surfaced by gap analysis, not a structural-validity error.",
       "required": ["part_of", "ubiquitous_language", "owner"]
     }
   ]
