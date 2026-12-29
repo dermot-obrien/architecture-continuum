@@ -24,18 +24,14 @@ jobs:
       - name: Validate skills against the agentskills.io spec
         run: node scripts/validate-skills.mjs skills
 
-      # The validator and the bundle and work schemas are copies from AAW in
-      # scripts/vendor/; the base ontology the architecture module names is this repo's.
+      # The validator and the bundle schema are copies from AAW in scripts/vendor/: the
+      # packaging format. bundle.json declares no ontology it extends, so a reference from
+      # the ontology to anything outside this repository fails here.
       - name: Validate bundle.json against the bundle schema and the skills
         run: node scripts/validate-bundle.mjs --schemas standard/ontology .
 
-      - name: The architecture ontology module builds on the delivery layer and the base
+      - name: The architecture ontology accepts and refuses what it should
         run: node scripts/test-architecture-ontology.mjs
-
-      # The continuum extends Delivery Planning only, and the vendored lower ontologies
-      # name nothing of the continuum (standard/structuring-ontology.md).
-      - name: The ontology chain holds in this repository
-        run: node scripts/check-layering.mjs
 
       # No page, diagram, schema or skill still uses a term the structuring ontology or a
       # rename retired, outside what scripts/terms-allowlist.json keeps and says why.
@@ -196,6 +192,9 @@ jobs:
       - name: The foundation validates against the schemas
         run: node scripts/validate-frontmatter.mjs --quiet
 
+      - name: Validate the worked example of architecture states
+        run: node scripts/validate-frontmatter.mjs --quiet --root examples/elements/states
+
       # The skills write what the schemas define: kinds, relation fields, inverses, examples,
       # templates and the field names in prose (it needs js-yaml, so it runs after npm ci).
       - name: The schemas, the ontology, the skills and the standards agree
@@ -244,31 +243,3 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: fsfe/reuse-action@v6
-
-  layering:
-    name: The lower bundles name nothing of the higher ones
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/checkout@v7
-        with:
-          repository: dermot-obrien/delivery-planning
-          path: .layering/delivery-planning
-
-      - uses: actions/checkout@v7
-        with:
-          repository: dermot-obrien/ai-assisted-work
-          path: .layering/ai-assisted-work
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-
-      # Fails when delivery-planning or ai-assisted-work adds a use of a higher framework's
-      # terms beyond scripts/layering-baseline.json, which says why each accepted use stays.
-      - name: Check the two lower bundles against the baseline
-        run: node scripts/check-layering.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work
-
-      - name: Check all three bundles for retired terms
-        run: node scripts/check-terms.mjs --delivery .layering/delivery-planning --work .layering/ai-assisted-work

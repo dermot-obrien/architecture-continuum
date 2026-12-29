@@ -1,36 +1,28 @@
 # The structuring ontology
 
-The structuring ontology is the set of concepts that place every architecture element in a business: which part of the business it serves, which platform provides it, how it is built and run, who owns it, and which change moves it. It applies to any business. It assumes nothing about how a business is organised, so band names, layer names and the kinds of organisation unit are values a business chooses, not part of the schema.
+The structuring ontology is the set of concepts that place every architecture element in a business: which part of the business it serves, which platform provides it, how it is built and run, who owns it, and how it differs from one state of the architecture to the next. It applies to any business. It assumes nothing about how a business is organised, so band names, layer names and the kinds of organisation unit are values a business chooses, not part of the schema.
 
 This page leads the continuum. [The continuum](continuum.md) defines each level in depth, and the front matter schemas in [`standard/schemas/`](schemas/) record it; where either says something different from this page, this page says how they are to change.
 
 ## The picture
 
-![The structuring ontology in four columns. Delivery: capability increment, initiative, work item, activity, task, deliverable and allocation. Technology: layer, ABB, SBB, deployable unit and deployment node. Model and data: the optional bounded context, and store. Business: enterprise, band, organisation unit, platform, capability with its three levels, and team. Each relationship is drawn with its cardinality](structuring-ontology.svg)
+![The structuring ontology in three columns with a strip below. Technology: layer, ABB, SBB, deployable unit and deployment node. Model, product and data: the optional bounded context, product, and store. Business: enterprise, band, organisation unit, platform, capability with its three levels, and team. The strip holds the architecture state and the changes it lists. Each relationship is drawn with its cardinality](structuring-ontology.svg)
 
 The source is [`structuring-ontology.drawio`](structuring-ontology.drawio), an uncompressed draw.io file. The SVG is generated from it by `node scripts/generate-structuring-ontology.mjs`, and CI fails when the two differ, so change the draw.io file and regenerate rather than editing the SVG.
 
 ## How to read it
 
-The picture has four columns. Business, on the right, says what the business must be able to do and who owns it. Technology, in the middle, says how it is built and where it runs. The seam between them is the link from a capability to the architecture building block that realises its technology. Delivery, on the far left, is change: the planning and work that move the other columns.
+The picture has three columns and a strip below them. Business, on the right, says what the business must be able to do and who owns it. Technology, on the left, says how it is built and where it runs. The seam between them is the link from a capability to the architecture building block that realises its technology. Between them sit the product a consumer uses, the optional bounded context and the store. The strip is change: the states the architecture passes through, and what differs from one to the next. A change can name any element above it.
 
-Read each arrow from its source: an ABB belongs to exactly one platform, which holds zero or more ABBs. The cardinality nearest an element counts that element. A dashed line is derived from other links and never stored. A tag beside a name says which framework defines the element: AAW is ai-assisted-work, DP is delivery-planning, and an untagged element is this bundle's.
+Read each arrow from its source: an ABB belongs to exactly one platform, which holds zero or more ABBs. The cardinality nearest an element counts that element. A dashed line is derived from other links and never stored.
 
-## Three frameworks, one direction of dependency
+## What depends on what
 
-Three bundles define the elements, and each depends only on the one directly below it.
+The continuum depends on no other framework. It describes an architecture, and an architecture can be read, checked and assessed without knowing who will build it or when.
 
-| Framework | Defines | Depends on |
-|---|---|---|
-| ai-assisted-work (AAW) | Initiative, work item, activity, task, deliverable: work in plain files, with no knowledge of planning or architecture | Nothing |
-| delivery-planning (DP) | Capability increment, the epic and story profiles of work items and activities, allocation, capacity and the team | AAW |
-| architecture-continuum | Enterprise, band, organisation unit, platform, capability, bounded context, layer, ABB, SBB, deployable unit, deployment node and store, and every link from them to the elements below | Delivery Planning, and AAW only through it |
+Planning and work depend on it, not the other way round. A roadmap says which changes happen in which period; a piece of work says what someone is doing now. Both act on something, and when the work is done, that thing has changed. Here the thing is an architecture, so a plan names the elements, states and changes on these pages, and nothing on these pages names a plan. Any planning or work tool can be used this way. [Planning and delivering an architecture](../guidance/how-to/planning-and-delivery.md) says what the continuum offers one.
 
-The rule is stricter than layering alone. A framework may not reach past the one below it, so the continuum reaches AAW only through Delivery Planning, and a change to AAW's work model reaches the continuum only as Delivery Planning passes it on.
-
-A link between two frameworks' elements is a field on one of the two elements, and the element that holds the field depends on the other. So every link is held by the higher framework. The lane of a capability increment, the platform of an epic and the building blocks an activity changes all point from delivery elements to architecture elements, and the continuum holds them by extending Delivery Planning's types. An initiative carries capability increments, and Delivery Planning holds that link on the increment, because AAW's initiative cannot point up. A Delivery Planning element names a lane, a stage or a platform reference in neutral terms; the continuum types them as a capability, a stage of the definition ladder and a platform.
-
-Every bundle also uses AAW's bundle format and installer: `bundle.json`, its schema and `bin/skills.mjs`. That is a shared foundation for packaging, not a dependency between frameworks, and it carries no domain concepts.
+The skills use a shared packaging format and installer, `bundle.json` and `skills.mjs`, which come from another repository. That is how they are shipped. It carries no concepts and the definitions here do not rely on it.
 
 ## The business side
 
@@ -48,6 +40,10 @@ Bands and organisation units are separate because they answer different question
 
 A platform is a team-owned, self-service unit that provides capabilities to its consumers and holds the building blocks that realise them. It sits in one band, with an order within the band, and has its own layers inside it. A platform's dependencies on other platforms are read from what its building blocks require of blocks on other platforms, and from the context map where bounded contexts are used, not written by hand, and checked against band order.
 
+### Product
+
+A product is what a consumer asks for and uses, offered by one platform and answered for by one team. It requires capabilities and runs deployable units. A bounded context may sit inside it. It is where the business side and the technology side meet for a consumer: the capabilities say what it needs to be able to do, and the units say what runs. [The continuum](continuum.md#product) defines it in depth.
+
 ### Capability
 
 A capability is what the business must be able to do, in business terms. Capabilities have three levels: a capability area (L1), a capability group (L2) and a capability (L3), each linked to its parent. A platform provides it.
@@ -56,7 +52,7 @@ A capability has five facets: people, process, policy, information and technolog
 
 ### Team
 
-A team owns the people, process and policy of the capabilities it serves, and operates the deployable units that realise them: it runs them and resources running them, with people, budget and on-call cover. Delivery Planning defines the team, beside the capacity and allocation it already plans; the continuum links capabilities and deployable units to it. A team has a type, taken from Team Topologies: stream-aligned, platform, enabling or complicated-subsystem.
+A team owns the people, process and policy of the capabilities it serves, and operates the deployable units that realise them: it runs them and resources running them, with people, budget and on-call cover. The continuum records a team's identity and what it owns and operates. Its people's names, capacity and time belong to whatever plans its work. A team has a type, taken from Team Topologies: stream-aligned, platform, enabling or complicated-subsystem.
 
 ### Role
 
@@ -88,13 +84,11 @@ What is stored on a team dependency is its intended interaction mode, from Team 
 
 The model can be checked for alignment. A bounded context whose units are operated by more than one team is split ownership. A stored mode with no technology dependency under it, other than facilitating, is a team dependency the technology does not explain. A mode that does not match the relationship under it is a mismatch to resolve. A collaboration that stays in place suggests a context boundary in the wrong place.
 
-## Change: from capability to task
+## Change: states and what differs between them
 
-Planning a target state starts from the business side. First, the capabilities the target state needs. Then the capability increments that get there, anything from building a whole capability in stages to a small change to one that exists. Then the initiatives that carry the increments, the work items under them, and their activities and tasks.
+An architecture state is one whole architecture at one point: the current one, a transitional one the business could stay at, or a target. Each later state names the one it follows and lists its changes: an element added, changed or removed. A change can name an element at any level, a product or a capability as much as a building block or a service, and can name the changes that must come before it.
 
-A capability increment moves one lane, a capability or capability area, in one period. It lists the elements it changes and the outcome measures it advances, and it is carried by initiatives and by the epics under them. Plateaus and the platform roadmap are read from increments, never stored.
-
-An initiative groups work items toward a goal. A work item planned as an epic names its planning period, its lane and the stages it moves the lane from and to, its platform and its bounded contexts. An activity is part of one work item, produces one deliverable, and names the capability, ABB, SBB and deployable units it changes. A task is part of one activity. A deliverable is typed and sized, and lists the artefacts it makes. An allocation is a person's share of capacity for a work item, in a team.
+States have an order and no dates. What is in a state is read, never listed: it is the state before it with the changes applied. When a state is reached it becomes the current one and keeps its list as the record of how the architecture got there. The [Architecture State Standard](states/standard-architecture-state.md) has the rules.
 
 ## Words
 
@@ -104,37 +98,33 @@ The platform-of-platforms shape has no single originator. It joins platform arch
 
 ## Each concept
 
-| Concept | Defined by | Links | Rule |
-|---|---|---|---|
-| Enterprise | continuum | has 1..* bands | The business context the other elements belong to |
-| Band | continuum | part of 1 enterprise; holds 0..* platforms; `order` | A platform depends only on platforms in its own band or lower ones, through their contracts |
-| Organisation unit (optional) | continuum | part of 1 enterprise; part of 0..1 unit; groups 0..* platforms | Membership only, so units can be redrawn without changing any other element; its kind is a label |
-| Platform | continuum | in 1 band, with `order`; has 1..* layers; holds 0..* ABBs; contains 0..* bounded contexts; provides 0..* capabilities | Its dependencies are read from what its ABBs require, and from any context map |
-| Layer | continuum | part of 1 platform, with `order`; holds 0..* ABBs | Inside a platform, a layer uses only lower layers |
-| Bounded context (optional) | continuum | part of 1 product or platform; holds 0..* SBBs, deployable units and stores; relates to 0..* contexts | Its relationships are the context map |
-| Capability | continuum | level area, group or capability; parent 0..1; provided by 0..1 platform; technology realised by an ABB; people, process and policy owned by 0..1 team, and served by 0..* roles | Its platform is read from its ABB |
-| ABB | continuum | belongs to 1 platform; requires 0..* ABBs; sits in 1 layer; realises 1..* capabilities | The technology arm of a capability, usually at L3, allowed at any level |
-| SBB | continuum | realises 1..* ABBs; part of 0..1 bounded context | Reads its layer from the ABBs it realises |
-| Deployable unit | continuum (kind `service`) | realises 1..* SBBs; part of 0..1 bounded context; deployed to 0..* nodes; owns 0..* stores; operated by 1 team | What is built, deployed and run |
-| Deployment node | continuum | hosts 0..* units and 0..* stores | Where it runs |
-| Store | continuum | owned by 1 deployable unit; hosted on 0..1 node | Data has one owner; any other writer goes through its contract |
-| Team | Delivery Planning | type; owns people, process and policy of 0..* capabilities; operates 0..* deployable units | Linked to capabilities and units by the continuum |
-| Team dependency (derived) | continuum | from 1 team to 1 team; intended interaction mode | Read from what blocks require, any context map and the operates link; only the mode is stored |
-| Role | continuum | `RL-NNN`; serves 1 product; in 1 of ten areas; kind product, platform, specialist, enabling or enterprise; owns 0..* artefacts; serves 0..* capabilities, each with a responsibility; a reliance class when outside the product | How a product's organisation is written ([Product Operating Model Standard](platforms/standard-product-operating-model.md)). A capability reads its roles back in `served_by_roles`, as it reads its ABBs in `realised_by_abbs` |
-| Role assignment | continuum | 1 role to 1 team, accountable or responsible, or to 1 agent, responsible only; from a date | Exactly one team is accountable for a role at a time |
-| Capability increment | Delivery Planning | moves 1 lane in 1 period; lists elements and criteria, read as outcome measures; carried by 0..* initiatives and by epics | The continuum types the lane as a capability |
-| Initiative | AAW | groups 0..* work items | |
-| Work item, as an epic | AAW, profiled by Delivery Planning | part of 0..1 initiative; lane, flows, stages; platform; bounded contexts | The continuum types the platform and context links |
-| Activity | AAW, profiled by Delivery Planning | part of 1 work item; produces 1 deliverable; capability, ABB, SBB, deployable units | The continuum holds the architecture links |
-| Task | AAW | part of 1 activity | |
-| Deliverable | AAW, profiled by Delivery Planning | produced by 1 activity; type, size, artefacts | |
-| Allocation | Delivery Planning | a person's share of capacity for 1 work item, in 1 team | |
+| Concept | Links | Rule |
+|---|---|---|
+| Enterprise | has 1..* bands | The business context the other elements belong to |
+| Band | part of 1 enterprise; holds 0..* platforms; `order` | A platform depends only on platforms in its own band or lower ones, through their contracts |
+| Organisation unit (optional) | part of 1 enterprise; part of 0..1 unit; groups 0..* platforms | Membership only, so units can be redrawn without changing any other element; its kind is a label |
+| Platform | in 1 band, with `order`; has 1..* layers; holds 0..* ABBs; contains 0..* bounded contexts; provides 0..* capabilities | Its dependencies are read from what its ABBs require, and from any context map |
+| Product | offered by 1 platform; requires 0..* capabilities; runs 0..* deployable units; contains 0..* bounded contexts; answered for by 1 team | What a consumer uses |
+| Layer | part of 1 platform, with `order`; holds 0..* ABBs | Inside a platform, a layer uses only lower layers |
+| Bounded context (optional) | part of 1 product or platform; holds 0..* SBBs, deployable units and stores; relates to 0..* contexts | Its relationships are the context map |
+| Capability | level area, group or capability; parent 0..1; provided by 0..1 platform; technology realised by an ABB; people, process and policy owned by 0..1 team, and served by 0..* roles | Its platform is read from its ABB |
+| ABB | belongs to 1 platform; requires 0..* ABBs; sits in 1 layer; realises 1..* capabilities | The technology arm of a capability, usually at L3, allowed at any level |
+| SBB | realises 1..* ABBs; part of 0..1 bounded context | Reads its layer from the ABBs it realises |
+| Deployable unit | realises 1..* SBBs; part of 0..1 bounded context; deployed to 0..* nodes; owns 0..* stores; operated by 1 team | What is built, deployed and run |
+| Deployment node | hosts 0..* units and 0..* stores | Where it runs |
+| Store | owned by 1 deployable unit; hosted on 0..1 node | Data has one owner; any other writer goes through its contract |
+| Team | type; owns people, process and policy of 0..* capabilities; operates 0..* deployable units | Its capacity and time are not recorded here |
+| Team dependency (derived) | from 1 team to 1 team; intended interaction mode | Read from what blocks require, any context map and the operates link; only the mode is stored |
+| Role | `RL-NNN`; serves 1 product; in 1 of ten areas; kind product, platform, specialist, enabling or enterprise; owns 0..* artefacts; serves 0..* capabilities, each with a responsibility; a reliance class when outside the product | How a product's organisation is written ([Product Operating Model Standard](platforms/standard-product-operating-model.md)). A capability reads its roles back in `served_by_roles`, as it reads its ABBs in `realised_by_abbs` |
+| Role assignment | 1 role to 1 team, accountable or responsible, or to 1 agent, responsible only; from a date | Exactly one team is accountable for a role at a time |
+| Architecture state | `AST-NNN`; baseline, transitional or target; follows 0..1 state; lists 0..* changes | An order and no dates; its contents are read, never listed |
+| Change | `AST-NNN-C<n>`; in 1 state; adds, changes or removes 1 element; after 0..* changes | Names an element at any level, never a piece of work |
 
 ## Where the bundle stands
 
-The ontology module, `standard/ontology/architecture.schema.json`, extends Delivery Planning's delivery ontology, which passes AAW's work types on, and holds the links from epics, activities and capability increments to architecture elements, the team as Delivery Planning defines it, and the derived team dependency.
+The ontology module, `standard/ontology/architecture.schema.json`, stands on its own. It holds the team, the derived team dependency, the role, and the architecture state and its changes, and names the base ontology's concepts by reference.
 
-The front matter schemas in `standard/schemas/v1.1.0/` carry the kinds `enterprise` (`EN-NNN`), `band` (`BD-NNN`) and `organisation-unit` (`OU-NNN`); a platform's `band`, `order` and `layers`; an ABB's `platform` and `layer`; a capability's `team` and its `policy` component; and a deployable unit's `operated_by`. The landscape kind, a platform's `landscape` and `layer`, and `LY-n` are deprecated and still read, so existing repositories stay valid. The stage and dependencies flows rank platforms by their band's `order` and read platform dependencies from ABB `requires` and any context map, falling back to a deprecated `layer` for a platform that names no band. The [platform standard](platforms/platform-standard.md) offers the reference bands a business adapts. Team dependencies are defined as derived, from what blocks require, any context map and each unit's `operated_by`; no command prints them yet.
+The front matter schemas in `standard/schemas/v1.1.0/` carry the kinds `enterprise` (`EN-NNN`), `band` (`BD-NNN`) and `organisation-unit` (`OU-NNN`) and `architecture-state` (`AST-NNN`); a platform's `band`, `order` and `layers`; an ABB's `platform` and `layer`; a capability's `team` and its `policy` component; and a deployable unit's `operated_by`. The landscape kind, a platform's `landscape` and `layer`, and `LY-n` are deprecated and still read, so existing repositories stay valid. The stage and dependencies flows rank platforms by their band's `order` and read platform dependencies from ABB `requires` and any context map, falling back to a deprecated `layer` for a platform that names no band. The [platform standard](platforms/platform-standard.md) offers the reference bands a business adapts. Team dependencies are defined as derived, from what blocks require, any context map and each unit's `operated_by`; no command prints them yet.
 
 ## Sources
 

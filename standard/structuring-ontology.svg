@@ -146,7 +146,7 @@
 <text data-cell-id="lbl-62" x="818" y="529.9" font-size="11" font-weight="400" fill="#06222E" text-anchor="start">parent</text>
 <text data-cell-id="lbl-63" x="818" y="593.9" font-size="11" font-weight="400" fill="#06222E" text-anchor="start">parent</text>
 <text data-cell-id="legend" x="10" y="1084.8" font-size="12" font-weight="400" fill="#3D5A66" text-anchor="start">A dashed line is derived, never stored. The cardinality nearest an element counts that element.</text>
-<text data-cell-id="legend-2" x="10" y="1100.8" font-size="12" font-weight="400" fill="#3D5A66" text-anchor="start">When each change happens, and the work that makes it, is planned in Delivery Planning, which reads these states and changes.</text>
+<text data-cell-id="legend-2" x="10" y="1100.8" font-size="12" font-weight="400" fill="#3D5A66" text-anchor="start">When each change happens, and the work that makes it, belongs to a plan, which reads these states and changes.</text>
 <polyline data-cell-id="e-abb-platform" points="270,420 270,365 730,365 730,346" fill="none" stroke="#06222E" stroke-width="1.3" marker-end="url(#arrow0)"/>
 <text data-cell-id="lbl-abb-platform" x="496" y="359.8" font-size="12" font-weight="400" fill="#06222E" text-anchor="start">belongs to</text>
 <text data-cell-id="lbl-abb-platform-n" x="276" y="411.8" font-size="12" font-weight="400" fill="#3D5A66" text-anchor="start">0..*</text>

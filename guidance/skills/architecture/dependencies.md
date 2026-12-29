@@ -1,6 +1,6 @@
 # /architecture dependencies
 
-Reports a solution architecture with what it depends on below it, by band: its own building blocks, the blocks they require followed to the end of the chain, the platform and band of each, the integration points nothing in the catalogue satisfies, and the capability increments that make each dependency available. Read-only: it never edits a page.
+Reports a solution architecture with what it depends on below it, by band: its own building blocks, the blocks they require followed to the end of the chain, the platform and band of each, and the integration points nothing in the catalogue satisfies. Read-only: it never edits a page.
 
 A solution architecture stores no list of its dependencies. The catalogue already holds every link, so they are derived: the reference architectures the solution realises, their solution building blocks, the architecture building blocks those realise, and each block's `requires`. Platform dependencies are read from what blocks on different platforms require, and from any context map, as [the structuring ontology](../../../standard/structuring-ontology.md) says, not stored.
 

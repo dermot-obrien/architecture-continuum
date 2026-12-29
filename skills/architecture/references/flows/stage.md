@@ -70,11 +70,11 @@ Crossings. For each flow, and for a capability that declares no flows, the repor
 
 Give the stage for each capability asked about, per flow where it has flows, and quote the blocker for the next stage exactly as the tool printed it, because it names the artefact to create or fix. Say which create flow authors that artefact where one does (`/architecture capability`, `/architecture abb`, `/architecture sbb`, `/pattern`). Report any recorded stage marked `claimed` as a claim without evidence, not as the capability's stage. Report latent evidence as work that will count once the stages below it exist. Never state a stage the tool did not derive.
 
-When the output feeds planning, pass `--json`. An epic's starting stage is the derived stage now, and the stage reached at the end of a period is the derived stage then. The seam is described in the AAW work seam standard; this skill's copy is [references/standards/aaw-work-seam.md](../standards/aaw-work-seam.md).
+When the output feeds planning, pass `--json`. An epic's starting stage is the derived stage now, and the stage reached at the end of a period is the derived stage then. What else a plan can read is in [Planning and delivering an architecture](../standards/planning-and-delivery.md).
 
 ## Related flows
 
 - `/architecture capability` authors the capability document, its flows and its demand.
 - `/architecture abb` and `/architecture sbb` author the building blocks R2 and R4 need.
 - `/pattern` authors the pattern that realises the capability, with `realises`, `flows` and its `cost-model` and `evidence` references.
-- `quarter-planning` (Delivery Planning) plans stage movements and reads this skill's `--json` output.
+- A planning tool, such as Delivery Planning's `quarter-planning`, plans stage movements and reads this skill's `--json` output.

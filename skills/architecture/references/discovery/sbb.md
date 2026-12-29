@@ -61,5 +61,6 @@ Which standard governs which artefact, for when a request turns out to need anot
 | SBB narrative and content | `standard-sbb-document.md` | `/architecture sbb` |
 | Runtime services | `standard-service.md` | `/architecture service` |
 | Runtime agents | `agent-specification.md` | `/architecture runtime-agent` |
+| Architecture states and the changes between them | `standard-architecture-state.md` | `/architecture state` |
 | Links between all layers | `standard-traceability.md` | every skill |
 | YAML frontmatter on every catalog artefact | `standard-frontmatter.md` | every skill |

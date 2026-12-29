@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-002 Credential-less Infrastructure"
 governance_zone: foundation
 kpi: Reduction in secrets stored in vault/configuration by 90%.

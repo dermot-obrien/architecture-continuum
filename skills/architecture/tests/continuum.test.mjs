@@ -483,3 +483,30 @@ federation:
     assert.ok(r.findings.some((f) => f.code === "REL-003" && f.file.includes("SBB-002")), JSON.stringify(r.findings, null, 1));
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
+
+test("architecture states: a good order passes, and each STA rule names what is wrong", () => {
+  const { ws } = workspace();
+  try {
+    const root = path.join(ws, "docs", "architecture");
+    const put = (id, fields, { status = "active" } = {}) => {
+      const dir = path.join(root, "states", `${id}-s`);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(path.join(dir, "index.md"), `---\nkind: architecture-state\nid: ${id}\ntitle: "${id} State"\n${common().replace("status: active", `status: ${status}`)}${fields}---\n\n# ${id} State\n`);
+    };
+    const register = path.join(root, "states/states.csv");
+    const empty = readFileSync(register, "utf8");
+    writeFileSync(register, empty + "AST-001,State,baseline,,,active,AST-001-s/index.md\nAST-002,State,target,AST-001,,active,AST-002-s/index.md\n");
+    const good = `position: target\nfollows: AST-001\nchanges:\n  - { id: AST-002-C1, element: SBB-009, change: add, title: "New block", capability: CAP-001 }\n  - { id: AST-002-C2, element: SBB-001, change: remove, replaced_by: SBB-009, after: [AST-002-C1] }\n`;
+    put("AST-001", "position: baseline\n");
+    const codes = (fields) => { put("AST-002", fields); return run(ws).findings.filter((f) => f.level === "error").map((f) => f.code); };
+    assert.deepEqual(codes(good), []);
+    for (const [code, from, to] of [
+      ["STA-001", "follows: AST-001", "follows: AST-002"],
+      ["STA-002", "position: target", "position: baseline"],
+      ["STA-003", "id: AST-002-C2", "id: AST-003-C2"],
+      ["STA-004", "after: [AST-002-C1]", "after: [AST-002-C7]"],
+      ["STA-005", "element: SBB-001", "element: SBB-077"],
+      ["STA-006", "capability: CAP-001", "capability: CAP-077"],
+    ]) assert.ok(codes(good.replace(from, to)).includes(code), `${code} is reported`);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});

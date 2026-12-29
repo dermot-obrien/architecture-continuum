@@ -386,7 +386,7 @@
         <mxCell id="legend" value="A dashed line is derived, never stored. The cardinality nearest an element counts that element." style="text;html=0;align=left;verticalAlign=top;spacing=0;spacingTop=0;fontSize=12;fontColor=#3D5A66;strokeColor=none;fillColor=none;" vertex="1" parent="1">
           <mxGeometry x="10" y="1074" width="980" height="16" as="geometry" />
         </mxCell>
-        <mxCell id="legend-2" value="When each change happens, and the work that makes it, is planned in Delivery Planning, which reads these states and changes." style="text;html=0;align=left;verticalAlign=top;spacing=0;spacingTop=0;fontSize=12;fontColor=#3D5A66;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+        <mxCell id="legend-2" value="When each change happens, and the work that makes it, belongs to a plan, which reads these states and changes." style="text;html=0;align=left;verticalAlign=top;spacing=0;spacingTop=0;fontSize=12;fontColor=#3D5A66;strokeColor=none;fillColor=none;" vertex="1" parent="1">
           <mxGeometry x="10" y="1090" width="980" height="16" as="geometry" />
         </mxCell>
         <mxCell id="e-abb-platform" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#06222E;strokeWidth=1.3;exitX=0.88;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1739;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="abb" target="platform">

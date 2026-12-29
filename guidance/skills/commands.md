@@ -314,9 +314,8 @@ For working on this repository. Run from its root.
 | `python scripts/generate_sbb_diagrams.py` | Regenerates the foundation SBBs' `components.drawio` |
 | `node scripts/sync-skill-standards.mjs [--check]` | Writes each skill's copy of the standards under `references/standards/` from `standard/`, as `skill-standards.json` lists them; `--check` fails when a copy differs. CI runs `--check` |
 | `node scripts/generate-schema-diagram.mjs [--check]` | Draws the front matter schemas as `standard/schema.svg` in the layout of `standard/continuum.drawio`, and writes the tables of [standard/schema.md](../../standard/schema.md); `--check` writes nothing and fails when either is stale, when a schema field has no line, or when the two pictures differ in a way the script does not explain. CI runs `--check` |
-| `node scripts/check-layering.mjs [--delivery <dir> --work <dir>] [--write-baseline]` | Checks the chain: this bundle extends only Delivery Planning, and neither lower bundle names more of a higher one than `scripts/layering-baseline.json` accepts |
-| `node scripts/check-terms.mjs [--delivery <dir> --work <dir>]` | Fails on a term the structuring ontology or a rename retired, outside `scripts/terms-allowlist.json` |
-| `node scripts/generate-structuring-ontology.mjs [--check]` | Draws `standard/structuring-ontology.svg` and `guidance/background/landscape.svg` from their draw.io sources; `--check` writes nothing and fails when either SVG is stale, or when a draw.io file uses a shape it cannot draw. CI runs `--check` |
+| `node scripts/check-terms.mjs` | Fails on a term the structuring ontology or a rename retired, outside `scripts/terms-allowlist.json` |
+| `node scripts/generate-structuring-ontology.mjs [--check]` | Draws `standard/structuring-ontology.svg` from its draw.io source; `--check` writes nothing and fails when the SVG is stale, or when the draw.io file uses a shape it cannot draw. CI runs `--check` |
 | `python scripts/generate-continuum-views.py` | Writes `standard/mappings/views/continuum-*.svg`, one view of the continuum per tradition, from the table in the script. It takes no options; change the table and run it again |
 
 Each accepts `--help`. `gen-capability-csvs.mjs`, `sync-cap-abb-frontmatter.mjs` and `generate_sbb_diagrams.py` take no other options and write files.

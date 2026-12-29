@@ -82,7 +82,7 @@
       "pattern": "^SV-[0-9]+$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
     "DefinitionStage": {
-      "description": "A stage of the continuum's definition ladder, R0 Unrecognised to R6 In service (standard/capabilities/definition-ladder.csv). The continuum's typing of the delivery layer's Stage.",
+      "description": "A stage of the continuum's definition ladder, R0 Unrecognised to R6 In service (standard/capabilities/definition-ladder.csv).",
       "type": "string",
       "pattern": "^R[0-6]$"
     },

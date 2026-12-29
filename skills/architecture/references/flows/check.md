@@ -51,6 +51,12 @@ The portfolio's pages (the standard's §2.9 and §6.23) are read the same way, w
 | `MOD-006` | Every finding of the model skill's `validate` on each building block and pattern that declares a diagram: an element in the tables and not on the diagram, or the reverse, a re-pointed line, a misplaced badge. Run only when the model skill is installed in the workspace (`.agents/skills/model`) or beside this skill, and python is on the PATH; its errors are errors and its warnings warnings |
 | `CTL-001` | An SBB, a reference architecture or a solution architecture has an Evidence column in its Controls and Guardrails table (the standard, section 2.1) |
 | `DEC-001`, `DEC-002` | A resolved consideration names an accepted or active decision, and an open one is not already resolved by a decision that lists it |
+| `STA-001` | A state follows one that has a page, and the order of states has no circle |
+| `STA-002` | A baseline follows no state still in force, and one scope has one baseline in force |
+| `STA-003` | A change's identifier starts with its state's and is used once |
+| `STA-004` | `after` names a change that exists, in the same state or an earlier one, with no circle |
+| `STA-005` | A changed or removed element has a page or a register row, or was added by an earlier state, and no earlier state removed it |
+| `STA-006` | A change's capability, replacement and decision record exist |
 | `CAL-001` | A block in use is realised by an SBB, so its capability can reach R4 |
 
 Warnings are `REL-002`, `MOD-003` to `MOD-005`, the warnings of `MOD-006`, `CTL-001`, `DEC-00n`, `CAL-001`, a placeholder kind, a status that disagrees between a page and its register, and a missing map, folder or register of identifiers. Everything else is an error.
@@ -64,7 +70,7 @@ When the output feeds CI, pass `--json` or read the exit code. A repository that
 ## Scaffold
 
 ```bash
-node <skills>/architecture/bin/continuum.mjs scaffold --root docs/architecture --namespace ks --name "Knowledge Store" [--url <base url>] [--bind]
+node <skills>/architecture/bin/continuum.mjs scaffold --root docs/architecture --namespace ex --name "Example Platform" [--url <base url>] [--bind]
 ```
 
 Writes the layout under the root: the `README.md` map, the `demand`, `solution`, `runtime`, `decisions` and `registers` folders, a schemes register with the continuum's series and their homes, a namespaces register with this catalogue's own row, and an empty CSV register for each kind, with a one-line README in each folder of pages. Nothing that exists is overwritten. It then prints the bindings the layout answers: the one `[suite.architecture]` table for every flow of this skill, and the tables for `pattern`, `use-case` and `cross-reference`; `--bind` appends them to `.agents/skill-bindings.toml` when the section is not already there. After scaffolding, the first pages come from the authoring skills, and `check` passes on an empty layout.

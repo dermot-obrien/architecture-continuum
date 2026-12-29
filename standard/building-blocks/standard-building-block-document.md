@@ -56,16 +56,15 @@ Both kinds have the same sections in the same order, so each section of an SBB a
 | Integration Points | Contracts and interoperability | The same integration point ids, with protocol and the component each delegates to |
 | Internals (optional) | Internal parts and their diagram, using simple boxes and showing boundary integration points, optionally with an Internal Connections subsection (allowed only under Internals) | The same, identifying technologies where known, and for a built SBB the Kind, Realises, Code and Tests of each part (section 7) |
 | Scenarios (optional) | Walkthroughs across the parts and integration points, drawn as diagram layers | The same, on the concrete parts |
-| Delivery | The capability increments that move this block, or `none yet` | The same increments, on the concrete block |
 | Risks (optional) | Inherent risks, where each arises and its catalogued source | The same risks, with likelihood, consequence, materiality and evidence |
 | Controls and Guardrails | Required controls, their enforcement points and the risks each mitigates | How the same controls are met |
 | Additional Information | Purpose, functionality, mapping, candidate SBBs and uncovered integration points | Technologies, topology, mapping and ABB traceability |
 | References | Sources | Sources |
 | Revisions | Changes | Changes |
 
-The template's section headings are unnumbered. Internals, when useful, follows Integration Points; omit it and its model and deck tags when it is not needed. Delivery follows Scenarios, or Internals when the block has no scenarios. Risks, when present, comes after Delivery and immediately before Controls and Guardrails.
+The template's section headings are unnumbered. Internals, when useful, follows Integration Points; omit it and its model and deck tags when it is not needed. Risks, when present, comes immediately before Controls and Guardrails.
 
-The front matter field `delivers` lists the capability increments, held by Delivery Planning, that move this block. The Delivery table lists the same increments: the increment id, the capability it moves, and what it moves. Where the block has none, `delivers` is empty or omitted and the table says `none yet`. An increment is not invented to fill the table. A pattern scenario step does not store the increment or the period it is live. Both are read from Delivery Planning for the block that step needs.
+A block does not say when it will be delivered or by what work. A plan names the block, or the change to it in an [architecture state](../states/standard-architecture-state.md). The front matter field `delivers` and the Delivery section, which named the plan's increments on the block, are deprecated: a page that has them stays valid and they are still read, and a new page leaves them out.
 
 ### 2.1 Risks and controls
 
@@ -269,7 +268,7 @@ The document is the source of truth. Where the diagram and the tables disagree, 
 
 Every row of those tables has one shape or line carrying its id, and every shape or line that carries an id has a row. A box with no catalogue entry carries a local id. The capability a block realises and the platform it belongs to are relations in front matter (`realises_capabilities`, `platform`), not boxes on its diagram.
 
-A Delivery layer is generated at architecture pattern, reference architecture and solution architecture level, and on a building block, from the Delivery table: one mark per increment, labelled with the increment id. Where the table says `none yet`, there is no Delivery layer, and the table still says `none yet`. The layer is generated only by the tool that already generates the diagram from the tables: the model skill's `sync` draws it, and its `delivery-view` writes the view for one period with `--period` or the plateau at the end of a period with `--by`. Each mark carries its period, so one layer serves every period. This repository describes the layer and does not emit diagrams, so a foundation picture is not redrawn for it.
+A view of when each box is delivered is drawn by the planning tool over a copy of the diagram, not stored in it. A diagram that still has a Delivery layer, generated from the deprecated Delivery table, stays valid.
 
 ### 8.3 What the folder holds
 
@@ -313,4 +312,4 @@ Nothing else repeats the model. There is no `summary.md` (the Summary is a secti
 7. [ ] **Parts in code.** Where an SBB names its parts' code, does every part have a Kind (`interface`, `adapter`, `domain` or `composition`), a resolving Code reference in its profile's scheme and, for interfaces and adapters, Tests; does every integration point delegate to an adapter, every adapter implement one interface by an `implements` connection, every dependency point inward, and is there exactly one composition, named by the Service as its entry point? Does `code.level` claim no more than holds?
 8. [ ] **Diagram and document.** Does the front matter declare `model.diagram` (and, for a block, `model.kind`), does `model validate` pass, are the views stamped from the diagram as it is now, and is there no `summary.md` or second diagram of the same structure (section 8)?
 9. [ ] **Evidence.** On an SBB, a reference or a solution architecture, does every control have Evidence, or `none yet` named as a gap?
-10. [ ] **Delivery.** Does the Delivery table list the increments in `delivers`, or say `none yet`?
+10. [ ] **No plan on the page.** Is the page free of dates, periods and work items, with `delivers` and a Delivery section left out of a new page?

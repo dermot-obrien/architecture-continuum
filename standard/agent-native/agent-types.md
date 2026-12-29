@@ -132,9 +132,8 @@ The builder-time profile is the **ABB** (logical); the **A2A Agent Card** the de
 publishes is the **SBB** (concrete, discoverable), linked by `realises_abb_ids` — the same
 refinement edge as any ABB→SBB. See `agent-specification.md` §"Builder spec ↔ runtime card".
 
-See the Patternode worked example (`order-portfolio.ontology.json`): the
-`comp_*_order_portfolio_service` is the deployable a builder maintains, and
-`comp_*_signal_executor_agent` is the **runtime agent** inside it — governed by four
+For example, in a trading platform the order portfolio service is the deployable a builder maintains,
+and the signal executor agent is the **runtime agent** inside it — governed by four
 `platform_guardrail` Standards (market hours, position cap, loss breaker, daily cap), able to
 submit orders within them but unable to change them.
 

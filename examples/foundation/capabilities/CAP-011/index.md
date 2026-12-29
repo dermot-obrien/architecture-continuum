@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "CAP-011 Event Streaming & Asynchronous Integration"
 sidebar_label: "CAP-011 Event Streaming & Asynchronous Integration"
 sidebar_position: 11

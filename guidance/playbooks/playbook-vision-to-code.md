@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 For a team that wants one path from a broad business vision down to deployed code, focused on flow, using three frameworks together: the continuum, [Delivery Planning](https://github.com/dermot-obrien/delivery-planning) and [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW). It gives the order of the stages, the artefact each stage leaves for the next, the one view that business, delivery and platform stakeholders share, and where each framework stops. Two neighbours are used where the path needs them: [architecture-pattern](https://github.com/dermot-obrien/architecture-pattern), whose `pattern` and `use-case` skills write the scenarios, and [AI-Assisted Research](https://github.com/dermot-obrien/ai-assisted-research) (AAR), for work whose answer is not yet known.
 
-The three frameworks split the work in one way. The continuum holds what must be possible and how it is built: outcomes, platforms, capabilities, bounded contexts, building blocks, patterns and their evidence. Delivery Planning holds the delivery constructs: periods, epics and their slices, capability increments, capacity and priority. AAW holds the work itself, from the work item down: activities, deliverables, sprints and the branches and pull requests they produce.
+The three frameworks split the work in one way. The continuum holds what must be possible and how it is built: outcomes, platforms, products, capabilities, bounded contexts, building blocks, patterns and their evidence, and the states the architecture passes through. It depends on neither of the others. Delivery Planning holds the delivery constructs: periods, epics and their slices, capability increments, capacity and priority. AAW holds the work itself, from the work item down: activities, deliverables, sprints and the branches and pull requests they produce.
 
 The worked example on this page is published as three pictures in [examples/elements/solutions/](../../examples/elements/solutions/README.md): from a business outcome to the inference pattern, the generic AI service, and a summarisation solution with the blocks it depends on drawn below it. Identifiers in the example other than the foundation catalogue's are illustrative.
 
@@ -103,20 +103,21 @@ Bounded contexts are optional. Draw them inside a product or platform where seve
 
 An enterprise holds its bands, ordered from 0 at the bottom, and a platform depends only on platforms in its own band or a lower one, through their contracts; which platform depends on which is read from what their building blocks require, and from any context map. Inside a platform, its own layers (infrastructure, data, domain, application and experience, say) order its building blocks the same way. Organisation units group platforms for management and can be redrawn without touching the bands ([the structuring ontology](../../standard/structuring-ontology.md)). A platform provides capability groups and holds the building blocks that realise their technology. Each capability's primary block names one platform, so the capability belongs to exactly one platform. A capability area is the business view and can span platforms; a capability group is what a platform team owns and plans.
 
-The continuum reads Delivery Planning's plan, never the other way round: an increment's lane is read as a capability or a capability area, its stage as a step on the definition ladder, and its platform as a `PL-NNN`, so a period can be shown as one roadmap per platform, with the stage grid banded by band. Delivery Planning's epic carries the lane and its flows, its team owns the capability's people, process and policy and operates the services, and the activities produce continuum artefacts: building blocks, services, and the evidence for R5 and R6. [The Delivery Planning seam](../how-to/delivery-planning-seam.md) has the details.
+Delivery Planning reads the continuum, never the other way round. Its epic names the capability or capability area it advances and the stages it moves its flows between, its increment names the changes it closes and the platform it lands on, and the finished work changes pages here: building blocks, services, and the evidence for R5 and R6. So a period can be shown as one roadmap per platform, in band order. [Planning and delivering an architecture](../how-to/planning-and-delivery.md) says what the continuum offers any planning tool.
 
 ## Architecture on the roadmap
 
-TOGAF and ArchiMate already have the construct for showing architecture and delivery in one picture. A work package realises a plateau, a plateau is the architecture as it stands at one point, the gap between two plateaus is what has to change, and a roadmap is the plateaus in order with the work packages between them.
+TOGAF and ArchiMate already have the words for this. A plateau is the architecture as it stands at one point, a gap is what differs between two plateaus, and a work package is the work that closes it. The first two describe the architecture and belong here. The third describes work and belongs to the plan, and so does the roadmap that puts dates on it.
 
 | TOGAF and ArchiMate | Here | Where it lives |
 |---|---|---|
-| Work package | Capability increment: one lane, one period, its epics, its flows' stage moves and its criteria | Delivery Planning `CapabilityIncrement` |
-| Plateau | The architecture at a period's end: each capability at its stage, with the blocks and services in service | Derived by Delivery Planning's `graph.mjs roadmap` |
-| Gap | The stage steps between two plateaus | The stage grid's cells |
-| Deliverable | What an activity produces | AAW deliverable, with `element_ref` naming what it changes |
+| Plateau, Transition Architecture | An architecture state, `AST-NNN`: current, transitional or target | The continuum, as the [Architecture State Standard](../../standard/states/standard-architecture-state.md) defines it |
+| Gap | A change, `AST-NNN-C<n>`: one element added, changed or removed | The continuum, in the state it leads to |
+| Work package | Capability increment: one capability or area, one period, the changes it closes, its epics and its criteria | Delivery Planning |
+| Architecture Roadmap | The increments in order of period | Delivery Planning |
+| Deliverable | What an activity produces | AI-Assisted Work |
 
-The capability increment is the one construct that is both per period and per capability. An epic is too coarse, because it may span periods and touch many elements. An activity is too fine for a roadmap. The link is stored once, on the delivery side, and read the other way: a block's `delivers` names the increments that make it available, and the knowledge graph derives the rest.
+The capability increment is the one construct that is both per period and per capability. An epic is too coarse, because it may span periods and touch many elements. An activity is too fine for a roadmap. The link is held once, by the plan: an increment names the changes and the elements, and no page here names an increment.
 
 The overlay is generated, never drawn by hand. [diagram-model](https://github.com/dermot-obrien/diagram-model)'s `model delivery-view` draws one Delivery layer whose marks carry their period: `--period` shows one period's increments and `--by` the plateau at a period's end. The same overlay sits at each level of the pattern taxonomy.
 
@@ -129,7 +130,7 @@ The overlay is generated, never drawn by hand. [diagram-model](https://github.co
 
 A use case is realised by an architecture pattern: the use case's `realised_by` lists the pattern, the pattern's `serves` lists the use case, and the pattern's scenarios `follows` the use case's. That is UML's use case realisation. A reference architecture makes it concrete with SBBs, and a solution architecture is one consumer's instance of reference architectures, which may name the use cases it `serves`.
 
-`/architecture dependencies SA-NNN` derives what a solution architecture depends on with nothing new stored: its own blocks, the blocks they depend on below them with each one's context, platform, band and delivering increment, and each needed integration point that no catalogued block offers, as an outside dependency. The summarisation exemplar draws this in bands.
+`/architecture dependencies SA-NNN` derives what a solution architecture depends on with nothing new stored: its own blocks, the blocks they depend on below them with each one's context, platform and band, and each needed integration point that no catalogued block offers, as an outside dependency. The summarisation exemplar draws this in bands.
 
 ## Sprints
 

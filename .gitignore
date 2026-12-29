@@ -61,5 +61,4 @@ scripts/reset_status_version*.py
 scripts/fix_foundation_diagrams.py
 
 # Transient.
-patternode/
 archive/*.tgz

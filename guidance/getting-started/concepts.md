@@ -12,7 +12,7 @@ Each workflow is an [Agent Skill](https://agentskills.io/specification): a folde
 that reads Agent Skills can use them, and the description lets the agent pick a skill when a
 request matches, not only when you type `/architecture abb`.
 
-The `architecture` skill has seventeen flows. Eight author one kind of artefact each. Four are read-only: stage reports how far each capability has been defined, dependencies reads what a solution architecture depends on, brief compiles a packet for implementing one solution building block, and check tests a whole repository against the continuum. Specify, triage, assess and report take a design through its assessment, writing only their own records, and evidence writes a release's evidence record. A second skill, `workspace`, sets a repository up. See
+The `architecture` skill has eighteen flows. Nine author one kind of artefact each. Four are read-only: stage reports how far each capability has been defined, dependencies reads what a solution architecture depends on, brief compiles a packet for implementing one solution building block, and check tests a whole repository against the continuum. Specify, triage, assess and report take a design through its assessment, writing only their own records, and evidence writes a release's evidence record. A second skill, `workspace`, sets a repository up. See
 [Skills](../skills/README.md).
 
 The skill carries the method. The standards it follows and the folders it writes to belong to
@@ -155,10 +155,19 @@ cases, the SBBs and the remaining capabilities stay in `examples/foundation/` as
 Separately from the Markdown artefacts, the framework defines a modernisation ontology: a JSON
 Schema for platform, capability, component, change and risk data kept as YAML or JSON, with
 scripts to validate, consolidate and de-duplicate it. It is optional. See [Ontology](../background/ontology.md).
-The architecture layer of the layered ontology, `standard/ontology/architecture.schema.json`, extends
-Delivery Planning's delivery ontology and links architecture artefacts to the work that
-produces them; see [standard/ontology/architecture-ontology.md](../../standard/ontology/architecture-ontology.md).
+The architecture ontology, `standard/ontology/architecture.schema.json`, holds the elements as data types that a planning or work tool can refer to; see [standard/ontology/architecture-ontology.md](../../standard/ontology/architecture-ontology.md).
 
-## Where AI-Assisted Work fits
+## Where the architecture lives
 
-The skills are installed with `skills.mjs` from [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW), which also provides work-management skills; the installer and bundle format are a shared foundation, not a dependency between frameworks. The frameworks form a strict chain: this bundle builds on [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), which builds on AAW, and neither names anything of this one ([the structuring ontology](../../standard/structuring-ontology.md)). How the continuum reads Delivery Planning's lanes, stages, increments and teams is in [guidance/how-to/delivery-planning-seam.md](../how-to/delivery-planning-seam.md); how a piece of work produces architecture artefacts and so moves a capability up the ladder is in [guidance/how-to/aaw-work-seam.md](../how-to/aaw-work-seam.md).
+| Style | When |
+|---|---|
+| A repository of its own | A platform with several implementation repositories, or one whose architecture outlives any implementation. The design is settled there first, and each implementation links back to it |
+| Under `docs/` of the component's own repository | A standalone component released as one unit, so its architecture versions with its code |
+
+The style changes where the files are, not what they are. In either, the same elements, registers and identifiers are used, the skill finds them through `.agents/skill-bindings.toml`, and `/architecture check` reads them.
+
+## Where planning and delivery fit
+
+The continuum covers architecture only and depends on no planning or work tool. A plan or a piece of work names the elements, states and changes here; nothing here names a plan. What the continuum offers a plan, and what finished work leaves behind, is in [Planning and delivering an architecture](../how-to/planning-and-delivery.md).
+
+The skills are installed with `skills.mjs` from [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW). That is how they are shipped, and the standard does not rely on it.

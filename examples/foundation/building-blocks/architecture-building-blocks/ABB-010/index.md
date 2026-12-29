@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-12-17"
 last_modified: "2026-12-17"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "ABB-010 Policy-Based Access Control"
 sidebar_label: "ABB-010 Policy-Based Access Control"
 sidebar_position: 10

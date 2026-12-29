@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-004 Continuous Compliance Audit"
 governance_zone: foundation
 kpi: Time to generate a full regulatory compliance report < 1 hour.

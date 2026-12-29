@@ -41,11 +41,10 @@ Each level takes its definition from the practice that owns it, and the handover
 | Read | For |
 |---|---|
 | [The playbook](guidance/playbooks/playbook.md) | The workflow entry point: which agent does the work, in what order, and the architect and builder procedures |
-| [The structuring ontology](standard/structuring-ontology.md) | The concepts that place every architecture element in a business, from enterprise and band to deployable unit and team, and the change that moves them, from capability increment to task; which framework defines each, and why. It leads the continuum. Source [`structuring-ontology.drawio`](standard/structuring-ontology.drawio), picture generated from it |
+| [The structuring ontology](standard/structuring-ontology.md) | The concepts that place every architecture element in a business, from enterprise and band to deployable unit and team, with products and the states an architecture passes through, and why. It leads the continuum. Source [`structuring-ontology.drawio`](standard/structuring-ontology.drawio), picture generated from it |
 | [The continuum](standard/continuum.md) | Every level defined, the relationships in one table, what is standard, practice or this bundle's choice, each contemporary framework placed on the continuum, the open decisions, and the references |
 | [The schema on the continuum](standard/schema.md) | The front matter schemas drawn in the continuum's layout, generated from the schemas and checked against the continuum picture, with every relationship field listed |
 | [Views of the continuum](standard/mappings/continuum-views.md) | The same continuum in seven traditions' words: C4, TOGAF, domain-driven design, ArchiMate, platform engineering, Team Topologies and the Well-Architected frameworks, each with what it defines, what it nearly defines and what it lacks, with references |
-| [The skill bundles](guidance/background/landscape.md) | The landscape of the author's skill bundles, this one among them: six layers from the installer to the solutions, what exists and what is needed, the dependency rule, and the two styles of keeping a solution's architecture |
 | [`standard/continuum.svg`](standard/continuum.svg) | The diagram as published |
 | [`standard/continuum.drawio`](standard/continuum.drawio) | The same diagram as an editable draw.io source, uncompressed |
 | [Architectural Framework](guidance/background/architectural-framework.md) | The reasoning behind the hierarchy, with the sources that informed it |
@@ -62,7 +61,7 @@ When a standard, a schema and a skill disagree, [the continuum](standard/continu
 
 ## Skills
 
-Two skills. `architecture` has seventeen flows. Eight write one kind of artefact each, keeping the thread from outcome to service intact. Stage reports how far each capability has been defined, dependencies reads what a solution architecture depends on, brief compiles a scoped packet for implementing a solution building block, and check tests a whole repository against the continuum. Specify, triage, assess and report take a design through its assessment, and evidence writes a release's evidence record. `workspace` sets a repository up for them.
+Two skills. `architecture` has eighteen flows. Nine write one kind of artefact each, keeping the thread from outcome to service intact. Stage reports how far each capability has been defined, dependencies reads what a solution architecture depends on, brief compiles a scoped packet for implementing a solution building block, and check tests a whole repository against the continuum. Specify, triage, assess and report take a design through its assessment, and evidence writes a release's evidence record. `workspace` sets a repository up for them.
 
 | Skill and flow | Does |
 |---|---|

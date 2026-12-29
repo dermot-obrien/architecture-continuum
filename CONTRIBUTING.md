@@ -84,7 +84,6 @@ CI runs these on every pull request, as `.github/workflows/ci.yml` lists them. R
 node scripts/validate-skills.mjs skills
 node scripts/validate-bundle.mjs --schemas standard/ontology .
 node scripts/test-architecture-ontology.mjs
-node scripts/check-layering.mjs
 node scripts/check-terms.mjs
 node scripts/check-risk-control-register.mjs
 node scripts/sync-skill-standards.mjs --check
@@ -101,13 +100,13 @@ node --test skills/architecture/tests/*.test.mjs
 node --test skills/workspace/tests/*.test.mjs
 ```
 
-CI also validates each skill with the specification's reference validator, `skills-ref`; installs the skills into a scratch workspace with AI-Assisted Work's installer and runs each flow's post-install check there; scaffolds a continuum and runs `continuum.mjs check --strict` on it; checks REUSE compliance; and, with clones of delivery-planning and ai-assisted-work, runs `check-layering.mjs` and `check-terms.mjs` against them.
+CI also validates each skill with the specification's reference validator, `skills-ref`; installs the skills into a scratch workspace with AI-Assisted Work's installer and runs each flow's post-install check there; scaffolds a continuum and runs `continuum.mjs check --strict` on it; and checks REUSE compliance.
 
 Each skill carries its own copy of the standards it reads in `references/standards/`. After
 changing a file under `standard/`, or the list in `skill-standards.json`, run
 `node scripts/sync-skill-standards.mjs` to rewrite the copies, and commit them with the change.
 After changing a lens under `standard/assessment/lenses/`, run `node scripts/generate-criteria-pages.mjs` to regenerate `standard/assessment/criteria/`, the published page of each criterion, and commit them with the change. After changing a schema or `standard/continuum.drawio`, run `node scripts/generate-schema-diagram.mjs`
-to redraw `standard/schema.svg` and its page, and commit them with the change. After changing `standard/structuring-ontology.drawio` or `guidance/background/landscape.drawio`, run `node scripts/generate-structuring-ontology.mjs` to redraw its SVG, and commit both. With clones of delivery-planning and ai-assisted-work beside this one, `node scripts/check-layering.mjs --delivery ../delivery-planning --work ../ai-assisted-work` checks that neither names more of a higher framework than `scripts/layering-baseline.json` accepts; CI runs it against both repositories' main branches. When a use goes, lower the baseline with `--write-baseline` and keep each reason. `node scripts/check-terms.mjs` fails on a term the structuring ontology or a rename retired (the platform landscape, `LS-NNN` and `LY-n` as current, layers of platforms, the old product name and repository), anywhere in the repository; with the same two clones it checks them too. A line that says it is about the past (deprecated, superseded, formerly, retired) passes, and anything else that stays goes in `scripts/terms-allowlist.json` with its reason. When you retire a term, add it to the check's list in the same change.
+to redraw `standard/schema.svg` and its page, and commit them with the change. After changing `standard/structuring-ontology.drawio`, run `node scripts/generate-structuring-ontology.mjs` to redraw its SVG, and commit both. `node scripts/check-terms.mjs` fails on a term the structuring ontology or a rename retired (the platform landscape, `LS-NNN` and `LY-n` as current, layers of platforms, the old product name and repository), or that makes the continuum depend on a planning or work framework, anywhere in the repository. A line that says it is about the past (deprecated, superseded, formerly, retired) passes, and anything else that stays goes in `scripts/terms-allowlist.json` with its reason. When you retire a term, add it to the check's list in the same change.
 
 With `npm install` done, also run `node scripts/validate-frontmatter.mjs --quiet` when you change a schema or the foundation. CI also runs the `skills-ref` reference validator, installs the bundle into a scratch workspace with AI-Assisted Work's `bin/skills.mjs` and runs each skill's check there, and checks REUSE compliance; [Commands](guidance/skills/commands.md) describes each tool.
 

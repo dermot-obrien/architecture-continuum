@@ -143,7 +143,7 @@
               "follows": { "type": "string", "pattern": "^UC-\\d{3}/(?:S[0-9]+|[a-z][a-z0-9]*(?:-[a-z0-9]+)*)$", "description": "The use case scenario this pattern scenario realises, as UC-NNN/<scenario id>. The scenario id is the use case step's scenario (S1) or a kebab-case id." },
               "steps": {
                 "type": "array",
-                "description": "Optional. A step may name the building block it needs and the integration point it crosses. It does not store a context, a capability increment or a period. The context is the part_of of the architecture building block the step needs. The increment and the period are read from Delivery Planning.",
+                "description": "Optional. A step may name the building block it needs and the integration point it crosses. It does not store a context, or when the step is live. The context is the part_of of the architecture building block the step needs. When a step is live is the plan's to say.",
                 "items": {
                   "type": "object",
                   "additionalProperties": false,

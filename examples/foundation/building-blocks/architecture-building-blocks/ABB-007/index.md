@@ -5,7 +5,7 @@ version: "0.2.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-12-17"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "ABB-007 Storage & Persistence Platform"
 sidebar_label: "ABB-007 Storage & Persistence Platform"
 sidebar_position: 7

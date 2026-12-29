@@ -1,19 +1,19 @@
 ---
 name: architecture
-description: "Author, check and assess an architecture on the architecture continuum, one flow per level, from platforms, outcomes, use cases and capabilities through bounded contexts and building blocks to services and runtime agents, each to its standard. Use when asked to create one of those artefacts (/architecture platform, strategy, capability, context, abb, sbb, service, runtime-agent), a capability's stage (/architecture stage), a solution's dependencies (/architecture dependencies), whether an architecture is compliant (/architecture check), a design's assessment (/architecture specify, triage, assess, report), a builder brief (/architecture brief) or a release's evidence record (/architecture evidence). Also answers to its former names: aaa-create-platform, aaa-create-strategy, aaa-create-capability, aaa-create-context, aaa-create-abb, aaa-create-sbb, aaa-create-service, aaa-create-runtime-agent, aaa-rung, aaa-continuum."
+description: "Author, check and assess an architecture on the architecture continuum, one flow per level, from platforms, outcomes, use cases and capabilities through bounded contexts and building blocks to services and runtime agents, with the states it passes through, each to its standard. Use when asked to create one of those artefacts (/architecture platform, strategy, capability, context, abb, sbb, service, runtime-agent, state), a capability's stage (/architecture stage), a solution's dependencies (/architecture dependencies), whether an architecture is compliant (/architecture check), a design's assessment (/architecture specify, triage, assess, report), a builder brief (/architecture brief) or a release's evidence record (/architecture evidence). Also answers to its former names: aaa-create-platform, aaa-create-strategy, aaa-create-capability, aaa-create-context, aaa-create-abb, aaa-create-sbb, aaa-create-service, aaa-create-runtime-agent, aaa-rung, aaa-continuum."
 license: CC-BY-4.0 AND Apache-2.0
 compatibility: Node.js 18 or newer for the binding check and the continuum check (which also needs ajv, ajv-formats and js-yaml, from npm install here or the workspace); Python 3.11 or newer for the stage, dependencies and brief flows. PNG export needs draw.io desktop. Carries its own copy of the standards in references/standards/. Artefact locations come from [suite.architecture] of the repository's .agents/skill-bindings.toml; the skill ships no layout of its own.
 metadata:
   author: dermot-obrien
-  version: "0.42.1"
-  last_modified: "2026-12-22"
+  version: "0.43.0"
+  last_modified: "2026-12-29"
 ---
 
 # Architecture
 
 An architecture on the continuum, authored and checked one level at a time: the demand (platforms, outcomes, use cases, capabilities), the solution (bounded contexts, architecture and solution building blocks) and the runtime (services, runtime agents), each held as a page with front matter in the repository's own layout, with every link back to its parent kept.
 
-This skill has seventeen flows, listed below, each in its own reference. Ten of them were formerly skills of their own, `aaa-create-platform` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`; they shared one method, one set of standards and one bindings file, so they became flows of one skill. A user who types an old name gets the flow it named.
+This skill has eighteen flows, listed below, each in its own reference. Ten of them were formerly skills of their own, `aaa-create-platform` to `aaa-create-runtime-agent`, `aaa-rung` and `aaa-continuum`; they shared one method, one set of standards and one bindings file, so they became flows of one skill. A user who types an old name gets the flow it named.
 
 ## The flows
 
@@ -27,8 +27,9 @@ This skill has seventeen flows, listed below, each in its own reference. Ten of 
 | `/architecture sbb`, "a solution building block", `SBB-NNN` | A building block mapped to technologies, simple or composite | [references/flows/sbb.md](references/flows/sbb.md) |
 | `/architecture service`, "a deployable service" | A runtime service that implements an SBB, with the team that operates it | [references/flows/service.md](references/flows/service.md) |
 | `/architecture runtime-agent`, "a runtime agent", "an agent profile" | An autonomous agent with tiered guardrails, scope and provenance | [references/flows/runtime-agent.md](references/flows/runtime-agent.md) |
+| `/architecture state`, "the target architecture", "what changes between now and the target", `AST-NNN` | A current, transitional or target state, with the elements added, changed or removed since the one before | [references/flows/state.md](references/flows/state.md) |
 | `/architecture stage [CAP-NNN]` (or `rung`, its former name), "what stage is this capability at" | Read-only. Each capability's stage, per flow, and what blocks the next | [references/flows/stage.md](references/flows/stage.md) |
-| `/architecture dependencies [SA-NNN]`, "what does this solution depend on", "the solution with what it depends on" | Read-only. A solution architecture's own blocks, the blocks below it that it depends on with the platform, band and increments of each, and what is outside the catalogue | [references/flows/dependencies.md](references/flows/dependencies.md) |
+| `/architecture dependencies [SA-NNN]`, "what does this solution depend on", "the solution with what it depends on" | Read-only. A solution architecture's own blocks, the blocks below it that it depends on with the platform and band of each, and what is outside the catalogue | [references/flows/dependencies.md](references/flows/dependencies.md) |
 | `/architecture brief SBB-NNN`, "a builder brief", "what does the builder need to implement this block" | Read-only. A scoped packet for implementing one solution building block: the block, the architecture building blocks it realises, and the patterns that govern it | [references/flows/brief.md](references/flows/brief.md) |
 | `/architecture check`, "is this compliant", `/architecture scaffold` | Read-only. Every page and register against the continuum's standards; or the layout of a new root | [references/flows/check.md](references/flows/check.md) |
 | `/architecture specify`, "turn this design into a specification", "write the design as data" | Writes only the specification. A design document turned into a design specification valid against the schema, with a list of what the document does not say. A solution design written from the pattern skill's template is translated table by table | [references/flows/specify.md](references/flows/specify.md) |
@@ -62,6 +63,7 @@ contextDir    = "../docs/architecture/solution/contexts"
 abbDir        = "../docs/architecture/solution/abbs"
 sbbDir        = "../docs/architecture/solution/sbbs"
 serviceDir    = "../docs/architecture/runtime/services"
+stateDir      = "../docs/architecture/states"
 ```
 
 A repository that still has the old tables, `[suite.aaa-create-abb]` and the rest, keeps working for this release: a key missing from `[suite.architecture]` is read from them, with a warning naming the table to move it from.
