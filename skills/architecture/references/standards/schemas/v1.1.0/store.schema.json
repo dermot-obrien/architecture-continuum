@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "store.schema.json",
   "title": "Store Artefact (v1.1.0)",
-  "description": "A data store: a named database, bucket, table, index, queue or secret. A resource recorded on the service that owns it and on the node that hosts it, not a service of its own (Backstage's resource; the continuum's decision D1). Usually a row of a stores register; a store may also have a page of its own.",
+  "description": "A store is a named database, bucket, table, index, queue or secret. One service owns it, and a deployment node hosts it. Defined in standard/elements/store.md.",
   "type": "object",
 
   "allOf": [
@@ -12,15 +12,15 @@
         "kind": { "const": "store" },
         "id":   { "$ref": "envelope.schema.json#/$defs/storeId" },
 
-        "store_type": { "type": "string", "enum": ["database", "table", "bucket", "index", "queue", "cache", "secret", "other"] },
+        "store_type": { "description": "What kind of store it is.", "type": "string", "enum": ["database", "table", "bucket", "index", "queue", "cache", "secret", "other"] },
         "technology": { "type": "string", "minLength": 1, "description": "The technology the store is kept in, e.g. PostgreSQL 16, Cloud Storage, BigQuery." },
 
         "part_of":    { "$ref": "envelope.schema.json#/$defs/bcId", "description": "Optional. The bounded context that alone writes the store, where its product or platform uses contexts." },
         "owned_by":   { "$ref": "envelope.schema.json#/$defs/serviceId", "description": "The service that owns the store, by slug. The inverse of stores on the service." },
         "hosted_on":  { "$ref": "envelope.schema.json#/$defs/dnId", "description": "The node that hosts the store. The inverse of hosts_stores on the node." },
         "written_by": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true, "description": "Services other than the owner that write to it; each is a finding against the one-owner rule unless it goes through the owner's contract." },
-        "read_by":    { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
-        "retention":  { "type": "string" }
+        "read_by":    { "description": "The services that read the store.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
+        "retention":  { "description": "How long the data is kept.", "type": "string" }
       },
       "required": ["store_type", "owned_by"]
     }

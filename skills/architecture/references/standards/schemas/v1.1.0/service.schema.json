@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "service.schema.json",
   "title": "Service Artefact (v1.1.0)",
-  "description": "A runtime unit of execution, the deployable: realises SBBs, is run by a product, owns its stores, ships build artefacts and is deployed to nodes by the infrastructure as code it names. The 'last mile' before code. operated_by is optional so existing records stay valid, but each unit should name the team that operates it.",
+  "description": "A service is the unit of execution: a runtime boundary around code that runs as its own process, separately built, versioned, released and deployed, that realises one or more solution building blocks. It is run by a product, operated by one team and deployed to deployment nodes. Defined in standard/elements/service.md.",
   "type": "object",
 
   "allOf": [
@@ -11,19 +11,20 @@
       "properties": {
         "kind": { "const": "service" },
         "id":   { "$ref": "envelope.schema.json#/$defs/serviceId" },
-        "numeric_id": { "$ref": "envelope.schema.json#/$defs/numericServiceId" },
+        "numeric_id": { "description": "The service's SV-NNN identifier, beside its slug.", "$ref": "envelope.schema.json#/$defs/numericServiceId" },
 
-        "realises": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/sbbId" }, "minItems": 1, "uniqueItems": true },
+        "realises": { "description": "The solution building blocks the service realises.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/sbbId" }, "minItems": 1, "uniqueItems": true },
         "part_of":  { "$ref": "envelope.schema.json#/$defs/bcId", "description": "Optional. The bounded context the service runs, where its product or platform uses contexts." },
         "composes_contexts": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/bcId" }, "uniqueItems": true, "description": "Optional. The other contexts a service that composes several runs, recorded so the finding is visible." },
 
         "runtime_type": {
+          "description": "What kind of process the service is.",
           "type": "string",
           "enum": ["container", "serverless", "jvm", "native", "managed-service"]
         },
 
-        "provides_apis": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/apiId" }, "uniqueItems": true },
-        "consumes_apis": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/apiId" }, "uniqueItems": true },
+        "provides_apis": { "description": "The APIs the service offers.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/apiId" }, "uniqueItems": true },
+        "consumes_apis": { "description": "The APIs the service calls.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/apiId" }, "uniqueItems": true },
 
         "repo": {
           "type": "object",
@@ -34,11 +35,11 @@
           }
         },
         "module_path": { "type": "string", "description": "Repo-relative path to this service's entry module." },
-        "packages":    { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-        "key_classes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-        "entry_points":{ "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "packages":    { "description": "The code packages the service is built from.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "key_classes": { "description": "The classes that implement the block's ports.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "entry_points":{ "description": "Where the service's code starts.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
 
-        "deployed_to": { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/dnId" }, "uniqueItems": true },
+        "deployed_to": { "description": "The nodes the service runs on. The inverse of hosts.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/dnId" }, "uniqueItems": true },
         "artefacts":   { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/buildArtefactId" }, "uniqueItems": true, "description": "The build artefacts the service ships: what a deployment of it runs. The inverse of ships on the build artefact." },
         "deployed_by": {
           "type": "object",

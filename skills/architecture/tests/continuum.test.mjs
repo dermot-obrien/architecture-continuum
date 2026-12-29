@@ -510,3 +510,31 @@ test("architecture states: a good order passes, and each STA rule names what is 
     ]) assert.ok(codes(good.replace(from, to)).includes(code), `${code} is reported`);
   } finally { rmSync(ws, { recursive: true, force: true }); }
 });
+
+test("products: one may depend on another by contract, and each PROD rule names what is wrong", () => {
+  const { ws, root } = workspace();
+  try {
+    const home = path.join(root, "registers", "identifier-schemes.csv");
+    writeFileSync(home, readFileSync(home, "utf8").replace("Product,demand/product.md", "Product,demand/{id}.md"));
+    rmSync(path.join(root, "demand", "product.md"));
+    const put = (id, fields) => writeFileSync(path.join(root, "demand", `${id}.md`), `---\nkind: product\nid: ${id}\ntitle: "${id} Example"\n${common()}platform: PL-001\n${fields}---\n\n# ${id}\n`);
+    const user = `runs: [api]\nproduct_state: available\nofferings:\n  - { name: "Standard", outcome: "An answer", terms: "None", price: { amount: 0, reason: "A trial" } }\nports:\n  - { id: P01, direction: offered, contract: "answers", version: "1.0.0" }\n  - { id: P02, direction: needed, contract: "books", version: "2.0.0" }\ndepends_on:\n  - { product: PRD-002, version: "2.3.0", port: P02 }\nparts:\n  - { name: core, role: "Answers", elements: [SBB-001, api] }\nconnectors:\n  - { from: core, to: P01 }\n`;
+    const supplier = `ports:\n  - { id: P01, direction: offered, contract: "books", version: "2.1.0" }\n`;
+    const codes = (a, b) => { put("PRD-001", a); put("PRD-002", b); return run(ws).findings.map((f) => `${f.level} ${f.code}`); };
+    assert.deepEqual(codes(user, supplier).filter((c) => /PROD|REL|FM/.test(c)), []);
+    for (const [want, a, b] of [
+      ["error PROD-001", user.replace("from: core", "from: shell"), supplier],
+      ["error PROD-001", user.replace("id: P02", "id: P01"), supplier],
+      ["error PROD-002", user, supplier.replace("ports:\n", "ports:\n  - { id: P02, direction: needed, contract: \"answers\", version: \"1.0.0\" }\n") + "depends_on:\n  - { product: PRD-001, version: \"1.0.0\", port: P02 }\n"],
+      ["error PROD-003", user.replace("port: P02", "port: P01"), supplier],
+      ["error PROD-003", user, supplier.replace('"books"', '"films"')],
+      ["error PROD-003", user, supplier.replace("2.1.0", "3.0.0")],
+      ["warn PROD-003", user.replace(/depends_on:\n.*\n/, ""), supplier],
+      ["warn PROD-004", user.replace(/offerings:\n.*\n/, ""), supplier],
+      ["error REL-001", user.replace("SBB-001, api", "SBB-077"), supplier],
+      ["error REL-001", user.replace("product: PRD-002", "product: PRD-077"), supplier],
+      ["error FM-003", user.replace(', reason: "A trial"', ""), supplier],
+      ["error FM-003", user.replace("amount: 0", "amount: 5"), supplier],
+    ]) assert.ok(codes(a, b).includes(want), `${want} is reported`);
+  } finally { rmSync(ws, { recursive: true, force: true }); }
+});

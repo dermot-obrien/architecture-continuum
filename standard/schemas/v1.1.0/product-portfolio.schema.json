@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product-portfolio.schema.json",
+  "title": "Product Portfolio Artefact (v1.1.0)",
+  "description": "A product portfolio is a set of products that are funded, prioritised and reviewed together. It has one owner, a purpose and an order of investment priorities. Defined in standard/elements/product-portfolio.md.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "product-portfolio"
+        },
+        "id": {
+          "$ref": "envelope.schema.json#/$defs/productPortfolioId"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why these products are held together, and what the portfolio is for."
+        },
+        "investment_priorities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What the portfolio puts money into first, most important first."
+        }
+      },
+      "required": [
+        "purpose",
+        "investment_priorities"
+      ]
+    }
+  ]
+}

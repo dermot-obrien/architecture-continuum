@@ -1,0 +1,27 @@
+scheme,prefix,pattern,entity,home,register,deliverable_type,auto_link,notes
+enterprise,EN,EN-[0-9]{3},Enterprise,enterprise/{id}-*/index.md,,,linked,This example holds its own enterprise
+band,BD,BD-[0-9]{3},Band,enterprise/{id}-*/index.md,,,linked,
+organisation-unit,OU,OU-[0-9]{3},Organisation unit,,,,off,Held in the enterprise's own catalogue; cite it as ns:OU-NNN
+platform,PL,PL-[0-9]{3},Platform,platform.md,,,linked,One platform: this component
+outcome,OC,OC-[0-9]{3},Outcome,demand/outcomes/{id}-*/index.md,demand/outcomes.csv,,linked,
+use-case,UC,UC-[0-9]{3},Use case,demand/use-cases/{id}-*/index.md,demand/use-cases.csv,,linked,UML sense: a set of behaviours that gives an actor an observable result of value
+capability,CAP,CAP-[0-9]{3},Capability,demand/capabilities/{id}-*/index.md,demand/capabilities.csv,,linked,
+product,PRD,PRD-[0-9]{3},Product,demand/products/{id}-*/index.md,,,linked,Two products: one depends on the other
+product-portfolio,PF,PF-[0-9]{3},Product portfolio,demand/portfolios/{id}-*/index.md,,,linked,
+feature,FE,FE-[0-9]{3},Product feature,,demand/features.csv,,off,A row of demand/features.csv with no page of its own
+bounded-context,BC,BC-[0-9]{3},Bounded context,solution/contexts/{id}-*/index.md,solution/contexts.csv,,linked,
+abb,ABB,ABB-[0-9]{3},Architecture building block,solution/abbs/{id}-*/index.md,solution/abbs.csv,,linked,One C4 container each (the calibration standard)
+sbb,SBB,SBB-[0-9]{3},Solution building block,solution/sbbs/{id}-*/index.md,solution/sbbs.csv,,linked,One C4 container each
+architecture-pattern,AP,AP-[0-9]{3},"Architecture pattern (technology-agnostic; local roles, architecture building blocks, or architecture patterns)",solution/patterns/{id}-*/index.md,,pattern-logical,linked,The continuum's series for the kind
+reference-architecture,RA,RA-[0-9]{3},"Reference architecture (technology-specific; local roles, solution building blocks, or reference architectures)",solution/patterns/{id}-*/index.md,,pattern-physical,linked,The continuum's series for the kind
+collaboration,CL,CL-[0-9]{3},"Collaboration (architecture building blocks, solution building blocks, named technologies, or any pattern type)",solution/patterns/{id}-*/index.md,,,linked,The continuum's series for the kind
+solution-architecture,SA,SA-[0-9]{3},Solution architecture (one consumer's instance of reference architectures),solution/patterns/{id}-*/index.md,,pattern-physical,linked,"Three digits exactly, so NIST's unpadded SA-11 never matches"
+contract,CT,CT-[0-9]{3},"Contract: an interface, API, event or published artefact",,solution/contracts.csv,,off,A row of solution/contracts.csv with no page of its own
+service,SV,SV-[0-9]{3},Service (a deployable unit),runtime/services/{id}-*/index.md,runtime/services.csv,,linked,The page's id is the service's slug; SV-NNN is its numeric_id
+deployment-node,DN,DN-[0-9]{3},Deployment node,,runtime/nodes.csv,,off,A row of runtime/nodes.csv
+store,ST,ST-[0-9]{3},Store,,runtime/stores.csv,,off,"A row of runtime/stores.csv: a database, bucket, table, index or secret owned by one service"
+build-artefact,BA,BA-[0-9]{3},Build artefact,,runtime/artefacts.csv,,off,"A row of runtime/artefacts.csv: the line of builds a service ships, such as a container image; one build is named by its digest"
+consideration,CN,CN-[0-9]{3},Consideration,decisions/{id}-*/index.md,decisions/considerations.csv,,linked,An open question with more than one credible answer
+adr,ADR,ADR-[0-9]{3},Architecture decision record,decisions/{id}-*.md,decisions/decisions.csv,adr,linked,
+architecture-state,AST,AST-[0-9]{3},Architecture state,states/{id}-*/index.md,states/states.csv,,linked,"The current, transitional and target states, in order, each with the changes from the one before"
+technical-debt,TD,TD-[0-9]{3},Technical debt item,decisions/{id}-*/index.md,decisions/technical-debt.csv,,linked,"A consequence of a decision, attached to it and to the decision that repays it"

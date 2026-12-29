@@ -1,0 +1,3 @@
+id,title,position,follows,scope,status,path
+AST-001,Counted overnight,baseline,,PL-001,active,AST-001-counted-overnight/index.md
+AST-002,Counted as sold,target,AST-001,PL-001,active,AST-002-counted-as-sold/index.md

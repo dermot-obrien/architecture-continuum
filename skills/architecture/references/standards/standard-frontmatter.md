@@ -562,7 +562,7 @@ variants: ["Entra-only", "Entra+Okta hybrid"]
 deployment_model: managed | self-hosted | hybrid
 ```
 
-The vendor's offering is a technology: the word product belongs to the consumable offering of a platform (§6.18). `technologies` replaces `products`, and `technology` replaces `sbb_product` in a mapping row (the continuum's decision D2); the old names are removed.
+The vendor's offering is a technology: the word product is kept for a digital product (§6.18). `technologies` replaces `products`, and `technology` replaces `sbb_product` in a mapping row (the continuum's decision D2); the old names are removed.
 
 **Schema:** [`schemas/v1.1.0/sbb.schema.json`](./schemas/v1.1.0/sbb.schema.json).
 
@@ -825,7 +825,7 @@ A solution architecture stores no list of the blocks it depends on. They are der
 
 ### 6.18 Product (`PRD-NNN`)
 
-A product is a consumable offering of one platform: what a consumer asks for, in the consumer's terms, and what a named team runs. It requires capabilities, optionally narrowed to flows, and runs services. Its features (`FE-NNN`) are usually rows of a register beside it, and may have pages of their own (§6.19).
+The [definition of a product](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.md) and every field are on its element page. Only `platform` is required; a product in service also states an offering. Its features (`FE-NNN`) are usually rows of a register beside it, and may have pages of their own (§6.19).
 
 ```yaml
 kind: product
@@ -833,7 +833,24 @@ id: PRD-001
 title: "PRD-001 Customer Support Assistant"
 platform: PL-001                          # required: the platform that offers it
 team: "Support Products"
+product_manager: "Head of Support Products"
+product_portfolio: PF-001
 product_state: available                  # backlog | available | retired
+outcome: "A customer gets a correct answer without waiting for a person"
+offerings:                                # at least one, once it is available
+  - name: "Standard"
+    outcome: "Answers in the customer's language, day and night"
+    terms: "99.5% of requests answered; support in business hours"
+    price: { amount: 0, reason: "Funded centrally, so that every channel uses it" }
+ports:
+  - { id: P01, direction: offered, contract: "support-answers", version: "2.1.0", interface: machine }
+  - { id: P02, direction: needed, contract: "customer-profile", version: "1.4.0" }   # never the supplier
+depends_on:
+  - { product: PRD-002, version: "3.0.0", port: P02 }                                # the supplier, pinned
+parts:
+  - { name: portal, role: "Where a customer asks", elements: [portal-api] }
+connectors:
+  - { from: portal, to: P01 }
 requires: [CAP-001, CAP-004]
 requires_flows: ["CAP-004/ask"]
 runs: [pipeline, portal-api]              # services, by slug or SV-NNN
@@ -1024,6 +1041,23 @@ changes:                             # what differs from the state it follows
 ```
 
 **Schema:** [`schemas/v1.1.0/architecture-state.schema.json`](./schemas/v1.1.0/architecture-state.schema.json).
+
+### 6.29 Product portfolio (`PF-NNN`)
+
+The products that are funded, prioritised and reviewed together. It lists no products: each product names its portfolio in `product_portfolio`. Its owner is the envelope's `owner`.
+
+```yaml
+kind: product-portfolio
+id: PF-001
+title: "PF-001 Customer service products"
+owner: "Director of Customer Service"
+purpose: "The products a customer or an agent uses to settle a query"
+investment_priorities:
+  - "Answers without a person"
+  - "One view of the customer for agents"
+```
+
+**Schema:** [`schemas/v1.1.0/product-portfolio.schema.json`](./schemas/v1.1.0/product-portfolio.schema.json).
 
 ## 7. Backward Compatibility with v1.0.0
 

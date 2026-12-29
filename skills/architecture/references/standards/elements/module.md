@@ -1,0 +1,44 @@
+---
+title: "Module and component"
+---
+# Module and component
+
+## Definition
+
+A module is a unit of code inside a deployable service, such as a Python package, a Gradle module or a TypeScript workspace package. It is built and versioned, and may be packaged into one or more services rather than deployed on its own.
+
+It answers: how is the code inside a deployable organised.
+
+![Module and component at the centre, with every element one relationship away and the field that records each link](module.svg)
+
+## Source
+
+The C4 model, component, with Alistair Cockburn's ports and adapters (2005).
+
+## Where we differ
+
+It is not a page and has no identifier. It is recorded on the solution building block's code references and on the service, as `module_path` and `packages`.
+
+## Nearest in ArchiMate
+
+Application component, inside another.
+
+## Notes
+
+In the bundle's hexagonal layout a bounded context's modules separate its contracts (the published types and ports other consumers may use), its domain (entities, rules and port interfaces, with no framework), its adapters (the classes implementing those ports) and its service composition root (use cases, wiring and exposed endpoints).
+
+The source is Alistair Cockburn's ports and adapters, with the C4 component as the level of description. A module is not an architecture building block: the ABB is the logical boundary, the SBB is its concrete technology realisation (which maps explicitly to its implementing modules and deployable services), and the code classes implement the SBB's ports and behaviour ([Engineering Principles](https://github.com/dermot-obrien/architecture-continuum/blob/main/guidance/how-to/engineering-principles.md)). The bundle records modules on the SBB's parts/code references and on the service (`module_path` and `packages`).
+
+<!-- generated: written by scripts/generate-schema-diagram.mjs from the schemas -->
+
+## Fields
+
+It has no page of its own in a catalogue, so it has no fields. The relationships below name the fields of other elements that record it.
+
+## Relationships
+
+| From | Relationship | To | Recorded in |
+|---|---|---|---|
+| [Service](service.md) | contains | [Code module](module.md) | `module_path` |
+
+<!-- end generated -->

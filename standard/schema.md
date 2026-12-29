@@ -49,7 +49,7 @@ The layout (where each box sits and how each line is routed) is declared in the 
 | API | `API-NNN, placeholder` | [`_placeholders/api.schema.json`](schemas/v1.1.0/_placeholders/api.schema.json) |  |
 | Store | `ST-NNN` | [`store.schema.json`](schemas/v1.1.0/store.schema.json) |  |
 
-Not drawn: `view` and `event`, placeholders with no relationship fields yet; `candidate`, not an artefact: a possible pattern, noted until it is promoted; `landscape`, deprecated: replaced by the enterprise and its bands. Two fields name artefacts of any kind and are not drawn as lines: `decision-record.affects_artefacts` and `technical-debt.affects`.
+Not drawn: `view` and `event`, placeholders with no relationship fields yet; `product-portfolio`, drawn in the product's own picture: one field on the product names it; `candidate`, not an artefact: a possible pattern, noted until it is promoted; `landscape`, deprecated: replaced by the enterprise and its bands. Two fields name artefacts of any kind and are not drawn as lines: `decision-record.affects_artefacts` and `technical-debt.affects` and `product.parts.elements` and `product.designs`.
 
 The structuring kinds, `enterprise`, `organisation-unit`, `architecture-state`, and their fields, `enterprise.bands`, `band.part_of`, `organisation-unit.part_of`, `organisation-unit.platforms`, `architecture-state.follows`, `architecture-state.scope`, `architecture-state.changes.element`, `architecture-state.changes.capability`, `architecture-state.changes.replaced_by`, `architecture-state.changes.decided_by`, are drawn in [the structuring ontology](structuring-ontology.md), which leads the continuum, and are checked against its draw.io source rather than drawn here.
 

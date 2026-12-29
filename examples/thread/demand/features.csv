@@ -1,0 +1,2 @@
+id,name,what,fulfils,implemented_by,product
+FE-001,Stock on the book page,Says whether a book can be sent today and which branches have it,UC-001,stock-api,PRD-001

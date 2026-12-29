@@ -28,7 +28,7 @@ The [Platform Standard](./platform-standard.md) makes the platform the unit of o
 
 | Term | Meaning |
 | :--- | :--- |
-| Product | A consumable offering of a platform (`PRD-NNN`), with its own users, plans, backlog and outcomes |
+| Product | As [defined for the continuum](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/elements/product.md) (`PRD-NNN`) |
 | Product boundary | What the product owns: its deployable units and their stores, its runtime boundary (a cloud account, subscription, project or cell), its cost and revenue labels, its public contract and documentation, its customers' data, its legal terms and its backlog |
 | Role | A set of accountabilities in one area, with the decisions it may take, the things it owns and the capabilities it serves. A role is defined once per product and identified `RL-NNN`, unique in the workspace |
 | Role assignment | A role given to a team for a period. Exactly one team is accountable for a role at a time; others, and agents, may be responsible for work in it |

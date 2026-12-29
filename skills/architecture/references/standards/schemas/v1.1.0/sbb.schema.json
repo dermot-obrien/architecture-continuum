@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "sbb.schema.json",
   "title": "Solution Building Block (v1.1.0)",
-  "description": "A concrete realisation of one or more ABBs using named technologies: products bought, services subscribed to or components built (TOGAF). Realised at runtime by one or more Services. May be a composite assembled from sub-SBBs (UML composite structure: parts + ports + connectors).",
+  "description": "A solution building block is a concrete realisation of one or more architecture building blocks using named technologies: products bought, services subscribed to or components built. It says what we chose to build or buy. Defined in standard/elements/sbb.md.",
   "type": "object",
 
   "$defs": {
@@ -43,9 +43,10 @@
             ]
           }
         },
-        "author":   { "type": "string" },
+        "author":   { "description": "Who wrote the page.", "type": "string" },
         "delivers": { "type": "array", "items": { "type": "string" }, "deprecated": true, "description": "Deprecated: a plan names the block, or the change to it (AST-NNN-C<n>), and the block does not name the plan. Identifiers of the plan items that move this block; still read." },
         "model": {
+          "description": "Where the page's diagram is, and what kind it is.",
           "type": "object",
           "required": ["diagram"],
           "additionalProperties": true,
@@ -57,6 +58,7 @@
         "one_pager": { "type": "object", "description": "What the one-pager skill picks from the document: picks only, no prose." },
 
         "building_block": {
+          "description": "Settings the building-block page's diagram is generated from.",
           "type": "object",
           "properties": {
             "type":        { "const": "SBB" },
@@ -75,13 +77,13 @@
             "level":      { "type": "integer", "minimum": 1, "maximum": 3, "description": "The conformance level this SBB claims (section 7.4). A workspace may require a minimum." }
           }
         },
-        "realised_by_services":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
+        "realised_by_services":  { "description": "The services that run the block. The inverse of realises on the service.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/serviceId" }, "uniqueItems": true },
         "composed_by":           { "type": "array", "items": { "anyOf": [ { "$ref": "envelope.schema.json#/$defs/referenceArchitectureId" }, { "$ref": "envelope.schema.json#/$defs/collaborationId" } ] }, "uniqueItems": true, "description": "The patterns that name this SBB among their boxes: a reference architecture or a collaboration. The inverse of composes on that pattern. An SBB is atomic and composes nothing; a composite SBB's internal structure is its parts, not composes." },
 
         "technologies": {
           "type": "array",
           "minItems": 1,
-          "description": "The vendors' offerings that realise the SBB: products bought, services subscribed to, components built. The word product is kept for the consumable offering of a platform (kind product).",
+          "description": "The vendors' offerings that realise the SBB: products bought, services subscribed to, components built. The word product is kept for a digital product (kind product).",
           "items": {
             "type": "object",
             "required": ["name"],
@@ -94,6 +96,7 @@
         },
 
         "product_mapping": {
+          "description": "Which technology realises each component of the architecture building block.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -107,9 +110,9 @@
           }
         },
 
-        "cloud_provider":   { "type": "string", "enum": ["azure", "aws", "gcp", "onprem", "multi", "none"] },
-        "variants":         { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-        "deployment_model": { "type": "string", "enum": ["managed", "self-hosted", "hybrid"] },
+        "cloud_provider":   { "description": "The cloud the block runs in, or none.", "type": "string", "enum": ["azure", "aws", "gcp", "onprem", "multi", "none"] },
+        "variants":         { "description": "Other forms of the same block, in words.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "deployment_model": { "description": "Whether the block is bought as a managed service, run by us, or both.", "type": "string", "enum": ["managed", "self-hosted", "hybrid"] },
 
         "composite": {
           "type": "boolean",

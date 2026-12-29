@@ -7,7 +7,8 @@
 // laid out where standard/continuum.drawio puts the same things, check the two agree, and write the
 // tables of standard/schema.md that list every line and every difference. It also draws one small
 // picture per element, standard/elements/<element>.svg: the element with what is one relationship
-// away, for the element's section of standard/continuum.md.
+// away, for the element's section of standard/continuum.md
+// and its own page, standard/elements/<element>.md, which holds the one definition of it.
 //
 // The kinds and the relationship fields are read from standard/schemas/v1.1.0/. The layout
 // (where each box sits, how each line is routed) is declared below, because a readable picture
@@ -30,7 +31,8 @@ if (process.argv.slice(2).some((a) => a === '-h' || a === '--help')) {
 Draw the front matter schemas in standard/schemas/v1.1.0/ as standard/schema.svg, in the
 layout of standard/continuum.drawio, compare the two pictures relationship by relationship,
 write the tables of standard/schema.md, and draw each element with its direct relationships
-in standard/elements/.
+in standard/elements/. Copy each element's definition from its page there into standard/continuum.md
+and its schema, and write its fields and relationships into that page.
 
   --check     Write nothing. Exit 1 if standard/schema.svg or standard/schema.md is stale, if a
               schema field has no line, or if the pictures differ in a way not explained here
@@ -180,6 +182,9 @@ const IN_A_BOX = {
   'bounded-context.realises_capabilities': 'bounded context',
   // A value stream is an identifier with no page and no schema, as on a use case.
   'capability.enables_value_stream_stages.value_stream': 'value stream, with no page',
+  // The products a product depends on, and the elements its parts and designs name.
+  'product.depends_on.product': 'product', 'product.parts.elements': 'any kind', 'product.designs': 'any kind',
+  'product.value_streams': 'value stream, with no page', 'product.product_portfolio': 'product portfolio, drawn in the picture of each',
   'pattern.primary_ra': 'reference architecture', 'pattern.realises_ras': 'reference architecture', 'pattern.composed_by': 'pattern',
 };
 
@@ -224,6 +229,7 @@ for (const line of LINES) for (const f of line.fields) {
 // that leads the continuum, rather than here: each is named by its cell there, and the cell must exist.
 const STRUCTURING_SRC = path.join(ROOT, 'standard', 'structuring-ontology.drawio');
 const STRUCTURING = {
+  // The portfolio sits beside the product there, and has no line in the picture of the continuum.
   kinds: { enterprise: 'enterprise', 'organisation-unit': 'orgunit', 'architecture-state': 'state' },
   fields: {
     'enterprise.bands': 'e-has-bands', 'band.part_of': 'e-has-bands', 'organisation-unit.part_of': 'e-ou-part-of',
@@ -241,8 +247,8 @@ for (const f of Object.keys(STRUCTURING.fields)) if (!fields.has(f)) problems.pu
 for (const f of Object.keys(IN_A_BOX)) if (!fields.has(f)) problems.push(`${f} is listed as drawn in a box, but no schema has it`);
 for (const f of DEPRECATED) if (!fields.has(f)) problems.push(`${f} is listed as deprecated, but no schema has it`);
 for (const f of fields.keys()) if (!drawn.has(f) && !IN_A_BOX[f] && !STRUCTURING.fields[f] && !DEPRECATED.has(f)) problems.push(`${f} has no line: add one to LINES, list it in IN_A_BOX or in STRUCTURING`);
-// Placeholder kinds with no relationship fields yet, so nothing to draw.
-const NO_BOX = { view: 'placeholder', event: 'placeholder', candidate: 'not an artefact: a possible pattern, noted until it is promoted', landscape: 'deprecated: replaced by the enterprise and its bands' };
+// Kinds with nothing to draw in the whole picture.
+const NO_BOX = { 'product-portfolio': 'drawn in the product\'s own picture: one field on the product names it', view: 'placeholder', event: 'placeholder', candidate: 'not an artefact: a possible pattern, noted until it is promoted', landscape: 'deprecated: replaced by the enterprise and its bands' };
 for (const k of KINDS) if (!NO_BOX[k] && !STRUCTURING.kinds[k] && !Object.values(BOXES).some((b) => b.kind === k)) problems.push(`kind ${k} has no box`);
 
 const edges = [...fs.readFileSync(CONTINUUM, 'utf8').matchAll(/<mxCell\b[^>]*?\bedge="1"[^>]*>/g)].map((m) => {
@@ -392,6 +398,7 @@ const TITLES = {
   patterns: ['Pattern, of any type', 'AP, RA, CL, SA'],
   enterprise: ['Enterprise', 'EN-NNN'], band: ['Band', 'BD-NNN'], 'organisation-unit': ['Organisation unit', 'OU-NNN'],
   'architecture-state': ['Architecture state', 'AST-NNN'], team: ['Team', 'not a page'], layer: ['Layer', 'a field'],
+  'product-portfolio': ['Product portfolio', 'PF-NNN'],
   'solution-architecture': ['Solution architecture', 'SA-NNN'], collaboration: ['Collaboration', 'CL-NNN'], any: ['Any element', ''],
 };
 // [from, relationship, to, the fields that record it]. A field in no schema fails the run.
@@ -407,6 +414,8 @@ const LOCAL = [
   ['capability', 'part of', 'capability', ['capability.parent']],
   ['capability', 'people, process, policy owned by', 'team', ['capability.team']],
   ['product', 'answered for by', 'team', ['product.team']],
+  ['product', 'funded and prioritised in', 'product-portfolio', ['product.product_portfolio']],
+  ['product', 'depends on, by contract', 'product', ['product.depends_on.product']],
   ['platform', 'owned by', 'team', ['envelope.owner']],
   ['service', 'operated by', 'team', ['service.operated_by']],
   ['team', 'depends on (derived)', 'team', []],
@@ -450,12 +459,12 @@ for (const [from, , to, fs_] of LOCAL) {
   for (const f of fs_) if (!hasField(f)) problems.push(`element pictures: ${from} -> ${to} names ${f}, which no schema has`);
 }
 // What each element's picture is called in the page, and the elements that share the pattern group's lines.
-const CENTRES = ['enterprise', 'band', 'organisation-unit', 'platform', 'domain', 'capability', 'product', 'bounded-context', 'abb', 'sbb',
-  'architecture-pattern', 'reference-architecture', 'solution-architecture', 'service', 'build-artefact', 'deployment-node', 'module', 'outcome', 'use-case', 'feature',
+const CENTRES = ['enterprise', 'band', 'organisation-unit', 'platform', 'domain', 'capability', 'product-portfolio', 'product', 'bounded-context', 'abb', 'sbb',
+  'architecture-pattern', 'reference-architecture', 'solution-architecture', 'collaboration', 'service', 'build-artefact', 'deployment-node', 'module', 'outcome', 'use-case', 'feature',
   'store', 'team', 'consideration', 'decision-record', 'technical-debt', 'architecture-state'];
-const PATTERNS = new Set(['architecture-pattern', 'reference-architecture', 'solution-architecture']);
+const PATTERNS = new Set(['architecture-pattern', 'reference-architecture', 'solution-architecture', 'collaboration']);
 const KINDS_DRAWN = new Set(CENTRES.map((c) => (PATTERNS.has(c) ? 'pattern' : c)));
-for (const k of KINDS) if (!NO_BOX[k] && !BOXES[k]?.placeholder && !KINDS_DRAWN.has(k)) problems.push(`kind ${k} has no picture of its own: add it to CENTRES`);
+for (const k of KINDS) if (!['placeholder', 'landscape', 'candidate'].includes(NO_BOX[k] === 'placeholder' ? 'placeholder' : k) && !BOXES[k]?.placeholder && !KINDS_DRAWN.has(k)) problems.push(`kind ${k} has no picture of its own: add it to CENTRES`);
 
 const RELATIONS = [
   ...LINES.map((l) => ({ from: l.from, label: l.label, to: l.to, fields: l.fields, note: l.fields.length ? '' : l.note.split('`')[1] ?? '' })),
@@ -523,8 +532,74 @@ ${cell(cx, top, CW, ch, title, series, 'centre')}
 }
 const ELEMENTS = path.join(ROOT, 'standard', 'elements');
 const elementSvgs = problems.length ? [] : CENTRES.map((id) => [path.join(ELEMENTS, `${id}.svg`), elementSvg(id)]);
+
+// ------------------------------------------------------------------ one definition per element
+//
+// standard/elements/<element>.md is where an element is defined. Its sections down to the generated
+// one are written by hand. From it, and never the other way, this writes the element's fields and
+// relationships into the page itself, its definition into the continuum's page, and the first
+// paragraph of that definition into the description of its schema.
+
+const GITHUB = 'https://github.com/dermot-obrien/architecture-continuum/blob/main/standard';
+const SECTIONS = ['Definition', 'Source', 'Where we differ', 'Nearest in ArchiMate'];
+const lf = (f) => fs.readFileSync(f, 'utf8').replaceAll('\r\n', '\n');
+const cellText = (t) => String(t ?? '').replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|');
+const defs = new Map(fs.readdirSync(SCHEMA_DIR).filter((f) => f.endsWith('.schema.json')).map((f) => [f, JSON.parse(lf(path.join(SCHEMA_DIR, f)))]));
+const refOf = (ref, file) => {
+  const [f, ptr] = ref.split('#');
+  return ptr.split('/').filter(Boolean).reduce((o, k) => o?.[k], defs.get(f || file));
+};
+/** What a field holds, in a few words. */
+function holds(node, file) {
+  if (!node) return '';
+  if (node.$ref) { const t = refOf(node.$ref, file); return /^\^\(?([A-Z|?]+)/.test(t?.pattern ?? '') && !/\|/.test(t.pattern) ? `an identifier, \`${t.pattern.replace(/[\^$]/g, '').replace(/\\d\{3\}/, 'NNN')}\`` : /Id$/.test(node.$ref) ? 'an identifier' : holds(t, file); }
+  if (node.enum) return `one of ${node.enum.filter((v) => v !== null).map((v) => `\`${v}\``).join(', ')}`;
+  if (node.type === 'array' && node.items) return `a list: ${holds(node.items, file) || 'values'}`;
+  if (node.properties) return `${Object.keys(node.properties).map((k) => `\`${k}\`${node.required?.includes(k) ? '' : ' (optional)'}`).join(', ')}`;
+  if (node.anyOf || node.oneOf) return [...new Set((node.anyOf || node.oneOf).map((n) => holds(n, file)).filter((t) => t && t !== 'null'))].join(', or ');
+  return ({ string: 'text', object: 'a set of named values', integer: 'a whole number', number: 'a number', boolean: 'true or false' })[[node.type].flat()[0]] ?? '';
+}
+function fieldTable(kind) {
+  const file = `${kind}.schema.json`, own = defs.get(file).allOf[1], required = new Set(own.required);
+  const rows = Object.entries(own.properties).filter(([f]) => !['id', 'kind'].includes(f))
+    .map(([f, v]) => `| \`${f}\` | ${required.has(f) ? 'Yes' : ''} | ${cellText(holds(v, file))} | ${cellText(v.description ?? v.items?.description ?? '')} |`);
+  return [`Kind \`${kind}\`, checked by [\`${file}\`](../schemas/v1.1.0/${file}). Every element also carries [the common front matter](${GITHUB}/standard-frontmatter.md).`, '',
+    '| Field | Required | Holds | Meaning |', '|---|---|---|---|', ...rows];
+}
+const pageLink = (id) => (CENTRES.includes(id) && fs.existsSync(path.join(ELEMENTS, `${id}.md`)) ? `[${TITLES[id][0]}](${id}.md)` : TITLES[id][0]);
+const CONTINUUM_PAGE = path.join(ROOT, 'standard', 'continuum.md');
+let continuumPage = lf(CONTINUUM_PAGE);
+const defined = [];
+for (const id of CENTRES) {
+  const file = path.join(ELEMENTS, `${id}.md`), name_ = `standard/elements/${id}.md`;
+  if (!fs.existsSync(file)) { problems.push(`${name_} is missing: every element has one page that defines it`); continue; }
+  const text = lf(file);
+  const section = (h) => new RegExp(`^## ${h}\\n\\n([^]*?)(?=\\n+(?:## |<!-- |!\\[))`, 'm').exec(text)?.[1].trim();
+  for (const h of SECTIONS) if (!section(h)) problems.push(`${name_} has no ${h} section, or an empty one`);
+  if (!text.includes(`](${id}.svg)`)) problems.push(`${name_} does not show ${id}.svg`);
+  const definition = section('Definition');
+  if (!definition) continue;
+  const kind = PATTERNS.has(id) ? 'pattern' : defs.has(`${id}.schema.json`) ? id : null;
+  const rels = [...neighbours(id).left, ...neighbours(id).right];
+  const generated = ['<!-- generated: written by scripts/generate-schema-diagram.mjs from the schemas -->', '',
+    '## Fields', '', ...(kind ? fieldTable(kind) : ['It has no page of its own in a catalogue, so it has no fields. The relationships below name the fields of other elements that record it.']), '',
+    '## Relationships', '', '| From | Relationship | To | Recorded in |', '|---|---|---|---|',
+    ...rels.map((r) => `| ${pageLink(r.from)} | ${r.label.replace(' a pattern (serves)', '')} | ${pageLink(r.to)} | ${r.fields.length ? r.fields.map((f) => `\`${f}\``).join(', ') : r.note ? `\`${r.note}\`` : 'derived, never stored'} |`),
+    '', '<!-- end generated -->'].join('\n');
+  if (!/<!-- generated[^]*<!-- end generated -->/.test(text)) problems.push(`${name_} has no generated section to write`);
+  defined.push([file, text.replace(/<!-- generated[^]*<!-- end generated -->/, () => generated)]);
+  const slot = new RegExp(`(<!-- definition: ${id} -->\\n)[^]*?(<!-- end definition -->)`);
+  if (!slot.test(continuumPage)) problems.push(`standard/continuum.md has no place for the definition of ${id}`);
+  continuumPage = continuumPage.replace(slot, (_, a, b) => `${a}${definition}\n\n[Where this comes from, its fields and its relationships](${GITHUB}/elements/${id}.md)\n${b}`);
+  if (kind && kind !== 'pattern') {
+    const f = path.join(SCHEMA_DIR, `${kind}.schema.json`), raw = lf(f);
+    const plain = definition.split('\n\n')[0].replaceAll('`', '');
+    defined.push([f, raw.replace(/^  "description": "(?:[^"\\]|\\.)*"/m, () => `  "description": ${JSON.stringify(`${plain} Defined in standard/elements/${kind}.md.`)}`)]);
+  }
+}
+for (const f of fs.readdirSync(ELEMENTS)) if (f.endsWith('.md') && f !== 'README.md' && !CENTRES.includes(f.slice(0, -3))) problems.push(`standard/elements/${f} defines no element drawn here`);
+defined.push([CONTINUUM_PAGE, continuumPage]);
 // Every picture is shown on the continuum's page, so none is drawn and forgotten.
-const continuumPage = fs.readFileSync(path.join(ROOT, 'standard', 'continuum.md'), 'utf8');
 for (const id of CENTRES) if (!continuumPage.includes(`standard/elements/${id}.svg)`)) problems.push(`standard/continuum.md does not show standard/elements/${id}.svg`);
 
 if (problems.length) {
@@ -534,7 +609,7 @@ if (problems.length) {
 if (CHECK) {
   const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
   const stale = [current !== svg && 'standard/schema.svg', page !== pageNow && 'standard/schema.md',
-    ...elementSvgs.filter(([f, t]) => !fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== t).map(([f]) => path.relative(ROOT, f).split(path.sep).join('/'))].filter(Boolean);
+    ...[...elementSvgs, ...defined].filter(([f, t]) => !fs.existsSync(f) || lf(f) !== t).map(([f]) => path.relative(ROOT, f).split(path.sep).join('/'))].filter(Boolean);
   if (stale.length) {
     console.error(`schema diagram: ${stale.join(', ')} not what the schemas draw; run node scripts/generate-schema-diagram.mjs`);
     process.exit(1);
@@ -544,6 +619,6 @@ if (CHECK) {
   fs.writeFileSync(OUT, svg);
   fs.writeFileSync(PAGE, page);
   fs.mkdirSync(ELEMENTS, { recursive: true });
-  for (const [f, t] of elementSvgs) fs.writeFileSync(f, t);
+  for (const [f, t] of [...elementSvgs, ...defined]) fs.writeFileSync(f, t);
   console.log(`schema diagram: wrote standard/schema.svg and the tables of standard/schema.md (${LINES.length} lines, ${fields.size} fields), and ${elementSvgs.length} pictures in standard/elements/`);
 }

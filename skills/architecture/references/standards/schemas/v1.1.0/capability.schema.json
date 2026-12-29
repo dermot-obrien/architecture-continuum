@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "capability.schema.json",
   "title": "Capability Artefact (v1.1.0)",
-  "description": "A business capability — what the organisation must be able to do, expressed in business terms, technology-agnostic. Multi-dimensional per TOGAF G189: organisation, people, processes, technology, with policy added; the team (team) owns the people, process and policy, and an ABB realises the technology.",
+  "description": "A capability is what the organisation must be able to do, expressed in business terms and independent of how it is done. It is delivered by people, process, policy and technology, and survives a change of any of them. Defined in standard/elements/capability.md.",
   "type": "object",
 
   "allOf": [
@@ -13,11 +13,12 @@
         "id":   { "type": "string", "pattern": "^CAP-\\d{3}$" },
 
         "level":  { "type": "string", "enum": ["L1", "L2", "L3"], "description": "L1 capability area, L2 capability group, L3 capability (TOGAF Levels 1 to 3). An L3 capability's technology is realised by exactly one ABB." },
-        "parent": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/capabilityId" }, { "type": "null" }] },
+        "parent": { "description": "The capability one level up. Required below L1.", "anyOf": [{ "$ref": "envelope.schema.json#/$defs/capabilityId" }, { "type": "null" }] },
 
         "team": { "type": "string", "minLength": 1, "description": "The team that owns the capability's people, process and policy, by id or name. Its technology is realised by its ABB." },
 
         "components": {
+          "description": "The people, process, policy and technology that deliver the capability, and the organisation that governs it.",
           "type": "object",
           "required": ["organisation", "people", "processes", "technology"],
           "properties": {
@@ -31,6 +32,7 @@
         },
 
         "maturity": {
+          "description": "How well the capability operates, 0 to 5, now and as intended.",
           "type": "object",
           "required": ["current", "target"],
           "properties": {
@@ -55,10 +57,10 @@
             }
           }
         },
-        "required_by_outcomes":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
+        "required_by_outcomes":  { "description": "The outcomes that need the capability. The inverse of requires_capabilities.", "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
         "realised_by_abbs":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "uniqueItems": true, "description": "Derived from realises_capabilities on the architecture building block, which is the stored direction. A page may still list the blocks; when it does, the list agrees. An L3 capability names exactly one, its primary. An L3 capability with no block is a gap, not a validation error, so the field is not required." },
         "served_by_roles":       { "type": "array", "items": { "type": "string", "pattern": "^RL-\\d{3}$" }, "uniqueItems": true, "description": "The roles that serve the capability's people side, the way realised_by_abbs names the blocks that realise its technology. A role is RL-NNN, defined in a product's operating model (standard/platforms/standard-product-operating-model.md), which names the capability back from the role with its responsibility: accountable, realises, operates or provides. Derived from the roles, which are the stored direction; a page that lists them agrees with them." },
-        "gaps":                  { "type": "array", "items": { "type": "string" } },
+        "gaps":                  { "description": "What is missing between the capability as it is and as it needs to be.", "type": "array", "items": { "type": "string" } },
 
         "demand_assumption": {
           "type": "string",

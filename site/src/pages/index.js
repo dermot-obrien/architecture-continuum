@@ -5,27 +5,27 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import styles from './index.module.css';
 
-const C = '/standard/continuum/';
+const C = '/standard/elements/';
 const spaces = [
   {
     key: 'demand', name: 'Demand space', says: 'Who owns what, and what must be possible',
-    elements: [['Enterprise and band', '#enterprise-band-and-organisation-unit'], ['Platform', '#platform'], ['Outcome', '#beside-the-continuum'], ['Use case', '#beside-the-continuum'], ['Capability', '#capability']],
+    elements: [['Enterprise', 'enterprise/'], ['Platform', 'platform/'], ['Outcome', 'outcome/'], ['Use case', 'use-case/'], ['Capability', 'capability/']],
   },
   {
     key: 'solution', name: 'Solution space', says: 'How it is structured and built',
-    elements: [['Architecture building block', '#architecture-building-block'], ['Solution building block', '#solution-building-block'], ['Bounded context', '#bounded-context'], ['Architecture pattern', '#architecture-pattern-and-reference-architecture']],
+    elements: [['Architecture building block', 'abb/'], ['Solution building block', 'sbb/'], ['Bounded context', 'bounded-context/'], ['Architecture pattern', 'architecture-pattern/']],
   },
   {
     key: 'runtime', name: 'Runtime', says: 'What runs, and where',
-    elements: [['Product', '#product'], ['Service', '#service-the-deployable-unit'], ['Deployment node', '#deployment-node'], ['Store', '#beside-the-continuum']],
+    elements: [['Product', 'product/'], ['Service', 'service/'], ['Deployment node', 'deployment-node/'], ['Store', 'store/']],
   },
 ];
 
 const parts = [
-  ['The standard', '/standard/', [['Every element defined', C], ['Relationships and cardinalities', '/standard/structuring-ontology/'], ['Mapped to TOGAF, ArchiMate and C4', '/standard/mappings/']]],
+  ['The standard', '/standard/', [['Every element defined', C], ['The whole continuum in one picture', '/standard/continuum/'], ['Relationships and cardinalities', '/standard/structuring-ontology/'], ['Mapped to TOGAF, ArchiMate and C4', '/standard/mappings/']]],
   ['The skills', '/guidance/skills/', [['Write each element', '/guidance/skills/architecture/capability/'], ['Check a whole architecture', '/guidance/skills/architecture/check/'], ['Assess a design', '/guidance/skills/architecture/assess/']]],
   ['The guidance', '/guidance/', [['Quick start', '/guidance/getting-started/quick-start/'], ['Playbooks', '/guidance/playbooks/playbook/'], ['Working with SAFe', '/guidance/playbooks/playbook-safe/']]],
-  ['The examples', '/examples/', [['A building block in full', '/examples/elements/abb/ABB-952/'], ['A solution, outcome to technology', '/examples/elements/solutions/'], ['A starter catalogue', '/examples/foundation/']]],
+  ['The examples', '/examples/', [['From an outcome to a running service', '/examples/thread/'], ['A building block in full', '/examples/elements/abb/ABB-952/'], ['A solution, outcome to technology', '/examples/elements/solutions/'], ['A starter catalogue', '/examples/foundation/']]],
 ];
 
 export default function Home() {

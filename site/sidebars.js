@@ -13,6 +13,7 @@ export default {
       type: 'category', label: 'Definitions', collapsed: false,
       items: [
         doc('standard/continuum', 'The continuum'),
+        auto('Elements', 'standard/elements', {link: {type: 'doc', id: 'standard/elements/README'}}),
         doc('standard/structuring-ontology', 'The structuring ontology'),
         doc('standard/schema', 'The schemas in one picture'),
         doc('standard/standard-frontmatter', 'Front matter'),
@@ -102,6 +103,7 @@ export default {
   ],
   examples: [
     doc('examples/README', 'Overview'),
+    auto('From an outcome to a service', 'examples/thread'),
     {
       type: 'category', label: 'Single elements', collapsed: false, link: {type: 'doc', id: 'examples/elements/README'},
       items: [

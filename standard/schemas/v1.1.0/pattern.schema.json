@@ -159,9 +159,11 @@
           }
         },
         "author": {
+          "description": "Who wrote the page.",
           "type": "string"
         },
         "model": {
+          "description": "Where the page's diagram is, and what kind it is.",
           "type": "object",
           "properties": {
             "diagram": {

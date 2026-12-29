@@ -18,7 +18,8 @@ Delivery Planning and AI-Assisted Work each act on a target, and finished work i
 
 | Page | Holds |
 |---|---|
-| [The continuum](continuum.md) | Every element defined, with its source and every relationship in one table. It is the authority when a standard, a schema and a skill disagree |
+| [Elements](elements/README.md) | One page per element: its definition, source, where we differ, nearest ArchiMate element, fields and relationships. It is the authority when a standard, a schema and a skill disagree |
+| [The continuum](continuum.md) | Every element in one picture, in order, with those definitions and every relationship in one table |
 | [The structuring ontology](structuring-ontology.md) | The concepts that place an element in a business, with cardinalities |
 | [The schema on the continuum](schema.md) | The front matter schemas as one picture, with every relationship field |
 | [Mappings to mainstream standards](mappings/README.md) | The same elements in the words of TOGAF, ArchiMate, C4 and others |
@@ -28,6 +29,7 @@ Delivery Planning and AI-Assisted Work each act on a target, and finished work i
 
 | Folder | Layer | Purpose |
 | :--- | :--- | :--- |
+| `elements/` | **Definitions** | One page per element, the source of its definition everywhere else. |
 | `strategy/` | **Strategy & Operational** | Outcomes and Use Cases. |
 | `platforms/` | **Ownership** | The enterprise, its bands and organisation units, and platform definitions and ownership. |
 | `capabilities/` | **Business** | Capability definitions and mapping. |

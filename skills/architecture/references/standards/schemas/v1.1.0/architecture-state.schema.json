@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "architecture-state.schema.json",
   "title": "Architecture State Artefact (v1.1.0)",
-  "description": "One whole state of an architecture: what is there now (baseline), a state worth stopping at on the way (transitional) or where it is going (target). States are ordered by `follows`, never by date. Each lists the changes that turn the state before it into this one. ArchiMate's plateau, with its gaps held as the changes; TOGAF's Baseline, Transition and Target Architectures. When a state is reached, and by which work, is planned outside the continuum. See standard/states/standard-architecture-state.md.",
+  "description": "An architecture state is one whole architecture at one point on the way: the current state (baseline), a stable state between it and a target (transitional), or the target. A change is one element added, changed or removed between a state and the one it follows, at any level, products and capabilities included. Defined in standard/elements/architecture-state.md.",
   "type": "object",
 
   "allOf": [

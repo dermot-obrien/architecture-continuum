@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "product.schema.json",
   "title": "Product Artefact (v1.1.0)",
-  "description": "A consumable offering of one platform: what a consumer asks for, in the consumer's terms, and what a named team runs. It requires capabilities, optionally narrowed to flows, and runs services. Its features (FE-NNN) are usually rows of a register beside it, and may have pages of their own (kind feature).",
+  "description": "A product is a digital product as defined by the IT4IT Standard 3.0.1. It gives a consumer an agreed, specific outcome, needs software to do so, and is actively managed by its provider throughout its life. It is used through a human or machine interface, and has at least one formal offering that states the outcome, the terms and an explicit price. A price of zero is a deliberate, recorded choice. Defined in standard/elements/product.md.",
   "type": "object",
   "allOf": [
     {
@@ -72,6 +72,389 @@
             "type": "string"
           },
           "description": "Who consumes the product, in their own words."
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The specific outcome a consumer gets from the product, in the consumer's terms."
+        },
+        "offerings": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The formal offerings of the product. At least one is needed for it to be a product on offer (check PROD-004).",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "outcome",
+              "terms",
+              "price"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The offering's name, unique within the product."
+              },
+              "outcome": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What the consumer agrees to get under this offering."
+              },
+              "terms": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The terms: what each side undertakes, or where the terms are published."
+              },
+              "price": {
+                "type": "object",
+                "description": "The explicit price. A price of zero is a deliberate choice, so it carries its reason.",
+                "required": [
+                  "amount"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "amount": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "per": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What the price is for: a month, a user, a request."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Why the price is zero, or the decision record that settled it."
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "amount": {
+                      "const": 0
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "reason"
+                  ]
+                },
+                "else": {
+                  "required": [
+                    "currency",
+                    "per"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "ports": {
+          "type": "array",
+          "description": "The product's boundary: every contract it offers and every contract it needs from outside. A needed port names the contract and never the supplier, which depends_on names.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "direction",
+              "contract",
+              "version"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^P\\d{2}$",
+                "description": "The port's id, unique within the product."
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "offered",
+                  "needed"
+                ]
+              },
+              "contract": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The published contract, by its own name or as API-NNN."
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^\\d+(\\.\\d+){0,2}$",
+                "description": "The version of the contract offered, or the version needed."
+              },
+              "interface": {
+                "type": "string",
+                "enum": [
+                  "human",
+                  "machine"
+                ],
+                "description": "Who or what uses the port."
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "depends_on": {
+          "type": "array",
+          "description": "The products chosen to supply this product's needed ports, each pinned to a version. Allowed between any two products, with no cycles (check PROD-002).",
+          "items": {
+            "type": "object",
+            "required": [
+              "product",
+              "version",
+              "port"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "product": {
+                "$ref": "envelope.schema.json#/$defs/productId",
+                "description": "The product that supplies it."
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^\\d+(\\.\\d+){0,2}$",
+                "description": "The version of the supplying product this one is pinned to."
+              },
+              "port": {
+                "type": "string",
+                "pattern": "^P\\d{2}$",
+                "description": "The needed port of this product that it fills."
+              }
+            }
+          }
+        },
+        "parts": {
+          "type": "array",
+          "description": "What the product is made of, inside its one boundary. A part is deployed, funded and owned with the product; something with its own of those is a product of its own.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "The part's name, unique within the product."
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What the part does in the product."
+              },
+              "elements": {
+                "type": "array",
+                "items": {
+                  "$ref": "envelope.schema.json#/$defs/anyId"
+                },
+                "uniqueItems": true,
+                "description": "The elements that make up the part, such as its building blocks and services."
+              }
+            }
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "description": "How the parts are joined to each other and to the ports.",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^(P\\d{2}|[a-z][a-z0-9-]*)$",
+                "description": "A port id or a part name."
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^(P\\d{2}|[a-z][a-z0-9-]*)$",
+                "description": "A port id or a part name."
+              },
+              "carries": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What passes along it."
+              }
+            }
+          }
+        },
+        "product_manager": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The person or role that manages the product through its life."
+        },
+        "product_portfolio": {
+          "$ref": "envelope.schema.json#/$defs/productPortfolioId",
+          "description": "The portfolio the product is funded and prioritised in."
+        },
+        "investment_status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "invest",
+            "sustain",
+            "harvest",
+            "retire"
+          ],
+          "description": "What the portfolio has decided to do with the product: consider it, grow it, keep it going, run it down, or withdraw it."
+        },
+        "business_criticality": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "description": "How much the business suffers if the product stops."
+        },
+        "security_risk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "description": "The product's overall security risk, as last assessed."
+        },
+        "budget": {
+          "type": "object",
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "additionalProperties": false,
+          "description": "The money set aside for the product.",
+          "properties": {
+            "amount": {
+              "type": "number"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "period": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The period it covers, such as a year."
+            }
+          }
+        },
+        "total_cost_of_ownership": {
+          "type": "object",
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "additionalProperties": false,
+          "description": "What the product costs in all, build and operation together.",
+          "properties": {
+            "amount": {
+              "type": "number"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "period": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The period it covers, such as a year."
+            }
+          }
+        },
+        "profit_loss": {
+          "type": "object",
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "additionalProperties": false,
+          "description": "Revenue less cost. Below zero is a loss.",
+          "properties": {
+            "amount": {
+              "type": "number"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "period": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The period it covers, such as a year."
+            }
+          }
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "The policies the product is held to, by name or identifier."
+        },
+        "value_streams": {
+          "type": "array",
+          "items": {
+            "$ref": "envelope.schema.json#/$defs/valueStreamId"
+          },
+          "uniqueItems": true,
+          "description": "The value streams the product serves, as VS-NNN. No value stream page is required."
+        },
+        "portfolio_backlog_items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Items in the portfolio's backlog that concern the product, by the identifiers of the tool that holds them."
+        },
+        "blueprints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "The product's blueprints: how it is put together and delivered, by link or identifier."
+        },
+        "scope_agreements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "The agreements that set what a version of the product will cover, by link or identifier."
+        },
+        "designs": {
+          "type": "array",
+          "items": {
+            "$ref": "envelope.schema.json#/$defs/anyId"
+          },
+          "uniqueItems": true,
+          "description": "The product's designs, such as its solution architectures."
         }
       },
       "required": [
