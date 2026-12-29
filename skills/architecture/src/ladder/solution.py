@@ -20,7 +20,7 @@ catalogue, so the dependencies are read, not stored:
   satisfies it, or when its row names a block the solution has; otherwise it is outside.
 - `delivers` on a block names the capability increments that make it available.
 
-The rules are those of the Front Matter Standard, section 6.17 (standards/standard-frontmatter.md).
+The rules are those of the Front Matter Standard, section 6.17 (standard/standard-frontmatter.md).
 """
 from __future__ import annotations
 

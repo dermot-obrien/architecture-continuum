@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "assessment.schema.json",
   "title": "Architecture assessment record (draft 0.1.0)",
-  "description": "The record of one assessment of one version of a design: what was assessed, at what depth, against which lenses, by whom, what was found, where each finding went on the continuum, and the verdict. A finding names the criterion it answers, so a record can be compared with the next assessment of the same design. Draft: see standards/assessment/standard-architecture-assessment.md.",
+  "description": "The record of one assessment of one version of a design: what was assessed, at what depth, against which lenses, by whom, what was found, where each finding went on the continuum, and the verdict. A finding names the criterion it answers, so a record can be compared with the next assessment of the same design. Draft: see standard/assessment/standard-architecture-assessment.md.",
   "type": "object",
   "required": ["schema", "assessment", "findings", "verdict"],
   "allOf": [

@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * Test ontology/architecture.schema.json: the base ontology's worked example still
+ * Test standard/ontology/architecture.schema.json: the base ontology's worked example still
  * validates through it, entity by entity, and its profiles of the delivery layer accept a
  * work item, activity and increment that change architecture and refuse what they should.
  *
  * Zero dependencies: it uses scripts/validate-bundle.mjs, which resolves the work layer
- * and the delivery layer from scripts/vendor/ and the base ontology from standards/ontology/.
+ * and the delivery layer from scripts/vendor/ and the base ontology from standard/ontology/.
  *
  * Usage: node scripts/test-architecture-ontology.mjs
  */
@@ -21,8 +21,8 @@ import { Registry, validate } from "./validate-bundle.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registry = new Registry();
 registry.addDir(path.join(ROOT, "scripts", "vendor"));
-const BASE = registry.addFile(path.join(ROOT, "standards", "ontology", "ontology-schema.json"));
-const MODULE = registry.addFile(path.join(ROOT, "ontology", "architecture.schema.json"));
+const BASE = registry.addFile(path.join(ROOT, "standard", "ontology", "ontology-schema.json"));
+const MODULE = registry.addFile(path.join(ROOT, "standard", "ontology", "architecture.schema.json"));
 
 let failed = 0;
 function expect(label, value, ref, ok) {
@@ -43,7 +43,7 @@ function expect(label, value, ref, ok) {
 }
 
 // The base ontology's worked example, whole and entity by entity through the module.
-const example = JSON.parse(readFileSync(path.join(ROOT, "standards", "ontology", "example-identity-platform.json"), "utf8"));
+const example = JSON.parse(readFileSync(path.join(ROOT, "standard", "ontology", "example-identity-platform.json"), "utf8"));
 // The test sets the version to the schema's const, so it does not depend on the example
 // keeping pace with the base ontology's version.
 const base = registry.byId.get(BASE);

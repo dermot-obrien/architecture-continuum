@@ -37,7 +37,7 @@ verified against it on every change.
 
 - **Prevents:** drift where docs describe one behaviour and code does another and nobody
   can say which is correct.
-- **Enforced by:** [executable contracts](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/agent-native/executable-contracts.md) — a merge fails if the
+- **Enforced by:** [executable contracts](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/agent-native/executable-contracts.md) — a merge fails if the
   implementation violates its contract or an invariant.
 
 ## P2 — Verify, don't review (zero-trust + adversarial)
@@ -76,7 +76,7 @@ allowed *in addition*, never *instead*. "Convention enforced by hoping" becomes 
 enforced by a gate."
 
 - **Prevents:** rules that exist only as documentation an agent can silently ignore.
-- **Enforced by:** the JSON Schemas (`standards/schemas/`), the ontology validator, and the
+- **Enforced by:** the JSON Schemas (`standard/schemas/`), the ontology validator, and the
   reconciliation loops.
 
 ## P6 — Standardize hard; uniformity over autonomy
@@ -117,7 +117,7 @@ is **standing automated loops** that prove the catalog matches reality and open 
 it doesn't — not more careful writing.
 
 - **Prevents:** the model decaying into fiction faster than humans can re-sync it.
-- **Enforced by:** [continuous reconciliation](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/agent-native/reconciliation.md).
+- **Enforced by:** [continuous reconciliation](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/agent-native/reconciliation.md).
 
 ---
 

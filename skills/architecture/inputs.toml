@@ -143,7 +143,7 @@ description = """The organisation's assessment criteria, such as ../governance/a
 [inputs.options.criteriaUrl]
 type = "str"
 flows = ["triage", "report"]
-description = """The URL prefix where the assessment criteria are published, one page per criterion named by its id in lower case, as written by assess.mjs pages (the shipped ones are in this bundle's docs/assessment-criteria/), such as https://architecture.example.com/docs/assessment-criteria/. The report and triage flows link each criterion identifier (CORE-QA-01) to <prefix>core-qa-01. Unset, criterion identifiers are written as plain text."""
+description = """The URL prefix where the assessment criteria are published, one page per criterion named by its id in lower case, as written by assess.mjs pages (the shipped ones are in this bundle's standard/assessment/criteria/), such as https://architecture.example.com/docs/assessment-criteria/. The report and triage flows link each criterion identifier (CORE-QA-01) to <prefix>core-qa-01. Unset, criterion identifiers are written as plain text."""
 
 [inputs.options.catalogueUrl]
 type = "str"

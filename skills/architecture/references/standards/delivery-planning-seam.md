@@ -1,10 +1,10 @@
 # Delivery Planning seam: how the continuum builds on Delivery Planning
 
-This bundle depends on [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), and Delivery Planning depends on [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). Each depends only on the one directly below it, as [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md) sets out, so this bundle reaches AAW's work items, activities and initiatives only through Delivery Planning, and the binding between the two bundles is this one's to keep. Delivery Planning names nothing of the continuum: a lane, a stage, a platform and an element are referred to there by id in the workspace's own form, and this standard says how the continuum reads them. The decision and intervention seams with AAW's work classes are in [the AAW work seam](aaw-work-seam.md).
+This bundle depends on [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), and Delivery Planning depends on [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). Each depends only on the one directly below it, as [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md) sets out, so this bundle reaches AAW's work items, activities and initiatives only through Delivery Planning, and the binding between the two bundles is this one's to keep. Delivery Planning names nothing of the continuum: a lane, a stage, a platform and an element are referred to there by id in the workspace's own form, and this standard says how the continuum reads them. The decision and intervention seams with AAW's work classes are in [the AAW work seam](aaw-work-seam.md).
 
 ## What the continuum types
 
-The ontology module, `ontology/architecture.schema.json`, extends the delivery ontology. It types what Delivery Planning leaves neutral, and holds every link from a work or delivery element to an architecture element:
+The ontology module, `standard/ontology/architecture.schema.json`, extends the delivery ontology. It types what Delivery Planning leaves neutral, and holds every link from a work or delivery element to an architecture element:
 
 | Delivery Planning holds | The continuum reads it as | Where |
 |---|---|---|
@@ -20,7 +20,7 @@ The epic and activity fields keep the names AAW's work schema gave them before w
 
 ## Bind the continuum's ladder
 
-This bundle ships its ladder as `standards/capabilities/definition-ladder.csv`, with the columns `stage, name, description` that `quarter-planning` reads, from `R0` Unrecognised to `R6` In service. Bind that file, or the workspace's governed copy of it, as `ladder`:
+This bundle ships its ladder as `standard/capabilities/definition-ladder.csv`, with the columns `stage, name, description` that `quarter-planning` reads, from `R0` Unrecognised to `R6` In service. Bind that file, or the workspace's governed copy of it, as `ladder`:
 
 ```toml
 [suite.quarter-planning]

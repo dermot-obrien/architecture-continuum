@@ -5,14 +5,14 @@
 //
 // migrate-frontmatter.mjs — R04 foundation migration (v1.0.0 -> v1.1.0).
 //
-// Walks foundation/**/index.md and brings each artefact's YAML frontmatter up to
+// Walks examples/foundation/**/index.md and brings each artefact's YAML frontmatter up to
 // the v1.1.0 contract:
 //
 //   1. Universal envelope (id, kind, version, status, created, last_modified,
 //      owner) inferred from the folder path and a fixed default date/owner.
 //   2. Per-kind required fields, EXTRACTED FROM THE DOCUMENT BODY — the Document
 //      Control table and the numbered prose sections — so every artefact validates
-//      against its strict per-kind schema (standards/schemas/v1.1.0/<kind>.schema.json).
+//      against its strict per-kind schema (standard/schemas/v1.1.0/<kind>.schema.json).
 //
 // What is read per kind (source -> frontmatter field):
 //   abb         category, short_name, realises_capabilities  <- Document Control
@@ -60,7 +60,7 @@
 // Usage:
 //   node scripts/migrate-frontmatter.mjs [--root <dir>] [--date YYYY-MM-DD] [--dry-run]
 //
-//   --root      Root to walk (default: foundation)
+//   --root      Root to walk (default: examples/foundation)
 //   --date      Value for created/last_modified (default: today, system clock)
 //   --dry-run   Report what would change without writing
 
@@ -75,7 +75,7 @@ Bring the front matter of every index.md under a root up to the v1.1.0 contract,
 extracting per-kind fields from each document's body. Idempotent: an existing key
 is never overwritten.
 
-  --root <dir>         Root to walk (default: foundation)
+  --root <dir>         Root to walk (default: examples/foundation)
   --date YYYY-MM-DD    Value for created and last_modified (default: today)
   --dry-run            Report what would change without writing
   -h, --help           Show this help
@@ -90,7 +90,7 @@ function arg(name, fallback) {
   const i = argv.indexOf(name);
   return i !== -1 && argv[i + 1] ? argv[i + 1] : fallback;
 }
-const ROOT = path.resolve(arg('--root', 'foundation'));
+const ROOT = path.resolve(arg('--root', 'examples/foundation'));
 const DRY_RUN = argv.includes('--dry-run');
 const TODAY = arg('--date', new Date().toISOString().slice(0, 10));
 const OWNER = 'dermot.obrien@patternode.com';

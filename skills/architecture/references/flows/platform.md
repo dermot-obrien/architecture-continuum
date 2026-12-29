@@ -44,7 +44,7 @@ Gather from the user:
 8. **Bounded contexts**: optional. Ask only whether distinct models meet inside the platform. If they do, propose the contexts, created only with the user's agreement, by the context flow; `contains_bounded_contexts` is read from `part_of` on each and need not be written.
 9. **Layers**: the platform's own layers, bottom first, always at least one. A platform with one layer names it. Each of its architecture building blocks sits in one of them.
 
-Its dependencies on other platforms are not asked for: they are read from what its building blocks require of blocks on other platforms, and from any context map ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
+Its dependencies on other platforms are not asked for: they are read from what its building blocks require of blocks on other platforms, and from any context map ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md)).
 
 If the named platform sounds like a technology or a system rather than a business area, say so.
 A platform called "Kafka" is a building block that has been mislabelled.

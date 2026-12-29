@@ -128,7 +128,7 @@ provenance:
 > **Worked example** — the canonical reference for a **composite SBB**. It demonstrates the
 > UML composite-structure pattern (parts, ports, connectors) in frontmatter and the matching
 > Mermaid composite diagram. The trading domain (Patternode) is illustrative; the *structure*
-> is the point. For a simple SBB, see [`../example/`](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/building-blocks/solution-building-blocks/example/).
+> is the point. For a simple SBB, see [`../example/`](https://github.com/dermot-obrien/architecture-continuum/tree/main/examples/elements/sbb/example/).
 >
 > **Zoom-out companion:** this composite shows the **inside** of the Strategy Engine. For the
 > **outside** view — the actors and external systems of the wider Patternode platform — see the

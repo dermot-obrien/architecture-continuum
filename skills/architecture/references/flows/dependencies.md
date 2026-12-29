@@ -10,7 +10,7 @@ It uses the stage flow's bindings. Resolve them and use only the paths printed:
 python <skills>/architecture/bin/stage.py --doctor
 ```
 
-It reads `patternDir`, `abbDir`, `sbbDir`, `contextDir` and `platformDir`. The enterprise's bands (`kind: band`, `BD-NNN`) are read from `platformDir` beside the platforms, and so is any deprecated landscape (`kind: landscape`, `LS-NNN`), which is still read for a platform that names no band. Platform dependencies come from what blocks on different platforms require, and from any context map, as [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md) says. An unbound directory is read as empty, and what it costs shows as a warning: with no `platformDir`, a dependency has no band, and with no `contextDir`, a block in the earlier form, which names a context and no platform, has no platform.
+It reads `patternDir`, `abbDir`, `sbbDir`, `contextDir` and `platformDir`. The enterprise's bands (`kind: band`, `BD-NNN`) are read from `platformDir` beside the platforms, and so is any deprecated landscape (`kind: landscape`, `LS-NNN`), which is still read for a platform that names no band. Platform dependencies come from what blocks on different platforms require, and from any context map, as [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md) says. An unbound directory is read as empty, and what it costs shows as a warning: with no `platformDir`, a dependency has no band, and with no `contextDir`, a block in the earlier form, which names a context and no platform, has no platform.
 
 ## Derive
 

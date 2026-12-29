@@ -234,10 +234,10 @@ criteria:
 
 sources:
   runtime-agent: This bundle, /architecture runtime-agent
-  operating-model: This bundle, standards/agent-native/operating-model.md, guardrail tiers T0 to T3
-  principles: This bundle, standards/agent-native/principles.md
-  provenance: This bundle, standards/agent-native/provenance.md
-  reconciliation: This bundle, standards/agent-native/reconciliation.md
+  operating-model: This bundle, standard/agent-native/operating-model.md, guardrail tiers T0 to T3
+  principles: This bundle, standard/agent-native/principles.md
+  provenance: This bundle, standard/agent-native/provenance.md
+  reconciliation: This bundle, standard/agent-native/reconciliation.md
   owasp-asi01: OWASP Top 10 for Agentic Applications 2026, ASI01 Agent Goal Hijack
   owasp-asi03: OWASP Top 10 for Agentic Applications 2026, ASI03 Identity and Privilege Abuse
   owasp-asi04: OWASP Top 10 for Agentic Applications 2026, ASI04 Agentic Supply Chain Vulnerabilities

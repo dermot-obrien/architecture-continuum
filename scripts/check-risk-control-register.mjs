@@ -17,7 +17,7 @@ import { join, resolve } from "node:path";
 
 const args = process.argv.slice(2);
 const rootArg = args.indexOf("--root");
-const root = resolve(rootArg >= 0 ? args[rootArg + 1] : "foundation");
+const root = resolve(rootArg >= 0 ? args[rootArg + 1] : "examples/foundation");
 const dir = join(root, "risks-and-controls");
 
 export function parseCsv(text) {

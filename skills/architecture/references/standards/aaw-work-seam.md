@@ -1,6 +1,6 @@
 # AAW Work Seam: decisions, interventions and planning
 
-This document defines how Architecture Continuum (formerly AI-Assisted Architecture, AAA) meets the work that changes architecture: the [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW) work-classification standard (`docs/concepts/work-classification.md`), which classifies and runs the work, and [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), whose `quarter-planning` and `stage-grid` skills plan a period of it. This bundle depends on Delivery Planning, which depends on AAW, and reaches AAW only through Delivery Planning; neither names anything of the continuum ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)). This document covers the decision and intervention seams and the vocabulary; how the continuum reads Delivery Planning's lanes, stages, platforms, increments and teams is in [the Delivery Planning seam](delivery-planning-seam.md). The abbreviation AAA is kept below only where an identifier or another bundle still uses it.
+This document defines how Architecture Continuum (formerly AI-Assisted Architecture, AAA) meets the work that changes architecture: the [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (AAW) work-classification standard (`docs/concepts/work-classification.md`), which classifies and runs the work, and [Delivery Planning](https://github.com/dermot-obrien/delivery-planning), whose `quarter-planning` and `stage-grid` skills plan a period of it. This bundle depends on Delivery Planning, which depends on AAW, and reaches AAW only through Delivery Planning; neither names anything of the continuum ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md)). This document covers the decision and intervention seams and the vocabulary; how the continuum reads Delivery Planning's lanes, stages, platforms, increments and teams is in [the Delivery Planning seam](delivery-planning-seam.md). The abbreviation AAA is kept below only where an identifier or another bundle still uses it.
 
 ## The seam in one line
 
@@ -97,7 +97,7 @@ are links, not documents architecture writes.
 ### The ladder Delivery Planning reads
 
 `quarter-planning` in Delivery Planning reads a ladder as a CSV with the columns `stage,name,description`, bound as `ladder` under `[suite.quarter-planning]`. The continuum
-ships one at `standards/capabilities/definition-ladder.csv`. A workspace that adopts the continuum's
+ships one at `standard/capabilities/definition-ladder.csv`. A workspace that adopts the continuum's
 ladder binds that file, or its own governed copy of it, as the planning skill's ladder, so
 both bundles name the same stages. `stage-grid` can take its columns from the same file.
 

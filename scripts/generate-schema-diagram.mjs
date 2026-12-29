@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // Part of the architecture-continuum framework: https://github.com/dermot-obrien/architecture-continuum
 //
-// generate-schema-diagram.mjs — draw the front matter schemas as one picture, docs/schema.svg,
-// laid out where docs/continuum.drawio puts the same things, check the two agree, and write the
-// tables of docs/schema.md that list every line and every difference.
+// generate-schema-diagram.mjs — draw the front matter schemas as one picture, standard/schema.svg,
+// laid out where standard/continuum.drawio puts the same things, check the two agree, and write the
+// tables of standard/schema.md that list every line and every difference.
 //
-// The kinds and the relationship fields are read from standards/schemas/v1.1.0/. The layout
+// The kinds and the relationship fields are read from standard/schemas/v1.1.0/. The layout
 // (where each box sits, how each line is routed) is declared below, because a readable picture
 // needs it; what is drawn is not. Every relationship field in a schema must be drawn by exactly
 // one line or listed as drawn otherwise, and every line must name only fields the schemas have,
@@ -15,7 +15,7 @@
 // line by line, and every difference must be one this file explains.
 //
 // Usage:
-//   node scripts/generate-schema-diagram.mjs           write docs/schema.svg and the tables of docs/schema.md
+//   node scripts/generate-schema-diagram.mjs           write standard/schema.svg and the tables of standard/schema.md
 //   node scripts/generate-schema-diagram.mjs --check   fail if either is stale or a difference is unexplained
 
 import fs from 'fs';
@@ -25,21 +25,21 @@ import { fileURLToPath } from 'url';
 if (process.argv.slice(2).some((a) => a === '-h' || a === '--help')) {
   console.log(`usage: node scripts/generate-schema-diagram.mjs [--check]
 
-Draw the front matter schemas in standards/schemas/v1.1.0/ as docs/schema.svg, in the
-layout of docs/continuum.drawio, compare the two pictures relationship by relationship,
-and write the tables of docs/schema.md.
+Draw the front matter schemas in standard/schemas/v1.1.0/ as standard/schema.svg, in the
+layout of standard/continuum.drawio, compare the two pictures relationship by relationship,
+and write the tables of standard/schema.md.
 
-  --check     Write nothing. Exit 1 if docs/schema.svg or docs/schema.md is stale, if a
+  --check     Write nothing. Exit 1 if standard/schema.svg or standard/schema.md is stale, if a
               schema field has no line, or if the pictures differ in a way not explained here
   -h, --help  Show this help`);
   process.exit(0);
 }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SCHEMA_DIR = path.join(ROOT, 'standards', 'schemas', 'v1.1.0');
-const OUT = path.join(ROOT, 'docs', 'schema.svg');
-const PAGE = path.join(ROOT, 'docs', 'schema.md');
-const CONTINUUM = path.join(ROOT, 'docs', 'continuum.drawio');
+const SCHEMA_DIR = path.join(ROOT, 'standard', 'schemas', 'v1.1.0');
+const OUT = path.join(ROOT, 'standard', 'schema.svg');
+const PAGE = path.join(ROOT, 'standard', 'schema.md');
+const CONTINUUM = path.join(ROOT, 'standard', 'continuum.drawio');
 const CHECK = process.argv.includes('--check');
 
 // ------------------------------------------------------------------ the schemas
@@ -89,7 +89,7 @@ function relationFields() {
 
 // ------------------------------------------------------------------ the layout
 
-// Boxes sit where docs/continuum.drawio puts the same thing (`continuum` names its cell).
+// Boxes sit where standard/continuum.drawio puts the same thing (`continuum` names its cell).
 // kind: a kind of the schemas. concept: on the continuum but recorded as a field, not a kind.
 const BOXES = {
   band: { kind: 'band', title: 'Enterprise and band', series: 'EN-NNN, BD-NNN', text: 'bands ordered from 0 at the bottom', x: 480, y: 68, w: 400, h: 48, continuum: '6' },
@@ -217,9 +217,9 @@ for (const line of LINES) for (const f of line.fields) {
   if (drawn.has(f)) problems.push(`${f} is drawn twice`);
   drawn.set(f, line);
 }
-// The structuring kinds and their links are drawn in docs/structuring-ontology.drawio, the page
+// The structuring kinds and their links are drawn in standard/structuring-ontology.drawio, the page
 // that leads the continuum, rather than here: each is named by its cell there, and the cell must exist.
-const STRUCTURING_SRC = path.join(ROOT, 'docs', 'structuring-ontology.drawio');
+const STRUCTURING_SRC = path.join(ROOT, 'standard', 'structuring-ontology.drawio');
 const STRUCTURING = {
   kinds: { enterprise: 'enterprise', 'organisation-unit': 'orgunit' },
   fields: {
@@ -229,7 +229,7 @@ const STRUCTURING = {
 };
 const structuringCells = new Set([...fs.readFileSync(STRUCTURING_SRC, 'utf8').matchAll(/<mxCell\b[^>]*?\bid="([^"]*)"/g)].map((m) => m[1]));
 for (const [k, c] of [...Object.entries(STRUCTURING.kinds), ...Object.entries(STRUCTURING.fields)]) {
-  if (!structuringCells.has(c)) problems.push(`${k} is said to be drawn as ${c} in docs/structuring-ontology.drawio, which has no such cell`);
+  if (!structuringCells.has(c)) problems.push(`${k} is said to be drawn as ${c} in standard/structuring-ontology.drawio, which has no such cell`);
 }
 for (const f of Object.keys(STRUCTURING.fields)) if (!fields.has(f)) problems.push(`${f} is listed as drawn in the structuring ontology, but no schema has it`);
 for (const f of Object.keys(IN_A_BOX)) if (!fields.has(f)) problems.push(`${f} is listed as drawn in a box, but no schema has it`);
@@ -290,7 +290,7 @@ function label(l) {
 const W = 1400;
 const H = 1000;
 const legend = [
-  'Every box with a series is a kind of the front matter schemas in standards/schemas/v1.1.0; every line is one or more of their identifier fields, forward and inverse (hover a line for its fields).',
+  'Every box with a series is a kind of the front matter schemas in standard/schemas/v1.1.0; every line is one or more of their identifier fields, forward and inverse (hover a line for its fields).',
   'A dashed box is not a kind: a field on another kind (code module, IaC root such as Terraform) or evidence kept outside front matter (deployment record). ↻ marks a field that relates a kind to itself. Decision records and technical debt also name affected artefacts of any kind.',
   'Solid arrow: a relationship recorded in front matter. Dashed arrow: may point at more than one level. Boxes sit where the continuum puts them; its Contracts is the API placeholder here, and technical debt is added.',
   'Generated by scripts/generate-schema-diagram.mjs from the schemas, which also checks the picture against continuum.drawio. Do not edit by hand.',
@@ -320,7 +320,7 @@ const svg = [
   '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>',
   `<rect class="bg" width="${W}" height="${H}"/>`,
   '<text class="heading" x="24" y="24">The front matter schemas on the continuum</text>',
-  '<text class="subheading" x="24" y="41">Generated from standards/schemas/v1.1.0. Same places as the continuum picture: demand space, solution space, runtime.</text>',
+  '<text class="subheading" x="24" y="41">Generated from standard/schemas/v1.1.0. Same places as the continuum picture: demand space, solution space, runtime.</text>',
   '<rect class="band demand" x="8" y="48" width="1384" height="240" rx="8"/><text class="band-title" x="20" y="66">DEMAND SPACE</text>',
   '<rect class="band solution" x="8" y="304" width="1384" height="248" rx="8"/><text class="band-title" x="20" y="322">SOLUTION SPACE</text>',
   '<rect class="band runtime" x="8" y="565" width="1384" height="273" rx="8"/><text class="band-title" x="20" y="583">RUNTIME</text>',
@@ -341,7 +341,7 @@ const name = (id) => BOXES[id].title;
 const fieldList = (l) => (l.fields.length ? l.fields.map((f) => `\`${f}\``).join(', ') : `not a relationship: ${l.note}`);
 const kindRows = Object.entries(BOXES).filter(([, b]) => b.kind && !b.group).map(([, b]) => {
   const file = `${b.kind}.schema.json`;
-  const where = fs.existsSync(path.join(SCHEMA_DIR, file)) ? `[\`${file}\`](../standards/schemas/v1.1.0/${file})` : `[\`_placeholders/${file}\`](../standards/schemas/v1.1.0/_placeholders/${file})`;
+  const where = fs.existsSync(path.join(SCHEMA_DIR, file)) ? `[\`${file}\`](schemas/v1.1.0/${file})` : `[\`_placeholders/${file}\`](schemas/v1.1.0/_placeholders/${file})`;
   return `| ${b.title} | \`${b.series}\` | ${where} | ${b.self ? `↻ ${b.self}` : ''} |`;
 });
 const tables = [
@@ -373,7 +373,7 @@ const tables = [
 ].join('\n');
 const pageNow = fs.readFileSync(PAGE, 'utf8');
 const marked = /<!-- generated:[^]*?<!-- end generated -->/;
-if (!marked.test(pageNow)) problems.push('docs/schema.md has no generated section to write');
+if (!marked.test(pageNow)) problems.push('standard/schema.md has no generated section to write');
 const page = pageNow.replace(marked, () => tables);
 
 if (problems.length) {
@@ -382,7 +382,7 @@ if (problems.length) {
 }
 if (CHECK) {
   const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-  const stale = [current !== svg && 'docs/schema.svg', page !== pageNow && 'docs/schema.md'].filter(Boolean);
+  const stale = [current !== svg && 'standard/schema.svg', page !== pageNow && 'standard/schema.md'].filter(Boolean);
   if (stale.length) {
     console.error(`schema diagram: ${stale.join(' and ')} not what the schemas draw; run node scripts/generate-schema-diagram.mjs`);
     process.exit(1);
@@ -391,5 +391,5 @@ if (CHECK) {
 } else {
   fs.writeFileSync(OUT, svg);
   fs.writeFileSync(PAGE, page);
-  console.log(`schema diagram: wrote docs/schema.svg and the tables of docs/schema.md (${LINES.length} lines, ${fields.size} fields)`);
+  console.log(`schema diagram: wrote standard/schema.svg and the tables of standard/schema.md (${LINES.length} lines, ${fields.size} fields)`);
 }

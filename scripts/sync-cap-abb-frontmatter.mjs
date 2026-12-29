@@ -13,7 +13,7 @@ if (process.argv.slice(2).some((a) => a === '-h' || a === '--help')) {
   console.log(`usage: node scripts/sync-cap-abb-frontmatter.mjs
 
 Align each L3 capability's realised_by_abbs front matter under
-foundation/capabilities/ with the traceability matrix in capability-model.md.
+examples/foundation/capabilities/ with the traceability matrix in capability-model.md.
 Run from the framework root. Takes no options; idempotent.
 
   -h, --help   Show this help`);
@@ -21,7 +21,7 @@ Run from the framework root. Takes no options; idempotent.
 }
 
 const ROOT = process.cwd();
-const MODEL = `${ROOT}/foundation/capabilities/capability-model.md`;
+const MODEL = `${ROOT}/examples/foundation/capabilities/capability-model.md`;
 const cols = ['ABB-001', 'ABB-002', 'ABB-003', 'ABB-004', 'ABB-005', 'ABB-006', 'ABB-007', 'ABB-008'];
 const rank = { primary: 0, supporting: 1, 'cross-cutting': 2 };
 
@@ -42,7 +42,7 @@ for (const l of lines) {
 
 let changed = 0;
 for (const id of Object.keys(model)) {
-  const path = `${ROOT}/foundation/capabilities/${id}/index.md`;
+  const path = `${ROOT}/examples/foundation/capabilities/${id}/index.md`;
   const text = readFileSync(path, 'utf8');
   const nl = text.includes('\r\n') ? '\r\n' : '\n';
   const all = text.split(/\r?\n/);

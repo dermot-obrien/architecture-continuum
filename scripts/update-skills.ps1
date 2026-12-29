@@ -122,7 +122,7 @@ if (-not (Test-Path $Declaration)) {
     }
     if ($status -ne 0) { Write-Host "workspace init stopped (exit $status); its output says why." -ForegroundColor Red; exit $status }
     Write-Host ""
-    Write-Host "Installed. Bind the skills to folders next: see docs/quick-install.md, step 4." -ForegroundColor Green
+    Write-Host "Installed. Bind the skills to folders next: see guidance/getting-started/quick-install.md, step 4." -ForegroundColor Green
     Write-Host "Commit .agents/skills.json, .agents/skills.lock.json, scripts/, .gitignore and any package.json change."
     exit 0
 }
@@ -160,7 +160,7 @@ if (Test-Path "scripts/architecture.mjs") {
 } elseif (Test-Path "scripts/skills.mjs") {
     node scripts/skills.mjs sync --copy
 } else {
-    Write-Host "This repository has no installer yet. Run workspace init once: see docs/quick-install.md, step 3." -ForegroundColor Yellow
+    Write-Host "This repository has no installer yet. Run workspace init once: see guidance/getting-started/quick-install.md, step 3." -ForegroundColor Yellow
     exit 2
 }
 if ($LASTEXITCODE -ne 0) { Write-Host "The reinstall stopped (exit $LASTEXITCODE); its output says why." -ForegroundColor Red; exit $LASTEXITCODE }

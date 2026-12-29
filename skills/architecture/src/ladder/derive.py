@@ -7,7 +7,7 @@ evidence. Each stage's check returns the specific artefacts that are missing or 
 thing, so the result is never just a number: it is the stage held and what blocks the next one.
 
 The rules are those of the Definition Ladder Standard
-(standards/capabilities/standard-definition-ladder.md, section 2).
+(standard/capabilities/standard-definition-ladder.md, section 2).
 """
 from __future__ import annotations
 

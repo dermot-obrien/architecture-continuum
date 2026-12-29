@@ -283,7 +283,7 @@
     },
     "provenance": {
       "type": "object",
-      "description": "Agent-native AI-authorship lineage (optional). See standards/agent-native/provenance.md. Records how an artefact was produced and verified. Backward-compatible: absent on v1.0.0/v1.1.0 artefacts that predate it.",
+      "description": "Agent-native AI-authorship lineage (optional). See standard/agent-native/provenance.md. Records how an artefact was produced and verified. Backward-compatible: absent on v1.0.0/v1.1.0 artefacts that predate it.",
       "properties": {
         "origin": {
           "type": "string",
@@ -539,7 +539,7 @@
     },
     "execution": {
       "type": "object",
-      "description": "Optional handoff from the Architect role to the Builder role. See docs/architect-and-builder.md. Absent, /architecture brief derives the boundary from realises, ports and composed_by.",
+      "description": "Optional handoff from the Architect role to the Builder role. See guidance/playbooks/architect-and-builder.md. Absent, /architecture brief derives the boundary from realises, ports and composed_by.",
       "additionalProperties": false,
       "properties": {
         "authoring_role": {

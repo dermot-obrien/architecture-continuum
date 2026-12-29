@@ -326,7 +326,7 @@ For capability areas and groups only. List the child groups or capabilities. A c
 
 | Capability ID | Name | Level | Maturity |
 |---------------|------|-------|----------|
-| [CAP-NNN](https://github.com/dermot-obrien/architecture-continuum/tree/main/standards/CAP-NNN/) or [ABB-NNN](https://github.com/dermot-obrien/architecture-continuum/tree/main/building-blocks/architecture-building-blocks/ABB-NNN/) | Name | L2 / L3 | 0–5 |
+| [CAP-NNN](https://github.com/dermot-obrien/architecture-continuum/tree/main/standard/CAP-NNN/) or [ABB-NNN](https://github.com/dermot-obrien/architecture-continuum/tree/main/building-blocks/architecture-building-blocks/ABB-NNN/) | Name | L2 / L3 | 0–5 |
 
 For an L3 capability, this section is omitted.
 

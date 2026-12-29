@@ -31,7 +31,7 @@ A Platform is a team-owned, boundary-defined, self-service unit of capability. I
 > "An integrated collection of capabilities defined and presented according to the needs of the platform's users. It is a cross-cutting layer that ensures a consistent experience for acquiring and integrating typical capabilities and services."
 > — CNCF Platforms White Paper
 
-A platform is the unit of ownership. It holds building blocks and provides capabilities to its consumers. It does not replace the domain or the bounded context. The domain and its subdomains stay as demand-space subject matter, the business area a platform's contexts serve, and a bounded context stays an optional boundary of meaning and ownership inside one product or platform ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md)).
+A platform is the unit of ownership. It holds building blocks and provides capabilities to its consumers. It does not replace the domain or the bounded context. The domain and its subdomains stay as demand-space subject matter, the business area a platform's contexts serve, and a bounded context stays an optional boundary of meaning and ownership inside one product or platform ([the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md)).
 
 ### 1.1 Why Platform?
 
@@ -150,7 +150,7 @@ The Bounded Context Standard defines the rules for model boundaries, ubiquitous 
 
 ### 1.7 Bands, Order and Layers
 
-A platform sits in one **band** of its enterprise (`BD-NNN`), with an **order** within the band, and depends only on platforms in its own band or a lower one, through their contracts. Which platforms it depends on is read from what its ABBs require of ABBs on other platforms, and from the context map where bounded contexts are used, not written on the platform. Inside the platform, its own **layers** (such as infrastructure, data, domain, application and experience) order its building blocks: each ABB names the layer it sits in and uses only lower ones. Organisation units group platforms for management and never change a platform's band. The model is [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/docs/structuring-ontology.md).
+A platform sits in one **band** of its enterprise (`BD-NNN`), with an **order** within the band, and depends only on platforms in its own band or a lower one, through their contracts. Which platforms it depends on is read from what its ABBs require of ABBs on other platforms, and from the context map where bounded contexts are used, not written on the platform. Inside the platform, its own **layers** (such as infrastructure, data, domain, application and experience) order its building blocks: each ABB names the layer it sits in and uses only lower ones. Organisation units group platforms for management and never change a platform's band. The model is [the structuring ontology](https://github.com/dermot-obrien/architecture-continuum/blob/main/standard/structuring-ontology.md).
 
 The continuum offers a reference set of bands for a business to adapt, renaming or splitting them as it needs; a band records the reference band it adapts in `adapts`.
 
