@@ -74,7 +74,7 @@ outcome that justifies it.
 
 ```text
 Enterprise (EN) -> Band (BD) -> Platform (PL)
-Outcome (OC) -> Use Case (UC) -> Platform (PL) -> Capability (CAP) -> Bounded Context (BC)
+Outcome (OC) -> Use Case (UC) -> Platform (PL) -> Capability (CAP)
     -> Architecture Building Block (ABB) -> Solution Building Block (SBB) -> Service
 ```
 

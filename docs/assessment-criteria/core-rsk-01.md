@@ -11,7 +11,7 @@ sidebar_label: "CORE-RSK-01"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.1 |
+| Lens | [Core architecture lens](core.md) 0.7.0 |
 | Area | RSK: Risk and obligations |
 | Default severity | major |
 | Decided by | A tool, by its rule |

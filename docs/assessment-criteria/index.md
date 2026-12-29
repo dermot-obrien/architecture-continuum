@@ -12,7 +12,7 @@ Every criterion of the [Architecture Assessment Standard](../../standards/assess
 
 | Lens | Version | Applies to | Criteria | Blockers |
 |---|---|---|---|---|
-| [Core architecture lens](core.md) | 0.6.1 | always | 51 | 5 |
+| [Core architecture lens](core.md) | 0.7.0 | always | 51 | 5 |
 | [AI solution lens](ai-solution.md) | 0.4.0 | designs with the `ai-solution` profile | 28 | 3 |
 | [AI agent lens](ai-agent.md) | 0.1.0 | designs with the `ai-agent` profile | 23 | 9 |
 | [Privacy by design](privacy.md) | 0.1.0 | designs with the `personal-data` profile | 8 | 1 |
@@ -25,7 +25,7 @@ Every criterion of the [Architecture Assessment Standard](../../standards/assess
 | [CORE-DEM-01](core-dem-01.md) | Does the design state its goals, its non-goals and its stakeholders with their concerns? | core | blocker | both |
 | [CORE-DEM-02](core-dem-02.md) | Is each goal traceable to an outcome, a use case or a capability, or explicitly recorded as an assumption? | core | major | both |
 | [CORE-DEM-03](core-dem-03.md) | Are the constraints and assumptions stated, each with its source? | core | minor | reviewer |
-| [CORE-TRC-01](core-trc-01.md) | Does the design name the capabilities it realises, the platform it belongs to and the bounded contexts it touches? | core | major | tool |
+| [CORE-TRC-01](core-trc-01.md) | Does the design name the capabilities it realises and the platform it belongs to? | core | major | tool |
 | [CORE-TRC-02](core-trc-02.md) | Does the design's type agree with its abstraction? | core | major | tool |
 | [CORE-TRC-03](core-trc-03.md) | Does a reference architecture or solution design name what it implements? | core | minor | tool |
 | [CORE-TRC-04](core-trc-04.md) | Is every functional scenario tied to a use case, and does every use case the design serves have a scenario? | core | major | tool |
@@ -35,12 +35,12 @@ Every criterion of the [Architecture Assessment Standard](../../standards/assess
 | [CORE-TGT-04](core-tgt-04.md) | Where the design shows the target state to be wrong, has that been raised as a consideration to change the target, rather than worked around? | core | minor | reviewer |
 | [CORE-TGT-05](core-tgt-05.md) | Is every building block the target state does not plan for, or holds where it is, brought in or extended only by an exception approved through escalation? | core | blocker | tool |
 | [CORE-STR-01](core-str-01.md) | Is every building block at container grain, never a component or a whole system? | core | major | reviewer |
-| [CORE-STR-02](core-str-02.md) | Does every ABB, SBB, service and store live in exactly one bounded context? | core | major | tool |
+| [CORE-STR-02](core-str-02.md) | Where the design uses bounded contexts, does every SBB, service and store live in exactly one? | core | major | tool |
 | [CORE-STR-03](core-str-03.md) | Does the realisation chain hold, with no orphans? | core | minor | tool |
 | [CORE-STR-04](core-str-04.md) | Is every service deployed to a node, and every store owned by one service? | core | minor | tool |
 | [CORE-STR-05](core-str-05.md) | Does every element and connector reference resolve? | core | blocker | tool |
 | [CORE-STR-06](core-str-06.md) | Is every element owned by a team? | core | minor | tool |
-| [CORE-STR-07](core-str-07.md) | Do platform dependencies run down the bands, as the context map records them, and through contracts only? | core | major | reviewer |
+| [CORE-STR-07](core-str-07.md) | Do platform dependencies run down the bands, as the building blocks' needs and any context map record them, and through contracts only? | core | major | reviewer |
 | [CORE-QA-01](core-qa-01.md) | Does the design state quality-attribute scenarios with a stimulus, a response and a measurable response measure? | core | blocker | both |
 | [CORE-QA-02](core-qa-02.md) | Are the qualities that matter covered, and is each omission deliberate? | core | major | both |
 | [CORE-QA-03](core-qa-03.md) | Are the scenarios prioritised by importance and difficulty, and do the high, high scenarios have a design response? | core | minor | both |

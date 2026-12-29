@@ -14,6 +14,7 @@ category: Compliance
 short_name: Gov
 realises_capabilities:
   - CAP-007
+platform: PL-003
 part_of: BC-003
 domains:
   - application

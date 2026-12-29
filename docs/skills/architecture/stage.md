@@ -29,7 +29,7 @@ It needs Python 3.11 or later. PyYAML is used when installed and is not required
 | `considerationDir` | Considerations | R2 needs `open_questions: none` |
 | `patternDir` | Patterns | R3 and above cannot be evidenced |
 | `platformDir` | Platforms and the enterprise's bands, for the platforms a flow crosses and the band of each | Crossings are reported from the blocks and contexts that are loaded |
-| `contextDir` | Bounded contexts, for the relationship at each crossing | A block's `part_of` is still read when the block is loaded |
+| `contextDir` | Bounded contexts, for the relationship at each crossing | A block's platform is still read from `platform` |
 | `localPattern` | Regex for a local box id in a pattern's Building Blocks table | `[model] local_pattern`, then `[0-9]{1,3}` |
 | `capabilityIdPattern` | Regex a capability id matches in full, such as `'^CP-\d{3}$'`. A page with no `id` takes it from its folder name, then its title | `^CAP-\d{3}$` |
 | `decisionIdPattern` | Regex a decision record id matches in full, such as `'^ADR-\d{3}$'`. A status counts as accepted or active in any case | `^DR-\d{3}$` |

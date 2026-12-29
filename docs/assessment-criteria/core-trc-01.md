@@ -1,5 +1,5 @@
 ---
-title: "CORE-TRC-01: Does the design name the capabilities it realises, the platform it belongs to and the bounded contexts it touches?"
+title: "CORE-TRC-01: Does the design name the capabilities it realises and the platform it belongs to?"
 sidebar_label: "CORE-TRC-01"
 ---
 
@@ -7,15 +7,15 @@ sidebar_label: "CORE-TRC-01"
 
 # CORE-TRC-01
 
-**Does the design name the capabilities it realises, the platform it belongs to and the bounded contexts it touches?**
+**Does the design name the capabilities it realises and the platform it belongs to?**
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.1 |
+| Lens | [Core architecture lens](core.md) 0.7.0 |
 | Area | TRC: Place on the continuum |
 | Default severity | major |
 | Decided by | A tool, by its rule |
-| Reads | `context.realises`, `context.platform`, `context.bounded_contexts` |
+| Reads | `context.realises`, `context.platform` |
 
 ## Why it matters
 
@@ -23,7 +23,7 @@ The definition ladder reads a design's realises; a design that realises nothing 
 
 ## Rule
 
-context.realises is non-empty; context.platform is set; context.bounded_contexts is non-empty unless design.type is architecture-pattern at conceptual abstraction.
+context.realises is non-empty and context.platform is set. Bounded contexts are optional, so naming none is not a finding.
 
 ## Sources
 

@@ -11,7 +11,7 @@ provenance:
   review_state: ai-raw
 building_block:
   type: SBB
-  abstraction: concrete
+  abstraction: physical
   short_name: GLS
   category: Dispatch
 realises: [ABB-952]

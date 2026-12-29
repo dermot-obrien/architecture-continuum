@@ -11,7 +11,7 @@ provenance:
   review_state: ai-raw
 building_block:
   type: ABB
-  abstraction: abstract
+  abstraction: logical
   short_name: LSE
   category: Dispatch
 model:

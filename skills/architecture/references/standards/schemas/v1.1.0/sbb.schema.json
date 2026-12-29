@@ -20,6 +20,8 @@
         "kind": { "const": "sbb" },
         "id":   { "type": "string", "pattern": "^SBB-\\d{3}$" },
 
+        "part_of": { "anyOf": [{ "$ref": "envelope.schema.json#/$defs/bcId" }, { "$ref": "envelope.schema.json#/$defs/sbbId" }], "description": "Optional. The bounded context whose model the block's code belongs to, where its product or platform uses contexts; or, on a part of a composite, the composite block, whose context it shares. Stored: contains on the other side is derived from it." },
+
         "realises": {
           "type": "array",
           "minItems": 1,
@@ -41,6 +43,19 @@
             ]
           }
         },
+        "author":   { "type": "string" },
+        "delivers": { "type": "array", "items": { "type": "string" }, "description": "The capability increments, planned in Delivery Planning, that move this block (standards/aaw-work-seam.md)." },
+        "model": {
+          "type": "object",
+          "required": ["diagram"],
+          "additionalProperties": true,
+          "properties": {
+            "diagram": { "type": "string", "description": "The draw.io diagram the model skill keeps in step with the document's tables, relative to the document." },
+            "kind":    { "type": "string", "description": "The kind of model the diagram draws, such as composite-structure." }
+          }
+        },
+        "one_pager": { "type": "object", "description": "What the one-pager skill picks from the document: picks only, no prose." },
+
         "building_block": {
           "type": "object",
           "properties": {

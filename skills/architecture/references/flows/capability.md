@@ -50,6 +50,7 @@ propose it rather than inventing it.
    so a new capability document is usually an area or a group. If what is proposed holds more
    than one business ability, it is a group. Name the ability, never the technology.
 6. **Team and policy**: the team (`team`, as Delivery Planning defines it) that owns the capability's people, process and policy, and the policies it works under (`components.policy`), when any apply.
+7. **Information and value**: the business information it needs or produces (`components.information`), and the value stream stages it enables (`enables_value_stream_stages`), when the user knows them. Both are optional.
 
 If the proposed name contains a product or vendor, it is not a capability. Rename it to the
 ability and record the product against the SBB that realises it.
@@ -108,5 +109,5 @@ the framework-level checks in [references/traceability.md](../traceability.md).
 ## Related flows
 
 - `/architecture platform` creates the platform this capability belongs to.
-- `/architecture context` creates the bounded context that realises it.
+- `/architecture context` creates a bounded context, where several models meet inside its product or platform.
 - `/architecture abb` creates the building blocks beneath it.

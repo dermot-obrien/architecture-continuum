@@ -50,7 +50,7 @@ C4 also has three supplementary views: the system landscape (many systems), the 
 | C4 element | Continuum construct | Rule |
 |---|---|---|
 | Person | None | Persons appear on the context diagram only. No artefact is created for a person ([C4 Context Standard](./standard-c4-context-diagram.md)). |
-| Software System | A Capability (L3), with its Bounded Context as the boundary | A system is a capability realised by a set of ABBs, never one ABB. The context diagram belongs to the capability. There is no top-level ABB. |
+| Software System | A Capability (L3) | A system is a capability realised by a set of ABBs, never one ABB. The context diagram belongs to the capability. There is no top-level ABB. |
 | Container | ABB, then SBB, then Service | One chain at one grain. The ABB is the container as a technology-agnostic role. The SBB is the same container with its products chosen. The Service is the same container as it runs. The ABB and the SBB share one document form and one set of port identifiers ([Building Block Document Standard](./standard-building-block-document.md)). |
 | Component | The components listed in the ABB document (section 2.2) and mapped in the SBB document (section 2.2) | Components are rows and bullets inside a building block's document. They carry no identifier of their own, no folder and no front matter. |
 | Code | Nothing in the architecture | Code lives in the implementation repository and is reached from an SBB or Service by link. |
@@ -76,7 +76,7 @@ Apply the test before assigning an identifier. Ask of the candidate:
 |---|---|---|
 | Yes to the first or second question, and usually the third | A container | An ABB, realised by an SBB, deployed as a Service |
 | No to all four, and it lives inside something that passed | A component | A row in its container's ABB document (section 2.2) and SBB product mapping |
-| It is made of several things that passed, and a stakeholder would name the whole | A system | A Capability with a Bounded Context, and an architecture pattern over its ABBs |
+| It is made of several things that passed, and a stakeholder would name the whole | A system | A Capability, and an architecture pattern over its ABBs |
 | Containers run on it | A deployment node | A deployment view, not a building block |
 | A class, a function, a module, a table, a prefix in a store | Code, or a detail of a container | The repository, or a sentence in the container's document |
 

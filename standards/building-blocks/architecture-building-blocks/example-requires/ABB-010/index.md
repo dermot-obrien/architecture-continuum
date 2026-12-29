@@ -24,6 +24,7 @@ governance_zone: application
 category: "AI & Autonomous Systems"
 
 # --- Traceability (Golden Thread) ---
+platform: PL-010
 part_of: BC-010
 realises_capabilities: [CAP-040]
 realised_by: []

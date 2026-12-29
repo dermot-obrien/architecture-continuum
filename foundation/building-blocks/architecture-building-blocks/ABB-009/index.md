@@ -14,6 +14,7 @@ category: Integration
 short_name: AIS
 realises_capabilities:
   - CAP-045
+platform: PL-010
 part_of: BC-013
 domains:
   - application

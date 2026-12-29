@@ -23,7 +23,7 @@ desktop.
 
 1. The ABB (`ABB-NNN`) it realises. If missing, it suggests one from the technology, such as a
    "Structured Data Store" ABB for PostgreSQL.
-2. The bounded context, if the ABB is missing too.
+2. The bounded context (`part_of`), only where its product or platform uses them.
 3. Whether to create that vertical slice first.
 4. The technologies, hosting platforms and cloud providers.
 

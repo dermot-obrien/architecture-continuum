@@ -31,7 +31,8 @@
         "enterprise",
         "band",
         "organisation-unit",
-        "build-artefact"
+        "build-artefact",
+        "candidate"
       ]
     },
     "ArtefactId": {
@@ -285,11 +286,11 @@
       ]
     },
     "Team": {
-      "description": "A team, as the delivery layer defines it. The continuum links it to the capabilities whose people, process and policy it owns and to the deployable units it operates, and derives the dependencies between teams from the context map.",
+      "description": "A team, as the delivery layer defines it. The continuum links it to the capabilities whose people, process and policy it owns and to the deployable units it operates, and derives the dependencies between teams from what the building blocks behind those units need, and from the context map where contexts are used.",
       "$ref": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology#/$defs/Team"
     },
     "TeamDependency": {
-      "description": "A dependency of one team on another, derived and never stored as a link: it exists where a deployable unit one team operates sits in a bounded context that depends upstream on a context whose units the other team operates (the reverse Conway manoeuvre, docs/structuring-ontology.md). Only its intended interaction mode is recorded.",
+      "description": "A dependency of one team on another, derived and never stored as a link: it exists where a deployable unit one team operates realises a building block that needs one behind a unit the other team operates, or, where bounded contexts are used, sits in a context that depends upstream on one of the other team's (the reverse Conway manoeuvre, docs/structuring-ontology.md). Only its intended interaction mode is recorded.",
       "x-derived": true,
       "type": "object",
       "required": [

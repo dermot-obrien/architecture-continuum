@@ -15,10 +15,11 @@ provenance:
   review_state: ai-raw
 building_block:
   type: "<ABB | SBB>"
-  abstraction: "<abstract | concrete>"    # ABB: abstract. SBB: concrete
+  abstraction: "<logical | physical>"     # ABB: logical. SBB: physical
   short_name: "<abbreviation>"
   category: "<domain category>"
-part_of: "<BC-NNN>"                       # ABB only: the bounded context it lives in
+platform: "<PL-NNN>"                      # ABB only: the platform it belongs to
+# part_of: "<BC-NNN>"                     # SBB only, optional: its bounded context, where contexts are used
 layer: "<layer name>"                      # ABB only: one of its platform's layers; a platform with one layer names it
 realises_capabilities: ["<CAP-NNN>"]      # ABB only: the capabilities whose technology it realises
 realises: ["<ABB-NNN>"]                   # SBB only: coverage is in ABB Traceability

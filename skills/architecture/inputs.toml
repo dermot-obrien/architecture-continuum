@@ -49,9 +49,9 @@ description = """A folder of the continuum's front matter schemas (envelope.sche
 
 [inputs.options.platformDir]
 type = "dir"
-flows = ["platform", "capability", "context", "stage", "dependencies"]
+flows = ["platform", "capability", "context", "abb", "stage", "dependencies"]
 required_by = ["platform", "capability", "context"]
-description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability and context flows for the parent link, and read by the stage flow for the platforms a flow crosses and the band of each, and by the dependencies command for what a solution architecture depends on. The enterprise's bands (kind band, BD-NNN) are kept beside the platforms, and so is any deprecated landscape. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
+description = """Where platform documents live, one per PL-NNN: created by the platform flow, read by the capability, context and ABB flows for the parent link, and read by the stage flow for the platforms a flow crosses and the band of each, and by the dependencies command for what a solution architecture depends on. The enterprise's bands (kind band, BD-NNN) are kept beside the platforms, and so is any deprecated landscape. Unset, the stage flow reports crossings only as far as the blocks and contexts allow."""
 
 [inputs.options.outcomeDir]
 type = "dir"
@@ -73,9 +73,9 @@ description = """Where capability folders are created, one per CAP-NNN (or capab
 
 [inputs.options.contextDir]
 type = "dir"
-flows = ["context", "abb", "service", "stage", "dependencies"]
+flows = ["context", "sbb", "service", "stage", "dependencies"]
 required_by = ["context"]
-description = """Where bounded context folders are created, one per BC-NNN; read by the ABB and service flows for the parent link, and by the stage flow for the contexts a flow crosses and the relationship at each crossing. Unset, the stage flow still reads a block's part_of when the block is loaded."""
+description = """Where bounded context folders are created, one per BC-NNN; read by the SBB and service flows for the parent link where contexts are used, and by the stage flow for the contexts a flow crosses and the relationship at each crossing. Unset, the stage flow still reads a block's platform from its platform field."""
 
 [inputs.options.abbDir]
 type = "dir"

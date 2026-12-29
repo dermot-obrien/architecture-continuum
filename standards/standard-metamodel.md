@@ -42,7 +42,7 @@ The framework's metamodel is partitioned into groupings — each is a top-level 
 | 9 | Governance (Principle, Standard, Consideration, ADR, Technical debt) | `governance/` | Pending | TOGAF Principles + MADR + framework v1.0.0 ADRs |
 | 10 | Roadmap | `roadmap/` | Pending | TOGAF Implementation & Migration roadmap |
 | 11 | Technology Tracking | `radar/` | Pending | ThoughtWorks Tech Radar |
-| 12 | Inter-platform Contracts (the contracts only; platform dependencies are derived from the context map and not stored) | `dependencies/` | Pending | Team Topologies, DDD context mapping |
+| 12 | Inter-platform Contracts (the contracts only; platform dependencies are derived from ABB `requires` and any context map, and not stored) | `dependencies/` | Pending | Team Topologies, DDD context mapping |
 | 13 | Lifecycle / Change | (cross-cutting) | Pending | Framework `lifecycle_state` on each artefact (baseline, in-flight, target, retired); no snapshot or transition kinds |
 
 Each grouping has: (a) external sources, (b) candidate entity inventory drawn from those sources, (c) a recommended subset, (d) entity field shapes, (e) relations to other groupings.

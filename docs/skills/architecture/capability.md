@@ -54,6 +54,6 @@ It supports the where-is-my-order outcome.
 
 ## Related
 
-- [/architecture context](context.md) creates the bounded context that realises it.
+- [/architecture context](context.md) creates a bounded context, where several models meet inside its product or platform.
 - [/architecture abb](abb.md) creates the building blocks beneath it.
 - [/architecture stage](stage.md) reports how far it has been defined.

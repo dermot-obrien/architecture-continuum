@@ -449,7 +449,7 @@
           ],
           "description": "The catalogued artefact the box is, when it is catalogued."
         },
-        "part_of": { "$ref": "envelope.schema.json#/$defs/bcId", "description": "The bounded context the element lives in. Every abb, sbb, service and store lives in exactly one." },
+        "part_of": { "$ref": "envelope.schema.json#/$defs/bcId", "description": "The bounded context the element lives in, where the design uses contexts. An sbb, service or store lives in at most one." },
         "realises": { "type": "array", "items": { "$ref": "#/$defs/localId" }, "description": "The elements of the abstraction above that this one realises: an sbb realises abbs, a service realises sbbs." },
         "deployed_to": { "type": "array", "items": { "$ref": "#/$defs/localId" } },
         "trust_zone": { "$ref": "#/$defs/localId" },

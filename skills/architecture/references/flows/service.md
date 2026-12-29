@@ -23,7 +23,7 @@ when `status` is `error`. Do not proceed on an error and do not guess a path.
 | Binding | Used for |
 |---|---|
 | `serviceDir` | Where a service definition is written |
-| `contextDir` (optional) | The parent Bounded Context, for the mandatory link |
+| `contextDir` (optional) | The Bounded Context it runs, where contexts are used |
 | `sbbDir` (optional) | The physical SBB, for the mandatory link |
 
 The contract is declared in the skill's `inputs.toml`. The repository answers it in
@@ -35,10 +35,10 @@ declared means the step that needs it is reported as not done, never quietly ski
 1. **SBB realised**: which SBB (`SBB-NNN`) does this service implement? If missing, suggest a
    plausible SBB name from the service, for example "If you are creating `auth-svc`, I suggest
    we first define a 'Centralised Authentication Service' SBB".
-2. **Bounded context**: if missing, suggest the owning context, for example "This service
-   should live in the 'Identity & Access' Bounded Context".
-3. **The proposal**: "To ensure runtime integrity, I suggest we create the parent SBB and
-   Context first. Should I generate this implementation slice for you?"
+2. **Bounded context**: only where the product or platform already uses contexts, ask which one
+   this service belongs to (`part_of`). Otherwise leave it out.
+3. **The proposal**: "To ensure runtime integrity, I suggest we create the parent SBB
+   first. Should I generate this implementation slice for you?"
 4. **Details**: the kebab-case name, the runtime environment, and the team that runs it (`operated_by`).
 5. **What it ships and what deploys it**: the build artefacts it ships (`artefacts`, `BA-NNN`, each a row
    of the artefacts register naming the service in `ships`) and the infrastructure as code root and
@@ -57,8 +57,8 @@ Load the service, traceability and frontmatter standards, and the deployment tra
 
 ### Step 1: `<serviceDir>/<name>.md`
 
-Create the service definition. The metadata must link to both the parent Bounded Context and
-the physical SBB.
+Create the service definition. The metadata must link to the physical SBB, and to the
+Bounded Context where one is used.
 
 ### Step 2: Interface validation
 

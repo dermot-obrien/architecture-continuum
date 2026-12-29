@@ -1,5 +1,5 @@
 ---
-title: "CORE-STR-02: Does every ABB, SBB, service and store live in exactly one bounded context?"
+title: "CORE-STR-02: Where the design uses bounded contexts, does every SBB, service and store live in exactly one?"
 sidebar_label: "CORE-STR-02"
 ---
 
@@ -7,19 +7,20 @@ sidebar_label: "CORE-STR-02"
 
 # CORE-STR-02
 
-**Does every ABB, SBB, service and store live in exactly one bounded context?**
+**Where the design uses bounded contexts, does every SBB, service and store live in exactly one?**
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.1 |
+| Lens | [Core architecture lens](core.md) 0.7.0 |
 | Area | STR: Structure |
 | Default severity | major |
 | Decided by | A tool, by its rule |
-| Reads | `elements.kind`, `elements.part_of` |
+| Applies when | context.bounded_contexts is non-empty |
+| Reads | `context.bounded_contexts`, `elements.kind`, `elements.part_of` |
 
 ## Rule
 
-Every element whose kind is abb, sbb, service or store has part_of.
+Every element whose kind is sbb, service or store has part_of.
 
 ## Sources
 

@@ -95,6 +95,7 @@ python -m unittest discover -s skills/architecture/tests
 STAGE_PURE_YAML=1 python -m unittest discover -s skills/architecture/tests
 npm ci
 node scripts/validate-frontmatter.mjs --quiet
+node scripts/check-schema-consistency.mjs
 node scripts/generate-criteria-pages.mjs --check
 node --test skills/architecture/tests/*.test.mjs
 node --test skills/workspace/tests/*.test.mjs

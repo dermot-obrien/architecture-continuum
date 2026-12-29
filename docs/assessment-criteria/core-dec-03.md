@@ -11,7 +11,7 @@ sidebar_label: "CORE-DEC-03"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.1 |
+| Lens | [Core architecture lens](core.md) 0.7.0 |
 | Area | DEC: Decisions and open questions |
 | Default severity | major |
 | Decided by | A tool, by its rule |

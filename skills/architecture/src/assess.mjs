@@ -78,7 +78,6 @@ export const CHECKS = {
   "CORE-TRC-01": (c) => tally([
     [has(c.spec.context?.realises), "context.realises is empty"],
     [has(c.spec.context?.platform), "context.platform is not set"],
-    [has(c.spec.context?.bounded_contexts) || (c.type === "architecture-pattern" && abstraction(c) === "conceptual"), "context.bounded_contexts is empty"],
   ]),
   "CORE-TRC-03": (c) => solutionLike(c) ? tally([[has(c.spec.design?.implements), "design.implements is empty"]]) : na("not a reference architecture or solution design"),
   "CORE-TRC-04": (c) => {
@@ -107,7 +106,9 @@ export const CHECKS = {
       return [ok, `${p.element} is ${p.position} with no accepted decision whose departure records escalation and approval by the exception authority`];
     }));
   },
-  "CORE-STR-02": (c) => tally(c.els.filter(e => ["abb", "sbb", "service", "store"].includes(e.kind)).map(e => [has(e.part_of), `${e.id} has no part_of`])),
+  "CORE-STR-02": (c) => list(c.spec.context?.bounded_contexts).length
+    ? tally(c.els.filter(e => ["sbb", "service", "store"].includes(e.kind)).map(e => [has(e.part_of), `${e.id} has no part_of`]))
+    : na("the design uses no bounded contexts"),
   "CORE-STR-04": (c) => c.type !== "solution-design" ? na("not a solution design") : tally([
     ...c.els.filter(e => e.kind === "service").map(e => [list(e.deployed_to).some(n => c.byId.get(n)?.kind === "deployment-node"), `service ${e.id} is not deployed to a deployment node`]),
     ...list(c.spec.data).map(d => [c.byId.has(d.owner), `data set ${d.id}: owner ${d.owner} is not an element`]),

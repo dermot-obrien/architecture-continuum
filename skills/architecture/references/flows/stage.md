@@ -27,7 +27,7 @@ Every directory is optional. A repository that does not keep a kind of artefact 
 | `considerationDir` | Considerations (`CN-NNN`) |
 | `patternDir` | Patterns, with `realises: [CAP-NNN]` in their front matter |
 | `platformDir` | Platforms and the bands beside them, read for the platforms a flow crosses and the band of each. Unset, crossings are reported from the blocks and contexts that are loaded |
-| `contextDir` | Bounded contexts, read for the relationship at each crossing. Unset, a block's `part_of` is still read when the block is loaded |
+| `contextDir` | Bounded contexts, read for the relationship at each crossing. Unset, a block's platform is still read from its `platform` |
 | `localPattern` | The regex for a local box id such as `07`. Falls back to `[model] local_pattern`, then `[0-9]{1,3}` |
 | `capabilityIdPattern` | The regex a capability id matches in full, default `^CAP-\d{3}$`. A capability page with no `id` takes it from its folder name, then the first word of its title or H1 |
 | `decisionIdPattern` | The regex a decision record id matches in full, default `^DR-\d{3}$`, such as `^ADR-\d{3}$` for a repository that numbers its decision records `ADR-NNN`. A decision record or SBB status counts as accepted or active in any case |
@@ -64,7 +64,7 @@ Flows. R1 and R2 belong to the capability. From R3 up, a flow counts only the re
 
 Latent evidence. A stage whose own check passes above the stage held is reported as latent and never counted. Running code for a capability with no document is R0, whatever else exists.
 
-Crossings. For each flow, and for a capability that declares no flows, the report lists the contexts the flow's blocks sit in, in step order, and the relationship at each crossing when a context records it. The context is the `part_of` of the architecture building block a step needs. It is not stored on the step. The platforms are those contexts' `part_of`. A flow that depends on a platform in a higher band than the capability's own platform is a warning; a platform that names no band is read from its deprecated landscape layer. The capability's platform is derived from its primary architecture building block, and a stored `provided_by_platform` that disagrees is a warning too. `none yet` on a control is a warning and the stage still holds. A control with neither evidence nor `none yet` blocks R4 and R5. An architecture pattern is not asked for evidence.
+Crossings. For each flow, and for a capability that declares no flows, the report lists the contexts the flow's blocks sit in, in step order, and the relationship at each crossing when a context records it. The context, where contexts are used, is that of the solution building blocks realising the architecture building block a step needs, or that block's own `part_of` in the earlier form. It is not stored on the step. The platforms are those contexts' `part_of`. A flow that depends on a platform in a higher band than the capability's own platform is a warning; a platform that names no band is read from its deprecated landscape layer. The capability's platform is derived from its primary architecture building block, and a stored `provided_by_platform` that disagrees is a warning too. `none yet` on a control is a warning and the stage still holds. A control with neither evidence nor `none yet` blocks R4 and R5. An architecture pattern is not asked for evidence.
 
 ## Reporting back
 

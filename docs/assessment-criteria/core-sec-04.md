@@ -11,7 +11,7 @@ sidebar_label: "CORE-SEC-04"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.1 |
+| Lens | [Core architecture lens](core.md) 0.7.0 |
 | Area | SEC: Security architecture |
 | Default severity | major |
 | Decided by | A tool, by its rule |

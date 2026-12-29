@@ -14,6 +14,7 @@ category: Infrastructure
 short_name: COP
 realises_capabilities:
   - CAP-012
+platform: PL-011
 part_of: BC-011
 domains:
   - application

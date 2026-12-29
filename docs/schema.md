@@ -6,7 +6,7 @@ The front matter schemas in [`standards/schemas/v1.1.0/`](../standards/schemas/v
 
 ## How to read it
 
-Each box with a series (`PL-NNN`, `CAP-NNN` and so on) is a kind of the schemas. The spine of the continuum runs down the middle (enterprise and band, platform, capability, bounded context, ABB, SBB, service, deployment node) with a darker border, the demand-side kinds on the left, and patterns, decisions, contracts and stores on the right. Each line is one or more identifier fields: a relationship is recorded on both sides as a field and its inverse, and the line stands for both, named in the table below. In the SVG, hovering over a line shows its fields.
+Each box with a series (`PL-NNN`, `CAP-NNN` and so on) is a kind of the schemas. The spine of the continuum runs down the middle (enterprise and band, platform, capability, ABB, SBB, service, deployment node) with a darker border, the demand-side kinds and the optional bounded context on the left, and patterns, decisions, contracts and stores on the right. Each line is one or more identifier fields: a relationship is recorded on both sides as a field and its inverse, and the line stands for both, named in the table below. In the SVG, hovering over a line shows its fields.
 
 Two boxes are dashed because they are on the continuum but are not kinds: domain and subdomain is recorded as `subdomain_kind` on the bounded context, and module and component as `module_path` and `packages` on the service. Their dotted lines are not fields. The API box is dashed because the kind is still a placeholder. A field that relates a kind to itself, such as an ABB that requires another ABB, is marked with ↻ in the box rather than drawn as a loop.
 
@@ -29,7 +29,7 @@ The layout (where each box sits and how each line is routed) is declared in the 
 | Kind | Identifier | Schema | Relates to itself through |
 |---|---|---|---|
 | Enterprise and band | `EN-NNN, BD-NNN` | [`band.schema.json`](../standards/schemas/v1.1.0/band.schema.json) |  |
-| Platform | `PL-NNN` | [`platform.schema.json`](../standards/schemas/v1.1.0/platform.schema.json) | ↻ depends on, read from the context map |
+| Platform | `PL-NNN` | [`platform.schema.json`](../standards/schemas/v1.1.0/platform.schema.json) | ↻ depends on, read from the blocks |
 | Capability | `CAP-NNN` | [`capability.schema.json`](../standards/schemas/v1.1.0/capability.schema.json) | ↻ parent |
 | Bounded context | `BC-NNN` | [`bounded-context.schema.json`](../standards/schemas/v1.1.0/bounded-context.schema.json) | ↻ relationships.with |
 | Architecture building block | `ABB-NNN` | [`abb.schema.json`](../standards/schemas/v1.1.0/abb.schema.json) | ↻ requires.abb |
@@ -61,13 +61,13 @@ Each line, read from subject to object as the continuum reads it, with every fie
 |---|---|---|---|---|
 | Enterprise and band | holds, in order | Platform | `platform.band` | Yes |
 | Platform | provides | Capability | `platform.provides_capabilities`, `capability.provided_by_platform` | Yes |
-| Platform | contains | Bounded context | `platform.contains_bounded_contexts`, `bounded-context.part_of` | No: in the continuum's text and relationship table; left out of its picture to keep the spine readable |
-| Capability | realised by | Bounded context | `bounded-context.realises_capabilities` | Yes |
-| Capability | realised by | Architecture building block | `capability.realised_by_abbs`, `abb.realises_capabilities` | No: the continuum shows the capability realised through the bounded context that contains the ABB; the schemas also record it directly |
-| Bounded context | contains | Architecture building block | `bounded-context.contains`, `abb.part_of` | Yes |
+| Product | may contain | Bounded context | `bounded-context.part_of`, `platform.contains_bounded_contexts` | No: in the continuum's text and relationship table: a context sits inside one product or platform |
+| Architecture building block | belongs to | Platform | `abb.platform` | No: in the continuum's text and relationship table; left out of its picture to keep the spine readable |
+| Capability | technology realised by | Architecture building block | `capability.realised_by_abbs`, `abb.realises_capabilities` | Yes |
+| Bounded context | contains | Solution building block | `bounded-context.contains`, `sbb.part_of`, `abb.part_of` | Yes |
 | Architecture building block | realised by | Solution building block | `abb.realised_by`, `sbb.realises` | Yes |
 | Solution building block | realised by | Service | `sbb.realised_by_services`, `service.realises` | Yes |
-| Service | part of | Bounded context | `service.part_of` | No: stated in the continuum's text (a service lives in one bounded context) |
+| Service | part of | Bounded context | `service.part_of`, `service.composes_contexts` | No: stated in the continuum's text (a service lives in one bounded context, where contexts are used) |
 | Service | deployed to | Deployment node | `service.deployed_to`, `deployment-node.hosts` | Yes |
 | Outcome | owned by | Platform | `outcome.owned_by_platform`, `platform.owns_outcomes` | Yes |
 | Outcome | requires | Capability | `outcome.requires_capabilities`, `capability.required_by_outcomes` | Yes |
@@ -88,7 +88,7 @@ Each line, read from subject to object as the continuum reads it, with every fie
 | Deployment record | names | Deployment node | not a relationship: the record of one apply names the node, the IaC run and each build's digest; it is release evidence, not front matter | No: beside the continuum, in the Deployment Traceability Standard: the record is evidence, not front matter |
 | Deployment record | names the digest of a build of | Build artefact | not a relationship: one build of the artefact, by digest | No: beside the continuum, in the Deployment Traceability Standard |
 | Consideration | affects | Capability | `consideration.affects` | Yes |
-| Consideration | resolved by | Decision record | `consideration.resolved_by` | No: one box in the continuum |
+| Consideration | resolved by | Decision record | `consideration.resolved_by`, `decision-record.resolves` | No: one box in the continuum |
 | Decision record | consequence, repays | Technical debt | `decision-record.consequences.technical_debt`, `technical-debt.consequence_of`, `decision-record.repays_debt`, `technical-debt.repaid_by` | No: beside the continuum, in its text and relationship table; the picture keeps decisions to one box |
 | Pattern document | realises | Capability | `pattern.realises` | Yes |
 | Architecture pattern | composes | Architecture building block | `pattern.composes`, `abb.composed_by` | Yes |
@@ -97,10 +97,10 @@ Each line, read from subject to object as the continuum reads it, with every fie
 | Service | provides, consumes | API | `service.provides_apis`, `service.consumes_apis` | No: the continuum draws contracts between contexts; see the continuum-only difference |
 | Service | owns | Store | `service.stores`, `store.owned_by`, `store.read_by`, `store.written_by` | Yes |
 | Store | hosted on | Deployment node | `store.hosted_on`, `deployment-node.hosts_stores` | Yes |
-| Store | part of | Bounded context | `store.part_of` | No: stated in the continuum's text (a store is owned by one context) |
+| Store | part of | Bounded context | `store.part_of` | No: stated in the continuum's text (a store sits in one context, where contexts are used) |
 
 ## Drawn in the continuum picture only
 
-- Contracts between contexts: the schemas record contracts on the services that provide and consume them (service to API), not on the bounded context.
+- Contracts between blocks: the schemas record contracts on a block's ports and on the services that provide and consume them (service to API), not as a link to a block.
 
 <!-- end generated -->

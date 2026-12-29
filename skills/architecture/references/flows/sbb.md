@@ -36,6 +36,7 @@ when `status` is `error`. Do not proceed on an error and do not guess a path.
 |---|---|
 | `sbbDir` | Where a new SBB folder is created, composites included |
 | `abbDir` (optional) | The logical ABB a physical SBB realises |
+| `contextDir` (optional) | The Bounded Context it belongs to, where contexts are used |
 
 The contract is declared in the skill's `inputs.toml`. The repository answers it in
 `[suite.architecture]` of its `.agents/skill-bindings.toml`. An optional binding that is not
@@ -46,10 +47,10 @@ declared means the step that needs it is reported as not done, never quietly ski
 1. **Parent ABB**: which ABB (`ABB-NNN`) does this SBB realise? If missing, suggest a plausible
    logical ABB name based on the technology, for example "If you are implementing PostgreSQL, I
    suggest we first create a 'Structured Data Store' ABB".
-2. **Bounded context**: if the parent ABB is also missing, suggest the context that should own
-   this SBB, for example "I suggest this lives in the 'Data Persistence' Bounded Context".
-3. **The proposal**: "To maintain the hierarchy, I suggest we create the parent ABB and Bounded
-   Context before finalising this SBB. Would you like me to generate this vertical slice?"
+2. **Bounded context**: only where the product or platform already uses contexts, ask which one
+   this SBB belongs to (`part_of`). Otherwise leave it out.
+3. **The proposal**: "To maintain the hierarchy, I suggest we create the parent ABB before
+   finalising this SBB. Would you like me to generate this vertical slice?"
 4. **Technology details**: once agreed, ask for specific technologies, hosting platforms and cloud providers.
 
 ### Simple or composite?

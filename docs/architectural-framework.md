@@ -23,7 +23,7 @@ The framework operates across several layers of abstraction, from business strat
 ## 2. Level Definitions & Relationships
 
 ### 2.0 Enterprise, Bands and Organisation Units (Structure)
-An **Enterprise** is one business. It holds ordered **Bands**, strata of its platforms from foundation at the bottom to products and experiences at the top; a platform depends only on platforms in its own band or a lower one, through their contracts. **Organisation Units** group platforms for management by membership only, so the business can reorganise without redrawing the bands. Inside each platform, its own **layers** order its building blocks the same way. Platform and team dependencies are read from the context map, not written by hand. The full model, including the team that owns a capability's people, process and policy and operates its services, is [the structuring ontology](structuring-ontology.md).
+An **Enterprise** is one business. It holds ordered **Bands**, strata of its platforms from foundation at the bottom to products and experiences at the top; a platform depends only on platforms in its own band or a lower one, through their contracts. **Organisation Units** group platforms for management by membership only, so the business can reorganise without redrawing the bands. Inside each platform, its own **layers** order its building blocks the same way. Platform and team dependencies are read from what building blocks require, and from the context map where bounded contexts are used, not written by hand. The full model, including the team that owns a capability's people, process and policy and operates its services, is [the structuring ontology](structuring-ontology.md).
 
 
 ### 2.1 Outcomes & Use Cases (Strategy)
@@ -42,31 +42,29 @@ A **Platform** is the primary unit of ownership and architecture in this framewo
 > "An integrated collection of capabilities defined and presented according to the needs of the platform's users."
 > — CNCF Platforms White Paper
 
-A platform is the unit of ownership: it sits in one band, contains one or more bounded contexts, provides capabilities and offers products to its consumers. It holds strategic ownership, business outcomes, its bounded contexts, building blocks and self-service consumption interfaces.
+A platform is the unit of ownership: it sits in one band, holds building blocks, provides capabilities and offers products to its consumers. It holds strategic ownership, business outcomes, building blocks and self-service consumption interfaces.
 
 #### 2.2.1 Platform, Domain and Bounded Context
 
 Enterprise architecture often names three concepts: the domain (DDD's problem space, the subject matter), the bounded context (the solution-space boundary of one model) and the platform (a consumption model). This framework keeps all three, each with its own job. The platform does not replace the domain or the bounded context.
 
 - The domain and subdomain stay as demand-space subject matter, in their DDD sense: what a platform's contexts serve ([The continuum](continuum.md), Domain and subdomain).
-- The bounded context is a boundary of meaning and ownership, part of exactly one platform.
-- The platform is the unit of ownership that contains one or more bounded contexts.
+- The bounded context is an optional boundary of meaning and ownership, inside exactly one product or platform.
+- The platform is the unit of ownership. It may contain bounded contexts, and most need none recorded.
 
 Platform is the name used for ownership because:
 
 1. Industry alignment. It is the term used by Gartner, CNCF, Team Topologies and the wider platform engineering community.
 2. Audience clarity. Executives, engineers and architects all understand "platform"; the bounded context keeps its DDD meaning inside it.
-3. Completeness. A platform holds ownership, strategy, its bounded contexts, building blocks and consumption interfaces in one place.
+3. Completeness. A platform holds ownership, strategy, building blocks and consumption interfaces in one place.
 
 #### 2.2.2 Platforms and Bounded Contexts
 
-A Platform contains one or more **Bounded Contexts**. A Bounded Context belongs to exactly one Platform.
-
-Most platforms have exactly one bounded context — the platform boundary and the model boundary are the same thing. A platform has multiple bounded contexts only when distinct models with different ubiquitous languages need to coexist under one strategic ownership boundary.
+Bounded Contexts are optional. Where the platform boundary and the model boundary are the same thing, a context adds nothing and none is recorded. A platform, or a product, uses them when distinct models with different ubiquitous languages coexist inside it, and each context then belongs to exactly one platform or product.
 
 #### 2.2.3 Platforms as Products
 
-A platform is not a passive grouping label. It is an internal product. The self-service interfaces, documentation, SLOs, and consumption model are not optional extras bolted on after the fact — they are inherent to what makes a platform function. A bounded context that nobody can consume is not complete.
+A platform is not a passive grouping label. It is an internal product. The self-service interfaces, documentation, SLOs, and consumption model are not optional extras bolted on after the fact: they are inherent to what makes a platform function. A platform that nobody can consume is not complete.
 
 A platform is not itself the product. It is the unit of ownership that offers products (`PRD-NNN`), the consumable offerings other teams use. Each product has features (`FE-NNN`), and the platform provides capabilities. In meta-model terms:
 
@@ -106,30 +104,29 @@ A **Capability** is an enduring business ability (e.g., "Predictive Analytics").
 
 ### 2.4 Bounded Contexts (The "Where" — Solution Space)
 
-A **Bounded Context** is a linguistic and structural boundary where a specific domain model is valid. It belongs to exactly one Platform and defines the ubiquitous language for its area.
+A **Bounded Context** is a linguistic and structural boundary where a specific domain model is valid. It is optional, belongs to exactly one Product or Platform, and defines the ubiquitous language for its area. It sits beside the line from capability to service, not on it.
 
-*   **Containment:** All ABBs must belong to exactly one Bounded Context.
+*   **Containment:** A context holds the SBBs, services and data stores that share its model. ABBs belong to a platform, not a context.
 *   **Ownership:** One team owns one Bounded Context (Conway's Law). The owning team is typically the platform team.
 *   **Independence:** A bounded context is a boundary of meaning and ownership, not a deployment. Its deployable units are what is built, deployed and tested independently.
 
 #### 2.4.1 The Mapping Rule
-*   **Realisation:** The ABBs inside a bounded context (solution space) realise one or more capabilities (demand space).
+*   **Realisation:** An ABB (solution space) realises the technology of one or more capabilities (demand space) directly.
 *   **Ownership:**
     *   **Strategic Owners** (executives) own the business outcomes and the platform's strategic direction.
-    *   **Platform Teams** own the Bounded Context(s) within their platform.
-*   **Relationship to ABBs:** Architecture Building Blocks (ABBs) live **inside** Bounded Contexts. They are the logical blueprints used to deliver the Capability within that specific boundary.
+    *   **Platform Teams** own the building blocks, and any Bounded Contexts, within their platform.
+*   **Relationship to ABBs:** none is stored. A context reaches an ABB only through the SBBs inside it that realise it.
 
 | Level | Space | Element | Owner |
 | :--- | :--- | :--- | :--- |
 | **Outcome** | Strategy | Outcome | Executive Leadership |
 | **Platform** | **Ownership** | **Platform** | **Strategic Owner + Platform Team** |
-| **Context** | **Solution** | **Bounded Context** | **Platform Team** |
 | **Logical** | Solution | ABB | Team Lead / Architect |
 | **Physical** | Solution | SBB / Service | The team that operates each service (`operated_by`) |
 
 
 ### 2.5 ABBs & SBBs (The "How")
-*   **Architecture Building Block (ABB):** A technology-agnostic logical component (e.g., "Policy Decision Point"). **ABBs live within Bounded Contexts.** This ensures that the logical model of a component is governed by the platform's ubiquitous language.
+*   **Architecture Building Block (ABB):** A technology-agnostic logical component (e.g., "Policy Decision Point"). It belongs to one platform (`platform`) and realises the technology of its capability.
 *   **Solution Building Block (SBB):** A concrete realisation of an ABB using a specific technology (e.g., "Open Policy Agent").
 *   **Grain:** An ABB and its SBB are one C4 container, a separately deployable unit. Nothing smaller gets an identifier, and a whole system is a Capability. See the [Building Block Calibration Standard](../standards/building-blocks/standard-building-block-calibration.md).
 *   **Source:** TOGAF 10 Content Framework.

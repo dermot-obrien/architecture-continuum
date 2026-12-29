@@ -11,7 +11,7 @@ sidebar_label: "CORE-DAT-02"
 
 | | |
 |---|---|
-| Lens | [Core architecture lens](core.md) 0.6.1 |
+| Lens | [Core architecture lens](core.md) 0.7.0 |
 | Area | DAT: Data |
 | Default severity | major |
 | Decided by | A tool, by its rule |

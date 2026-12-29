@@ -9,13 +9,13 @@ Ten of the architecture skill's flows were formerly skills of their own, `aaa-cr
 | [/architecture strategy](architecture/strategy.md) | Creates a business outcome with its measures, and a use case that supports it | `OC-NNN/`, `UC-NNN/` |
 | [/architecture platform](architecture/platform.md) | Creates a business platform with its executive owner and mission, its band and its layers | `PL-NNN/` |
 | [/architecture capability](architecture/capability.md) | Creates a capability, with its team, and adds it to the capability model | `CAP-NNN/`, `capability-model.md` |
-| [/architecture context](architecture/context.md) | Creates a bounded context with its ubiquitous language and its relationships on the context map | `BC-NNN/` |
+| [/architecture context](architecture/context.md) | Creates an optional bounded context with its ubiquitous language and its relationships on the context map | `BC-NNN/` |
 | [/architecture abb](architecture/abb.md) | Creates a logical Architecture Building Block, in a layer of its platform, with its diagrams | `ABB-NNN/` |
 | [/architecture sbb](architecture/sbb.md) | Creates a Solution Building Block that maps an ABB to technologies, simple or composite | `SBB-NNN/` |
 | [/architecture service](architecture/service.md) | Creates a runtime service that implements an SBB, with the team that operates it | `<name>.md` |
 | [/architecture runtime-agent](architecture/runtime-agent.md) | Specifies an autonomous runtime agent with guardrails, scope and provenance | Ontology records and an agent profile |
 | [/architecture stage](architecture/stage.md) | Derives each capability's stage on the definition ladder and what blocks the next | Nothing: read-only |
-| [/architecture dependencies](architecture/dependencies.md) | Reports a solution architecture with what it depends on below it, by band, from the catalogue and the context map | Nothing: read-only |
+| [/architecture dependencies](architecture/dependencies.md) | Reports a solution architecture with what it depends on below it, by band, from the catalogue | Nothing: read-only |
 | [/architecture brief](architecture/brief.md) | Compiles a scoped packet for implementing one solution building block | Nothing: prints a brief, or writes the file named by `--out` |
 | [/architecture check](architecture/check.md) | Checks every page and register of an architecture against the continuum's standards, and scaffolds the layout for a new repository | Nothing, or the empty layout |
 | [/architecture specify](architecture/specify.md) | Turns a design document into a design specification valid against the schema, with a list of what the document does not say | The specification, `<ID>-<slug>.design.yaml`, and its gaps |

@@ -11,9 +11,9 @@ Start with the [playbook](docs/playbook.md) when you are deciding which agent do
 
 ## The continuum
 
-![The continuum: the enterprise and its bands, platform, capability, bounded context, architecture building block, solution building block, service and deployment node down the middle; outcome, use case, domain, product and module on the left; consideration, contracts, architecture pattern, reference architecture and store on the right](docs/continuum.svg)
+![The continuum: the enterprise and its bands, platform, capability, architecture building block, solution building block, service and deployment node down the middle; outcome, use case, domain, the optional bounded context, product and module on the left; consideration, contracts, architecture pattern, reference architecture and store on the right](docs/continuum.svg)
 
-Three spaces. The demand space (enterprise and band, platform, capability) says who owns what and what must be possible. The solution space (bounded context, architecture building block, solution building block) says how it is structured and built. The runtime (service, deployment node) says what runs where. Patterns sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
+Three spaces. The demand space (enterprise and band, platform, capability) says who owns what and what must be possible. The solution space (architecture building block, solution building block, and a bounded context where a product or platform needs one) says how it is structured and built. The runtime (service, deployment node) says what runs where. Patterns sit beside the solution space because they compose building blocks at any scope; products sit beside the whole thing because they are what a consumer is offered and what a team runs.
 
 Each level takes its definition from the practice that owns it, and the handovers between practices are stated rather than assumed: platform from platform engineering, capability and building block from TOGAF, domain and bounded context from domain-driven design, service and node from the C4 model and ArchiMate, with the AWS, Azure and Google Cloud Well-Architected frameworks placed where their workload and pillars land. Where this bundle departs from a source it says so, so a reader can tell current practice from a choice made here.
 
@@ -55,15 +55,15 @@ Two skills. `architecture` has seventeen flows. Eight write one kind of artefact
 | Skill and flow | Does |
 |---|---|
 | [`/architecture strategy`](docs/skills/architecture/strategy.md) | Business outcomes with their measures, and the use cases that support them |
-| [`/architecture platform`](docs/skills/architecture/platform.md) | Platforms with an executive owner, their band and layers, the capabilities they provide and the contexts they contain |
+| [`/architecture platform`](docs/skills/architecture/platform.md) | Platforms with an executive owner, their band and layers, and the capabilities they provide |
 | [`/architecture capability`](docs/skills/architecture/capability.md) | Capabilities with their team, added to the capability model |
-| [`/architecture context`](docs/skills/architecture/context.md) | Bounded contexts, their ubiquitous language and their relationships on the context map |
+| [`/architecture context`](docs/skills/architecture/context.md) | Bounded contexts, where a product or platform needs them, with their ubiquitous language and their relationships on the context map |
 | [`/architecture abb`](docs/skills/architecture/abb.md) | Architecture building blocks, each in a layer of its platform, with their diagrams |
 | [`/architecture sbb`](docs/skills/architecture/sbb.md) | Solution building blocks, simple or composite, mapped to technologies |
-| [`/architecture service`](docs/skills/architecture/service.md) | Services, the deployable units, each realising an SBB inside one context and operated by one team |
+| [`/architecture service`](docs/skills/architecture/service.md) | Services, the deployable units, each realising an SBB and operated by one team |
 | [`/architecture runtime-agent`](docs/skills/architecture/runtime-agent.md) | Autonomous runtime agents with guardrails, capability scope and provenance |
 | [`/architecture stage`](docs/skills/architecture/stage.md) | Read-only. Each capability's stage on the definition ladder, per flow, and what blocks the next |
-| [`/architecture dependencies`](docs/skills/architecture/dependencies.md) | Read-only. A solution architecture with what it depends on below it, by band, from the catalogue and the context map |
+| [`/architecture dependencies`](docs/skills/architecture/dependencies.md) | Read-only. A solution architecture with what it depends on below it, by band, from the catalogue |
 | [`/architecture brief`](docs/skills/architecture/brief.md) | Read-only. A scoped packet for implementing one solution building block: the block, its parent architecture building blocks and the patterns that govern it |
 | [`/architecture check`](docs/skills/architecture/check.md) | Read-only. Every page and register of an architecture against the continuum's standards, with each disagreement named; scaffolds the layout for a new repository |
 | [`/architecture specify`](docs/skills/architecture/specify.md) | Writes only the specification. A design document turned into a design specification valid against the schema, with what the document does not say |

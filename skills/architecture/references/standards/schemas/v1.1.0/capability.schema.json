@@ -24,6 +24,7 @@
             "organisation": { "type": "string", "minLength": 1 },
             "people":       { "type": "array", "items": { "type": "string" }, "minItems": 1 },
             "processes":    { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "information":  { "type": "array", "items": { "type": "string" }, "description": "The business information the capability needs or produces, in business terms: TOGAF's fourth element beside people, processes and resources. Not data stores or schemas, which belong to its building blocks." },
             "technology":   { "type": "string", "minLength": 1 },
             "policy":       { "type": "array", "items": { "type": "string" }, "description": "The policies the capability works under. With people and processes, owned by the capability's team." }
           }
@@ -40,7 +41,20 @@
           }
         },
 
-        "provided_by_platform":  { "$ref": "envelope.schema.json#/$defs/platformId", "description": "Optional, and not required. The platform is derived from the primary architecture building block: that block's part_of is the context, and the context's part_of is the platform. Record this only when that derivation cannot be made. A page that already records it stays valid." },
+        "provided_by_platform":  { "$ref": "envelope.schema.json#/$defs/platformId", "description": "Optional, and not required. The platform is derived from the primary architecture building block: its platform or, on a block in the earlier form, the platform of the context its part_of names. Record this only when that derivation cannot be made. A page that already records it stays valid." },
+        "enables_value_stream_stages": {
+          "type": "array",
+          "description": "Optional. The value stream stages this capability enables, so planning can start from the value delivered. A value stream is VS-NNN and needs no page.",
+          "items": {
+            "type": "object",
+            "required": ["value_stream"],
+            "additionalProperties": false,
+            "properties": {
+              "value_stream": { "$ref": "envelope.schema.json#/$defs/valueStreamId" },
+              "stage":        { "type": "string", "minLength": 1, "description": "The stage, as the use case's value_stream_stage names it. Omit it when it is not known." }
+            }
+          }
+        },
         "required_by_outcomes":  { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/outcomeId" }, "uniqueItems": true },
         "realised_by_abbs":      { "type": "array", "items": { "$ref": "envelope.schema.json#/$defs/abbId" }, "uniqueItems": true, "description": "Derived from realises_capabilities on the architecture building block, which is the stored direction. A page may still list the blocks; when it does, the list agrees. An L3 capability names exactly one, its primary. An L3 capability with no block is a gap, not a validation error, so the field is not required." },
         "served_by_roles":       { "type": "array", "items": { "type": "string", "pattern": "^RL-\\d{3}$" }, "uniqueItems": true, "description": "The roles that serve the capability's people side, the way realised_by_abbs names the blocks that realise its technology. A role is RL-NNN, defined in a product's operating model (standards/platforms/standard-product-operating-model.md), which names the capability back from the role with its responsibility: accountable, realises, operates or provides. Derived from the roles, which are the stored direction; a page that lists them agrees with them." },
@@ -85,7 +99,7 @@
         "properties": { "parent": { "type": "string", "pattern": "^CAP-\\d{3}$" } }
       },
       "else": {
-        "$comment": "L1 parent should be null or omitted. provided_by_platform is never required: the platform is derived from the primary architecture building block's bounded context when that block is known."
+        "$comment": "L1 parent should be null or omitted. provided_by_platform is never required: the platform is derived from the primary architecture building block when that block is known."
       }
     }
   ]

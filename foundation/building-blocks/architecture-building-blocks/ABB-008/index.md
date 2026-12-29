@@ -14,6 +14,7 @@ category: Infrastructure
 short_name: NCS
 realises_capabilities:
   - CAP-014
+platform: PL-011
 part_of: BC-011
 domains:
   - application
