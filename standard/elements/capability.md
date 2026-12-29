@@ -15,7 +15,9 @@ On its own the word means a business capability. The technology that realises on
 
 ## Example
 
-Harbour Books has five:
+Harbour Books has five.
+
+![A map of five capabilities: Selling, with Stock availability and Online ordering inside it, Taking payment and Running systems](capability-example.svg)
 
 | Capability | Level | Provided by |
 |---|---|---|

@@ -13,7 +13,9 @@ It answers: which code shares this model, and who alone may write this data.
 
 ## Example
 
-At Harbour Books the word "book" means two things, so there are two contexts:
+At Harbour Books the word "book" means two things, so there are two contexts.
+
+![Two contexts inside the Bookselling platform. A book is a stock number with copies in one, and a work with editions in the other. The ISBN passes between them](bounded-context-example.svg)
 
 | Context | A book is | Can it run out |
 |---|---|---|

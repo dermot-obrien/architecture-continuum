@@ -13,7 +13,9 @@ It answers: who manages and funds these platforms.
 
 ## Example
 
-Harbour Books has two:
+Harbour Books has two.
+
+![Two organisation units as columns across four bands as rows, each platform where its unit and band meet](organisation-unit-example.svg)
 
 | Unit | Platforms | Their bands |
 |---|---|---|

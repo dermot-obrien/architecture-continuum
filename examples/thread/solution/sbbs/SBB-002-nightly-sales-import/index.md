@@ -23,4 +23,4 @@ ports:
 ---
 # SBB-002 Nightly sales import
 
-Reads one file from each till every night. It meets ABB-002, and so would something that took each sale as it happened: [AST-002](../../../states/AST-002-counted-as-sold/index.md) replaces this block without changing the one it realises.
+Reads one file from each till every night. It meets ABB-002, and so would something that took each sale as it happened: [AST-002](../../../states/AST-002-counted-as-sold/index.md) changes this block without changing the one it realises.

@@ -15,6 +15,8 @@ It answers: where is the data, and who alone may write it.
 
 [ST-001 Stock movements](../../examples/thread/runtime/stores.csv) is a PostgreSQL database on [DN-001 Shop server](../../examples/thread/runtime/nodes.csv). [SV-001 Stock API](../../examples/thread/runtime/services/SV-001-stock-api/index.md) owns it and is the only service that may write to it, so [SV-002 Till import](../../examples/thread/runtime/services/SV-002-till-import/index.md) sends its sales to that service and never to the database.
 
+![Till import sends its sales to the Stock API, which is the only service that writes to the store](store-example.svg)
+
 ## Source
 
 The Backstage system model, resource.

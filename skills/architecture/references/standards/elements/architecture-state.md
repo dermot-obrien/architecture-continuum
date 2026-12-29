@@ -13,7 +13,9 @@ It answers: where are we, where are we going, and what has to differ.
 
 ## Example
 
-Harbour Books describes two states of its stock counts:
+Harbour Books describes two states of its stock counts.
+
+![Two states. In the baseline the tills send their sales once a night. In the target, which follows it, the import is changed to take each sale as it is made, and the count is right to within a minute](architecture-state-example.svg)
 
 | State | Position | What is true |
 |---|---|---|

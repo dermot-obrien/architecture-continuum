@@ -15,6 +15,8 @@ It answers: who owns and provides it.
 
 [PL-001 Bookselling](../../examples/thread/enterprise/platforms/PL-001-bookselling/index.md) is owned by the Shop Systems team and answered for by the Head of Retail. It provides two capabilities, [CAP-001 Selling](../../examples/thread/demand/capabilities/CAP-001-selling/index.md) and [CAP-002 Stock availability](../../examples/thread/demand/capabilities/CAP-002-stock-availability/index.md), and offers two products, [PRD-001 Stock Availability](../../examples/thread/demand/products/PRD-001-stock-availability/index.md) and [PRD-002 Book Catalogue](../../examples/thread/demand/products/PRD-002-book-catalogue/index.md). Harbour Books has [three more platforms](../../examples/thread/enterprise/README.md), one in each of the other bands.
 
+![The Bookselling platform, holding the capabilities it provides, the products it offers and the building blocks that realise its capabilities](platform-example.svg)
+
 ## Source
 
 Platform engineering: Evan Bottcher (2018), Team Topologies (2nd edition, 2025) and the CNCF Platforms White Paper (2023).

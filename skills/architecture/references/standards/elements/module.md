@@ -13,7 +13,9 @@ It answers: how is the code inside a deployable organised.
 
 ## Example
 
-The code behind the two Harbour Books services has three modules:
+The code behind the two Harbour Books services has three modules.
+
+![Three modules in one codebase. Both services use stock.ledger, and each uses one more of its own](module-example.svg)
 
 | Module | Holds | Used by |
 |---|---|---|

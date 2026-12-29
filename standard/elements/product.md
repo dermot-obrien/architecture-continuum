@@ -17,6 +17,8 @@ It answers: what is someone offered, and who answers for it running.
 
 [PRD-001 Stock Availability](../../examples/thread/demand/products/PRD-001-stock-availability/index.md) tells anyone at Harbour Books how many copies of a book there are, and where. A consumer can take it, use it and stop, without asking anyone else.
 
+![Stock Availability with its three ports on its boundary and its parts inside, between the products and people that use it and the product it needs. A filled square is a port that provides a contract, an open one a port that requires it.](product-example.svg)
+
 | Part of the definition | Here |
 |---|---|
 | What is offered | Counts by branch, right to within five minutes, at no charge |

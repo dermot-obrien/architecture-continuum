@@ -13,7 +13,9 @@ It answers: how is it built for this consumer.
 
 ## Example
 
-[SA-001 Stock for the online shop](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/SA-001-stock-for-the-online-shop/index.md) applies [RA-001 Movements on PostgreSQL](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/RA-001-movements-on-postgresql/index.md) for one consumer, and settles what that left open:
+[SA-001 Stock for the online shop](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/SA-001-stock-for-the-online-shop/index.md) applies [RA-001 Movements on PostgreSQL](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/RA-001-movements-on-postgresql/index.md) for one consumer, and settles what that left open.
+
+![The same arrangement again, for one consumer, the Online Shop, with both open choices settled: once a night, and seven years](solution-architecture-example.svg)
 
 | Left open | Chosen here | Why |
 |---|---|---|

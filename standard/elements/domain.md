@@ -13,7 +13,9 @@ It answers: what is this about.
 
 ## Example
 
-The domain of Harbour Books is bookselling. Three of its subdomains, and what each is worth to the business:
+The domain of Harbour Books is bookselling. Three of its subdomains, and what each is worth to the business.
+
+![The bookselling domain, holding three subdomains: Stock, which is core, Catalogue, which is supporting, and Payments, which is generic](domain-example.svg)
 
 | Subdomain | Kind | Why |
 |---|---|---|

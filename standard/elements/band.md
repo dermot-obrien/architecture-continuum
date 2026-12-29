@@ -13,7 +13,9 @@ It answers: which platforms may depend on which.
 
 ## Example
 
-Harbour Books has four bands, a common number for a business of any size:
+Harbour Books has four bands, a common number for a business of any size.
+
+![Four bands stacked by order. The Online Shop in the top band depends on Stock Availability in the band below it, and nothing depends upwards](band-example.svg)
 
 | Order | Band | What belongs there | Its platform |
 |---|---|---|---|

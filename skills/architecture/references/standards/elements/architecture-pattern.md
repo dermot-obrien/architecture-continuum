@@ -15,6 +15,8 @@ It answers: how is this kind of problem solved, in a form others can build from.
 
 [AP-001 Count from movements](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/patterns/AP-001-count-from-movements/index.md): never store a count, record every movement and add them up when asked. It arranges [ABB-001 Stock ledger](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-001-stock-ledger/index.md) and [ABB-002 Sale intake](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-002-sale-intake/index.md), and names no technology, so it would do as well for a wine merchant with a different database.
 
+![The pattern as two architecture building blocks in a row: sales go into Sale intake, which passes movements to the Stock ledger, which answers with a count](architecture-pattern-example.svg)
+
 ## Source
 
 Bass, Clements and Kazman, Software Architecture in Practice, and the design patterns literature behind it.

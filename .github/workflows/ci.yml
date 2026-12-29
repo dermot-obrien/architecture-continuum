@@ -54,6 +54,9 @@ jobs:
       - name: The schema picture matches the schemas and the continuum picture
         run: node scripts/generate-schema-diagram.mjs --check
 
+      - name: Each element's example picture agrees with the worked business
+        run: node scripts/generate-example-diagrams.mjs --check
+
       # standard/structuring-ontology.svg is drawn from standard/structuring-ontology.drawio, its only
       # source. This fails when the SVG is stale or the draw.io file uses a shape it cannot draw.
       - name: The structuring ontology picture matches its draw.io source

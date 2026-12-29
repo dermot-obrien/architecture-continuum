@@ -13,7 +13,9 @@ It answers: who do I ask.
 
 ## Example
 
-Four of the teams at Harbour Books, as other elements name them:
+Four of the teams at Harbour Books, as other elements name them.
+
+![Digital depends on Shop Systems, which depends on Catalogue, because their products depend on each other](team-example.svg)
 
 | Team | Answers for |
 |---|---|
