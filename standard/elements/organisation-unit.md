@@ -11,6 +11,19 @@ It answers: who manages and funds these platforms.
 
 ![Organisation unit at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](organisation-unit.svg)
 
+## Example
+
+Harbour Books has two.
+
+![Two organisation units as columns across four bands as rows, each platform where its unit and band meet](organisation-unit-example.svg)
+
+| Unit | Platforms | Their bands |
+|---|---|---|
+| [OU-001 Retail](../../examples/thread/enterprise/units/OU-001-retail/index.md) | [PL-001 Bookselling](../../examples/thread/enterprise/platforms/PL-001-bookselling/index.md), [PL-004 Website and Tills](../../examples/thread/enterprise/platforms/PL-004-website-and-tills/index.md) | Business, Channels |
+| [OU-002 Technology](../../examples/thread/enterprise/units/OU-002-technology/index.md) | [PL-002 Accounts and Payments](../../examples/thread/enterprise/platforms/PL-002-accounts-and-payments/index.md), [PL-003 Hosting and Sign-in](../../examples/thread/enterprise/platforms/PL-003-hosting-and-sign-in/index.md) | Shared services, Foundations |
+
+If payments moved to a finance division, one line would change here. The bands would not, because what depends on payments would be the same.
+
 ## Source
 
 TOGAF Standard, 10th Edition, organisation unit.

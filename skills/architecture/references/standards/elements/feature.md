@@ -11,6 +11,10 @@ It answers: which part of the product meets this need.
 
 ![Feature at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](feature.svg)
 
+## Example
+
+[FE-001 Stock on the book page](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/features.csv) says whether a book can be sent today and which branches have it. It belongs to [PRD-001 Stock Availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/products/PRD-001-stock-availability/index.md), meets [UC-001 See whether a book can be sent today](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/use-cases/UC-001-see-if-a-book-can-be-sent/index.md), and is implemented by [SV-001 Stock API](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/runtime/services/SV-001-stock-api/index.md). It is small enough to be a row of a register, with no page of its own.
+
 ## Source
 
 Product management practice, and the stream of change in Team Topologies.

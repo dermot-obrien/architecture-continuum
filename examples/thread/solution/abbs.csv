@@ -1,2 +1,3 @@
 id,name,short_name,status,category,platform,part_of,layer,realises_capabilities,realised_by,requires,folded_into,path
 ABB-001,Stock ledger,,active,Data,PL-001,,Domain,CAP-002,SBB-001,,,abbs/ABB-001-stock-ledger/index.md
+ABB-002,Sale intake,,active,Integration,PL-001,,Domain,CAP-002,SBB-002,ABB-001,,abbs/ABB-002-sale-intake/index.md

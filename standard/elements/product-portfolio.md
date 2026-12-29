@@ -11,6 +11,12 @@ It answers: which products get the money, and why.
 
 ![Product portfolio at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](product-portfolio.svg)
 
+## Example
+
+[PF-001 Selling online](../../examples/thread/demand/portfolios/PF-001-selling-online/index.md) holds three products: [PRD-001 Stock Availability](../../examples/thread/demand/products/PRD-001-stock-availability/index.md), [PRD-002 Book Catalogue](../../examples/thread/demand/products/PRD-002-book-catalogue/index.md) and [PRD-003 Online Shop](../../examples/thread/demand/products/PRD-003-online-shop/index.md). The Head of Online decides what is spent on each, putting fewer cancelled orders first. The products come from two platforms, so the portfolio is not a platform by another name.
+
+![One portfolio holding three products that two platforms offer](product-portfolio-example.svg)
+
 ## Source
 
 IT4IT Standard 3.0.1, where products are held and governed in a portfolio.

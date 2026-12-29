@@ -15,11 +15,11 @@ components:
   people: ["Branch staff", "Stock controller"]
   processes: ["Count stock", "Correct a count"]
   policy: ["A count is corrected the day an error is found"]
-  technology: "A record of what is where, realised by ABB-001"
+  technology: "A record of what is where, realised by ABB-001 and ABB-002"
 maturity: { current: 1, target: 3 }
 provided_by_platform: PL-001
 required_by_outcomes: [OC-001]
-realised_by_abbs: [ABB-001]
+realised_by_abbs: [ABB-001, ABB-002]
 ---
 # CAP-002 Stock availability
 

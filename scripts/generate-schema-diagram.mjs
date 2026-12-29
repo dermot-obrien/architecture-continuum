@@ -715,7 +715,7 @@ for (const [f, svg] of elementSvgs) for (const o of new Set(overlaps(svg))) prob
 // paragraph of that definition into the description of its schema.
 
 const GITHUB = 'https://github.com/dermot-obrien/architecture-continuum/blob/main/standard';
-const SECTIONS = ['Definition', 'Source', 'Where we differ', 'Nearest in ArchiMate'];
+const SECTIONS = ['Definition', 'Example', 'Source', 'Where we differ', 'Nearest in ArchiMate'];
 const lf = (f) => fs.readFileSync(f, 'utf8').replaceAll('\r\n', '\n');
 const cellText = (t) => String(t ?? '').replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|');
 const defs = new Map(fs.readdirSync(SCHEMA_DIR).filter((f) => f.endsWith('.schema.json')).map((f) => [f, JSON.parse(lf(path.join(SCHEMA_DIR, f)))]));
@@ -751,6 +751,17 @@ for (const id of CENTRES) {
   const section = (h) => new RegExp(`^## ${h}\\n\\n([^]*?)(?=\\n+(?:## |<!-- |!\\[))`, 'm').exec(text)?.[1].trim();
   for (const h of SECTIONS) if (!section(h)) problems.push(`${name_} has no ${h} section, or an empty one`);
   if (!text.includes(`](${id}.svg)`)) problems.push(`${name_} does not show ${id}.svg`);
+  // The example is from the one worked business, and names only what that catalogue really holds.
+  const example = new RegExp('^## Example\\n\\n([^]*?)(?=\\n+## )', 'm').exec(text)?.[1] ?? '';
+  const linked = [...example.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/examples\/thread\/([^)]+)\)/g)];
+  if (!linked.length) problems.push(`${name_}: its example links to nothing in examples/thread`);
+  for (const [, words, target] of linked) {
+    const at = path.join(ROOT, 'examples', 'thread', target), called = /^([A-Z]+-\d{3}) (.+)$/.exec(words);
+    if (!fs.existsSync(at)) { problems.push(`${name_}: its example links to examples/thread/${target}, which does not exist`); continue; }
+    if (!called) continue;
+    const held = target.endsWith('.csv') ? lf(at).includes(`${called[1]},${called[2]},`) : lf(at).includes(`title: "${called[1]} ${called[2]}"`);
+    if (!held) problems.push(`${name_}: its example says "${words}", which is not what examples/thread/${target} calls it`);
+  }
   const definition = section('Definition');
   if (!definition) continue;
   const kind = PATTERNS.has(id) ? 'pattern' : defs.has(`${id}.schema.json`) ? id : null;

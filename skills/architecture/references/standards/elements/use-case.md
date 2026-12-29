@@ -11,6 +11,10 @@ It answers: who needs to do what, and what do they get.
 
 ![Use case at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](use-case.svg)
 
+## Example
+
+[UC-001 See whether a book can be sent today](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/use-cases/UC-001-see-if-a-book-can-be-sent/index.md): an online customer opens a book page, and it says whether the book can be sent today and which branches have it. It supports [OC-001 Customers order only what we can send](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/outcomes/OC-001-orders-we-can-send/index.md). It names no screen design and no technology.
+
 ## Source
 
 UML 2.5.1, use cases (clause 18.1).

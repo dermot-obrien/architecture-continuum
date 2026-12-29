@@ -1,2 +1,3 @@
 id,slug,name,kind,runtime_type,context,composes,realises,nodes,code,run_by,operated_by,status,path
-SV-001,stock-api,Stock API,,container,,,SBB-001,DN-001,,PRD-001,Shop Systems,active,services/SV-001-stock-api/index.md
+SV-001,stock-api,Stock API,,container,BC-001,,SBB-001,DN-001,stock/api,PRD-001,Shop Systems,active,services/SV-001-stock-api/index.md
+SV-002,till-import,Till import,,container,BC-001,,SBB-002,DN-001,stock/imports,PRD-001,Shop Systems,active,services/SV-002-till-import/index.md

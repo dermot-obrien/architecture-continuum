@@ -11,6 +11,10 @@ It answers: why does any of this exist, and how will we know.
 
 ![Outcome at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](outcome.svg)
 
+## Example
+
+[OC-001 Customers order only what we can send](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/outcomes/OC-001-orders-we-can-send/index.md), measured by the share of online orders cancelled for lack of stock: one in twelve today, under 1% wanted. [PL-001 Bookselling](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/platforms/PL-001-bookselling/index.md) owns it, and it needs [CAP-002 Stock availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-002-stock-availability/index.md). "Launch a stock system" would not be an outcome, because it could be done and change nothing.
+
 ## Source
 
 ArchiMate 3.2, outcome, and TOGAF's Architecture Vision.

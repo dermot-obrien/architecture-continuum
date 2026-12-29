@@ -1,2 +1,2 @@
 id,name,artefact_type,built_from,build,registry,identified_by,tag_policy,ships,includes,notes
-BA-001,Stock API image,container-image,,,registry.example.com/stock-api,digest,immutable,stock-api,,
+BA-001,Stock image,container-image,,,registry.example.com/stock,digest,immutable,stock-api; till-import,,"One image, two services, each started with its own command"

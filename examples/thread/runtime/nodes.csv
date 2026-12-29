@@ -1,2 +1,2 @@
 id,name,cloud,module,hosts,sizing,optional,identity,notes
-DN-001,Shop server,none,,stock-api,One virtual machine,,stock-api,
+DN-001,Shop server,none,,stock-api; till-import,One virtual machine,,stock-api,

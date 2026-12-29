@@ -1,12 +1,12 @@
 scheme,prefix,pattern,entity,home,register,deliverable_type,auto_link,notes
 enterprise,EN,EN-[0-9]{3},Enterprise,enterprise/{id}-*/index.md,,,linked,This example holds its own enterprise
 band,BD,BD-[0-9]{3},Band,enterprise/{id}-*/index.md,,,linked,
-organisation-unit,OU,OU-[0-9]{3},Organisation unit,,,,off,Held in the enterprise's own catalogue; cite it as ns:OU-NNN
-platform,PL,PL-[0-9]{3},Platform,platform.md,,,linked,One platform: this component
+organisation-unit,OU,OU-[0-9]{3},Organisation unit,enterprise/units/{id}-*/index.md,,,linked,
+platform,PL,PL-[0-9]{3},Platform,enterprise/platforms/{id}-*/index.md,,,linked,
 outcome,OC,OC-[0-9]{3},Outcome,demand/outcomes/{id}-*/index.md,demand/outcomes.csv,,linked,
 use-case,UC,UC-[0-9]{3},Use case,demand/use-cases/{id}-*/index.md,demand/use-cases.csv,,linked,UML sense: a set of behaviours that gives an actor an observable result of value
 capability,CAP,CAP-[0-9]{3},Capability,demand/capabilities/{id}-*/index.md,demand/capabilities.csv,,linked,
-product,PRD,PRD-[0-9]{3},Product,demand/products/{id}-*/index.md,,,linked,Two products: one depends on the other
+product,PRD,PRD-[0-9]{3},Product,demand/products/{id}-*/index.md,,,linked,Three products: each depends on the next
 product-portfolio,PF,PF-[0-9]{3},Product portfolio,demand/portfolios/{id}-*/index.md,,,linked,
 feature,FE,FE-[0-9]{3},Product feature,,demand/features.csv,,off,A row of demand/features.csv with no page of its own
 bounded-context,BC,BC-[0-9]{3},Bounded context,solution/contexts/{id}-*/index.md,solution/contexts.csv,,linked,

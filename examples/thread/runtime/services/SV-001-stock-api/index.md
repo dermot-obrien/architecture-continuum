@@ -9,6 +9,9 @@ last_modified: 2026-12-29
 owner: "Shop Systems"
 numeric_id: SV-001
 realises: [SBB-001]
+part_of: BC-001
+module_path: "stock/api"
+packages: ["stock.ledger"]
 runtime_type: container
 deployed_to: [DN-001]
 artefacts: [BA-001]

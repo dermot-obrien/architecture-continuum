@@ -1,1 +1,2 @@
 id,title,debt_status,quadrant,consequence_of,repaid_by,affects,interest,principal,path
+TD-001,Counts are hours old by the afternoon,open,deliberate-prudent,ADR-002,,SBB-002,"About three orders cancelled each week, and a member of staff to apologise","Tills that send each sale, and a service to take them",TD-001-counts-hours-old/index.md

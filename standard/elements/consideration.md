@@ -11,6 +11,10 @@ It answers: what have we not decided yet.
 
 ![Consideration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](consideration.svg)
 
+## Example
+
+[CN-001 Should other channels pay for stock answers](../../examples/thread/decisions/CN-001-charge-for-stock-answers/index.md) had two credible answers, to charge for each request or to charge nothing, and two criteria to choose by. It was open until [ADR-001 No charge for stock answers](../../examples/thread/decisions/ADR-001-no-charge-for-stock-answers.md) settled it, and it still shows what else was considered.
+
 ## Source
 
 This standard. The industry records the decision and leaves the open question informal.

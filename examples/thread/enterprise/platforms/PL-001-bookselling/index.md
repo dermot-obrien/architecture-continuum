@@ -8,13 +8,14 @@ created: 2026-12-29
 last_modified: 2026-12-29
 owner: "Shop Systems"
 strategic_owner: "Head of Retail"
-band: BD-001
+band: BD-003
 order: 0
 layers:
   - { name: "Domain", order: 0 }
 owns_outcomes: [OC-001]
 provides_capabilities: [CAP-001, CAP-002]
+contains_bounded_contexts: [BC-001, BC-002]
 ---
 # PL-001 Bookselling
 
-Everything the business needs to sell a book, in a branch or online. It offers two products: [Stock Availability](demand/products/PRD-001-stock-availability/index.md) and [Book Catalogue](demand/products/PRD-002-book-catalogue/index.md).
+The books, the stock and the orders, for every channel that sells them. It offers two products: [Stock Availability](../../../demand/products/PRD-001-stock-availability/index.md) and [Book Catalogue](../../../demand/products/PRD-002-book-catalogue/index.md).

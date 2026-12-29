@@ -88,6 +88,7 @@ node scripts/check-terms.mjs
 node scripts/check-risk-control-register.mjs
 node scripts/sync-skill-standards.mjs --check
 node scripts/generate-schema-diagram.mjs --check
+node scripts/generate-example-diagrams.mjs --check
 node scripts/generate-structuring-ontology.mjs --check
 for f in skills/*/bin/check.mjs; do cmp skills/architecture/bin/check.mjs "$f"; done
 python -m unittest discover -s skills/architecture/tests

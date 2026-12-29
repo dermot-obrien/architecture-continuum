@@ -11,6 +11,19 @@ It answers: which code shares this model, and who alone may write this data.
 
 ![Bounded context at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](bounded-context.svg)
 
+## Example
+
+At Harbour Books the word "book" means two things, so there are two contexts.
+
+![Two contexts inside the Bookselling platform. A book is a stock number with copies in one, and a work with editions in the other. The ISBN passes between them](bounded-context-example.svg)
+
+| Context | A book is | Can it run out |
+|---|---|---|
+| [BC-001 Stock](../../examples/thread/solution/contexts/BC-001-stock/index.md) | A stock number with some copies of it somewhere | Yes |
+| [BC-002 Catalogue](../../examples/thread/solution/contexts/BC-002-catalogue/index.md) | A work by an author, in one or more editions | No |
+
+Each has its own model, and the ISBN is what passes between them. One shared "book" record would have to serve both, and would change whenever either did.
+
 ## Source
 
 Eric Evans, Domain-Driven Design (2003).

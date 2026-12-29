@@ -11,6 +11,12 @@ It answers: how do these things, at different levels, work together.
 
 ![Collaboration at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](collaboration.svg)
 
+## Example
+
+[CL-001 A sale reaches the book page](../../examples/thread/solution/patterns/CL-001-a-sale-reaches-the-book-page/index.md) is one picture for the people who run the branches. It shows a pattern, [AP-001 Count from movements](../../examples/thread/solution/patterns/AP-001-count-from-movements/index.md), a logical block, [ABB-002 Sale intake](../../examples/thread/solution/abbs/ABB-002-sale-intake/index.md), and a built one, [SBB-001 Stock ledger on PostgreSQL](../../examples/thread/solution/sbbs/SBB-001-stock-ledger-postgresql/index.md). It mixes levels on purpose, which neither an architecture pattern nor a reference architecture may do.
+
+![A till, a logical block, a built block and a web page in one picture, from a sale to what a customer reads](collaboration-example.svg)
+
 ## Source
 
 UML 2.5.1, collaborations (clause 11.7).

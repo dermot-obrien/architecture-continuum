@@ -13,6 +13,22 @@ On its own the word means a business capability. The technology that realises on
 
 ![Capability at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](capability.svg)
 
+## Example
+
+Harbour Books has five.
+
+![A map of five capabilities: Selling, with Stock availability and Online ordering inside it, Taking payment and Running systems](capability-example.svg)
+
+| Capability | Level | Provided by |
+|---|---|---|
+| [CAP-001 Selling](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-001-selling/index.md) | L1 | [PL-001 Bookselling](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/platforms/PL-001-bookselling/index.md) |
+| [CAP-002 Stock availability](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-002-stock-availability/index.md), part of Selling | L2 | [PL-001 Bookselling](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/platforms/PL-001-bookselling/index.md) |
+| [CAP-003 Online ordering](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-003-online-ordering/index.md), part of Selling | L2 | [PL-004 Website and Tills](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/platforms/PL-004-website-and-tills/index.md) |
+| [CAP-004 Taking payment](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-004-taking-payment/index.md) | L1 | [PL-002 Accounts and Payments](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/platforms/PL-002-accounts-and-payments/index.md) |
+| [CAP-005 Running systems](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/demand/capabilities/CAP-005-running-systems/index.md) | L1 | [PL-003 Hosting and Sign-in](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/enterprise/platforms/PL-003-hosting-and-sign-in/index.md) |
+
+Stock availability is being able to say, at any time, how many copies of a book there are and where. It takes branch staff who correct a count the day they find an error, as well as a system. "Stock database" would not be a capability: it is one way of having this one.
+
 ## Source
 
 TOGAF Series Guide: Business Capabilities, version 2 (2022), with BIZBOK's capability mapping behind it.

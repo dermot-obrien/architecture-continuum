@@ -43,7 +43,7 @@ It answers: what does this architecture belong to.
 ### Band
 
 <!-- definition: band -->
-A band is a stratum of an enterprise's platforms, ordered from 0 at the bottom. A platform depends only on platforms in its own band or a lower one, and only through their contracts.
+A band is one level in the order of an enterprise's platforms, from what everything else runs on, at 0, up to what customers touch. A platform depends only on platforms in its own band or a lower one, and only through their contracts.
 
 It answers: which platforms may depend on which.
 

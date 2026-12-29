@@ -11,6 +11,19 @@ It answers: which technologies realise it.
 
 ![Solution building block at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](sbb.svg)
 
+## Example
+
+Harbour Books has one for each of its architecture building blocks.
+
+![The Stock ledger on PostgreSQL as a solution building block: the same two ports, now with protocols, and named technologies inside. A filled square is a port that provides a contract, an open one a port that requires it.](sbb-example.svg)
+
+| Solution building block | Realises | Built with |
+|---|---|---|
+| [SBB-001 Stock ledger on PostgreSQL](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/sbbs/SBB-001-stock-ledger-postgresql/index.md) | [ABB-001 Stock ledger](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-001-stock-ledger/index.md) | PostgreSQL 17 and Python |
+| [SBB-002 Nightly sales import](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/sbbs/SBB-002-nightly-sales-import/index.md) | [ABB-002 Sale intake](https://github.com/dermot-obrien/architecture-continuum/blob/main/examples/thread/solution/abbs/ABB-002-sale-intake/index.md) | A Python job that reads a file from each till |
+
+The picture shows the first, with the same two ports as the architecture building block it realises. The second is to change, so that it takes each sale as it happens. The architecture building block it realises will not have to.
+
 ## Source
 
 TOGAF Standard, 10th Edition, building blocks and the Solutions Continuum.

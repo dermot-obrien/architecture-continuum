@@ -11,6 +11,10 @@ It answers: what are we living with, and what does it cost.
 
 ![Technical debt at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](technical-debt.svg)
 
+## Example
+
+[TD-001 Counts are hours old by the afternoon](../../examples/thread/decisions/TD-001-counts-hours-old/index.md) was taken on knowingly by [ADR-002 Import sales nightly for now](../../examples/thread/decisions/ADR-002-import-sales-nightly.md). The interest is about three cancelled orders a week. The principal is tills that send each sale and a service to take them. [AST-002 Counted as sold](../../examples/thread/states/AST-002-counted-as-sold/index.md) is the architecture once it is repaid.
+
 ## Source
 
 Ward Cunningham's debt metaphor and Martin Fowler's technical debt quadrant.

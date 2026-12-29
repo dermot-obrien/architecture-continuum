@@ -12,6 +12,7 @@ platform: PL-001
 layer: "Domain"
 realises_capabilities: [CAP-002]
 realised_by: [SBB-001]
+composed_by: [AP-001]
 domains: [data, application]
 mandatory_subabbs: [iam, observability, governance]
 ports:

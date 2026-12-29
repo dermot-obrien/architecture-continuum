@@ -11,6 +11,12 @@ It answers: where does it run, and under whose account.
 
 ![Deployment node at the centre, with every element it relates to directly, the field that records each link, and how those elements relate to each other](deployment-node.svg)
 
+## Example
+
+[DN-001 Shop server](../../examples/thread/runtime/nodes.csv) is one virtual machine. It runs [SV-001 Stock API](../../examples/thread/runtime/services/SV-001-stock-api/index.md) and [SV-002 Till import](../../examples/thread/runtime/services/SV-002-till-import/index.md), and hosts the store [ST-001 Stock movements](../../examples/thread/runtime/stores.csv). A second machine kept for testing would be a second node, even with the same services on it.
+
+![The shop server running two services and hosting one store](deployment-node-example.svg)
+
 ## Source
 
 ArchiMate 3.2, node, and the C4 model, deployment node.
