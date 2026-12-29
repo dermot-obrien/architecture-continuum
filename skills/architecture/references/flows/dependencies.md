@@ -32,7 +32,7 @@ It exits 1 when a named solution architecture has no pattern document, and 2 whe
 | Context, platform and band | The block's `platform`, or in the earlier form the platform of the context its `part_of` names, and that platform's `band`, whose `order` ranks it, as the stage flow reads them for a use case step. A platform with no band is read from its deprecated `layer` |
 | Platform dependencies | `requires` between architecture building blocks on different platforms, from the solution's own platforms down, and the context map where contexts are used: a context that is downstream of, or a customer of, another makes its platform depend on the other's. A deprecated landscape's `dependencies` are read too |
 | Outside | A `needed` row of a block's Integration Points table that no connection in the reference architectures satisfies, and whose row names no block the solution has |
-| Available from | The block's `delivers`, and that of the blocks that realise it |
+| Available from | The block's deprecated `delivers`, and that of the blocks that realise it, where a page still has one. When a dependency becomes available is the plan's to say |
 
 ## What it warns about
 

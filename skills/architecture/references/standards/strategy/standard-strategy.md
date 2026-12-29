@@ -67,7 +67,7 @@ measures:
 
 The `kpi` and `kpi_target` fields remain the outcome's headline measure. The headline measure is normally also `M1`.
 
-Planning cites these identifiers as `advances_criterion_ids` on a piece of work, to say which measures it moves. A consideration may list them in its `criteria` where an outcome measure is what decides between the options. A citation of an identifier that no outcome declares is a broken link, not a free-text criterion.
+A plan cites these identifiers on a piece of work, to say which measures it moves. A consideration may list them in its `criteria` where an outcome measure is what decides between the options. A citation of an identifier that no outcome declares is a broken link, not a free-text criterion.
 
 
 ## 3. Use Cases (The "How it's Used")

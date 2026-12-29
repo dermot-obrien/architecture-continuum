@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-12-17"
 last_modified: "2026-12-17"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "BC-013 AI Services Bounded Context"
 governance_zone: foundation
 part_of: PL-010

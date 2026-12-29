@@ -8,7 +8,7 @@ tools print them; `<...>` stands for a path, key or value that varies.
 - [/architecture stage](#the-stage-flow)
 - [Stage blockers](#stage-blockers): what each one asks you to create or fix
 - [In your agent](#in-your-agent)
-- [Validation and ontology scripts](#validation-and-ontology-scripts)
+- [Validation scripts](#validation-scripts)
 
 ## Installing
 
@@ -56,14 +56,6 @@ The seeder was pointed at this repository's own folder. Run it from the workspac
 folder first, or correct the path.
 
 ## Bindings and post-install checks
-
-#### `warning: .aaa-config.yaml: not found in <root>, so no workspace ontology schema is set. To set one, copy references/standards/workspace/aaa-config.yaml from this skill to the workspace root.`
-
-Harmless: the file is optional and the skill carries on. Copy the template only if you want to set a workspace ontology schema; see [Configuration](configuration.md#aaa-configyaml). If you do have a `.aaa-config.yaml`, the check is running from the wrong folder: run it from the workspace root.
-
-#### `warning: .aaa-config.yaml: ontology.schema <path> does not exist, so nothing can be validated against the ontology. Put the schema there, or correct the path.`
-
-The template's default path is not in your workspace. Set `ontology.schema` to `.agents/skills/architecture/references/standards/ontology/ontology-schema.json`, or copy the schema to the path named. See [Configuration](configuration.md#aaa-configyaml).
 
 #### `.agents/skill-bindings.toml: not found at or above <root>. Create it with [suite.<skill>] declaring <keys>.`
 
@@ -248,29 +240,19 @@ No workspace `visual-design-standard.md` was found, so the example palette the s
 
 #### The runtime agent is reported as "authored but not validated"
 
-`agentProfileSchema` or `ontologyValidator` is not bound for `/architecture runtime-agent`.
-Bind them; see [Configuration](configuration.md#/architecture runtime-agent).
+`/architecture check` could not run, usually because `ajv`, `ajv-formats` and `js-yaml` are not installed. Install them in the workspace, then run it: it validates the service page and the `agent-profile.yaml` beside it.
 
-## Validation and ontology scripts
+## Validation scripts
 
 #### `Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'js-yaml'` or `Error: Cannot find module 'js-yaml'`
 
-`validate-frontmatter.mjs`, `migrate-frontmatter.mjs` and the ontology scripts need `js-yaml`, `ajv` and `ajv-formats`. In a clone of this repository, run `npm install` once. For the validator `/architecture runtime-agent` carries, install them in the workspace: `npm install js-yaml ajv ajv-formats`.
+`validate-frontmatter.mjs` and `migrate-frontmatter.mjs` need `js-yaml`, `ajv` and `ajv-formats`. In a clone of this repository, run `npm install` once. For `/architecture check`, install them in the workspace: `npm install js-yaml ajv ajv-formats`.
 
 #### `validate-frontmatter: ... fail=<n>`, with lines such as `/ must have required property 'components'`
 
 A document does not meet its kind's schema in `standard/schemas/v1.1.0/`. The minimal
 documents in the quick start carry only what the ladder reads, and fail here; the
 The create flows write the full set.
-
-#### `FAIL  <file>  1 error(s)` with `/version  must be equal to constant {"allowedValue":"<version>"}`
-
-The document's `version` is not the schema's version. Update it, or validate against the
-schema version it was written for with `--schema`.
-
-#### `Root not found: <path>`
-
-The path given to an ontology script does not exist. Exit code 2.
 
 #### `No skills directory at <path>`
 

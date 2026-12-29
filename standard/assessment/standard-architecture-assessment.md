@@ -222,4 +222,4 @@ The lenses this standard ships are a default, not a requirement. An organisation
 - The identifier series `SD-NNN` for a solution design and `AS-NNN` for an assessment are proposed here and not yet in the envelope or the frontmatter standard.
 - The `pattern` skill's model is the natural source of a specification's elements, connectors and scenarios; the mapping between the two has not been written.
 - There is no worked example of a production entry assessment yet; AS-001 is a design review.
-- The target-state criteria read `lifecycle_state`, which is all the catalogue records of the target today. Transition architectures and the roadmap grouping are pending in the metamodel, so which transition a design belongs to cannot yet be checked.
+- The target-state criteria read `lifecycle_state`, which is all the catalogue records of the target today. An [architecture state](../states/standard-architecture-state.md) now records which state adds, changes or removes an element, but no criterion reads it yet, so which transition a design belongs to is not checked.

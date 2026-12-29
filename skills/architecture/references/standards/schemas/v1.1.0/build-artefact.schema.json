@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "build-artefact.schema.json",
   "title": "Build Artefact (v1.1.0)",
-  "description": "What a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The record is the line of builds, one per thing that is built and published, not one per build: each build is identified by its digest, which a deployment record names when it runs it (ArchiMate's artifact; the OCI image). It names the code it is built from, the build that makes it, the registry it is published to, the services that ship it and the artefacts built into it. With the deployment record and the resource tags of the Deployment Traceability Standard, it carries the thread from what runs back to the solution building blocks.",
+  "description": "A build artefact is what a build makes and a deployment runs: a container image, a function package, a library package, a static bundle. The catalogue records the line of builds, one record per thing that is built and published, and a single build is named by its content digest. Defined in standard/elements/build-artefact.md.",
   "type": "object",
 
   "allOf": [

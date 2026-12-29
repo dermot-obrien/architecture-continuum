@@ -111,16 +111,15 @@ builder work. Both are agents; both do work; they occupy different segments of t
 
 ## Representing a runtime agent in the catalogue
 
-A runtime agent is **not a new metamodel entity** — model it within the existing ontology to
-avoid proliferation:
+A runtime agent is **not a new kind**. It is recorded with the elements that exist:
 
-- It is a **`Component`** (`component_type: service`), typically `building_block_type: sbb`,
-  realising the capability it operates.
-- Its run-time guardrails are **`Standard`** artefacts with `standard_type:
-  platform_guardrail`, linked via `complies_with_standard_ids`.
-- Its contracts (what it consumes/produces) are **`Interface`** artefacts.
-- **Placement:** model the agent `Component` under the Bounded Context (or, if it serves many,
-  the Platform) that owns the capability it realises — preserving the unified thread
+- It is a **service**, realising the solution building block it runs. That block's architecture
+  building block realises the capability the agent operates.
+- Its run-time guardrails are the **`guardrails`** of its agent profile. Each names the control
+  (`C-NNN`) that holds it, where the catalogue registers controls.
+- Its contracts (what it consumes and produces) are named by the **ports** of its building block.
+- **Placement:** the product or platform that owns the capability runs it, and it is part of a
+  bounded context where they use them, preserving the thread
   Platform → Capability → ABB → SBB → Service.
 - Its **agent nature** — model, instructions, tools, skills, memory, capabilities, auth,
   evaluation — is carried in a first-class **agent profile**: see
@@ -132,10 +131,9 @@ The builder-time profile is the **ABB** (logical); the **A2A Agent Card** the de
 publishes is the **SBB** (concrete, discoverable), linked by `realises_abb_ids` — the same
 refinement edge as any ABB→SBB. See `agent-specification.md` §"Builder spec ↔ runtime card".
 
-See the Patternode worked example (`order-portfolio.ontology.json`): the
-`comp_*_order_portfolio_service` is the deployable a builder maintains, and
-`comp_*_signal_executor_agent` is the **runtime agent** inside it — governed by four
-`platform_guardrail` Standards (market hours, position cap, loss breaker, daily cap), able to
+For example, in a trading platform the order portfolio service is the deployable a builder maintains,
+and the signal executor agent is the **runtime agent** inside it — governed by four
+guardrails (market hours, position cap, loss breaker, daily cap), able to
 submit orders within them but unable to change them.
 
 ## Edge cases

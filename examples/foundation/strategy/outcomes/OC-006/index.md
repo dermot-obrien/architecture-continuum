@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-006 Cloud Cost Efficiency"
 governance_zone: foundation
 kpi: Infrastructure unit cost per transaction decreases by 20% year-over-year with full cost attribution to owning teams.

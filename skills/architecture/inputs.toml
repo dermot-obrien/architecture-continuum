@@ -20,7 +20,7 @@ requires_any = true
 # [suite.architecture] is read from them for one release, with a warning.
 legacy_suites = ["aaa-create-platform", "aaa-create-strategy", "aaa-create-capability", "aaa-create-context", "aaa-create-abb", "aaa-create-sbb", "aaa-create-service", "aaa-create-runtime-agent", "aaa-rung", "aaa-continuum"]
 # evidence reads no binding: the pipeline names the pages it releases.
-flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "stage", "dependencies", "brief", "check", "specify", "triage", "assess", "report", "evidence"]
+flows = ["platform", "strategy", "capability", "context", "abb", "sbb", "service", "runtime-agent", "state", "stage", "dependencies", "brief", "check", "specify", "triage", "assess", "report", "evidence"]
 
 # A flow's former name, which still selects it.
 [inputs.flow_aliases]
@@ -95,6 +95,12 @@ flows = ["service"]
 required_by = ["service"]
 description = """Where service documents are created, one per deployable unit."""
 
+[inputs.options.stateDir]
+type = "dir"
+flows = ["state"]
+required_by = ["state"]
+description = """Where architecture states are created, one folder per AST-NNN: the current, transitional and target states, each with the changes from the one before."""
+
 [inputs.options.decisionDir]
 type = "dir"
 flows = ["stage"]
@@ -128,12 +134,7 @@ description = '''Regex a decision record identifier must match in full, for a re
 [inputs.options.agentProfileSchema]
 type = "file"
 flows = ["runtime-agent"]
-description = """The agent profile JSON Schema an authored profile is validated against. Unbound means the profile is written but not schema-checked, and the flow says so rather than skipping quietly."""
-
-[inputs.options.ontologyValidator]
-type = "file"
-flows = ["runtime-agent"]
-description = """The repository's ontology validator, run over each record the runtime-agent flow writes. Unbound means the same: authored, not validated."""
+description = """The agent profile JSON Schema an authored profile is validated against. Unbound, the copy this skill carries is used, and the check flow validates an agent-profile.yaml beside a service page against the same schema."""
 
 [inputs.options.assessment]
 type = "dir"

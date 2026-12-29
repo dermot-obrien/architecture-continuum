@@ -1,12 +1,13 @@
 .page { max-width: 1140px; margin: 0 auto; padding: 3rem 1.25rem 4rem; width: 100%; }
-.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin-bottom: 1rem; max-width: 20ch; }
-.lead { font-size: 1.2rem; max-width: 62ch; color: var(--ifm-color-emphasis-800); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin-bottom: 1rem; }
+.lead { font-size: 1.2rem; color: var(--ifm-color-emphasis-800); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 3rem; }
 .spine { display: grid; gap: 0.6rem; margin: 1.25rem 0 3rem; }
-.space { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 1.25rem; padding: 1rem 1.1rem; border-radius: 8px; border-left: 5px solid; }
+.space { display: grid; grid-template-columns: 15rem 1fr; gap: 0.5rem 1.25rem; padding: 1rem 1.1rem; border-radius: 8px; border-left: 5px solid; }
 .demand { background: var(--ac-demand); border-color: var(--ac-demand-edge); }
 .solution { background: var(--ac-solution); border-color: var(--ac-solution-edge); }
 .runtime { background: var(--ac-runtime); border-color: var(--ac-runtime-edge); }
+.change { background: var(--ifm-color-emphasis-100); border-color: var(--ifm-color-emphasis-500); }
 .space strong { display: block; }
 .space small { color: var(--ifm-color-emphasis-800); }
 .elements { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
@@ -14,5 +15,4 @@
 .elements a:hover { border-color: var(--ifm-color-primary); color: var(--ifm-color-primary); text-decoration: none; }
 .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.75rem; margin: 1.25rem 0 3rem; }
 .parts ul { padding-left: 1.1rem; margin: 0; }
-.frameworks { max-width: 70ch; }
 @media (max-width: 640px) { .space { grid-template-columns: 1fr; } }

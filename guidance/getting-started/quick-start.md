@@ -55,9 +55,7 @@ It prints one line per skill, then runs each skill's post-install check:
 ```text
 installed architecture 0.39.1 from bundle architecture-continuum (.claude/skills linked)
 installed workspace 0.2.2 from bundle architecture-continuum (.claude/skills linked)
-  warning: .aaa-config.yaml: not found in <workspace>, so no workspace ontology schema is set. ...
   .agents/skill-bindings.toml: not found at or above <workspace>. Create it with [suite.architecture] declaring the folders the flows you use need.
-  warning: .aaa-config.yaml: not found in <workspace>, so no workspace ontology schema is set. ...
   workspace: ok
 ```
 
@@ -135,11 +133,10 @@ Each skill ships a post-install check. Run them the way an installer does:
 node ../architecture-continuum/scripts/validate-bundle.mjs --run-checks . ../architecture-continuum
 ```
 
-You should see two `ok` lines. Each also prints `warning: .aaa-config.yaml: not found`, which is harmless: the file is optional and only sets a workspace ontology schema (see [Configuration](configuration.md#aaa-configyaml)).
+You should see two `ok` lines:
 
 ```text
   ok   architecture: node bin/check.mjs exited 0
-        warning: .aaa-config.yaml: not found in <workspace>, so no workspace ontology schema is set. ...
         architecture: ok
   ok   workspace: node bin/check.mjs exited 0
         ...

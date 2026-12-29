@@ -1,0 +1,2 @@
+id,title,consideration_status,resolved_by,affects,path
+CN-001,Should other channels pay for stock answers,resolved,ADR-001,CAP-002,CN-001-charge-for-stock-answers/index.md

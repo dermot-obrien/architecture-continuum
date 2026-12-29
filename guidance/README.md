@@ -33,8 +33,7 @@ How to use the [standard](../standard/README.md) and the [skills](skills/README.
 | [An organisation's own assessment criteria](how-to/organisation-criteria.md) | Assessing against criteria of your own |
 | [Architecture and cybersecurity assessment](how-to/architecture-and-cybersecurity.md) | Where one ends and the other begins |
 | [Engineering principles](how-to/engineering-principles.md) | The code rules a Builder follows |
-| [Working with AI-Assisted Work](how-to/aaw-work-seam.md) | How work items link to architecture elements |
-| [Working with Delivery Planning](how-to/delivery-planning-seam.md) | How a delivery plan links to capabilities, stages and platforms |
+| [Planning and delivering an architecture](how-to/planning-and-delivery.md) | What a plan can read from the continuum, and what finished work leaves behind |
 
 ## Skills
 
@@ -46,7 +45,5 @@ How to use the [standard](../standard/README.md) and the [skills](skills/README.
 |---|---|
 | [Architectural framework](background/architectural-framework.md) | The reasoning behind the hierarchy, with sources |
 | [Architecture assessment](background/architecture-assessment.md) | The research behind the assessment method |
-| [The skill bundles](background/landscape.md) | The related bundles, what depends on what, and where a solution's architecture lives |
-| [The modernisation ontology](background/ontology.md) | The optional ontology and its scripts |
 
 Mappings to TOGAF, ArchiMate, C4 and the other mainstream standards are part of what each element means, so they are in the standard: [mappings](../standard/mappings/README.md).

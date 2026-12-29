@@ -83,7 +83,7 @@ classDef boundary fill:none,stroke:#444444,stroke-dasharray:5 5,color:#444444;
 flowchart LR
     trader["🧑 Trader<br/>[Person]<br/>Monitors strategies,<br/>reviews performance"]:::person
 
-    subgraph boundary["Patternode Trading Platform"]
+    subgraph boundary["Acme Trading Platform"]
         direction TB
         engine["Strategy Engine<br/>[Software System]<br/>Runs strategies,<br/>generates signals"]:::system
         dashboard["Trading Dashboard<br/>[Software System]<br/>Performance monitoring"]:::system

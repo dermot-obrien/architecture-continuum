@@ -23,8 +23,8 @@ triggers:
 # Continuous Reconciliation Standard
 
 Implements **P9** (drift is the enemy). Adds **standing loops** that prove the catalogued
-model equals reality and open work when it doesn't — extending the *static* `validate` /
-`consolidate` ontology gate into *runtime* drift control.
+model equals reality and open work when it doesn't — extending the *static* architecture
+check into *runtime* drift control.
 
 ## Why
 
@@ -42,7 +42,7 @@ Each is a scheduled job (a reconciler agent or check) comparing two sources:
 | R2 | **Contract ↔ implementation** | the `api` + event schemas + invariants | live endpoints / consumed-event shapes | the running service violates its own published contract |
 | R3 | **Graph ↔ code** | the catalogued relations (golden thread) | the actual module/dependency structure | a relation is claimed that the code doesn't have, or vice versa |
 | R4 | **Docs ↔ behaviour** | runbooks, READMEs, recorded facts | observed runtime behaviour | a documented fact is now false (a port, schedule, limit) |
-| R5 | **Ontology ↔ frontmatter catalog** | modernisation-ontology entities | v1.1.0 frontmatter artefacts / agent profiles | a `Component`/`Standard` and its frontmatter twin (or an agent profile and its ontology `Component`) disagree on owner / capability / guardrail. The ontology is authoritative for governance queries; the frontmatter catalog for agent authorship. |
+| R5 | **Agent profile ↔ running agent** | the `agent-profile.yaml` beside the service | the agent card it publishes, and the limits enforced on it | the running agent has a tool, a skill or a limit its profile does not state, or lacks one it does |
 
 ## Gate vs loop — the division of labour
 
@@ -58,7 +58,7 @@ from everything gates don't see.
 ## Drift becomes work, automatically
 
 A drift finding is not a log line — it is a **provenance-stamped work item** opened against
-the owning artefact (seaming to AAW). The reconciler: (1) detects the divergence,
+the owning artefact, in whatever tool the team tracks work in. The reconciler: (1) detects the divergence,
 (2) classifies it (which reconciliation, which artefact, which guardrail tier), (3) opens a
 work item with the diff and a proposed fix, and (4) for low-tier drift, may dispatch an
 authoring agent to fix it directly — which then runs the normal author → verify loop.

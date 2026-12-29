@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-013 Continuous Delivery Velocity"
 governance_zone: foundation
 kpi: Deployment frequency ≥ daily per service; lead time from commit to production ≤ 1 hour for standard changes.

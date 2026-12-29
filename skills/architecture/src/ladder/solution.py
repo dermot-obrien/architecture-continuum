@@ -18,7 +18,7 @@ catalogue, so the dependencies are read, not stored:
   customer of, another depends on it. A deprecated landscape's `dependencies` are read too.
 - A needed integration point is inside when a connection in one of the reference architectures
   satisfies it, or when its row names a block the solution has; otherwise it is outside.
-- `delivers` on a block names the capability increments that make it available.
+- `delivers` on a block is deprecated: it names the plan items that make the block available, and is still read.
 
 The rules are those of the Front Matter Standard, section 6.17 (standard/standard-frontmatter.md).
 """

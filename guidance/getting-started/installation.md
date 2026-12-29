@@ -1,6 +1,6 @@
 # Installation
 
-Architecture Continuum is a bundle of two standalone [Agent Skills](https://agentskills.io), listed in [`bundle.json`](../../bundle.json): `architecture`, with seventeen flows that author, check and assess an architecture on the continuum, and `workspace`, which sets a repository up for it. They work with any agent that reads Agent Skills: VS Code with GitHub Copilot, Cursor, Claude Code, Codex, Gemini CLI and others. The architecture skill is complete on its own: it carries the standards it reads, the configuration template and its own binding resolver. The [install quick start](quick-install.md) installs the continuum with every related skill in one command, and reinstalls over an installation; the [quick start](quick-start.md) walks through the first route below end to end.
+Architecture Continuum is a bundle of two standalone [Agent Skills](https://agentskills.io), listed in [`bundle.json`](../../bundle.json): `architecture`, with eighteen flows that author, check and assess an architecture on the continuum, and `workspace`, which sets a repository up for it. They work with any agent that reads Agent Skills: VS Code with GitHub Copilot, Cursor, Claude Code, Codex, Gemini CLI and others. The architecture skill is complete on its own: it carries the standards it reads, the configuration template and its own binding resolver. The [install quick start](quick-install.md) installs the continuum with every related skill in one command, and reinstalls over an installation; the [quick start](quick-start.md) walks through the first route below end to end.
 
 Whichever route you take, you need:
 
@@ -8,7 +8,7 @@ Whichever route you take, you need:
 |---|---|
 | The `architecture` skill folder (and `workspace`, if you use it) where your agent reads skills | The skills themselves |
 | `.agents/skill-bindings.toml` | Where each flow writes, in one `[suite.architecture]` table; see [Configuration](configuration.md#skill-bindings) |
-| Node.js 18 or later | The installer, the architecture skill's `bin/check.mjs`, and the ontology validator |
+| Node.js 18 or later | The installer, the architecture skill's `bin/check.mjs` |
 | Python 3.11 or later | The stage flow |
 | ajv, ajv-formats and js-yaml (`npm install` in the skill folder, or in the workspace) | `/architecture check` |
 | git | Fetching the bundle |
@@ -46,7 +46,7 @@ For a team workspace, declare the skills in a committed `.agents/skills.json` an
 
 <!-- x-release-please-start-version -->
 ```json
-{ "sources": [ { "bundle": "https://github.com/dermot-obrien/architecture-continuum.git", "ref": "v0.24.0" } ] }
+{ "sources": [ { "bundle": "https://github.com/dermot-obrien/architecture-continuum.git", "ref": "v0.25.0" } ] }
 ```
 <!-- x-release-please-end -->
 
@@ -84,16 +84,6 @@ Installed skills are installer output. Ignore them, and re-run the installer aft
 .claude/skills/
 .agents/.skill-sources/
 ```
-
-## Optional: .aaa-config.yaml
-
-The create flows work without a `.aaa-config.yaml`; their check prints a warning and carries on. Add one only to set a workspace ontology schema. The architecture skill carries the template at `references/standards/workspace/aaa-config.yaml`:
-
-```bash
-cp .agents/skills/architecture/references/standards/workspace/aaa-config.yaml .aaa-config.yaml
-```
-
-Then set `ontology.schema` to a path that exists; see [Configuration](configuration.md#aaa-configyaml).
 
 ## Optional: the foundation seed
 

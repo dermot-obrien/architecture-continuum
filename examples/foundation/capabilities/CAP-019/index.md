@@ -4,8 +4,8 @@ kind: capability
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+last_modified: "2026-12-29"
+owner: "Architecture Team"
 title: "CAP-019 Cost Management"
 sidebar_label: "CAP-019 Cost Management"
 sidebar_position: 19
@@ -135,9 +135,22 @@ Gaps are documented at the L3 level in individual capability documents.
 | [CAP-022](../CAP-022/) | Budget Governance & Anomaly Detection | L3 | 1 |
 
 
-## 6  Revision History
+## 6  Terms
+
+What these words mean in this capability and those under it.
+
+| Term | Meaning |
+|------|---------|
+| Cost Allocation Tag | A metadata label that attributes spend to a team, service, or business unit. |
+| Showback | Reporting infrastructure costs to consuming teams without billing them. |
+| Chargeback | Billing infrastructure costs to consuming teams through internal accounting. |
+| Rightsizing | Adjusting resource allocation to match actual usage, eliminating over-provisioning. |
+
+
+## 7  Revision History
 
 | Version | Date | Change Type | Description |
 |---------|------|-------------|-------------|
 | 1.0 | 2026-03-08 | Initial Draft | CAP-019 Cost Management capability created. |
+| 1.1 | 2026-12-29 | Terms added | The terms of the group, moved from its bounded context page. |
 

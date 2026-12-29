@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-06-06"
 last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "OC-010 Configuration Consistency & Secret Hygiene"
 governance_zone: foundation
 kpi: Zero production incidents caused by configuration drift or expired/leaked secrets, with 100% of secrets automatically rotated within policy.

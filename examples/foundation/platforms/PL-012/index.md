@@ -4,8 +4,8 @@ kind: platform
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+last_modified: "2026-12-29"
+owner: "Architecture Team"
 title: "PL-012 Continuous Delivery Platform"
 governance_zone: foundation
 strategic_owner: Head of Platform Engineering
@@ -13,8 +13,6 @@ provides_capabilities:
   - CAP-040
   - CAP-041
   - CAP-042
-contains_bounded_contexts:
-  - BC-012
 owns_outcomes:
   - OC-013
 ---
@@ -41,7 +39,7 @@ The **Continuous Delivery Platform** automates the path from code commit to prod
 - **[CAP-042 Artifact Management](../../capabilities/CAP-042/)**
 
 ## 4. Bounded Contexts
-- **[BC-012 Continuous Delivery](../../contexts/BC-012/)**
+None recorded, because no building block here needs one yet. The words this platform uses are defined in [CAP-039 Continuous Delivery](../../capabilities/CAP-039/).
 
 ## 5. Self-Service Interfaces
 - **Pipeline-as-code templates.** Reusable build and test pipeline definitions configured declaratively within team repositories.

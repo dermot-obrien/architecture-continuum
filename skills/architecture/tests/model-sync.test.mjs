@@ -33,7 +33,7 @@ test("model validate runs only when the model skill is installed, and its findin
     if (args[0] === "--version") return { status: 0 };
     return { status: 0, stdout: JSON.stringify({ findings: [{ rule: "doc_not_in_diagram", severity: "warn", message: "09 is in the document but not on the diagram", where: "09" }] }) };
   };
-  const validate = modelValidator(config, { find: (f) => f.startsWith("/ws/.agents/skills/model"), run });
+  const validate = modelValidator(config, { find: (f) => f.replaceAll("\\", "/").startsWith("/ws/.agents/skills/model"), run });
   assert.ok(validate);
   const out = validate("/ws/docs/sbbs/SBB-001/index.md");
   assert.equal(out.findings.length, 1);

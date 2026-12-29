@@ -2,6 +2,10 @@
 
 Worked examples that ship with this repository, and what each one shows. Paths are relative to the repository root. The standards' examples a skill compares against are also in that skill's `references/standards/`.
 
+## Start here: from an outcome to a running service
+
+[examples/thread/](thread/README.md) is one small architecture followed all the way down, from a business outcome to the service that meets it, with the business around it: four bands of platforms, three products, its decisions and the states before and after. Every element of the standard has an instance here, and each element's page takes its example from it. It passes the architecture check.
+
 ## Artefacts written to the standards
 
 Each standard carries a worked example the skills compare their output against.
@@ -14,7 +18,6 @@ Each standard carries a worked example the skills compare their output against.
 | `examples/elements/sbb/example-composite/` | A composite SBB with parts, ports and connectors (`index.md`), and the C4 System Context view of the same system from outside (`c4-context.md`) | [/architecture sbb](../guidance/skills/architecture/sbb.md) |
 | `examples/elements/` | Finished pages in the current form, each folder with its draw.io diagram, SVG, risks and controls views and scenario walkthrough: ABB-952 Activity lease, SBB-951 Branch activity lease (which realises it), AP-951 Dispatch and RA-951 Components in use, from an invented task dispatcher, with the bindings and the neutral palette they are drawn in | [/architecture abb](../guidance/skills/architecture/abb.md), [/architecture sbb](../guidance/skills/architecture/sbb.md) |
 | `examples/elements/solutions/` | Three layered pictures of one solution, from a notional business outcome down to the technology: the inference pattern, a generic AI service (ABB-009 and SBB-004), and a summarisation solution with its dependencies, lowest band last. Illustrative, and not the building-block page form. The summarisation picture's identifiers, other than ABB-009 and SBB-004, are not the foundation catalogue's | this page |
-| `standard/ontology/example-identity-platform.json` | One platform described in the modernisation ontology: capabilities, components, changes and milestones | [Ontology](../guidance/background/ontology.md) |
 
 ## The foundation seed
 
@@ -27,7 +30,7 @@ kind:
 | `examples/foundation/strategy/outcomes/`, `use-cases/` | 13 outcomes (`OC-NNN`) and 5 use cases (`UC-NNN`) |
 | `examples/foundation/platforms/` | 12 platforms (`PL-NNN`) |
 | `examples/foundation/capabilities/` | 45 capabilities across L1, L2 and L3, with `capability-model.md` and its two CSVs |
-| `examples/foundation/contexts/` | 13 bounded contexts (`BC-NNN`) |
+| `examples/foundation/contexts/` | 6 bounded contexts (`BC-NNN`), one wherever a building block needs its own language |
 | `examples/foundation/building-blocks/` | 11 ABBs and 4 SBBs, each with its components diagram |
 | `examples/foundation/profiles/` | The `core`, `integration` and `infrastructure` profiles the seeder copies |
 

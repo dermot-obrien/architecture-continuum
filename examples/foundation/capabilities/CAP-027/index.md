@@ -4,8 +4,8 @@ kind: capability
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
-owner: "dermot.obrien@patternode.com"
+last_modified: "2026-12-29"
+owner: "Architecture Team"
 title: "CAP-027 Supply Chain Security"
 sidebar_label: "CAP-027 Supply Chain Security"
 sidebar_position: 27
@@ -135,9 +135,21 @@ Gaps are documented at the L3 level in individual capability documents.
 | [CAP-030](../CAP-030/) | SBOM Management & Compliance | L3 | 1 |
 
 
-## 6  Revision History
+## 6  Terms
+
+What these words mean in this capability and those under it.
+
+| Term | Meaning |
+|------|---------|
+| Provenance | Cryptographically verifiable evidence of where, when, and how an artifact was built. |
+| Attestation | A signed statement about an artifact's properties (e.g., "this image was built from commit X by pipeline Y"). |
+| SBOM (Software Bill of Materials) | A machine-readable inventory of all components and dependencies in an artifact. |
+
+
+## 7  Revision History
 
 | Version | Date | Change Type | Description |
 |---------|------|-------------|-------------|
 | 1.0 | 2026-03-08 | Initial Draft | CAP-027 Supply Chain Security capability created. |
+| 1.1 | 2026-12-29 | Terms added | The terms of the group, moved from its bounded context page. |
 

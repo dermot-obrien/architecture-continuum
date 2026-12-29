@@ -118,9 +118,6 @@
         <mxCell id="pl004-cap043" value="CAP-043" style="rounded=1;arcSize=20;fillColor=#4A90D9;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="345" y="386" width="60" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="pl004-bc004" value="BC-004 Developer Platform" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#4A90D9;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#4A90D9;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="60" y="418" width="190" height="28" as="geometry"/>
-        </mxCell>
         <mxCell id="pl005-container" value="" style="rounded=1;arcSize=5;fillColor=none;strokeColor=#C4724E;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="650" y="296" width="580" height="220" as="geometry"/>
         </mxCell>
@@ -147,9 +144,6 @@
         </mxCell>
         <mxCell id="pl005-cap022" value="CAP-022" style="rounded=1;arcSize=20;fillColor=#C4724E;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="885" y="386" width="60" height="20" as="geometry"/>
-        </mxCell>
-        <mxCell id="pl005-bc005" value="BC-005 Cost Management" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#C4724E;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#C4724E;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="670" y="418" width="190" height="28" as="geometry"/>
         </mxCell>
         <mxCell id="pl006-container" value="" style="rounded=1;arcSize=5;fillColor=none;strokeColor=#5E6B7F;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="1260" y="296" width="580" height="220" as="geometry"/>
@@ -178,9 +172,6 @@
         <mxCell id="pl006-cap026" value="CAP-026" style="rounded=1;arcSize=20;fillColor=#5E6B7F;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="1495" y="386" width="60" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="pl006-bc006" value="BC-006 Reliability &amp; Resilience" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#5E6B7F;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#5E6B7F;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="418" width="210" height="28" as="geometry"/>
-        </mxCell>
         <mxCell id="pl007-container" value="" style="rounded=1;arcSize=5;fillColor=none;strokeColor=#4B5BAA;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="40" y="536" width="580" height="220" as="geometry"/>
         </mxCell>
@@ -207,9 +198,6 @@
         </mxCell>
         <mxCell id="pl007-cap030" value="CAP-030" style="rounded=1;arcSize=20;fillColor=#4B5BAA;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="275" y="626" width="60" height="20" as="geometry"/>
-        </mxCell>
-        <mxCell id="pl007-bc007" value="BC-007 Supply Chain Security" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#4B5BAA;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#4B5BAA;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="60" y="658" width="210" height="28" as="geometry"/>
         </mxCell>
         <mxCell id="pl008-container" value="" style="rounded=1;arcSize=5;fillColor=none;strokeColor=#9B72CF;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="650" y="536" width="580" height="220" as="geometry"/>
@@ -238,9 +226,6 @@
         <mxCell id="pl008-cap034" value="CAP-034" style="rounded=1;arcSize=20;fillColor=#9B72CF;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="885" y="626" width="60" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="pl008-bc008" value="BC-008 Data Governance" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#9B72CF;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#9B72CF;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="670" y="658" width="190" height="28" as="geometry"/>
-        </mxCell>
         <mxCell id="pl009-container" value="" style="rounded=1;arcSize=5;fillColor=none;strokeColor=#B86B9A;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="1260" y="536" width="580" height="220" as="geometry"/>
         </mxCell>
@@ -267,9 +252,6 @@
         </mxCell>
         <mxCell id="pl009-cap038" value="CAP-038" style="rounded=1;arcSize=20;fillColor=#B86B9A;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="1495" y="626" width="60" height="20" as="geometry"/>
-        </mxCell>
-        <mxCell id="pl009-bc009" value="BC-009 Configuration &amp; Secrets" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#B86B9A;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#B86B9A;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="658" width="210" height="28" as="geometry"/>
         </mxCell>
         <mxCell id="pl010-container" value="" style="rounded=1;arcSize=5;fillColor=none;strokeColor=#4A90D9;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="40" y="776" width="580" height="220" as="geometry"/>
@@ -300,6 +282,9 @@
         </mxCell>
         <mxCell id="pl010-bc010" value="BC-010 Integration" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#4A90D9;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#4A90D9;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="60" y="898" width="190" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl010-bc013" value="BC-013 AI Services" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#4A90D9;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#4A90D9;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="265" y="898" width="190" height="28" as="geometry"/>
         </mxCell>
         <mxCell id="pl011-container" value="" style="rounded=1;arcSize=5;fillColor=none;strokeColor=#C4724E;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="650" y="776" width="580" height="220" as="geometry"/>
@@ -364,9 +349,6 @@
         <mxCell id="pl012-cap042" value="CAP-042" style="rounded=1;arcSize=20;fillColor=#5E6B7F;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="1495" y="866" width="60" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="pl012-bc012" value="BC-012 Continuous Delivery" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#5E6B7F;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#5E6B7F;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="898" width="210" height="28" as="geometry"/>
-        </mxCell>
         <mxCell id="leg-bg" value="" style="rounded=1;arcSize=5;fillColor=#F5F5F5;strokeColor=#D4D4D8;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="40" y="1010" width="1800" height="36" as="geometry"/>
         </mxCell>
@@ -391,7 +373,7 @@
         <mxCell id="leg-bc-label" value="Bounded Context" style="text;html=1;fontSize=9;fontFamily=Helvetica;fontColor=#71717A;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="535" y="1013" width="110" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="leg-count" value="12 Platforms | 13 Outcomes | 36 Capabilities | 12 Bounded Contexts" style="text;html=1;fontSize=9;fontFamily=Helvetica;fontColor=#71717A;align=right;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="leg-count" value="12 Platforms | 13 Outcomes | 36 Capabilities | 6 Bounded Contexts" style="text;html=1;fontSize=9;fontFamily=Helvetica;fontColor=#71717A;align=right;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="1350" y="1013" width="470" height="28" as="geometry"/>
         </mxCell>
       </root>

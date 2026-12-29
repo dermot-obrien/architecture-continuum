@@ -5,7 +5,7 @@ version: "0.1.0"
 status: draft
 created: "2026-12-17"
 last_modified: "2026-12-17"
-owner: "dermot.obrien@patternode.com"
+owner: "Architecture Team"
 title: "CAP-045 Use a Foundation Model"
 sidebar_label: "CAP-045 Use a Foundation Model"
 sidebar_position: 45
