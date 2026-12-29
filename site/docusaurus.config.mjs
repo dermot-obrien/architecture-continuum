@@ -14,6 +14,8 @@ const root = path.resolve(siteDir, '..');
 const require = createRequire(`${siteDir}/`);
 const repoLinks = require('./src/plugins/repo-links.cjs');
 
+const elementGroups = require('./src/plugins/element-groups.cjs');
+
 const repoUrl = 'https://github.com/dermot-obrien/architecture-continuum';
 const baseUrl = process.env.SITE_BASE_URL || '/architecture-continuum/';
 
@@ -42,6 +44,9 @@ const config = {
     format: 'detect',
     hooks: {onBrokenMarkdownLinks: 'throw', onBrokenMarkdownImages: 'throw'},
   },
+
+  customFields: {elementGroups: elementGroups(root)},
+  clientModules: ['./src/client/zoom.js'],
 
   plugins: [['./src/plugins/html-pages.cjs', {root}]],
 

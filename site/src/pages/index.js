@@ -3,23 +3,12 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './index.module.css';
 
 const C = '/standard/elements/';
-const spaces = [
-  {
-    key: 'demand', name: 'Demand space', says: 'Who owns what, and what must be possible',
-    elements: [['Enterprise', 'enterprise/'], ['Platform', 'platform/'], ['Outcome', 'outcome/'], ['Use case', 'use-case/'], ['Capability', 'capability/']],
-  },
-  {
-    key: 'solution', name: 'Solution space', says: 'How it is structured and built',
-    elements: [['Architecture building block', 'abb/'], ['Solution building block', 'sbb/'], ['Bounded context', 'bounded-context/'], ['Architecture pattern', 'architecture-pattern/']],
-  },
-  {
-    key: 'runtime', name: 'Runtime', says: 'What runs, and where',
-    elements: [['Product', 'product/'], ['Service', 'service/'], ['Deployment node', 'deployment-node/'], ['Store', 'store/']],
-  },
-];
+// The colour each group takes from the continuum's three spaces; a group in none of them has its own.
+const space = {Organisation: 'demand', Demand: 'demand', Products: 'demand', Solution: 'solution', Runtime: 'runtime'};
 
 const parts = [
   ['The standard', '/standard/', [['Every element defined', C], ['The whole continuum in one picture', '/standard/continuum/'], ['Relationships and cardinalities', '/standard/structuring-ontology/'], ['Mapped to TOGAF, ArchiMate and C4', '/standard/mappings/']]],
@@ -29,6 +18,7 @@ const parts = [
 ];
 
 export default function Home() {
+  const groups = useDocusaurusContext().siteConfig.customFields.elementGroups;
   return (
     <Layout title="Home" description="One coherent structure for architecture, blended from the best of the broader standards, that agents can use easily">
       <main className={styles.page}>
@@ -47,10 +37,10 @@ export default function Home() {
 
         <h2>The elements</h2>
         <div className={styles.spine}>
-          {spaces.map((s) => (
-            <section key={s.key} className={`${styles.space} ${styles[s.key]}`}>
-              <div><strong>{s.name}</strong><small>{s.says}</small></div>
-              <div className={styles.elements}>{s.elements.map(([n, a]) => <Link key={n} to={C + a}>{n}</Link>)}</div>
+          {groups.map((g) => (
+            <section key={g.name} className={`${styles.space} ${styles[space[g.name] ?? 'change']}`}>
+              <div><strong>{g.name}</strong><small>{g.says}</small></div>
+              <div className={styles.elements}>{g.elements.map((e) => <Link key={e.id} to={`${C}${e.id}/`}>{e.name}</Link>)}</div>
             </section>
           ))}
         </div>
