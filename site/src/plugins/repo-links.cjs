@@ -64,7 +64,9 @@ module.exports = function repoLinks({root, repoUrl, baseUrl, branch = 'main'}) {
       if (fs.statSync(abs).isDirectory()) {
         const index = ['index.md', 'README.md'].map((n) => path.posix.join(rel, n)).find((p) => fs.existsSync(path.join(root, p)));
         node.url = index && isPage(index) ? here(index) + anchor : `${repoUrl}/tree/${branch}/${rel}`;
-      } else if (isPage(rel) || (ASSETS.has(path.extname(rel).toLowerCase()) && PAGE_ROOTS.some((r) => rel.startsWith(r)))) {
+      } else if (isPage(rel) || (node.type !== 'link' && ASSETS.has(path.extname(rel).toLowerCase()) && PAGE_ROOTS.some((r) => rel.startsWith(r)))) {
+        // A picture is served by the site only where a page shows it. Docusaurus would end a text link
+        // to one with a slash, which names no file, so such a link falls through to GitHub.
         node.url = here(rel) + anchor;
       } else if (rel.endsWith('.html') && PAGE_ROOTS.some((r) => rel.startsWith(r))) {
         // A page of its own, copied into the build beside the page that links to it (html-pages.cjs).
