@@ -4,7 +4,7 @@ kind: capability
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
+last_modified: "2026-12-29"
 owner: "Architecture Team"
 title: "CAP-031 Data Management"
 sidebar_label: "CAP-031 Data Management"
@@ -130,9 +130,21 @@ Gaps are documented at the L3 level in individual capability documents.
 | [CAP-034](../CAP-034/) | Data Sovereignty & Residency | L3 | 1 |
 
 
-## 6  Revision History
+## 6  Terms
+
+What these words mean in this capability and those under it.
+
+| Term | Meaning |
+|------|---------|
+| Classification Label | A sensitivity designation (e.g., Public, Internal, Confidential, Restricted) applied to a data store or field. |
+| Retention Policy | A rule that defines how long data is kept and when it must be archived or deleted. |
+| Data Residency Constraint | A rule specifying the geographic region(s) where data may be stored and processed. |
+
+
+## 7  Revision History
 
 | Version | Date | Change Type | Description |
 |---------|------|-------------|-------------|
 | 1.0 | 2026-03-08 | Initial Draft | CAP-031 Data Management capability created. |
+| 1.1 | 2026-12-29 | Terms added | The terms of the group, moved from its bounded context page. |
 

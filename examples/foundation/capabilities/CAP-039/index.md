@@ -4,7 +4,7 @@ kind: capability
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
+last_modified: "2026-12-29"
 owner: "Architecture Team"
 title: "CAP-039 Continuous Delivery"
 sidebar_label: "CAP-039 Continuous Delivery"
@@ -134,9 +134,23 @@ Gaps are documented at the L3 level in individual capability documents.
 | [CAP-042](../CAP-042/) | Artifact Management | L3 | 1 |
 
 
-## 6  Revision History
+## 6  Terms
+
+What these words mean in this capability and those under it.
+
+| Term | Meaning |
+|------|---------|
+| Pipeline | An ordered sequence of stages (build, test, deploy) that transforms source code into a running service. |
+| Artifact | A versioned, immutable output of a build process (container image, package, Helm chart). |
+| Deployment Strategy | A policy governing how new versions are rolled out (canary, blue-green, rolling, progressive). |
+| Promotion | The act of moving an artifact from one environment to the next after quality gates pass. |
+| Release | A named, auditable event marking an artifact version as available in production. |
+
+
+## 7  Revision History
 
 | Version | Date | Change Type | Description |
 |---------|------|-------------|-------------|
 | 1.0 | 2026-03-08 | Initial Draft | CAP-039 Continuous Delivery capability created. |
+| 1.1 | 2026-12-29 | Terms added | The terms of the group, moved from its bounded context page. |
 

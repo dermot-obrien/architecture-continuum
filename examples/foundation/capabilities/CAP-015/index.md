@@ -4,7 +4,7 @@ kind: capability
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
+last_modified: "2026-12-29"
 owner: "Architecture Team"
 title: "CAP-015 Developer Experience"
 sidebar_label: "CAP-015 Developer Experience"
@@ -135,9 +135,21 @@ Gaps are documented at the L3 level in individual capability documents.
 | [CAP-043](../CAP-043/) | Environment Lifecycle Management | L3 | 1 |
 
 
-## 6  Revision History
+## 6  Terms
+
+What these words mean in this capability and those under it.
+
+| Term | Meaning |
+|------|---------|
+| Golden Path | A pre-approved, opinionated workflow for a common task (e.g., deploy a containerised service). |
+| Template | A parameterised blueprint that generates infrastructure and application scaffolding. |
+| Catalog Entry | A registered, discoverable service or component with ownership and lifecycle metadata. |
+
+
+## 7  Revision History
 
 | Version | Date | Change Type | Description |
 |---------|------|-------------|-------------|
 | 1.0 | 2026-03-08 | Initial Draft | CAP-015 Developer Experience capability created. |
+| 1.1 | 2026-12-29 | Terms added | The terms of the group, moved from its bounded context page. |
 

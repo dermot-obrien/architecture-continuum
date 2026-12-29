@@ -4,7 +4,7 @@ kind: platform
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
+last_modified: "2026-12-29"
 owner: "Architecture Team"
 title: "PL-007 Supply Chain Security Platform"
 governance_zone: foundation
@@ -13,8 +13,6 @@ provides_capabilities:
   - CAP-028
   - CAP-029
   - CAP-030
-contains_bounded_contexts:
-  - BC-007
 owns_outcomes:
   - OC-008
 ---
@@ -41,7 +39,7 @@ The **Supply Chain Security Platform** protects the organisation from risks intr
 - **[CAP-030 SBOM Management & Compliance](../../capabilities/CAP-030/)**
 
 ## 4. Bounded Contexts
-- **[BC-007 Supply Chain Security](../../contexts/BC-007/)**
+None recorded, because no building block here needs one yet. The words this platform uses are defined in [CAP-027 Supply Chain Security](../../capabilities/CAP-027/).
 
 ## 5. Self-Service Interfaces
 - **Artifact signing and verification API.** Endpoints for signing build artifacts and verifying provenance attestations before deployment.

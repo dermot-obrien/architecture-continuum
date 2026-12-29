@@ -4,7 +4,7 @@ kind: capability
 version: "0.1.0"
 status: draft
 created: "2026-06-06"
-last_modified: "2026-06-06"
+last_modified: "2026-12-29"
 owner: "Architecture Team"
 title: "CAP-023 Reliability & Resilience"
 sidebar_label: "CAP-023 Reliability & Resilience"
@@ -135,9 +135,21 @@ Gaps are documented at the L3 level in individual capability documents.
 | [CAP-026](../CAP-026/) | Chaos Engineering & Resilience Testing | L3 | 1 |
 
 
-## 6  Revision History
+## 6  Terms
+
+What these words mean in this capability and those under it.
+
+| Term | Meaning |
+|------|---------|
+| SLO (Service Level Objective) | A target value for a service reliability metric (e.g., 99.9% availability). |
+| Error Budget | The permitted amount of unreliability within an SLO period, consumed by incidents and deployments. |
+| Chaos Experiment | A controlled fault injection that validates system behaviour under failure conditions. |
+
+
+## 7  Revision History
 
 | Version | Date | Change Type | Description |
 |---------|------|-------------|-------------|
 | 1.0 | 2026-03-08 | Initial Draft | CAP-023 Reliability & Resilience capability created. |
+| 1.1 | 2026-12-29 | Terms added | The terms of the group, moved from its bounded context page. |
 
